@@ -1,0 +1,13 @@
+model,frame,blind_name,stratum,weight,labeled_points,error,error_px
+teacher,22503,img402.png,TN,0.33333,8,0.38795,172.2273
+teacher,59912,img403.png,TN,0.33333,8,0.03547,15.74785
+teacher,69676,img404.png,TN,0.33333,8,0.02939,13.04711
+round1_formal,22503,img402.png,TN,0.33333,8,0.03576,15.8768
+round1_formal,59912,img403.png,TN,0.33333,8,0.03481,15.45361
+round1_formal,69676,img404.png,TN,0.33333,8,0.0288,12.78519
+round2_formal,22503,img402.png,TN,0.33333,8,0.03028,13.44275
+round2_formal,59912,img403.png,TN,0.33333,8,0.03522,15.63756
+round2_formal,69676,img404.png,TN,0.33333,8,0.0283,12.56574
+round3_formal,22503,img402.png,TN,0.33333,8,0.02919,12.95953
+round3_formal,59912,img403.png,TN,0.33333,8,0.0354,15.71541
+round3_formal,69676,img404.png,TN,0.33333,8,0.02933,13.01908
