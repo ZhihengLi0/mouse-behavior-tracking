@@ -117,14 +117,15 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None):
             hi = np.array([g.loc[v, err[1]] for v in vs if v in g.index], float)
             ax.vlines(xs, lo, np.minimum(hi, clip) if clip else hi, color="#444", linewidth=0.8)
         for x, y in zip(xs, ys):
-            if clip and y > clip:   # bar cut at the top of the axis: the value written inside it, upright
-                ax.text(x, clip * 0.97, fmt.format(y) + " ↑", ha="center", va="top", rotation=90, fontsize=7.5, color="#222",
-                        bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.9))
+            if clip and y > clip:   # bar cut at the top of the axis: its real value above it, in red
+                ax.text(x, clip * 1.012, fmt.format(y), ha="center", va="bottom", fontsize=7.5, color="#b00020", fontweight="bold")
             else:
                 ax.text(x, y, fmt.format(y), ha="center", va="bottom", fontsize=7.5, color="#222",
                         bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.75) if err else None)
     if clip:
         ax.set_ylim(0, clip * 1.1)
+        ax.text(1.0, 1.02, f"Red number = real value of a bar taller than the axis (the bar is cut at {clip:g} %)", transform=ax.transAxes,
+                ha="right", va="bottom", fontsize=8.3, color="#b00020")
     ax.set_xticks([i * step + 4.3 for i in range(len(vs))])
     ax.set_xticklabels([f"video {v}" for v in vs])
     ax.set_xlim(-1, (len(vs) - 1) * step + 9.6)
