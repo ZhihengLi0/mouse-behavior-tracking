@@ -132,8 +132,14 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None):
     ax.set_ylabel(ylabel)
     ax.grid(axis="y", color="#e4e4e4", linewidth=0.6)
     ax.set_axisbelow(True)
-    ax.set_title(title, loc="left")
-    ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.09))
+    ax.set_title(title, loc="left", pad=34 if err else 6)
+    hs, ls = ax.get_legend_handles_labels()
+    if err:   # what the black line is, said in the figure itself
+        ax.text(0, 1.012, "Black line on a bar = 95 % confidence interval of that bar. The bar is counted on a random sample (about 58 hand-labeled frames per video);\n"
+                          "the line is the range that holds, with 95 % confidence, the share over ALL such frames of the video. It shows sampling uncertainty, not model quality.",
+                transform=ax.transAxes, ha="left", va="bottom", fontsize=8.3, color="#333")
+        hs.append(plt.Line2D([0], [0], color="#444", linewidth=0.8)); ls.append("95 % confidence interval (Clopper-Pearson per layer, combined)")
+    ax.legend(hs, ls, frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.09))
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / name, dpi=170, bbox_inches="tight")
     plt.close(fig)
@@ -153,7 +159,7 @@ def main():
     bars(T, "truth_median_error_pct", "median error on the 70 truth frames\n(% of the eye width)",
          f"Median error on the truth frames, {n} videos labeled so far", "noal_vs_al_median.png", fmt="{:.2f}")
     bars(T, "flagged_layers_wrong_pct", "wrong frames among the frames flagged\nat some stage (layers S4 to D), %",
-         f"Wrong frames among the frames flagged at some stage, {n} videos labeled so far (lines: 95 % interval)", "noal_vs_al_flagged_layers.png",
+         f"Wrong frames among the frames flagged at some stage, {n} videos labeled so far", "noal_vs_al_flagged_layers.png",
          fmt="{:.0f}", err=("flagged_layers_lo", "flagged_layers_hi"))
     bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, {n} videos labeled so far", "noal_vs_al_whole_video.png", fmt="{:.2f}", clip=5.0)

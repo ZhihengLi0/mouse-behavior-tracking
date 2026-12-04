@@ -78,7 +78,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
 
 <header>
   <h1><span lang="en">Mouse eye keypoint tracking: what was done and what came out</span></h1>
-  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-12-04 03:34 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
+  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-12-04 17:47 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
 
   
   <div class="text" lang="en">
@@ -1748,9 +1748,9 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
     <figcaption lang="en"><span class="tag">Figure 9-34:</span>5e, median error on the truth frames (% of the eye width). Light grey = original model, dark grey = 20-label model (the common start of both arms), pink, purple, brown = turns 1, 2, 3; solid bars on the left are the direct loop, black = active-learning plateau, hatched bars on the right are the three turns after the plateau.</figcaption>
   </figure>
   <figure>
-    <div class="figbox wide"><img src="assets/fig_noal_vs_al_flagged_layers.png?v=20261204a" alt="Direct loop from 20 labels against active learning: wrong share among the frames flagged at some stage, with 95% intervals"></div>
+    <div class="figbox wide"><img src="assets/fig_noal_vs_al_flagged_layers.png?v=20261204b" alt="Direct loop from 20 labels against active learning: wrong share among the frames flagged at some stage, with 95% intervals"></div>
     
-    <figcaption lang="en"><span class="tag">Figure 9-35:</span>5e, wrong share among layers S4 to D (flagged at some stage, or two models far apart), weighted by the layer sizes; lines: 95% interval. Colours as in Figure 9-34. The 12 frames of layer E counted apart: the plateau of video 10 and its three turns are wrong on 1 frame each, the original model of video 9 on 1 frame, every other model on none.</figcaption>
+    <figcaption lang="en"><span class="tag">Figure 9-35:</span>5e, wrong share among layers S4 to D (flagged at some stage, or two models far apart), weighted by the layer sizes. The black line on a bar is the 95% confidence interval of that bar: the bar is counted on about 58 frames drawn at random and labeled by hand, and the line is the range that holds, with 95% confidence, the wrong share over all such frames of the video (the Clopper-Pearson intervals of the layers, combined by the layer sizes). The line shows the uncertainty of the sampling, not the quality of the model; more sampled frames make it shorter. Where the lines of two bars overlap widely, no difference between them can be claimed. Colours as in Figure 9-34. The 12 frames of layer E counted apart: the plateau of video 10 and its three turns are wrong on 1 frame each, the original model of video 9 on 1 frame, every other model on none.</figcaption>
   </figure>
   <figure>
     <div class="figbox wide"><img src="assets/fig_noal_vs_al_whole_video.png?v=20261204a" alt="Direct loop from 20 labels against active learning: estimated share of wrong frames in the whole video"></div>
