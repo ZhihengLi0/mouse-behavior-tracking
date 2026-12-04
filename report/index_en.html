@@ -78,7 +78,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
 
 <header>
   <h1><span lang="en">Mouse eye keypoint tracking: what was done and what came out</span></h1>
-  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-11-28 21:11 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
+  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-12-04 03:34 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
 
   
   <div class="text" lang="en">
@@ -1137,6 +1137,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <tr><td><span lang="en">Experiment 4c</span></td><td><span lang="en">only the frames wrongly called closed and repaired under the new criterion</span></td><td><span lang="en">do these frames help on their own</span></td><td><span lang="en">15 11 1 (turn 2 on 1, 15)</span></td><td><span lang="en">one turn; turn 2 on videos 1, 15</span></td><td><span lang="en">27 → 13 → 25 (videos 1 and 15, 68 frames)</span></td></tr>
       <tr><td><span lang="en">Experiment 5b</span></td><td><span lang="en">experiment 3's procedure with the settled replacement rule (5a) and closed-eye criterion (4a)</span></td><td><span lang="en">the final version</span></td><td>1 8 15 6</td><td><span lang="en">videos 1, 8, 6 stop at turn 2, video 15 at turn 3</span></td><td>48 → 15 → 15</td></tr>
       <tr><td><span lang="en">Experiment 5d</span></td><td><span lang="en">as 5b</span></td><td><span lang="en">the final version on every video: does each turn still reduce the wrong frames</span></td><td><span lang="en">all 19</span></td><td><span lang="en">three turns on every video</span></td><td><span lang="en">see 5d (Table 9-4-14)</span></td></tr>
+      <tr><td><span lang="en">Experiment 5e</span></td><td><span lang="en">as 5d, started from the 20-label model (no active learning)</span></td><td><span lang="en">the loop without active learning, against active learning</span></td><td><span lang="en">9 10 15 17 (labeled so far)</span></td><td><span lang="en">three turns on every video</span></td><td><span lang="en">see 5e (Figures 9-34 to 9-36)</span></td></tr>
     </tbody>
   </table></div>
   <p class="text"><span lang="en">The blind column is not one video's count: it sums videos 1, 8, 15 and 6, 34 frames each (the starting models are wrong on 17, 12, 10 and 9 frames, 48 in all); the per-video counts are in Table 9-4-15. Experiment 1's training frames do not avoid the blind frames, so its counts are not measured under the same condition as the others'.</span></p>
@@ -1728,6 +1729,41 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <li>Turn 3: on the 9 videos labeled the wrong frames go 64 → 53 in all: video 0 7 fewer, video 1 1 fewer, video 2 1 more, video 3 4 fewer, video 4 unchanged, video 5 5 more, video 6 3 fewer, video 7 unchanged and video 8 2 fewer (Figure 9-33); the turn is judged by the same rule once the other 10 videos are labeled.</li>
       <li>The flagged share (fitting + PCA) still falls on most videos in turns 2 and 3 (13 and 16 videos); the flagged share of the control detector the loop never uses (jump) falls on most videos too (15 and 16 videos) (Figure 9-30). The wrong check frames of turn 2 do not fall with them. The median error on the truth frames does not fall: after three turns it is above the starting model's on 14 videos, by 0.13% of the eye width on average (Figure 9-29).</li>
       <li>The frames still wrong after turn 2 sit among those flagged by both turn 1 and turn 2: on the 15 videos without blind frames this stratum has 70 frames, of which the starting model, turn 1 and turn 2 are wrong on 48, 44 and 40; among the 60 frames flagged by none of the three no frame is wrong.</li>
+    </ol>
+  </div>
+
+  <p class="text" id="exp5e"><b><span lang="en">5e Without active learning: the loop straight from 20 labels, three turns, against active learning</span></b></p>
+  <div class="tablebox"><table class="info"><tbody>
+    <tr><th><span lang="en">Question</span></th><td><span lang="en">Without adding labels step by step up to the plateau (step 5), the loop is run straight from the model with 20 labels of the video. After three turns, how far is it from the active-learning plateau and from the three turns after the plateau (5d)?</span></td></tr>
+    <tr><th><span lang="en">Videos</span></th><td><span lang="en">Only videos whose three turns are run and whose 70 whole-video sample frames are labeled are drawn: 9, 10, 15 and 17 so far. The others are added by running the same script again once labeled.</span></td></tr>
+    <tr><th><span lang="en">Nine models per video</span></th><td><span lang="en">Left to right: the original model (the previous video's plateau model, no label of this video); the 20-label model (the earlier videos' labels plus 20 of this video, the first model of step 5: the start of active learning and of the direct loop); direct loop turns 1, 2 and 3; the active-learning plateau model; loop turns 1, 2 and 3 after the plateau (the three turns of 5d).</span></td></tr>
+    <tr><th><span lang="en">Direct loop</span></th><td><span lang="en">Every turn as in 5d, only the starting model is the 20-label model: the human training frames are that model's only, the PCA of the finder is fitted on those 20 labels, the acceptance ranges of the repair come from the other 18 videos, and nothing of the plateau model is read.</span></td></tr>
+    <tr><th><span lang="en">How the frames are drawn (Figures 9-35, 9-36)</span></th><td><span lang="en">Every frame of the video is put in a layer by four stages (start, turns 1, 2, 3); a stage flags a frame when the model of either arm at that stage flags it (fitting + PCA): flagged at all four stages (S4), at two or three (S23), at one (S1), never flagged but two models more than 0.07 eye width apart (D), the rest, stable (E). 20, 14, 16, 8 and 12 frames are drawn at random from the layers, 70 in all, and labeled by a person who sees only the image, 8 points, a point that cannot be judged left blank. Principle: inside a layer it is a simple random sample, so a layer's wrong share times its frames, summed over the layers and divided by all frames, estimates the wrong share of the whole video; the interval combines the Clopper-Pearson intervals of the layers (95%). Layer E holds 87% to 97% of the video and only 12 frames are drawn from it, so one frame of E stands for about 7% to 8% of the video. Layers, quotas and random seed are the same on the four videos and were fixed before any scoring (2026-11-29); every model is scored on the same frames, and the original model takes no part in the layers. Frames with a labeled point: 68 on video 9, 69 on videos 10 and 15, 70 on video 17; a frame still unlabeled counts as cannot be judged and the figures are redrawn once it is labeled.</span></td></tr>
+    <tr><th><span lang="en">Metric</span></th><td><span lang="en">Frame error and error line as before: the root-mean-square error over the labeled points of a frame divided by the eye width; a frame is wrong above 14% of the eye width. The median error is taken on the truth frames (the same 70 frames of every video, as in the experiments above).</span></td></tr>
+    <tr><th><span lang="en">Scripts and results</span></th><td><code>scripts/self_training.py</code> (<code>SELF_TRAINING_ROOT=noal</code>), <code>wrong_share.py</code>, <code>noal_vs_al_figures.py</code>; <code>results/self_training_noal/noal_vs_al_summary.csv</code>, <code>results/wrong_share/videoNN/</code></td></tr>
+  </tbody></table></div>
+  <figure>
+    <div class="figbox wide"><img src="assets/fig_noal_vs_al_median.png?v=20261204a" alt="Direct loop from 20 labels against active learning: median error on the truth frames, nine models per video"></div>
+    
+    <figcaption lang="en"><span class="tag">Figure 9-34:</span>5e, median error on the truth frames (% of the eye width). Light grey = original model, dark grey = 20-label model (the common start of both arms), pink, purple, brown = turns 1, 2, 3; solid bars on the left are the direct loop, black = active-learning plateau, hatched bars on the right are the three turns after the plateau.</figcaption>
+  </figure>
+  <figure>
+    <div class="figbox wide"><img src="assets/fig_noal_vs_al_flagged_layers.png?v=20261204a" alt="Direct loop from 20 labels against active learning: wrong share among the frames flagged at some stage, with 95% intervals"></div>
+    
+    <figcaption lang="en"><span class="tag">Figure 9-35:</span>5e, wrong share among layers S4 to D (flagged at some stage, or two models far apart), weighted by the layer sizes; lines: 95% interval. Colours as in Figure 9-34. The 12 frames of layer E counted apart: the plateau of video 10 and its three turns are wrong on 1 frame each, the original model of video 9 on 1 frame, every other model on none.</figcaption>
+  </figure>
+  <figure>
+    <div class="figbox wide"><img src="assets/fig_noal_vs_al_whole_video.png?v=20261204a" alt="Direct loop from 20 labels against active learning: estimated share of wrong frames in the whole video"></div>
+    
+    <figcaption lang="en"><span class="tag">Figure 9-36:</span>5e, estimated share of wrong frames in the whole video (all five layers together). Colours as in Figure 9-34. Bars above the axis carry their value inside. The about 9% of video 10 on the active-learning side comes from 1 frame of layer E: its error is 14.3% to 14.5% of the eye width on that side, just above the line, and 12.8% to 13.6% on the direct-loop side, while one frame of E stands for about 8% of the video. The upper limits of the intervals are 24% to 39%, mostly because only 12 frames are drawn from E; they are not drawn.</figcaption>
+  </figure>
+  
+  <div class="concl" lang="en"><span class="tag">Conclusion of 5e:</span>only 4 videos, not judged yet. After three turns the direct loop's median error on the truth frames is above the active-learning plateau's on all 4 videos; its wrong share among the flagged frames and its whole-video estimate are close to those of turn 3 after the plateau (for the whole-video estimate of video 10 see Figure 9-36).
+    <ol>
+      <li>Median error: turn 3 of the direct loop is 0.27 to 0.71 percentage points of the eye width above the plateau (video 9 2.61 against 2.17, 10 2.93 against 2.64, 15 3.13 against 2.42, 17 1.30 against 1.03); against turn 3 after the plateau the difference is within 0.05 on videos 9, 10 and 17, and 0.57 higher on video 15. In both arms the median error rises slightly from turn 1 to turn 3, as in 5d (Figure 9-34).</li>
+      <li>Flagged frames (layers S4 to D): turn 1 of the direct loop is below the 20-label model on all 4 videos (42 → 10%, 24 → 18%, 22 → 10%, 29 → 9%), turns 2 and 3 change little. Turn 3: 11, 16, 9, 6%; plateau: 13, 30, 26, 14%; turn 3 after the plateau: 11, 21, 7, 9%; the intervals overlap widely (Figure 9-35).</li>
+      <li>Whole-video estimate: turn 3 of the direct loop 0.88, 0.99, 1.13, 0.21%; turn 3 after the plateau 0.88, 9.08, 0.96, 0.30%; apart from video 10 the difference is below 0.2 percentage points (Figure 9-36).</li>
+      <li>Original model (no label of the video): the median error of videos 9 and 10 is clearly above the 20-label model's (5.37 against 2.76, 4.33 against 3.02); on videos 15 and 17 it is close to it (2.71 against 2.78, 1.31 against 1.08) (Figure 9-34).</li>
     </ol>
   </div>
 
