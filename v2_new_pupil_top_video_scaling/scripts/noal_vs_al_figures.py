@@ -25,6 +25,7 @@ import wrong_share as W
 warnings.filterwarnings("ignore")
 B = W.B
 OUT = W.ST_C
+RES = W.RES
 FIG = OUT / "figures"
 LOCAL = W.RES.parent.parent / "local_data" / "self_training_noal"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#888",
@@ -121,7 +122,7 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
         if err:
             lo = np.array([g.loc[v, err[0]] for v in vs if v in g.index], float)
             hi = np.array([g.loc[v, err[1]] for v in vs if v in g.index], float)
-            ax.vlines(xs, lo, np.minimum(hi, clip) if clip else hi, color="#444", linewidth=0.8)
+            ax.vlines(xs, np.minimum(lo, clip) if clip else lo, np.minimum(hi, clip) if clip else hi, color="#444", linewidth=0.8)
         for x, y in zip(xs, ys):
             if clip and y > clip:   # bar cut at the top of the axis: its real value above it, in red
                 ax.text(x, clip * 1.012, fmt.format(y), ha="center", va="bottom", fontsize=7.5, color="#b00020", fontweight="bold")
@@ -130,8 +131,8 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
                         bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.75) if err else None)
     if clip:
         ax.set_ylim(0, clip * 1.1)
-        ax.text(1.0, 1.02, f"Red number = real value of a bar taller than the axis (the bar is cut at {clip:g} %)", transform=ax.transAxes,
-                ha="right", va="bottom", fontsize=8.3, color="#b00020")
+        ax.text(1.0, 0.985 if err else 1.02, f"Red number = real value of a bar taller than the axis (the bar is cut at {clip:g} %)", transform=ax.transAxes,
+                ha="right", va="top" if err else "bottom", fontsize=8.3, color="#b00020", bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.85) if err else None)
     ax.set_xticks([i * step + 4.3 for i in range(len(vs))])
     ax.set_xticklabels([f"video {v}" for v in vs])
     ax.set_xlim(-1, (len(vs) - 1) * step + 9.6)
@@ -145,12 +146,29 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
         ax.text(0, 1.012, note or "Black line on a bar = 95 % confidence interval of that bar. The bar is counted on a random sample (about 58 hand-labeled frames per video);\n"
                           "the line is the range that holds, with 95 % confidence, the share over ALL such frames of the video. It shows sampling uncertainty, not model quality.",
                 transform=ax.transAxes, ha="left", va="bottom", fontsize=8.3, color="#333")
-        hs.append(plt.Line2D([0], [0], color="#444", linewidth=0.8)); ls.append("95 % confidence interval (Clopper-Pearson per layer, combined)")
+        hs.append(plt.Line2D([0], [0], color="#444", linewidth=0.8)); ls.append("95 % confidence interval (Clopper-Pearson per layer or group, combined)")
     ax.legend(hs, ls, frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.09))
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / name, dpi=170, bbox_inches="tight")
     plt.close(fig)
     print("wrote", FIG / name)
+
+
+def by_groups(T):
+    """Whole-video wrong share by groups (remaining_wrong_frames.py, estimate 3, rates of the video itself): flagged share x
+    wrong share among the labeled flagged frames + not-flagged share x wrong share among the truth frames and the stable
+    sample frames together. Read from results/remaining_wrong/per_video_method.csv, not recomputed."""
+    f = RES / "remaining_wrong" / "per_video_method.csv"
+    if not f.exists():
+        return
+    G = pd.read_csv(f)[["video", "model", "groups_local_pct", "groups_local_lo", "groups_local_hi", "local_counts"]]
+    X = T[["video", "model"]].merge(G, on=["video", "model"], how="inner")
+    X.to_csv(OUT / "noal_vs_al_by_groups.csv", index=False)
+    bars(X, "groups_local_pct", "estimated wrong frames\nin the whole video, %",
+         f"Estimated share of wrong frames in the whole video, by flagged / not flagged, {X.video.nunique()} videos labeled so far", "noal_vs_al_by_groups.png",
+         fmt="{:.2f}", clip=6.0, err=("groups_local_lo", "groups_local_hi"),
+         note="Bar = flagged share of the video x wrong share among the hand-labeled flagged frames + not-flagged share x wrong share among the hand-labeled\n"
+              "not-flagged frames (70 truth frames and 12 stable sample frames together, about 80 per video). Black line = 95 % confidence interval of the bar.")
 
 
 def main():
@@ -175,6 +193,7 @@ def main():
               "the never-flagged, stable frames are left out, so this is a lower limit of the whole-video share. Black line = 95 % confidence interval of the bar.")
     bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, {n} videos labeled so far", "noal_vs_al_whole_video.png", fmt="{:.2f}", clip=5.0)
+    by_groups(T)
     print(T[["video", "model", "truth_median_error_pct", "truth_wrong_frames_of_70", "flagged_layers_wrong", "flagged_layers_judged",
              "flagged_layers_wrong_pct", "stable_layer_wrong", "stable_layer_judged", "whole_video_wrong_pct", "whole_video_lo", "whole_video_hi"]].to_string(index=False))
 
