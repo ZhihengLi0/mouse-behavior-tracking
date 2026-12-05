@@ -1,0 +1,13 @@
+check,value
+"three groups minus two groups, pp: median",7.827e-05
+"three groups minus two groups, pp: largest absolute",0.4463
+"flagged group, all labeled minus weighted by design, whole-video pp: median",-0.002979
+"flagged group, all labeled minus weighted by design, whole-video pp: largest absolute",1.284
+"own rates minus pooled rates, pp: median absolute",0.177
+"own rates minus pooled rates, pp: largest absolute",4.436
+"groups (own rates, corrected) minus by layers (corrected), pp: median",-0.0035
+"groups (own rates, corrected) minus by layers (corrected), pp: largest absolute",12.56
+"label-noise correction, pp: median absolute",0.0084
+"label-noise correction, pp: largest absolute",0.1189
+"line moved by -s minus line moved by +s, pp: median",0.04
+"line moved by -s minus line moved by +s, pp: largest",1.419

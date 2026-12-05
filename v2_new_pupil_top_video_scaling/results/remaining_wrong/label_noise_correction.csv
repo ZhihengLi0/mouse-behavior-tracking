@@ -1,0 +1,97 @@
+model,group,frames,videos,within_s_of_line,hard,soft,delta,corrected
+original_model,flagged,299,4,23,0.545151,0.543877,0.001274,0.546424
+original_model,not flagged,289,4,0,0.0,9.2e-05,-9.2e-05,0.0
+round0_noal,flagged,436,10,21,0.486239,0.491282,-0.005044,0.481195
+round0_noal,not flagged,689,10,0,0.0,0.000157,-0.000157,0.0
+round0_noal + repair,not flagged,689,10,0,0.0,0.000157,-0.000157,0.0
+round0_noal + repair,other flagged,288,10,14,0.371528,0.377776,-0.006248,0.36528
+round0_noal + repair,repaired,101,10,4,0.019802,0.028117,-0.008315,0.011487
+round0_noal + repair,still flagged,48,9,3,0.75,0.757527,-0.007527,0.742473
+round1_both,flagged,150,4,6,0.466667,0.464765,0.001901,0.468568
+round1_both,not flagged,284,4,0,0.0,0.000888,-0.000888,0.0
+round1_both + repair,not flagged,284,4,0,0.0,0.000888,-0.000888,0.0
+round1_both + repair,other flagged,100,4,4,0.27,0.274631,-0.004631,0.265369
+round1_both + repair,repaired,8,4,0,0.0,0.0,-0.0,0.0
+round1_both + repair,still flagged,42,4,1,0.880952,0.869855,0.011098,0.89205
+round1_both_seed43,flagged,29,1,1,0.551724,0.543804,0.00792,0.559644
+round1_both_seed43,not flagged,66,1,0,0.0,0.002825,-0.002825,0.0
+round1_every30,flagged,152,4,10,0.559211,0.566987,-0.007777,0.551434
+round1_every30,not flagged,288,4,0,0.0,0.000575,-0.000575,0.0
+round1_every30_seed43,flagged,25,1,0,0.8,0.800019,-1.9e-05,0.799981
+round1_every30_seed43,not flagged,66,1,0,0.0,0.0,-0.0,0.0
+round1_formal,flagged,499,19,15,0.418838,0.423156,-0.004318,0.41452
+round1_formal,not flagged,1349,19,1,0.000741,0.000541,0.0002,0.000942
+round1_formal + repair,not flagged,1349,19,1,0.000741,0.000541,0.0002,0.000942
+round1_formal + repair,other flagged,378,19,9,0.335979,0.340186,-0.004207,0.331772
+round1_formal + repair,repaired,71,17,2,0.070423,0.069168,0.001255,0.071677
+round1_formal + repair,still flagged,50,12,6,0.62,0.630206,-0.010206,0.609794
+round1_formal_seed43,flagged,132,4,5,0.537879,0.539488,-0.00161,0.536269
+round1_formal_seed43,not flagged,288,4,0,0.0,0.000811,-0.000811,0.0
+round1_noal,flagged,226,7,10,0.402655,0.405981,-0.003326,0.399329
+round1_noal,not flagged,531,7,1,0.0,0.000564,-0.000564,0.0
+round1_noal + repair,not flagged,531,7,1,0.0,0.000564,-0.000564,0.0
+round1_noal + repair,other flagged,167,7,6,0.365269,0.371062,-0.005793,0.359477
+round1_noal + repair,repaired,35,6,3,0.171429,0.186892,-0.015463,0.155965
+round1_noal + repair,still flagged,24,6,4,0.541667,0.535134,0.006532,0.548199
+round1_reopened,flagged,102,3,6,0.627451,0.638095,-0.010644,0.616807
+round1_reopened,not flagged,220,3,0,0.0,0.0,-0.0,0.0
+round1_reopened + repair,not flagged,151,2,0,0.0,0.0,-0.0,0.0
+round1_reopened + repair,other flagged,39,2,2,0.410256,0.418761,-0.008504,0.401752
+round1_reopened + repair,repaired,18,2,0,0.0,0.000495,-0.000495,0.0
+round1_reopened + repair,still flagged,34,2,2,0.911765,0.93353,-0.021766,0.889999
+round1_repaired,flagged,159,4,9,0.45283,0.459451,-0.00662,0.44621
+round1_repaired,not flagged,282,4,1,0.0,0.001318,-0.001318,0.0
+round1_repaired + repair,not flagged,282,4,1,0.0,0.001318,-0.001318,0.0
+round1_repaired + repair,other flagged,105,4,5,0.27619,0.291959,-0.015768,0.260422
+round1_repaired + repair,repaired,16,3,0,0.0,0.0,-0.0,0.0
+round1_repaired + repair,still flagged,38,4,3,0.894737,0.885913,0.008824,0.903561
+round2_both,flagged,130,4,5,0.576923,0.581121,-0.004198,0.572725
+round2_both,not flagged,289,4,0,0.0,0.00108,-0.00108,0.0
+round2_both + repair,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+round2_both + repair,other flagged,15,1,0,0.333333,0.341884,-0.008551,0.324783
+round2_both + repair,repaired,3,1,0,0.0,0.0,-0.0,0.0
+round2_both + repair,still flagged,4,1,0,0.75,0.75,-0.0,0.75
+round2_every30,flagged,66,2,3,0.545455,0.562091,-0.016636,0.528818
+round2_every30,not flagged,152,2,0,0.0,0.0,-0.0,0.0
+round2_formal,flagged,466,19,12,0.446352,0.44794,-0.001588,0.444764
+round2_formal,not flagged,1354,19,1,0.000739,0.000671,6.7e-05,0.000806
+round2_formal + repair,not flagged,1354,19,1,0.000739,0.000672,6.7e-05,0.000806
+round2_formal + repair,other flagged,345,19,9,0.342029,0.343004,-0.000975,0.341054
+round2_formal + repair,repaired,63,17,3,0.063492,0.059084,0.004408,0.0679
+round2_formal + repair,still flagged,59,15,1,0.79661,0.801695,-0.005085,0.791526
+round2_noal,flagged,196,7,12,0.469388,0.474382,-0.004994,0.464393
+round2_noal,not flagged,534,7,1,0.0,0.00061,-0.00061,0.0
+round2_noal + repair,not flagged,534,7,1,0.0,0.00061,-0.00061,0.0
+round2_noal + repair,other flagged,131,7,7,0.427481,0.433373,-0.005892,0.421588
+round2_noal + repair,repaired,29,6,2,0.172414,0.197101,-0.024688,0.147726
+round2_noal + repair,still flagged,36,7,4,0.527778,0.530041,-0.002263,0.525514
+round2_reopened,flagged,133,2,3,0.699248,0.703978,-0.00473,0.694519
+round2_reopened,not flagged,136,2,0,0.0,0.0,-0.0,0.0
+round2_repaired,flagged,137,4,9,0.510949,0.511497,-0.000548,0.510401
+round2_repaired,not flagged,279,4,0,0.0,0.000898,-0.000898,0.0
+round2_repaired + repair,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+round2_repaired + repair,other flagged,19,1,1,0.263158,0.244675,0.018483,0.281641
+round2_repaired + repair,repaired,4,1,0,0.0,0.0,-0.0,0.0
+round2_repaired + repair,still flagged,7,1,0,0.714286,0.710572,0.003714,0.717999
+round3_both,flagged,23,1,1,0.391304,0.407666,-0.016362,0.374942
+round3_both,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+round3_every30,flagged,71,3,2,0.704225,0.698245,0.005981,0.710206
+round3_every30,not flagged,209,3,0,0.0,0.000946,-0.000946,0.0
+round3_formal,flagged,397,19,14,0.496222,0.497601,-0.001379,0.494842
+round3_formal,not flagged,1362,19,1,0.001468,0.001239,0.000229,0.001698
+round3_noal,flagged,169,7,13,0.461538,0.466896,-0.005358,0.456181
+round3_noal,not flagged,535,7,1,0.0,0.000615,-0.000615,0.0
+round3_repaired,flagged,33,1,0,0.212121,0.217233,-0.005112,0.207009
+round3_repaired,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+round3_repaired + repair,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+round3_repaired + repair,other flagged,25,1,0,0.08,0.086749,-0.006749,0.073251
+round3_repaired + repair,repaired,1,1,0,0.0,0.0,-0.0,0.0
+round3_repaired + repair,still flagged,7,1,0,0.571429,0.571421,7e-06,0.571436
+round4_repaired,flagged,39,1,0,0.307692,0.307701,-9e-06,0.307683
+round4_repaired,not flagged,70,1,0,0.0,0.0,-0.0,0.0
+teacher,flagged,832,19,33,0.598558,0.600938,-0.002381,0.596177
+teacher,not flagged,1315,19,1,0.00076,0.000683,7.8e-05,0.000838
+teacher + repair,not flagged,1315,19,1,0.00076,0.000683,7.8e-05,0.000838
+teacher + repair,other flagged,452,19,21,0.367257,0.372932,-0.005675,0.361582
+teacher + repair,repaired,242,18,6,0.024793,0.026287,-0.001493,0.0233
+teacher + repair,still flagged,138,18,3,0.905797,0.903268,0.002529,0.908326

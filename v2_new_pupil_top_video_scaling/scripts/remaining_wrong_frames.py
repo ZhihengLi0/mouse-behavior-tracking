@@ -19,11 +19,35 @@ Four estimates of the wrong share of the whole video, per video and model:
                  counted on all labeled frames of the group.
                  local = rates of this video;  pooled = rates of all videos together, group shares of this video.
   4 lower limit  estimate 3 without the not-flagged group.
+  5 by groups, corrected for label noise (the estimate drawn in the page figure). A hand label has an error of its
+                 own, so a frame near the line can be counted on the wrong side. s = SD of the frame error from one
+                 labeling, from the frames labeled twice (turn-2 check frames before and after the labeler's review).
+                 Per model and group, all videos together:  hard = share of frames with error > 0.14,
+                 soft = mean of P(error + noise > 0.14) = Phi((error - 0.14) / s). Adding one more dose of label noise
+                 moves the count from hard to soft, so removing one dose moves it the other way by the same amount:
+                 corrected = hard - (soft - hard) = 2 hard - soft (SIMEX, Cook & Stefanski 1994, linear step).
+                 delta = hard - soft is taken from all videos together (one video has too few frames near the line) and
+                 added to the group rate of the video, cut to 0 ... 1; then the groups are weighted as in estimate 3.
+                 The sampling interval is moved by the same amount. Next to it: estimate 3 with the line at 0.14 - s and
+                 0.14 + s (the range from label noise alone).
+  6 by layers (videos with a whole-video sample only; by_layers.csv). The groups are the five layers the sample was drawn
+                 in (flagged at all four stages, at two or three, at one, never flagged with two models apart, never
+                 flagged and stable); every frame of the video is in exactly one, and inside a layer the sample frames
+                 were drawn at random. The wrong share of a layer is counted on its sample frames and on the truth frames
+                 that fall in it; layer weights as in wrong_share.py (frames x judged share). Same label-noise correction:
+                 every counted frame carries the delta of estimate 5 for its model and its own group (flagged by the
+                 model or not; all videos together), and the correction of a layer is the mean over its counted frames.
+                 Without the truth frames and without the correction this is estimate 2, and the script checks that it
+                 returns the stored numbers.
+                 Why next to estimate 5: in estimate 5 the labeled flagged frames are each counted once, but they were
+                 drawn with unequal chances (frames flagged at more stages were drawn more often), so the wrong share of
+                 the flagged group is too high for a model that flags many frames that are in fact right.
 Thresholds 0.10 and 0.20 next to 0.14, and the frames within 0.13 to 0.15 of the line, are reported as checks.
 
 Reads stored predictions and labels only; writes only under results/remaining_wrong/. Does not start DeepLabCut.
     python remaining_wrong_frames.py            all 19 videos
     python remaining_wrong_frames.py --videos 9 10
+    python remaining_wrong_frames.py --stored   the estimates again from the stored per_frame.csv.gz and group_shares.csv
 """
 import argparse
 import sys
@@ -31,6 +55,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blind_test_set as B  # noqa: E402
@@ -45,6 +70,7 @@ THR = (0.10, LINE, 0.20)
 SEED = 20261204
 BASE = "not flagged"
 UNFLAGGED_SETS = ("truth", "sample_E")     # frames drawn without looking at this model: truth frames, and the stable layer of the whole-video sample
+NOISE_MODELS = ("teacher", "round1_formal", "round2_formal", "round3_formal")   # the models scored on both labelings of the twice-labeled frames
 BIASED = ("every30", "every100")           # experiment 1 trained on neighbours of the check frames: kept out of the ranking
 
 
@@ -177,17 +203,50 @@ def video(v):
 
 
 # ----------------------------------------------------------------------------------------------------------- estimates
-def counts(E, thr):
-    """Per video, model, group: labeled frames counted for the group and wrong ones. The not-flagged group: truth frames only."""
+def counted(E):
+    """The labeled frames counted for a group. The not-flagged group: the truth frames and the stable sample frames only."""
     G = E[E.group != ""]
-    G = G[(G.group != BASE) | G.set.isin(UNFLAGGED_SETS)]
+    return G[(G.group != BASE) | G.set.isin(UNFLAGGED_SETS)]
+
+
+def label_noise():
+    """s = SD of the frame error (in eye widths) from one labeling: the turn-2 check frames were labeled, then reviewed by the
+    same labeler; d = change of the frame error of a model between the two labelings; s = SD(d) / sqrt(2)."""
+    d = []
+    for f in sorted((RES / "blind_test").glob("video*/turn2/per_frame_before_review.csv")):
+        m = pd.read_csv(f).merge(pd.read_csv(f.with_name("per_frame.csv")), on=["model", "frame"], suffixes=("_a", "_b"))
+        m["video"] = int(f.parts[-3][5:])
+        d.append(m[m.model.isin(NOISE_MODELS)])
+    M = pd.concat(d)
+    x = M.error_b - M.error_a
+    return float(x.std() / np.sqrt(2)), {"frames_labeled_twice": int(M[["video", "frame"]].drop_duplicates().shape[0]), "pairs": len(M),
+                                         "mean_change": float(x.mean()), "sd_change": float(x.std()), "s_one_labeling": float(x.std() / np.sqrt(2)),
+                                         "crossed_the_line": int(((M.error_a > LINE) != (M.error_b > LINE)).sum())}
+
+
+def corrections(E, s):
+    """Per model and group, all videos together: hard count, count by probability, and delta = hard - soft (added to a rate)."""
+    G = counted(E)
+    G = G.assign(hard=(G.error > LINE).astype(float), soft=norm.cdf((G.error - LINE) / s), near=(G.error - LINE).abs() <= s)
+    D = G.groupby(["model", "group"]).agg(frames=("hard", "size"), videos=("video", "nunique"), within_s_of_line=("near", "sum"),
+                                          hard=("hard", "mean"), soft=("soft", "mean"))
+    D["delta"] = D.hard - D.soft
+    D["corrected"] = (D.hard + D.delta).clip(0, 1)
+    return D
+
+
+def counts(E, thr):
+    """Per video, model, group: labeled frames counted for the group and wrong ones."""
+    G = counted(E)
     return G.assign(wrong=G.error > thr).groupby(["video", "model", "group"]).agg(n=("wrong", "size"), x=("wrong", "sum")).reset_index()
 
 
-def estimates(E, S):
+def estimates(E, S, s):
     rng = np.random.default_rng(SEED)
     rows = []
     C = {t: counts(E, t) for t in THR}
+    Cs = {tag: counts(E, t) for tag, t in (("line_minus_s", LINE - s), ("line_plus_s", LINE + s))}
+    D = corrections(E, s)
     P = {t: c.groupby(["model", "group"])[["n", "x"]].sum() for t, c in C.items()}
     Ws = {}
     for f in sorted(W.OUT.glob("video*/wrong_share.csv")):
@@ -233,9 +292,77 @@ def estimates(E, S):
                     r["groups_local_lo"], r["groups_local_hi"] = round(100 * lo, 3), round(100 * hi, 3)
                     lo, hi, *_ = W.interval(w, xpo, npo, rng)
                     r["groups_pooled_lo"], r["groups_pooled_hi"] = round(100 * lo, 3), round(100 * hi, 3)
-                    r["local_counts"] = "; ".join(f"{g} {int(a)}/{int(b)} x {100 * s:.2f}%" for g, a, b, s in zip(sh.index, xl, nl, w))
+                    r["local_counts"] = "; ".join(f"{g} {int(a)}/{int(b)} x {100 * q:.2f}%" for g, a, b, q in zip(sh.index, xl, nl, w))
+                    dl = np.array([D.delta.get((k, g), 0.0) for g in sh.index], float)
+                    shift = float((w * np.clip(pl + dl, 0, 1)).sum() - (w * pl).sum())
+                    r["groups_corrected_pct"] = round(100 * (float((w * pl).sum()) + shift), 3)
+                    r["label_noise_correction_pp"] = round(100 * shift, 4)
+                    r["groups_corrected_lo"] = round(max(0.0, r["groups_local_lo"] + 100 * shift), 3)
+                    r["groups_corrected_hi"] = round(min(100.0, r["groups_local_hi"] + 100 * shift), 3)
+                    r["correction_by_group"] = "; ".join(f"{g} {100 * a:+.3f} pp of the group" for g, a in zip(sh.index, dl))
+                    for tag, Ct in Cs.items():
+                        ct = Ct[(Ct.video == v) & (Ct.model == k)].set_index("group")
+                        xs = np.array([ct.x.get(g, 0) for g in sh.index], float)
+                        ps = np.divide(xs, nl, out=pl.copy(), where=nl > 0)
+                        r[f"groups_local_{tag}_pct"] = round(100 * float((w * ps).sum()), 3)
         rows.append(r)
-    return pd.DataFrame(rows), C[LINE], P[LINE].reset_index()
+    return pd.DataFrame(rows), C[LINE], P[LINE].reset_index(), D.reset_index()
+
+
+def by_layers(E, s, Dg):
+    """Estimate 6, for the videos with a scored whole-video sample. One row per video and model. Dg = corrections(E, s)."""
+    rng = np.random.default_rng(SEED + 6)
+    lays = list(W.LAYERS)
+    per, meta = [], {}
+    for f in sorted(W.OUT.glob("video*/wrong_share.csv")):
+        v = int(f.parent.name[5:])
+        if v not in set(E.video):
+            continue
+        lay = pd.read_csv(f.parent / "cells.csv.gz", usecols=["layer"]).layer.to_numpy()
+        key = pd.read_csv(f.parent / "sample_key.csv", usecols=["frame", "layer"])
+        st = pd.read_csv(f)
+        meta[v] = (pd.Series(lay).value_counts().reindex(lays).fillna(0).to_numpy(float), key.groupby("layer").size().reindex(lays).fillna(0).to_numpy(float),
+                   st[st.part == "whole video"].set_index("model").wrong_share_pct)
+        x = E[(E.video == v) & E.set.isin(("sample", "sample_E", "truth"))]
+        per.append(x.assign(layer=lay[x.frame.to_numpy(int)], in_sample=x.set != "truth"))
+    if not per:
+        return pd.DataFrame(), pd.DataFrame()
+    X = pd.concat(per)
+    X = X.assign(hard=(X.error > LINE).astype(float), soft=norm.cdf((X.error - LINE) / s), minus=(X.error > LINE - s).astype(float), plus=(X.error > LINE + s).astype(float))
+    X["delta"] = [Dg.delta.get((k, g), 0.0) for k, g in zip(X.model, X.group)]        # the frame's own group under its model; no flags: 0
+    D = X.groupby(["model", "layer"]).agg(frames=("hard", "size"), videos=("video", "nunique"), hard=("hard", "mean"), soft=("soft", "mean"), delta=("delta", "mean"))
+    rows = []
+    for (v, k), g in X.groupby(["video", "model"], sort=False):
+        N, ns, stored = meta[v]
+        gs = g[g.in_sample]
+        j = gs.groupby("layer").size().reindex(lays).fillna(0).to_numpy(float)
+        if j.sum() == 0:
+            continue                                                    # a model without errors on the sample frames (no whole-video prediction)
+        Wt = N * np.divide(j, ns, out=np.ones_like(j), where=ns > 0)     # as in wrong_share.core: frames x judged share of the layer
+        Wh = Wt / Wt.sum()
+
+        def est(sub, col):
+            a = sub.groupby("layer")[col].agg(["sum", "size"]).reindex(lays).fillna(0)
+            n, x = a["size"].to_numpy(float), a["sum"].to_numpy(float)
+            has = n > 0
+            return float(np.sum(Wh[has] * x[has] / n[has]) / Wh[has].sum()), x, n, has
+
+        e0, *_ = est(gs, "hard")
+        if k in stored.index:
+            assert abs(100 * e0 - stored[k]) < 2e-3, (v, k, 100 * e0, stored[k])      # sample frames only = the stored estimate 2
+        e1, x, n, has = est(g, "hard")
+        dl = g.groupby("layer").delta.mean().reindex(lays).fillna(0).to_numpy(float)
+        pc = np.clip(np.divide(x, n, out=np.zeros_like(x), where=has) + dl, 0, 1)
+        e2 = float(np.sum(Wh[has] * pc[has]) / Wh[has].sum())
+        lo, hi, *_ = W.interval(Wh, x, n, rng)
+        r = {"video": v, "model": k, "sample_frames": int(j.sum()), "truth_frames_added": int(n.sum() - j.sum()), "layers_sample_only_pct": round(100 * e0, 3),
+             "layers_pct": round(100 * e1, 3), "layers_corrected_pct": round(100 * e2, 3), "label_noise_correction_pp": round(100 * (e2 - e1), 4),
+             "layers_corrected_lo": round(max(0.0, 100 * (lo + e2 - e1)), 3), "layers_corrected_hi": round(min(100.0, 100 * (hi + e2 - e1)), 3),
+             "layers_line_minus_s_pct": round(100 * est(g, "minus")[0], 3), "layers_line_plus_s_pct": round(100 * est(g, "plus")[0], 3),
+             "one_frame_changes_result_by_pp": round(float(np.max(100 * Wh[has] / n[has])), 3),
+             "counts": "; ".join(f"{h} {int(a)}/{int(b)} x {100 * w:.2f}%" for h, a, b, w in zip(lays, x, n, Wh))}
+        rows.append(r)
+    return pd.DataFrame(rows), D.reset_index()
 
 
 def best(R, col):
@@ -277,13 +404,29 @@ def paired(R, cols, ref="teacher"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--videos", type=int, nargs="*", default=list(range(19)))
+    ap.add_argument("--stored", action="store_true", help="estimates from the stored per-frame errors; no prediction file is read")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
-    Es, Ss = zip(*[video(v) for v in a.videos])
-    E, S = pd.concat(Es, ignore_index=True), pd.concat(Ss, ignore_index=True)
-    E.round(5).to_csv(OUT / "per_frame.csv.gz", index=False)
-    S.round(6).to_csv(OUT / "group_shares.csv", index=False)
-    R, C, P = estimates(E, S)
+    if a.stored:
+        E, S = pd.read_csv(OUT / "per_frame.csv.gz", keep_default_na=False, na_values=[]), pd.read_csv(OUT / "group_shares.csv")
+        E["error"] = E.error.astype(float)
+    else:
+        Es, Ss = zip(*[video(v) for v in a.videos])
+        E, S = pd.concat(Es, ignore_index=True), pd.concat(Ss, ignore_index=True)
+        E.round(5).to_csv(OUT / "per_frame.csv.gz", index=False)
+        S.round(6).to_csv(OUT / "group_shares.csv", index=False)
+    s, N = label_noise()
+    print(f"label noise: s = {s:.4f} eye widths from {N['frames_labeled_twice']} frames labeled twice ({N['pairs']} frame x model pairs)")
+    assert corrections(E, 1e-9).delta.abs().max() < 1e-12          # no label noise: nothing is corrected
+    R, C, P, D = estimates(E, S, s)
+    ok = R.groups_corrected_pct.notna()
+    assert ((R.groups_corrected_pct - R.groups_local_pct - R.label_noise_correction_pp)[ok].abs() < 2e-3).all()
+    pd.DataFrame([N]).round(5).to_csv(OUT / "label_noise.csv", index=False)
+    D.round(6).to_csv(OUT / "label_noise_correction.csv", index=False)
+    BL, DL = by_layers(E, s, corrections(E, s))
+    if len(BL):
+        BL.to_csv(OUT / "by_layers.csv", index=False)
+        DL.round(6).to_csv(OUT / "label_noise_correction_by_layer.csv", index=False)
     # checks against the stored numbers
     for (v, k), g in R.groupby(["video", "model"]):
         for st in (W.ST_A, W.ST_C):
@@ -294,8 +437,8 @@ def main():
     C.to_csv(OUT / "group_counts_by_video.csv", index=False)
     P["wrong_pct"] = (100 * P.x / P.n).round(2)
     P.to_csv(OUT / "group_rates_pooled.csv", index=False)
-    cols = ["truth_pct", "sample_pct", "groups_local_pct", "groups_pooled_pct", "lower_pooled_pct", "flagged_pct"]
-    pd.concat([best(R, c) for c in cols[:5]]).to_csv(OUT / "best_per_video.csv", index=False)
+    cols = ["truth_pct", "sample_pct", "groups_local_pct", "groups_pooled_pct", "lower_pooled_pct", "groups_corrected_pct", "flagged_pct"]
+    pd.concat([best(R, c) for c in cols[:6]]).to_csv(OUT / "best_per_video.csv", index=False)
     across(R, cols).to_csv(OUT / "across_videos.csv", index=False)
     paired(R, cols).to_csv(OUT / "paired_against_teacher.csv", index=False)
     print("wrote", OUT)

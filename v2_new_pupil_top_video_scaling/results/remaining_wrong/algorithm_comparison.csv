@@ -1,0 +1,8 @@
+estimator,videos_covered,video_x_model_cases,labeled_frames_used_per_video_median,one_frame_changes_result_by_pp_median,one_frame_changes_result_by_pp_max,standard_error_pp_median,interval_width_pp_median,sample_videos_one_frame_pp_median,sample_videos_standard_error_pp_median,sample_videos_interval_width_pp_median,rests_on
+lower limit (flagged frames only),19,107,30,0.04412,0.7172,0.1206,,0.03742,0.1177,,not an estimate of the whole video: the frames not flagged are left out
+"groups, pooled rates",19,107,0,0.07338,0.1876,0.1158,0.521,0.1047,0.1285,0.6875,every video has the same wrong share inside a group (check C: rejected for the flagged group)
+"groups, own rates",19,107,98,1.422,1.647,0.4294,5.363,1.207,0.3783,4.631,inside each group the labeled frames stand for the group (the not-flagged group: truth frames of the last 20 % and 12 stable frames)
+"groups, corrected",19,107,98,1.422,1.647,0.4303,5.363,1.207,0.381,4.631,"as groups, own rates; and label noise is the same everywhere (s from the frames labeled twice)"
+"by layers (sample + truth frames), corrected",4,32,139,1.239,1.313,0.4433,5.364,1.239,0.4433,5.364,inside a layer the truth frames (last 20 % of the video) have the wrong share of the whole layer; label noise is the same everywhere
+truth frames,19,107,70,1.429,1.429,0.9521,5.202,1.429,0.9234,5.202,the last 20 % of the video stands for the whole video; the flags are not used
+stratified sample,4,32,69,7.735,8.052,0.9382,25.66,7.735,0.9382,25.66,none beyond the random draw inside each layer; 12 frames stand for the stable layer (about 93 % of a video)

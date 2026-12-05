@@ -161,14 +161,31 @@ def by_groups(T):
     f = RES / "remaining_wrong" / "per_video_method.csv"
     if not f.exists():
         return
-    G = pd.read_csv(f)[["video", "model", "groups_local_pct", "groups_local_lo", "groups_local_hi", "local_counts"]]
+    G = pd.read_csv(f)[["video", "model", "groups_local_pct", "groups_local_lo", "groups_local_hi", "local_counts", "groups_corrected_pct",
+                        "label_noise_correction_pp", "groups_corrected_lo", "groups_corrected_hi", "groups_local_line_minus_s_pct", "groups_local_line_plus_s_pct"]]
     X = T[["video", "model"]].merge(G, on=["video", "model"], how="inner")
     X.to_csv(OUT / "noal_vs_al_by_groups.csv", index=False)
-    bars(X, "groups_local_pct", "estimated wrong frames\nin the whole video, %",
+    bars(X, "groups_corrected_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, by flagged / not flagged, {X.video.nunique()} videos labeled so far", "noal_vs_al_by_groups.png",
-         fmt="{:.2f}", clip=6.0, err=("groups_local_lo", "groups_local_hi"),
+         fmt="{:.2f}", clip=6.0, err=("groups_corrected_lo", "groups_corrected_hi"),
          note="Bar = flagged share of the video x wrong share among the hand-labeled flagged frames + not-flagged share x wrong share among the hand-labeled\n"
-              "not-flagged frames (70 truth frames and 12 stable sample frames together, about 80 per video). Black line = 95 % confidence interval of the bar.")
+              "not-flagged frames (70 truth frames and 12 stable sample frames), both corrected for label noise. Black line = 95 % confidence interval of the bar.")
+
+
+def by_layers(T):
+    """Whole-video wrong share by the layers the sample was drawn in (remaining_wrong_frames.py, estimate 6): layer share of
+    the video x wrong share among the hand-labeled frames of the layer (random sample frames and the truth frames that fall
+    in the layer), corrected for label noise. Read from results/remaining_wrong/by_layers.csv, not recomputed."""
+    f = RES / "remaining_wrong" / "by_layers.csv"
+    if not f.exists():
+        return
+    X = T[["video", "model"]].merge(pd.read_csv(f), on=["video", "model"], how="inner")
+    X.to_csv(OUT / "noal_vs_al_by_layers.csv", index=False)
+    bars(X, "layers_corrected_pct", "estimated wrong frames\nin the whole video, %",
+         f"Estimated share of wrong frames in the whole video, weighted by layer, corrected for label noise, {X.video.nunique()} videos labeled so far",
+         "noal_vs_al_by_layers.png", fmt="{:.2f}", clip=6.0, err=("layers_corrected_lo", "layers_corrected_hi"),
+         note="Bar = sum over the 5 layers of the video (flagged at 4 stages, at 2 or 3, at 1, never flagged but models apart, never flagged and stable) of: share of the layer\n"
+              "x wrong share among its hand-labeled frames (random sample frames + truth frames in the layer, about 150 per video), corrected for label noise. Black line = 95 % CI.")
 
 
 def main():
@@ -194,6 +211,7 @@ def main():
     bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, {n} videos labeled so far", "noal_vs_al_whole_video.png", fmt="{:.2f}", clip=5.0)
     by_groups(T)
+    by_layers(T)
     print(T[["video", "model", "truth_median_error_pct", "truth_wrong_frames_of_70", "flagged_layers_wrong", "flagged_layers_judged",
              "flagged_layers_wrong_pct", "stable_layer_wrong", "stable_layer_judged", "whole_video_wrong_pct", "whole_video_lo", "whole_video_hi"]].to_string(index=False))
 
