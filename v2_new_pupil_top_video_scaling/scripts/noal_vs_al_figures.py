@@ -97,11 +97,17 @@ def table():
                          "flagged_layers_judged": int(b["judged"]), "flagged_layers_wrong": int(b["wrong_in_sample"]),
                          "flagged_layers_wrong_pct": b["wrong_share_pct"], "flagged_layers_lo": b["lo_pct"], "flagged_layers_hi": b["hi_pct"],
                          "stable_layer_judged": int(c["judged"]), "stable_layer_wrong": int(c["wrong_in_sample"]),
-                         "whole_video_wrong_pct": a["wrong_share_pct"], "whole_video_lo": a["lo_pct"], "whole_video_hi": a["hi_pct"]})
+                         "whole_video_wrong_pct": a["wrong_share_pct"], "whole_video_lo": a["lo_pct"], "whole_video_hi": a["hi_pct"],
+                         # wrong frames found among the flagged frames, as a share of ALL frames of the video (the stable
+                         # frames are left out, so a lower limit of the whole-video share): flagged share x wrong share
+                         "all_frames": int(a["frames"]), "flagged_frames": int(b["frames"]),
+                         "found_in_flagged_pct_of_video": round(b["wrong_share_pct"] * b["frames"] / a["frames"], 3),
+                         "found_in_flagged_lo": round(b["lo_pct"] * b["frames"] / a["frames"], 3),
+                         "found_in_flagged_hi": round(b["hi_pct"] * b["frames"] / a["frames"], 3)})
     return pd.DataFrame(rows)
 
 
-def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None):
+def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=None):
     vs = sorted(T.video.unique())
     fig, ax = plt.subplots(figsize=(15.5, 4.8))
     step = 10.6
@@ -136,7 +142,7 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None):
     ax.set_title(title, loc="left", pad=34 if err else 6)
     hs, ls = ax.get_legend_handles_labels()
     if err:   # what the black line is, said in the figure itself
-        ax.text(0, 1.012, "Black line on a bar = 95 % confidence interval of that bar. The bar is counted on a random sample (about 58 hand-labeled frames per video);\n"
+        ax.text(0, 1.012, note or "Black line on a bar = 95 % confidence interval of that bar. The bar is counted on a random sample (about 58 hand-labeled frames per video);\n"
                           "the line is the range that holds, with 95 % confidence, the share over ALL such frames of the video. It shows sampling uncertainty, not model quality.",
                 transform=ax.transAxes, ha="left", va="bottom", fontsize=8.3, color="#333")
         hs.append(plt.Line2D([0], [0], color="#444", linewidth=0.8)); ls.append("95 % confidence interval (Clopper-Pearson per layer, combined)")
@@ -162,6 +168,11 @@ def main():
     bars(T, "flagged_layers_wrong_pct", "wrong frames among the frames flagged\nat some stage (layers S4 to D), %",
          f"Wrong frames among the frames flagged at some stage, {n} videos labeled so far", "noal_vs_al_flagged_layers.png",
          fmt="{:.0f}", err=("flagged_layers_lo", "flagged_layers_hi"))
+    bars(T, "found_in_flagged_pct_of_video", "wrong frames found among the flagged\nframes, % of ALL frames of the video",
+         f"Wrong frames found among the flagged frames, as a share of the whole video, {n} videos labeled so far", "noal_vs_al_found_in_flagged.png",
+         fmt="{:.2f}", err=("found_in_flagged_lo", "found_in_flagged_hi"),
+         note="Bar = (flagged frames / all frames of the video) x (wrong share among the flagged frames, previous figure). Only the 58 sampled flagged frames are used;\n"
+              "the never-flagged, stable frames are left out, so this is a lower limit of the whole-video share. Black line = 95 % confidence interval of the bar.")
     bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, {n} videos labeled so far", "noal_vs_al_whole_video.png", fmt="{:.2f}", clip=5.0)
     print(T[["video", "model", "truth_median_error_pct", "truth_wrong_frames_of_70", "flagged_layers_wrong", "flagged_layers_judged",
