@@ -10,9 +10,9 @@ video,model,stage,truth_median_error_pct,truth_wrong_frames_of_70,sample_judged,
 9,round3_formal,"plateau + loop, turn 3",2.57,0,68,2,56,11,10.893,4.426,30.871,12,0,0.881,0.352,26.144
 10,original_model,original model (no label of the video),4.33,5,69,1,57,20,21.942,15.095,36.34,12,0,1.342,0.928,25.905
 10,round0_noal,20-label model (start of active learning and of the direct loop),3.02,2,69,1,57,20,23.577,15.655,39.592,12,0,1.442,0.954,26.846
-10,round1_noal,"direct loop, turn 1",2.87,2,69,1,57,17,18.191,11.979,32.763,12,0,1.113,0.732,26.003
-10,round2_noal,"direct loop, turn 2",2.94,1,69,1,57,18,19.887,13.12,34.592,12,0,1.217,0.804,26.507
-10,round3_noal,"direct loop, turn 3",2.93,1,69,1,57,13,16.128,8.842,32.564,12,0,0.987,0.538,26.217
+10,round1_noal,"direct loop, turn 1",2.87,2,69,1,57,17,18.191,11.979,32.763,12,1,8.936,1.248,37.284
+10,round2_noal,"direct loop, turn 2",2.94,1,69,1,57,18,19.887,13.119,34.592,12,1,9.04,1.329,37.732
+10,round3_noal,"direct loop, turn 3",2.93,1,69,1,57,13,16.128,8.842,32.603,12,1,8.81,1.085,37.45
 10,teacher,active-learning plateau model,2.64,3,69,1,57,20,30.274,18.21,47.939,12,1,9.676,1.821,37.548
 10,round1_formal,"plateau + loop, turn 1",2.81,1,69,1,57,21,27.642,17.346,44.54,12,1,9.515,1.721,38.288
 10,round2_formal,"plateau + loop, turn 2",2.88,1,69,1,57,18,22.256,13.693,38.413,12,1,9.185,1.444,37.273
