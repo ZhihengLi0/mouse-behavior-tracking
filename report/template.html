@@ -59,6 +59,10 @@ figcaption{font-size:14.5px;line-height:1.65;color:var(--ink);max-width:52rem}
 .tablebox{overflow-x:auto;max-width:100%}
 table.info{max-width:52rem;font-size:14.5px;line-height:1.6}
 table.info th{white-space:nowrap;width:1%}
+table.steps{width:100%;max-width:60rem}
+table.steps thead th{width:auto}
+table.steps th:first-child{width:7.5rem;white-space:normal}
+table.steps td{width:46%}
 table{border-collapse:collapse;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;background:var(--surface)}
 th,td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}
 th{font-weight:650;background:var(--accent-soft)}
@@ -2153,7 +2157,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
     <figcaption lang="en"><span class="tag">Figure 9-38:</span>The percentage of all frames of the video each model predicts wrong: weighted by layer and corrected for label noise.<br><b>How it is computed:</b> wrong share of the video = the sum over the five layers of “share of the video in the layer × wrong share inside the layer”. The wrong share inside a layer is counted on the frames drawn at random from the layer and on the truth frames that fall in it, together 138 to 140 frames per video. Every step is in the table below the figure.<br><b>Example:</b> plateau of video 10, the five layers in order: 1.17% × 13/21 + 1.18% × 4/14 + 2.94% × 5/20 + 0.83% × 1/11 + 93.88% × 1/73 = 0.723 + 0.336 + 0.736 + 0.075 + 1.286 = 3.16% (the label-noise correction is below 0.01 percentage points on this bar). The last term is the frame of Figure 9-37: there it is 1 frame of 12, here 1 of 73, so it adds only about 1.3 percentage points.<br><b>Black line:</b> the 95% confidence interval of the bar. For the trained models its upper limit is 4.7% to 9.1%, mostly because only 70 to 81 frames of the stable layer are checked per video: even with none of them wrong, that only shows the wrong share of the stable layer is below about 5%.<br><b>Assumption:</b> the truth frames lie in the last 20% of the video; inside every layer the last 20% is taken to have the wrong share of the whole video.<br>Colours as in Figure 9-34; the axis stops at 6%, a taller bar is cut there and its real value is written in red above it.</figcaption>
   </figure>
   <p class="text"><b><span lang="zh">图 9-38 的算法：每一步做什么，为什么</span><span lang="en">The computation of Figure 9-38: what each step does, and why</span></b></p>
-  <div class="tablebox"><table class="info"><thead>
+  <div class="tablebox"><table class="info steps"><thead>
     <tr><th><span lang="zh">步骤</span><span lang="en">Step</span></th><th><span lang="zh">这一步做什么</span><span lang="en">What it does</span></th><th><span lang="zh">为什么</span><span lang="en">Why</span></th></tr>
   </thead><tbody>
     <tr><th><span lang="zh">1 分层</span><span lang="en">1 Layers</span></th>
