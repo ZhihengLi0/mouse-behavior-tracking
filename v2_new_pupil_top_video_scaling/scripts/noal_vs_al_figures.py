@@ -77,6 +77,25 @@ def original_rows(v):
             for nm, dom in (("whole video", np.ones(len(D), bool)), (FLAGGED, lay != "E"), (STABLE, lay == "E"))}
 
 
+def from_flagged(a, b, c):
+    """The part of the whole-video estimate (row a) that comes from the flagged layers S4 to D (row b): the estimate with
+    the stable layer E (row c) left out of the numerator, in the weights of the whole-video estimate itself (frames of a
+    layer x judged share of its sample, wrong_share.core). A lower limit of the whole-video share; it equals the bar when
+    no stable sample frame is wrong."""
+    q = W.quota_of(int(a["frames"]))
+    wf = 0.0
+    for part in str(b["by_layer"]).split("; "):
+        name, frac, _, N = part.split()
+        j, N = int(frac.split("/")[1]), int(N)
+        if N and name != "E":
+            wf += N * j / min(q[name], N)
+    we = c["frames"] * c["judged"] / c["sampled"] if c["sampled"] else float(c["frames"])
+    low = b["wrong_share_pct"] * wf / (wf + we)
+    pe = c["wrong_in_sample"] / c["judged"] if c["judged"] else 0.0
+    assert abs(low + 100 * pe * we / (wf + we) - a["wrong_share_pct"]) < 0.003, (low, pe, a["wrong_share_pct"])
+    return round(float(low), 3)
+
+
 def table():
     rows = []
     for v in videos():
@@ -99,6 +118,7 @@ def table():
                          "flagged_layers_wrong_pct": b["wrong_share_pct"], "flagged_layers_lo": b["lo_pct"], "flagged_layers_hi": b["hi_pct"],
                          "stable_layer_judged": int(c["judged"]), "stable_layer_wrong": int(c["wrong_in_sample"]),
                          "whole_video_wrong_pct": a["wrong_share_pct"], "whole_video_lo": a["lo_pct"], "whole_video_hi": a["hi_pct"],
+                         "whole_video_from_flagged_pct": from_flagged(a, b, c),
                          # wrong frames found among the flagged frames, as a share of ALL frames of the video (the stable
                          # frames are left out, so a lower limit of the whole-video share): flagged share x wrong share
                          "all_frames": int(a["frames"]), "flagged_frames": int(b["frames"]),
@@ -108,7 +128,8 @@ def table():
     return pd.DataFrame(rows)
 
 
-def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=None):
+def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=None, mark=None):
+    """mark: (column, legend text): a short black horizontal line on every bar at that column's value."""
     vs = sorted(T.video.unique())
     fig, ax = plt.subplots(figsize=(15.5, 4.8))
     step = 10.6
@@ -123,6 +144,12 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
             lo = np.array([g.loc[v, err[0]] for v in vs if v in g.index], float)
             hi = np.array([g.loc[v, err[1]] for v in vs if v in g.index], float)
             ax.vlines(xs, np.minimum(lo, clip) if clip else lo, np.minimum(hi, clip) if clip else hi, color="#444", linewidth=0.8)
+        if mark:
+            ms = np.array([g.loc[v, mark[0]] for v in vs if v in g.index], float)
+            ax.hlines(np.minimum(ms, clip) if clip else ms, np.array(xs) - 0.43, np.array(xs) + 0.43, color="black", linewidth=1.6, zorder=3)
+            for x, m, y in zip(xs, ms, ys):          # the line's value where it is not the top of the bar
+                if y - m > 0.05 and (not clip or m < clip):
+                    ax.text(x, m + 0.04, fmt.format(m), ha="center", va="bottom", fontsize=7, color="#222", zorder=4, bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.85))
         for x, y in zip(xs, ys):
             if clip and y > clip:   # bar cut at the top of the axis: its real value above it, in red
                 ax.text(x, clip * 1.012, fmt.format(y), ha="center", va="bottom", fontsize=7.5, color="#b00020", fontweight="bold")
@@ -131,8 +158,9 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
                         bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.75) if err else None)
     if clip:
         ax.set_ylim(0, clip * 1.1)
-        ax.text(1.0, 0.985 if err else 1.02, f"Red number = real value of a bar taller than the axis (the bar is cut at {clip:g} %)", transform=ax.transAxes,
-                ha="right", va="top" if err else "bottom", fontsize=8.3, color="#b00020", bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.85) if err else None)
+        inside = bool(err or (mark and note))      # a note line sits above the axes: the red legend goes inside
+        ax.text(1.0, 0.985 if inside else 1.02, f"Red number = real value of a bar taller than the axis (the bar is cut at {clip:g} %)", transform=ax.transAxes,
+                ha="right", va="top" if inside else "bottom", fontsize=8.3, color="#b00020", bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.85) if inside else None)
     ax.set_xticks([i * step + 4.3 for i in range(len(vs))])
     ax.set_xticklabels([f"video {v}" for v in vs])
     ax.set_xlim(-1, (len(vs) - 1) * step + 9.6)
@@ -147,6 +175,11 @@ def bars(T, col, ylabel, title, name, fmt="{:.1f}", clip=None, err=None, note=No
                           "the line is the range that holds, with 95 % confidence, the share over ALL such frames of the video. It shows sampling uncertainty, not model quality.",
                 transform=ax.transAxes, ha="left", va="bottom", fontsize=8.3, color="#333")
         hs.append(plt.Line2D([0], [0], color="#444", linewidth=0.8)); ls.append("95 % confidence interval (Clopper-Pearson per layer or group, combined)")
+    if mark:
+        if note:
+            ax.text(0, 1.012, note, transform=ax.transAxes, ha="left", va="bottom", fontsize=8.3, color="#333")
+            ax.set_title(title, loc="left", pad=34)
+        hs.append(plt.Line2D([0], [0], color="black", linewidth=1.6)); ls.append(mark[1])
     ax.legend(hs, ls, frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.09))
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / name, dpi=170, bbox_inches="tight")
@@ -210,6 +243,12 @@ def main():
               "the never-flagged, stable frames are left out, so this is a lower limit of the whole-video share. Black line = 95 % confidence interval of the bar.")
     bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
          f"Estimated share of wrong frames in the whole video, {n} videos labeled so far", "noal_vs_al_whole_video.png", fmt="{:.2f}", clip=5.0)
+    # the two figures above in one: the whole-video bar with its lower limit (the part from the flagged frames) as a line
+    bars(T, "whole_video_wrong_pct", "estimated wrong frames\nin the whole video, %",
+         f"Estimated share of wrong frames in the whole video, with its lower limit, {n} videos labeled so far", "noal_vs_al_whole_video_with_limit.png",
+         fmt="{:.2f}", clip=5.0, mark=("whole_video_from_flagged_pct", "lower limit: the wrong frames among the flagged frames only"),
+         note="Bar = estimate over all frames (70 sampled frames per video). Black line = the part of the bar that comes from the frames flagged at some stage (58 sampled frames):\n"
+              "a lower limit. The part of a bar above its line comes from the never-flagged, stable frames (12 sampled per video, so one frame stands for about 8 % of the video).")
     by_groups(T)
     by_layers(T)
     print(T[["video", "model", "truth_median_error_pct", "truth_wrong_frames_of_70", "flagged_layers_wrong", "flagged_layers_judged",
