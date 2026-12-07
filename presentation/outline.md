@@ -21,8 +21,8 @@ figure: `figures/keypoints_one.jpg`
 
 ### 4. The pipeline
 figure: `figures/pipeline.png`
-- A person labels in step 1 only. Steps 2 to 5 run without a person.
-- Every step works frame by frame. Nothing is smoothed over time.
+- A person labels only in step 1, 20 frames at a time (active learning).
+- Steps 3 to 5 add no labels. Nothing is smoothed over time.
 - After each turn, a new hand-labeled sample measures what changed.
 
 ### 5. Labels needed per new video

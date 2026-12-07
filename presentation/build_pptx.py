@@ -282,34 +282,37 @@ lines(s, [Z("%d mice, %d videos, %s million frames; about %d minutes per video a
       L, T + MH + Inches(0.75), W, Inches(1.9))
 
 # ═════════════════════════════════════════════════════════════════ 4 pipeline
-s = new(Z("The pipeline", "整个流程"), fig="pipeline.png", cue="五步 + 一个循环；人只做第一步；每圈之后人工抽查。",
-        zh="这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 到 40 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。"
+s = new(Z("The pipeline", "整个流程"), fig="pipeline.png", cue="两个循环：上面是主动学习（人标），下面是修复再训练（不加标注）；每圈之后人工抽查。",
+        zh="这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。"
+           "**上面这个小循环是主动学习**：电脑挑出下一批 20 帧，人来标，再训练，直到误差不再下降。大多数视频到 20 到 40 帧就停。"
            "第三步，找出不该信的帧，只用模型的预测。第四步，在这些帧里，用模型自己的热图把错的点修好，只有眼睛的形状合理才接受。"
            "第五步，再训练一次，这次把这个视频里模型自己预测的帧也放进去。**这就是循环的一圈。**"
            "每一圈之后，我们人工再标一批新的帧，量一量模型是不是真的变好了。下面一步一步讲。",
-        en="This is the whole pipeline. **Step one is the only step done by a person**: we label 20 to 40 frames of the "
-           "new video. Step two: we train a DeepLabCut model and predict every frame. Step three: we find the frames "
+        en="This is the whole pipeline. **Step one is the only step done by a person**: we label 20 frames of the "
+           "new video. Step two: we train a DeepLabCut model and predict every frame. **The small loop on top is active "
+           "learning.** The computer picks the next 20 frames, a person labels them, and we train again, until the error "
+           "stops improving. Most videos stop at 20 to 40 labels. Step three: we find the frames "
            "we should not trust, using only the predictions. Step four: in those frames we repair the wrong points "
            "with the model's own heat map, and we accept a repair only if the eye shape looks right. Step five: we "
            "train again, and now we add frames of this video that the model predicted itself. **That is one turn of "
            "the loop.** After each turn we label a new sample by hand, to measure whether the model really got "
            "better. Now the steps one by one.")
-fig_top(s, "pipeline.png", 3.85, [
-    Z("A person labels in step 1 only. Steps 2 to 5 run without a person.", "人只做第 1 步。第 2 到 5 步不需要人。"),
-    Z("Every step works frame by frame. Nothing is smoothed over time.", "每一步都是逐帧处理，不做时间平滑。"),
+fig_top(s, "pipeline.png", 4.35, [
+    Z("A person labels only in step 1, 20 frames at a time (active learning).", "人只在第 1 步标注，每次 20 帧（主动学习）。"),
+    Z("Steps 3 to 5 add no labels. Nothing is smoothed over time.", "第 3 到 5 步不加标注，也不做时间平滑。"),
     Z("After each turn, a new hand-labeled sample measures what changed.", "每一圈之后，人工再标一批帧，量出变化。")])
 
 # ═════════════════════════════════════════════════════════════════ 5 labels per new video
 s = new(Z("Labels needed per new video", "每个新视频要标多少帧"), fig="labels_to_plateau.png",
         cue="只说一件事：%d 个视频里 %d 个，40 帧以内就到平台。" % (D["videos"], LB["videos_le_40"]),
         zh="第一点，一个新视频要标多少帧？新视频先标 20 帧，训练，在 50 张测试帧上量误差。然后再标 20 帧，直到误差不再下降就停。"
-           "这个点我们叫平台点。要标哪些帧是电脑挑的，这就是主动学习的部分。**左图每根柱子是一个视频，高度是到平台点时的标注数，颜色是小鼠。**"
+           "这个点我们叫平台点。这就是上一页的主动学习循环。**左图每根柱子是一个视频，高度是到平台点时的标注数，颜色是小鼠。**"
            "%d 个视频里有 %d 个只需要 40 帧或更少。**右图是误差，单位是像素，对数坐标。空心圈是这个视频还没有自己的标注时，实心点是平台点。**"
            "看视频 1，它是一只新小鼠的第一个视频。没有标注时误差是 %d 像素，标了 %d 帧之后是 %d 像素。"
            % (D["videos"], LB["videos_le_40"], round(PF["zero_px"]), PF["labels"], round(PF["plateau_px"])),
         en="First, how many labels does a new video need? For a new video we label 20 frames, train, and measure the "
            "error on 50 test frames. Then we label 20 more, and we stop when the error stops improving. We call that "
-           "point the plateau. The computer picks the frames to label. This is the active learning part. **On the "
+           "point the plateau. This is the active learning loop from the last slide. **On the "
            "left, each bar is one video. The height is the number of labels at the plateau, and the colour is the "
            "mouse.** %d of the %d videos need 40 labels or fewer. **On the right is the error in pixels, on a log "
            "scale. The open circle is before the video has its own labels, and the filled dot is at the plateau.** "

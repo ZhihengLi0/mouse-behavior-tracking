@@ -1,14 +1,14 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1115 秒（18.6 分钟，2083 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 935 秒（15.6 分钟，1745 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1130 秒（18.8 分钟，2114 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 950 秒（15.8 分钟，1776 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1115 s (2083 words). 15-minute version: skip the 3 slides marked ★, about 935 s (1745 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1130 s (2114 words). 15-minute version: skip the 3 slides marked ★, about 950 s (1776 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
 记号：**加粗** = 指着屏幕说的句子；*灰色斜体* = 只给自己看的提示；★ = 15 分钟版跳过。
 
-时间（秒）：1 Title 35，2 What the lab needs 55，3 Data and the eight points 55，4 The pipeline 70，5 Labels needed per new video 80，6 ★One model for all videos 45，7 What counts as a wrong frame 75，8 Finding wrong frames without labels 75，9 Repair: second heat-map peak, checked by shape 85，10 Retrain on the video's own frames 50，11 Result on all 19 videos 60，12 ★Which frames carry the gain, and more turns 65，13 How many frames are still wrong 80，14 Do we need active learning? 75，15 What you get: pupil area, eye opening, position 70，16 ★Related work 70，17 Summary, and what is still open 70；合计约 1115 秒（不含 ★：935 秒）。
+时间（秒）：1 Title 35，2 What the lab needs 55，3 Data and the eight points 55，4 The pipeline 85，5 Labels needed per new video 80，6 ★One model for all videos 45，7 What counts as a wrong frame 75，8 Finding wrong frames without labels 75，9 Repair: second heat-map peak, checked by shape 85，10 Retrain on the video's own frames 50，11 Result on all 19 videos 60，12 ★Which frames carry the gain, and more turns 65，13 How many frames are still wrong 80，14 Do we need active learning? 75，15 What you get: pupil area, eye opening, position 70，16 ★Related work 70，17 Summary, and what is still open 70；合计约 1130 秒（不含 ★：950 秒）。
 
 ---
 
@@ -45,13 +45,13 @@
 
 ---
 
-## Slide 4: The pipeline（约 70 秒）
+## Slide 4: The pipeline（约 85 秒）
 
-*五步 + 一个循环；人只做第一步；每圈之后人工抽查。*
+*两个循环：上面是主动学习（人标），下面是修复再训练（不加标注）；每圈之后人工抽查。*
 
-**中文**：这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 到 40 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。第三步，找出不该信的帧，只用模型的预测。第四步，在这些帧里，用模型自己的热图把错的点修好，只有眼睛的形状合理才接受。第五步，再训练一次，这次把这个视频里模型自己预测的帧也放进去。**这就是循环的一圈。**每一圈之后，我们人工再标一批新的帧，量一量模型是不是真的变好了。下面一步一步讲。
+**中文**：这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。**上面这个小循环是主动学习**：电脑挑出下一批 20 帧，人来标，再训练，直到误差不再下降。大多数视频到 20 到 40 帧就停。第三步，找出不该信的帧，只用模型的预测。第四步，在这些帧里，用模型自己的热图把错的点修好，只有眼睛的形状合理才接受。第五步，再训练一次，这次把这个视频里模型自己预测的帧也放进去。**这就是循环的一圈。**每一圈之后，我们人工再标一批新的帧，量一量模型是不是真的变好了。下面一步一步讲。
 
-**English**: This is the whole pipeline. **Step one is the only step done by a person**: we label 20 to 40 frames of the new video. Step two: we train a DeepLabCut model and predict every frame. Step three: we find the frames we should not trust, using only the predictions. Step four: in those frames we repair the wrong points with the model's own heat map, and we accept a repair only if the eye shape looks right. Step five: we train again, and now we add frames of this video that the model predicted itself. **That is one turn of the loop.** After each turn we label a new sample by hand, to measure whether the model really got better. Now the steps one by one.
+**English**: This is the whole pipeline. **Step one is the only step done by a person**: we label 20 frames of the new video. Step two: we train a DeepLabCut model and predict every frame. **The small loop on top is active learning.** The computer picks the next 20 frames, a person labels them, and we train again, until the error stops improving. Most videos stop at 20 to 40 labels. Step three: we find the frames we should not trust, using only the predictions. Step four: in those frames we repair the wrong points with the model's own heat map, and we accept a repair only if the eye shape looks right. Step five: we train again, and now we add frames of this video that the model predicted itself. **That is one turn of the loop.** After each turn we label a new sample by hand, to measure whether the model really got better. Now the steps one by one.
 
 
 ---
@@ -60,9 +60,9 @@
 
 *只说一件事：19 个视频里 16 个，40 帧以内就到平台。*
 
-**中文**：第一点，一个新视频要标多少帧？新视频先标 20 帧，训练，在 50 张测试帧上量误差。然后再标 20 帧，直到误差不再下降就停。这个点我们叫平台点。要标哪些帧是电脑挑的，这就是主动学习的部分。**左图每根柱子是一个视频，高度是到平台点时的标注数，颜色是小鼠。**19 个视频里有 16 个只需要 40 帧或更少。**右图是误差，单位是像素，对数坐标。空心圈是这个视频还没有自己的标注时，实心点是平台点。**看视频 1，它是一只新小鼠的第一个视频。没有标注时误差是 208 像素，标了 20 帧之后是 10 像素。
+**中文**：第一点，一个新视频要标多少帧？新视频先标 20 帧，训练，在 50 张测试帧上量误差。然后再标 20 帧，直到误差不再下降就停。这个点我们叫平台点。这就是上一页的主动学习循环。**左图每根柱子是一个视频，高度是到平台点时的标注数，颜色是小鼠。**19 个视频里有 16 个只需要 40 帧或更少。**右图是误差，单位是像素，对数坐标。空心圈是这个视频还没有自己的标注时，实心点是平台点。**看视频 1，它是一只新小鼠的第一个视频。没有标注时误差是 208 像素，标了 20 帧之后是 10 像素。
 
-**English**: First, how many labels does a new video need? For a new video we label 20 frames, train, and measure the error on 50 test frames. Then we label 20 more, and we stop when the error stops improving. We call that point the plateau. The computer picks the frames to label. This is the active learning part. **On the left, each bar is one video. The height is the number of labels at the plateau, and the colour is the mouse.** 16 of the 19 videos need 40 labels or fewer. **On the right is the error in pixels, on a log scale. The open circle is before the video has its own labels, and the filled dot is at the plateau.** Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10.
+**English**: First, how many labels does a new video need? For a new video we label 20 frames, train, and measure the error on 50 test frames. Then we label 20 more, and we stop when the error stops improving. We call that point the plateau. This is the active learning loop from the last slide. **On the left, each bar is one video. The height is the number of labels at the plateau, and the colour is the mouse.** 16 of the 19 videos need 40 labels or fewer. **On the right is the error in pixels, on a log scale. The open circle is before the video has its own labels, and the filled dot is at the plateau.** Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10.
 
 
 ---

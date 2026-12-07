@@ -1,13 +1,13 @@
 # One-page storyline / 一页纸
 
-脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 18.6 分钟，15 分钟版约 15.6 分钟。
+脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 18.8 分钟，15 分钟版约 15.8 分钟。
 
 | # | Slide | First sentence | Last sentence | 这一页只说 |
 |---|---|---|---|---|
 | 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate at the University of Minnesota. | And last, what you get in the end. | 开场：我是谁，和谁做，讲四点。 |
 | 2 | What the lab needs | To get everyone on the same page, I start with the goal. | Second, after the model runs, which frames can we trust? | 只说一件事：每一帧都要对，所以不做平滑；留下两个问题。 |
 | 3 | Data and the eight points | Here is the data: 19 videos from 3 mice. | You can see the pupil change size, and one blink. | 数据规模 + 8 个点是什么；放视频。 |
-| 4 | The pipeline | This is the whole pipeline. | Now the steps one by one. | 五步 + 一个循环；人只做第一步；每圈之后人工抽查。 |
+| 4 | The pipeline | This is the whole pipeline. | Now the steps one by one. | 两个循环：上面是主动学习（人标），下面是修复再训练（不加标注）；每圈之后人工抽查。 |
 | 5 | Labels needed per new video | First, how many labels does a new video need? | With 20 labels it is 10. | 只说一件事：19 个视频里 16 个，40 帧以内就到平台。 |
 | 6 ★ | One model for all videos | Do we need one model per video? | So adding new videos does not hurt the old ones, and one model can serve all the videos. | （15 分钟版跳过）只说一件事：新视频不伤旧视频。 |
 | 7 | What counts as a wrong frame | Before we find wrong frames, we must define them. | It is a point in the wrong place. | 只说一件事：错帧不是小误差，是点跳到了别的地方；线在眼宽的 14%。 |

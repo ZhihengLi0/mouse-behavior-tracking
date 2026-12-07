@@ -342,8 +342,8 @@ json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_asci
 print("wrote stats.json")
 
 # ───────────────────────────────────────────────────────────── pipeline diagram
-fig, ax = plt.subplots(figsize=(13.0, 4.9))
-ax.set_xlim(0, 13); ax.set_ylim(0, 4.9); ax.axis("off")
+fig, ax = plt.subplots(figsize=(13.0, 5.7))
+ax.set_xlim(0, 13); ax.set_ylim(0, 5.7); ax.axis("off")
 
 
 def box(x0, y0, w_, h_, text, fc="#EEF2F8", ec=NAVY, fs=15, bold=False):
@@ -357,7 +357,7 @@ def arrow(p, q, color=NAVY, rad=0.0, ls="-"):
 
 Y, H, Wb = 2.75, 1.25, 2.2
 xs = [0.1, 2.75, 5.4, 8.05, 10.7]
-txt = ["1  Label\n20 to 40 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames\nnot to trust\n(fitting + PCA)",
+txt = ["1  A person labels\n20 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames\nnot to trust\n(fitting + PCA)",
        "4  Repair with\nthe heat map,\ncheck the shape", "5  Retrain on\nthe video's\nown frames"]
 for x0, t in zip(xs, txt):
     box(x0, Y, Wb, H, t, fs=14)
@@ -366,8 +366,10 @@ for a_, b_ in zip(xs[:-1], xs[1:]):
 arrow((xs[4] + Wb / 2, Y - 0.05), (xs[1] + Wb / 2, Y - 0.05), rad=-0.32)
 ax.text((xs[4] + xs[1] + Wb) / 2, 1.05, "one turn of the loop, no new labels", ha="center", fontsize=15, color=NAVY, style="italic")
 box(3.3, 0.08, 6.6, 0.62, "Human check: a labeled sample after each turn", fc="#FBF3E8", ec=BROWN, fs=15)
-ax.text(xs[0] + Wb / 2, Y + H + 0.28, "people", ha="center", fontsize=14, color=GRAY)
-ax.text((xs[1] + xs[4] + Wb) / 2, Y + H + 0.28, "automatic, frame by frame, no smoothing over time", ha="center", fontsize=14, color=GRAY)
+arrow((xs[1] + Wb / 2, Y + H + 0.05), (xs[0] + Wb / 2, Y + H + 0.05), color=BROWN, rad=0.45)
+ax.text(xs[0] + 0.05, Y + H + 0.85, "active learning: the computer picks 20 more frames\nto label, until the error stops improving",
+        ha="left", va="bottom", fontsize=14, color=BROWN, style="italic")
+ax.text((xs[2] + xs[4] + Wb) / 2, Y + H + 0.28, "automatic, frame by frame, no smoothing over time", ha="center", fontsize=14, color=GRAY)
 save(fig, "pipeline.png")
 
 # loop schematic: what goes into training
