@@ -1,0 +1,2 @@
+video,model,shuffle,teacher_shuffle,train_human,train_pseudo,val,teacher_iterations,epochs,iterations,milestones,snapshot_every,final_snapshot,train_minutes,predict_minutes,prediction_h5
+14,round1_noal,6641,1511,620,2946,20,37200,30,53490,24/28,2,snapshot-030.pt,166.4,,

@@ -1,0 +1,21 @@
+video,part,from,to,fixed_frames,fixed_pct,fixed_lo,fixed_hi,broken_frames,broken_pct,broken_lo,broken_hi,still_wrong_frames,still_wrong_pct,still_wrong_lo,still_wrong_hi,judged,change_pct,change_lo,change_hi
+9,whole video,teacher,round1_formal,4,0.202,0.055,24.996,3,0.158,0.034,24.879,11,0.881,0.356,26.274,68,-0.045,-24.838,24.679
+9,whole video,round1_formal,round2_formal,3,0.158,0.035,25.582,1,0.045,0.001,25.048,11,0.881,0.354,25.448,68,-0.113,-25.543,24.906
+9,whole video,round2_formal,round3_formal,2,0.097,0.011,25.022,1,0.053,0.001,25.072,10,0.828,0.312,25.511,68,-0.045,-24.937,24.968
+9,whole video,round0_noal,round1_noal,17,2.594,1.239,27.18,0,0.0,0.0,24.642,10,0.828,0.312,25.416,68,-2.594,-27.18,22.147
+9,whole video,round1_noal,round2_noal,1,0.053,0.001,24.491,0,0.0,0.0,24.707,9,0.775,0.269,25.562,68,-0.053,-24.491,24.622
+9,whole video,round2_noal,round3_noal,0,0.0,0.0,24.976,2,0.105,0.013,24.816,9,0.775,0.269,25.416,68,0.105,-24.898,24.816
+9,whole video,teacher,round2_formal,5,0.255,0.086,25.279,2,0.097,0.012,25.211,10,0.828,0.312,25.322,68,-0.158,-25.179,24.961
+9,whole video,teacher,round3_formal,5,0.255,0.084,25.287,1,0.053,0.001,25.013,10,0.828,0.315,25.365,68,-0.202,-25.246,24.777
+9,whole video,round0_noal,round2_noal,18,2.646,1.286,27.33,0,0.0,0.0,24.677,9,0.775,0.269,25.416,68,-2.646,-27.33,22.235
+9,whole video,round0_noal,round3_noal,16,2.541,1.183,27.394,0,0.0,0.0,24.509,11,0.881,0.359,25.668,68,-2.541,-27.394,22.065
+9,"layers S4 to D (flagged at some stage, or models apart)",teacher,round1_formal,4,2.504,0.694,19.893,3,1.952,0.427,19.738,11,10.893,4.418,30.822,56,-0.552,-18.15,17.386
+9,"layers S4 to D (flagged at some stage, or models apart)",round1_formal,round2_formal,3,1.952,0.422,19.498,1,0.552,0.014,18.424,11,10.893,4.428,31.325,56,-1.4,-19.065,16.577
+9,"layers S4 to D (flagged at some stage, or models apart)",round2_formal,round3_formal,2,1.203,0.143,18.606,1,0.651,0.017,18.551,10,10.242,3.833,30.498,56,-0.552,-18.093,17.445
+9,"layers S4 to D (flagged at some stage, or models apart)",round0_noal,round1_noal,17,32.087,15.4,54.979,0,0.0,0.0,17.469,10,10.242,3.849,30.298,56,-32.087,-54.979,-6.094
+9,"layers S4 to D (flagged at some stage, or models apart)",round1_noal,round2_noal,1,0.651,0.016,18.226,0,0.0,0.0,17.735,9,9.592,3.295,29.713,56,-0.651,-18.226,17.111
+9,"layers S4 to D (flagged at some stage, or models apart)",round2_noal,round3_noal,0,0.0,0.0,17.455,2,1.301,0.166,19.068,9,9.592,3.348,29.998,56,1.301,-16.342,19.068
+9,"layers S4 to D (flagged at some stage, or models apart)",teacher,round2_formal,5,3.155,1.053,20.916,2,1.203,0.146,18.866,10,10.242,3.878,30.172,56,-1.952,-19.81,16.087
+9,"layers S4 to D (flagged at some stage, or models apart)",teacher,round3_formal,5,3.155,1.065,20.836,1,0.651,0.017,18.29,10,10.242,3.868,30.289,56,-2.504,-20.287,15.384
+9,"layers S4 to D (flagged at some stage, or models apart)",round0_noal,round2_noal,18,32.737,16.014,55.274,0,0.0,0.0,17.517,9,9.592,3.287,29.946,56,-32.737,-55.274,-6.581
+9,"layers S4 to D (flagged at some stage, or models apart)",round0_noal,round3_noal,16,31.436,14.766,54.449,0,0.0,0.0,17.527,11,10.893,4.393,31.038,56,-31.436,-54.449,-5.755

@@ -1,0 +1,41 @@
+video,model,arm,stage,part,frames,sampled,judged,cannot_judge,wrong_in_sample,wrong_share_pct,lo_pct,hi_pct,layers_without_judged_sample,by_layer
+10,teacher,A,0,whole video,71748,70,69,1,21,9.676,1.821,37.548,,S4 11/19 of 882; S23 4/14 of 843; S1 4/16 of 2111; D 1/8 of 595; E 1/12 of 67317
+10,teacher,A,0,never trained on (bands),15670,44,43,1,14,6.028,3.339,49.656,,S4 6/11 of 617; S23 3/7 of 471; S1 4/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,teacher,A,0,more than 5 frames from a human training label,70428,65,64,1,18,9.442,1.629,38.362,,S4 10/16 of 782; S23 3/13 of 792; S1 3/15 of 2060; D 1/8 of 581; E 1/12 of 66213
+10,teacher,A,0,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,20,30.274,18.21,47.939,,S4 11/19 of 882; S23 4/14 of 843; S1 4/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,teacher,A,0,"layer E (never flagged, stable)",67317,12,12,0,1,8.333,0.213,38.818,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 1/12 of 67317
+10,round1_formal,A,1,whole video,71748,70,69,1,22,9.515,1.721,38.288,,S4 13/19 of 882; S23 5/14 of 843; S1 2/16 of 2111; D 1/8 of 595; E 1/12 of 67317
+10,round1_formal,A,1,never trained on (bands),15670,44,43,1,13,5.115,2.862,49.258,,S4 8/11 of 617; S23 2/7 of 471; S1 2/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,round1_formal,A,1,more than 5 frames from a human training label,70428,65,64,1,19,9.269,1.482,37.584,,S4 12/16 of 782; S23 4/13 of 792; S1 1/15 of 2060; D 1/8 of 581; E 1/12 of 66213
+10,round1_formal,A,1,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,21,27.642,17.346,44.54,,S4 13/19 of 882; S23 5/14 of 843; S1 2/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,round1_formal,A,1,"layer E (never flagged, stable)",67317,12,12,0,1,8.333,0.2,38.263,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 1/12 of 67317
+10,round2_formal,A,2,whole video,71748,70,69,1,19,9.185,1.444,37.273,,S4 12/19 of 882; S23 4/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 1/12 of 67317
+10,round2_formal,A,2,never trained on (bands),15670,44,43,1,12,4.646,2.529,49.349,,S4 7/11 of 617; S23 3/7 of 471; S1 1/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,round2_formal,A,2,more than 5 frames from a human training label,70428,65,64,1,17,9.117,1.328,37.598,,S4 11/16 of 782; S23 3/13 of 792; S1 1/15 of 2060; D 1/8 of 581; E 1/12 of 66213
+10,round2_formal,A,2,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,18,22.256,13.693,38.413,,S4 12/19 of 882; S23 4/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,round2_formal,A,2,"layer E (never flagged, stable)",67317,12,12,0,1,8.333,0.211,38.877,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 1/12 of 67317
+10,round3_formal,A,3,whole video,71748,70,69,1,18,9.079,1.352,37.359,,S4 13/19 of 882; S23 2/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 1/12 of 67317
+10,round3_formal,A,3,never trained on (bands),15670,44,43,1,11,4.215,2.191,48.034,,S4 7/11 of 617; S23 2/7 of 471; S1 1/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,round3_formal,A,3,more than 5 frames from a human training label,70428,65,64,1,15,8.944,1.176,37.832,,S4 11/16 of 782; S23 1/13 of 792; S1 1/15 of 2060; D 1/8 of 581; E 1/12 of 66213
+10,round3_formal,A,3,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,17,20.517,12.658,36.589,,S4 13/19 of 882; S23 2/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,round3_formal,A,3,"layer E (never flagged, stable)",67317,12,12,0,1,8.333,0.198,39.075,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 1/12 of 67317
+10,round0_noal,C,0,whole video,71748,70,69,1,20,1.442,0.954,26.846,,S4 15/19 of 882; S23 4/14 of 843; S1 1/16 of 2111; D 0/8 of 595; E 0/12 of 67317
+10,round0_noal,C,0,never trained on (bands),15670,44,43,1,13,4.927,2.893,49.408,,S4 8/11 of 617; S23 4/7 of 471; S1 1/14 of 1247; D 0/6 of 449; E 0/5 of 12886
+10,round0_noal,C,0,more than 5 frames from a human training label,70428,65,64,1,18,1.391,0.892,26.497,,S4 13/16 of 782; S23 4/13 of 792; S1 1/15 of 2060; D 0/8 of 581; E 0/12 of 66213
+10,round0_noal,C,0,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,20,23.577,15.655,39.592,,S4 15/19 of 882; S23 4/14 of 843; S1 1/16 of 2111; D 0/8 of 595; E 0/0 of 0
+10,round0_noal,C,0,"layer E (never flagged, stable)",67317,12,12,0,0,0.0,0.0,25.996,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 0/12 of 67317
+10,round1_noal,C,1,whole video,71748,70,69,1,17,1.113,0.732,26.003,,S4 14/19 of 882; S23 3/14 of 843; S1 0/16 of 2111; D 0/8 of 595; E 0/12 of 67317
+10,round1_noal,C,1,never trained on (bands),15670,44,43,1,10,3.495,1.903,48.464,,S4 8/11 of 617; S23 2/7 of 471; S1 0/14 of 1247; D 0/6 of 449; E 0/5 of 12886
+10,round1_noal,C,1,more than 5 frames from a human training label,70428,65,64,1,14,0.957,0.609,26.58,,S4 12/16 of 782; S23 2/13 of 792; S1 0/15 of 2060; D 0/8 of 581; E 0/12 of 66213
+10,round1_noal,C,1,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,17,18.191,11.979,32.763,,S4 14/19 of 882; S23 3/14 of 843; S1 0/16 of 2111; D 0/8 of 595; E 0/0 of 0
+10,round1_noal,C,1,"layer E (never flagged, stable)",67317,12,12,0,0,0.0,0.0,26.55,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 0/12 of 67317
+10,round2_noal,C,2,whole video,71748,70,69,1,18,1.217,0.804,26.507,,S4 14/19 of 882; S23 3/14 of 843; S1 0/16 of 2111; D 1/8 of 595; E 0/12 of 67317
+10,round2_noal,C,2,never trained on (bands),15670,44,43,1,11,3.974,2.223,48.396,,S4 8/11 of 617; S23 2/7 of 471; S1 0/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,round2_noal,C,2,more than 5 frames from a human training label,70428,65,64,1,15,1.061,0.669,26.286,,S4 12/16 of 782; S23 2/13 of 792; S1 0/15 of 2060; D 1/8 of 581; E 0/12 of 66213
+10,round2_noal,C,2,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,18,19.887,13.12,34.592,,S4 14/19 of 882; S23 3/14 of 843; S1 0/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,round2_noal,C,2,"layer E (never flagged, stable)",67317,12,12,0,0,0.0,0.0,26.521,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 0/12 of 67317
+10,round3_noal,C,3,whole video,71748,70,69,1,13,0.987,0.538,26.217,,S4 10/19 of 882; S23 1/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 0/12 of 67317
+10,round3_noal,C,3,never trained on (bands),15670,44,43,1,8,3.126,1.357,47.991,,S4 5/11 of 617; S23 1/7 of 471; S1 1/14 of 1247; D 1/6 of 449; E 0/5 of 12886
+10,round3_noal,C,3,more than 5 frames from a human training label,70428,65,64,1,11,0.908,0.458,26.301,,S4 8/16 of 782; S23 1/13 of 792; S1 1/15 of 2060; D 1/8 of 581; E 0/12 of 66213
+10,round3_noal,C,3,"layers S4 to D (flagged at some stage, or models apart)",4431,58,57,1,13,16.128,8.842,32.564,,S4 10/19 of 882; S23 1/14 of 843; S1 1/16 of 2111; D 1/8 of 595; E 0/0 of 0
+10,round3_noal,C,3,"layer E (never flagged, stable)",67317,12,12,0,0,0.0,0.0,26.215,,S4 0/0 of 0; S23 0/0 of 0; S1 0/0 of 0; D 0/0 of 0; E 0/12 of 67317

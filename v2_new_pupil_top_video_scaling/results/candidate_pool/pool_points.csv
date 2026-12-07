@@ -1,0 +1,2121 @@
+video,frame,set,primary,tier,point,kind,frame_wrong_before,frame_wrong_after,point_error_before,point_error_after
+0,16454,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.63761,0.06923
+0,16454,final,True,+ third peak,eye_temporal_corner,peak3,True,False,0.63761,0.09475
+0,16454,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.63761,0.07498
+0,16454,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.63761,0.06923
+0,16454,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.63761,0.09475
+0,16454,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.63761,0.09475
+0,17508,final,True,current (second peak),eyelid_top,peak2,True,False,0.45420,0.03202
+0,17508,final,True,+ third peak,eyelid_top,peak2,True,False,0.45420,0.03202
+0,17508,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.45420,0.03202
+0,17508,final,True,+ shape inference,eyelid_top,peak2,True,False,0.45420,0.03202
+0,17508,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.45420,0.03202
+0,17508,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.45420,0.03202
+0,17514,final,True,current (second peak),pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,current (second peak),eyelid_top,peak2,True,False,0.42101,0.06154
+0,17514,final,True,+ third peak,pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,+ third peak,eyelid_top,peak2,True,False,0.42101,0.06154
+0,17514,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.42101,0.06154
+0,17514,final,True,+ shape inference,pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,+ shape inference,eyelid_top,peak2,True,False,0.42101,0.06154
+0,17514,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.42101,0.06154
+0,17514,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.53269,0.03560
+0,17514,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.42101,0.06154
+0,17512,final,True,current (second peak),eyelid_top,peak2,True,False,0.43880,0.06719
+0,17512,final,True,+ third peak,eyelid_top,peak2,True,False,0.43880,0.06719
+0,17512,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.43880,0.06719
+0,17512,final,True,+ shape inference,eyelid_top,peak2,True,False,0.43880,0.06719
+0,17512,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.43880,0.06719
+0,17512,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.43880,0.06719
+0,16930,final,True,current (second peak),pupil_left,peak2,True,False,0.75375,0.05240
+0,16930,final,True,+ third peak,pupil_left,peak2,True,False,0.75375,0.05240
+0,16930,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.75375,0.05240
+0,16930,final,True,+ shape inference,pupil_left,peak2,True,False,0.75375,0.05240
+0,16930,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.75375,0.05240
+0,16930,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.75375,0.05240
+0,16452,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16452,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16452,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16452,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16452,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16452,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.64394,0.01445
+0,16226,final,True,+ shape inference,pupil_top,shape,True,False,0.30540,0.04595
+0,16226,final,True,+ shape inference,pupil_left,shape,True,False,0.04862,0.05504
+0,16226,final,True,+ shape inference,eyelid_top,shape,True,False,1.25203,0.08315
+0,16226,final,True,all (shape as fallback),pupil_top,shape,True,False,0.30540,0.04595
+0,16226,final,True,all (shape as fallback),pupil_left,shape,True,False,0.04862,0.05504
+0,16226,final,True,all (shape as fallback),eyelid_top,shape,True,False,1.25203,0.08315
+0,16234,turn3,False,+ third peak,pupil_top,peak3,True,False,0.49477,0.09794
+0,16234,turn3,False,+ third peak,eyelid_top,peak3,True,False,0.46447,0.10929
+0,16234,turn3,False,+ shape inference,pupil_top,shape,True,False,0.49477,0.03018
+0,16234,turn3,False,+ shape inference,pupil_bottom,shape,True,False,0.00966,0.02464
+0,16234,turn3,False,+ shape inference,eyelid_top,shape,True,False,0.46447,0.04092
+0,16234,turn3,False,image-based (third peak + median),pupil_top,peak3,True,False,0.49477,0.09794
+0,16234,turn3,False,image-based (third peak + median),eyelid_top,peak3,True,False,0.46447,0.10929
+0,16234,turn3,False,all (shape as fallback),pupil_top,peak3,True,False,0.49477,0.09794
+0,16234,turn3,False,all (shape as fallback),eyelid_top,peak3,True,False,0.46447,0.10929
+0,16232,turn3,False,current (second peak),pupil_top,peak2,True,False,0.52069,0.32978
+0,16232,turn3,False,current (second peak),eyelid_top,peak2,True,False,0.46650,0.05492
+0,16232,turn3,False,+ third peak,pupil_top,peak3,True,False,0.52069,0.03982
+0,16232,turn3,False,+ third peak,eyelid_top,peak2,True,False,0.46650,0.05492
+0,16232,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.52069,0.32978
+0,16232,turn3,False,+ changed-copy median,eyelid_top,peak2,True,False,0.46650,0.05492
+0,16232,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.52069,0.32978
+0,16232,turn3,False,+ shape inference,eyelid_top,peak2,True,False,0.46650,0.05492
+0,16232,turn3,False,image-based (third peak + median),pupil_top,peak3,True,False,0.52069,0.03982
+0,16232,turn3,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.46650,0.05492
+0,16232,turn3,False,all (shape as fallback),pupil_top,peak3,True,False,0.52069,0.03982
+0,16232,turn3,False,all (shape as fallback),eyelid_top,peak2,True,False,0.46650,0.05492
+0,16220,turn3,False,+ third peak,eyelid_top,peak3,False,False,0.21229,0.02387
+0,16220,turn3,False,+ changed-copy median,eyelid_top,median,False,False,0.21229,0.01942
+0,16220,turn3,False,+ shape inference,pupil_left,shape,False,False,0.02050,0.01687
+0,16220,turn3,False,+ shape inference,eyelid_top,shape,False,False,0.21229,0.02796
+0,16220,turn3,False,image-based (third peak + median),eyelid_top,peak3,False,False,0.21229,0.02387
+0,16220,turn3,False,all (shape as fallback),eyelid_top,peak3,False,False,0.21229,0.02387
+1,58033,truth,True,current (second peak),pupil_left,peak2,True,False,0.53586,0.15403
+1,58033,truth,True,+ third peak,pupil_left,peak2,True,False,0.53586,0.15403
+1,58033,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.53586,0.15403
+1,58033,truth,True,+ shape inference,pupil_left,peak2,True,False,0.53586,0.15403
+1,58033,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.53586,0.15403
+1,58033,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.53586,0.15403
+1,61431,truth,True,+ changed-copy median,pupil_left,median,True,False,0.51683,0.03663
+1,61431,truth,True,+ shape inference,pupil_bottom,shape,True,False,0.05860,0.03286
+1,61431,truth,True,+ shape inference,pupil_left,shape,True,False,0.51683,0.05746
+1,61431,truth,True,image-based (third peak + median),pupil_left,median,True,False,0.51683,0.03663
+1,61431,truth,True,all (shape as fallback),pupil_left,median,True,False,0.51683,0.03663
+1,62941,truth,True,current (second peak),pupil_left,peak2,True,False,0.72300,0.05445
+1,62941,truth,True,+ third peak,pupil_left,peak2,True,False,0.72300,0.05445
+1,62941,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.72300,0.05445
+1,62941,truth,True,+ shape inference,pupil_left,peak2,True,False,0.72300,0.05445
+1,62941,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.72300,0.05445
+1,62941,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.72300,0.05445
+1,63319,truth,True,current (second peak),pupil_left,peak2,True,False,0.75667,0.06437
+1,63319,truth,True,+ third peak,pupil_left,peak2,True,False,0.75667,0.06437
+1,63319,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.75667,0.06437
+1,63319,truth,True,+ shape inference,pupil_left,peak2,True,False,0.75667,0.06437
+1,63319,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.75667,0.06437
+1,63319,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.75667,0.06437
+1,63696,truth,True,current (second peak),pupil_left,peak2,True,False,0.74181,0.03629
+1,63696,truth,True,+ third peak,pupil_left,peak2,True,False,0.74181,0.03629
+1,63696,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.74181,0.03629
+1,63696,truth,True,+ shape inference,pupil_left,peak2,True,False,0.74181,0.03629
+1,63696,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.74181,0.03629
+1,63696,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.74181,0.03629
+1,66769,truth,True,current (second peak),pupil_left,peak2,True,False,0.96727,0.07813
+1,66769,truth,True,+ third peak,pupil_left,peak2,True,False,0.96727,0.07813
+1,66769,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.96727,0.07813
+1,66769,truth,True,+ shape inference,pupil_left,peak2,True,False,0.96727,0.07813
+1,66769,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.96727,0.07813
+1,66769,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.96727,0.07813
+1,68233,truth,True,current (second peak),pupil_left,peak2,True,False,0.90400,0.07186
+1,68233,truth,True,+ third peak,pupil_left,peak2,True,False,0.90400,0.07186
+1,68233,truth,True,+ changed-copy median,pupil_left,peak2,True,False,0.90400,0.07186
+1,68233,truth,True,+ shape inference,pupil_left,peak2,True,False,0.90400,0.07186
+1,68233,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,0.90400,0.07186
+1,68233,truth,True,all (shape as fallback),pupil_left,peak2,True,False,0.90400,0.07186
+1,1459,blind,True,current (second peak),eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,1459,blind,True,+ third peak,eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,1459,blind,True,+ changed-copy median,eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,1459,blind,True,+ shape inference,eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,1459,blind,True,image-based (third peak + median),eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,1459,blind,True,all (shape as fallback),eye_nasal_corner,peak2,False,False,0.19923,0.03261
+1,6710,blind,True,+ shape inference,pupil_top,shape,True,False,0.55285,0.04495
+1,6710,blind,True,+ shape inference,pupil_right,shape,True,False,0.03083,0.06962
+1,6710,blind,True,+ shape inference,eyelid_top,shape,True,False,0.88338,0.09848
+1,6710,blind,True,all (shape as fallback),pupil_top,shape,True,False,0.55285,0.04495
+1,6710,blind,True,all (shape as fallback),pupil_right,shape,True,False,0.03083,0.06962
+1,6710,blind,True,all (shape as fallback),eyelid_top,shape,True,False,0.88338,0.09848
+1,62092,blind,True,current (second peak),pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,current (second peak),eye_temporal_corner,peak2,True,False,1.51645,0.11865
+1,62092,blind,True,+ third peak,pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,+ third peak,eye_temporal_corner,peak3,True,False,1.51645,0.02659
+1,62092,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.51645,0.11865
+1,62092,blind,True,+ shape inference,pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.51645,0.11865
+1,62092,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,1.51645,0.02659
+1,62092,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.02525,0.01610
+1,62092,blind,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,1.51645,0.02659
+1,60055,blind,True,+ third peak,eye_temporal_corner,peak3,True,False,1.49735,0.08552
+1,60055,blind,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.49735,0.08414
+1,60055,blind,True,+ shape inference,pupil_bottom,shape,True,False,0.04557,0.01958
+1,60055,blind,True,+ shape inference,eye_temporal_corner,shape,True,False,1.49735,0.07191
+1,60055,blind,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.49735,0.08414
+1,60055,blind,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.49735,0.08414
+1,51710,blind,True,+ third peak,pupil_left,peak3,True,False,1.04257,0.16135
+1,51710,blind,True,+ third peak,pupil_top,peak3,True,False,0.49853,0.04872
+1,51710,blind,True,+ shape inference,pupil_top,shape,True,False,0.49853,0.05850
+1,51710,blind,True,+ shape inference,pupil_left,shape,True,False,1.04257,0.07648
+1,51710,blind,True,image-based (third peak + median),pupil_left,peak3,True,False,1.04257,0.16135
+1,51710,blind,True,image-based (third peak + median),pupil_top,peak3,True,False,0.49853,0.04872
+1,51710,blind,True,all (shape as fallback),pupil_left,peak3,True,False,1.04257,0.16135
+1,51710,blind,True,all (shape as fallback),pupil_top,peak3,True,False,0.49853,0.04872
+1,6842,blind,True,+ shape inference,pupil_top,shape,True,False,0.57131,0.05260
+1,6842,blind,True,+ shape inference,pupil_right,shape,True,False,0.02030,0.03177
+1,6842,blind,True,+ shape inference,eyelid_top,shape,True,False,0.96329,0.05208
+1,6842,blind,True,all (shape as fallback),pupil_top,shape,True,False,0.57131,0.05260
+1,6842,blind,True,all (shape as fallback),pupil_right,shape,True,False,0.02030,0.03177
+1,6842,blind,True,all (shape as fallback),eyelid_top,shape,True,False,0.96329,0.05208
+1,50788,blind,True,+ shape inference,pupil_left,shape,True,False,0.93263,0.05200
+1,50788,blind,True,all (shape as fallback),pupil_left,shape,True,False,0.93263,0.05200
+1,897,blind,True,current (second peak),pupil_left,peak2,True,False,0.64536,0.25618
+1,897,blind,True,+ third peak,pupil_left,peak2,True,False,0.64536,0.25618
+1,897,blind,True,+ changed-copy median,pupil_left,peak2,True,False,0.64536,0.25618
+1,897,blind,True,+ shape inference,pupil_left,peak2,True,False,0.64536,0.25618
+1,897,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,0.64536,0.25618
+1,897,blind,True,all (shape as fallback),pupil_left,peak2,True,False,0.64536,0.25618
+1,59755,blind,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.02851,0.19111
+1,59755,blind,True,+ shape inference,pupil_bottom,shape,True,False,0.05736,0.03311
+1,59755,blind,True,+ shape inference,eye_temporal_corner,shape,True,False,1.02851,0.07208
+1,59755,blind,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.02851,0.19111
+1,59755,blind,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.02851,0.19111
+1,35171,supplement,True,+ shape inference,pupil_left,shape,True,False,1.09350,0.11512
+1,35171,supplement,True,all (shape as fallback),pupil_left,shape,True,False,1.09350,0.11512
+1,51739,supplement,True,current (second peak),pupil_top,peak2,True,False,0.50847,0.05666
+1,51739,supplement,True,+ third peak,pupil_top,peak2,True,False,0.50847,0.05666
+1,51739,supplement,True,+ changed-copy median,pupil_top,peak2,True,False,0.50847,0.05666
+1,51739,supplement,True,+ shape inference,pupil_top,peak2,True,False,0.50847,0.05666
+1,51739,supplement,True,image-based (third peak + median),pupil_top,peak2,True,False,0.50847,0.05666
+1,51739,supplement,True,all (shape as fallback),pupil_top,peak2,True,False,0.50847,0.05666
+1,66750,turn2,False,+ shape inference,pupil_bottom,shape,True,False,1.02786,0.06154
+1,66750,turn2,False,+ shape inference,pupil_left,shape,True,False,0.77620,0.05244
+1,66750,turn2,False,+ shape inference,eyelid_bottom,shape,True,False,0.44996,0.08012
+1,66750,turn2,False,all (shape as fallback),pupil_bottom,shape,True,False,1.02786,0.06154
+1,66750,turn2,False,all (shape as fallback),pupil_left,shape,True,False,0.77620,0.05244
+1,66750,turn2,False,all (shape as fallback),eyelid_bottom,shape,True,False,0.44996,0.08012
+1,64310,turn2,False,current (second peak),pupil_left,peak2,True,False,1.00154,0.09525
+1,64310,turn2,False,+ third peak,pupil_left,peak2,True,False,1.00154,0.09525
+1,64310,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.00154,0.09525
+1,64310,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.00154,0.09525
+1,64310,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.00154,0.09525
+1,64310,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.00154,0.09525
+1,66747,turn2,False,+ third peak,pupil_left,peak2,True,False,0.94622,0.12083
+1,66747,turn2,False,+ third peak,eyelid_bottom,peak2,True,False,1.13143,0.01779
+1,66747,turn2,False,+ third peak,pupil_bottom,peak3,True,False,1.01570,0.09953
+1,66747,turn2,False,+ shape inference,pupil_bottom,shape,True,False,1.01570,0.09740
+1,66747,turn2,False,+ shape inference,pupil_left,shape,True,False,0.94622,0.11362
+1,66747,turn2,False,+ shape inference,pupil_right,shape,True,False,0.03524,0.06131
+1,66747,turn2,False,+ shape inference,eyelid_bottom,shape,True,False,1.13143,0.00943
+1,66747,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.94622,0.12083
+1,66747,turn2,False,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.13143,0.01779
+1,66747,turn2,False,image-based (third peak + median),pupil_bottom,peak3,True,False,1.01570,0.09953
+1,66747,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.94622,0.12083
+1,66747,turn2,False,all (shape as fallback),eyelid_bottom,peak2,True,False,1.13143,0.01779
+1,66747,turn2,False,all (shape as fallback),pupil_bottom,peak3,True,False,1.01570,0.09953
+1,63300,turn2,False,current (second peak),pupil_left,peak2,True,False,0.66723,0.02505
+1,63300,turn2,False,+ third peak,pupil_left,peak2,True,False,0.66723,0.02505
+1,63300,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,0.66723,0.02505
+1,63300,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.66723,0.02505
+1,63300,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.66723,0.02505
+1,63300,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.66723,0.02505
+1,62086,turn2,False,current (second peak),pupil_left,peak2,True,False,1.00865,0.00282
+1,62086,turn2,False,+ third peak,pupil_left,peak2,True,False,1.00865,0.00282
+1,62086,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.00865,0.00282
+1,62086,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.00865,0.00282
+1,62086,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.00865,0.00282
+1,62086,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.00865,0.00282
+1,66748,turn2,False,+ shape inference,pupil_bottom,shape,True,False,0.98118,0.02199
+1,66748,turn2,False,+ shape inference,pupil_left,shape,True,False,0.95055,0.03137
+1,66748,turn2,False,+ shape inference,eyelid_bottom,shape,True,False,0.47502,0.06198
+1,66748,turn2,False,all (shape as fallback),pupil_bottom,shape,True,False,0.98118,0.02199
+1,66748,turn2,False,all (shape as fallback),pupil_left,shape,True,False,0.95055,0.03137
+1,66748,turn2,False,all (shape as fallback),eyelid_bottom,shape,True,False,0.47502,0.06198
+1,51731,turn2,False,current (second peak),pupil_top,peak2,True,False,0.47942,0.15897
+1,51731,turn2,False,current (second peak),pupil_left,peak2,True,False,0.13255,0.04677
+1,51731,turn2,False,+ third peak,pupil_top,peak3,True,False,0.47942,0.04593
+1,51731,turn2,False,+ changed-copy median,pupil_top,peak2,True,False,0.47942,0.15897
+1,51731,turn2,False,+ changed-copy median,pupil_right,median,True,False,0.00973,0.00602
+1,51731,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,0.13255,0.04677
+1,51731,turn2,False,+ shape inference,pupil_top,peak2,True,False,0.47942,0.15897
+1,51731,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.13255,0.04677
+1,51731,turn2,False,image-based (third peak + median),pupil_top,peak3,True,False,0.47942,0.04593
+1,51731,turn2,False,all (shape as fallback),pupil_top,peak3,True,False,0.47942,0.04593
+1,6827,turn2,False,+ shape inference,pupil_top,shape,True,False,0.01943,0.04336
+1,6827,turn2,False,+ shape inference,pupil_bottom,shape,True,False,0.01717,0.00206
+1,6827,turn2,False,+ shape inference,eye_temporal_corner,shape,True,False,1.21158,0.03047
+1,6827,turn2,False,all (shape as fallback),pupil_top,shape,True,False,0.01943,0.04336
+1,6827,turn2,False,all (shape as fallback),pupil_bottom,shape,True,False,0.01717,0.00206
+1,6827,turn2,False,all (shape as fallback),eye_temporal_corner,shape,True,False,1.21158,0.03047
+1,51765,turn2,False,current (second peak),pupil_left,peak2,True,False,0.77663,0.04230
+1,51765,turn2,False,+ third peak,pupil_left,peak2,True,False,0.77663,0.04230
+1,51765,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,0.77663,0.04230
+1,51765,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.77663,0.04230
+1,51765,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.77663,0.04230
+1,51765,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.77663,0.04230
+1,50,turn2,False,current (second peak),pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,current (second peak),eyelid_top,peak2,True,False,0.80957,0.07388
+1,50,turn2,False,+ third peak,pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,+ third peak,eyelid_top,peak2,True,False,0.80957,0.07388
+1,50,turn2,False,+ changed-copy median,pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,+ changed-copy median,eyelid_top,peak2,True,False,0.80957,0.07388
+1,50,turn2,False,+ shape inference,pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,+ shape inference,eyelid_top,peak2,True,False,0.80957,0.07388
+1,50,turn2,False,image-based (third peak + median),pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.80957,0.07388
+1,50,turn2,False,all (shape as fallback),pupil_top,peak2,True,False,0.78083,0.09508
+1,50,turn2,False,all (shape as fallback),eyelid_top,peak2,True,False,0.80957,0.07388
+1,45018,turn3,False,current (second peak),pupil_top,peak2,True,False,0.54115,0.04638
+1,45018,turn3,False,+ third peak,pupil_top,peak2,True,False,0.54115,0.04638
+1,45018,turn3,False,+ changed-copy median,pupil_right,median,True,False,0.04143,0.03822
+1,45018,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.54115,0.04638
+1,45018,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.54115,0.04638
+1,45018,turn3,False,image-based (third peak + median),pupil_right,median,True,False,0.04143,0.03822
+1,45018,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.54115,0.04638
+1,45018,turn3,False,all (shape as fallback),pupil_right,median,True,False,0.04143,0.03822
+1,45018,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.54115,0.04638
+1,62209,turn3,False,+ third peak,pupil_left,peak3,True,False,0.85244,0.05071
+1,62209,turn3,False,+ changed-copy median,pupil_left,median,True,False,0.85244,0.07488
+1,62209,turn3,False,+ shape inference,pupil_left,shape,True,False,0.85244,0.05152
+1,62209,turn3,False,image-based (third peak + median),pupil_left,peak3,True,False,0.85244,0.05071
+1,62209,turn3,False,all (shape as fallback),pupil_left,peak3,True,False,0.85244,0.05071
+1,66901,turn3,False,+ shape inference,pupil_left,shape,True,False,0.65293,0.06506
+1,66901,turn3,False,all (shape as fallback),pupil_left,shape,True,False,0.65293,0.06506
+1,3253,turn3,False,current (second peak),pupil_left,peak2,True,False,0.83678,0.02773
+1,3253,turn3,False,+ third peak,pupil_left,peak2,True,False,0.83678,0.02773
+1,3253,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.83678,0.02773
+1,3253,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.83678,0.02773
+1,3253,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,0.83678,0.02773
+1,3253,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,0.83678,0.02773
+1,6473,turn3,False,current (second peak),pupil_left,peak2,True,False,0.77600,0.02842
+1,6473,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,6473,turn3,False,+ third peak,pupil_left,peak3,True,False,0.77600,0.16042
+1,6473,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,6473,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.77600,0.02842
+1,6473,turn3,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,6473,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.77600,0.02842
+1,6473,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,6473,turn3,False,image-based (third peak + median),pupil_left,peak3,True,False,0.77600,0.16042
+1,6473,turn3,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,6473,turn3,False,all (shape as fallback),pupil_left,peak3,True,False,0.77600,0.16042
+1,6473,turn3,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.21857,0.07565
+1,62207,turn3,False,+ third peak,pupil_left,peak3,True,False,0.79197,0.03299
+1,62207,turn3,False,+ shape inference,pupil_bottom,shape,True,False,0.05184,0.06632
+1,62207,turn3,False,+ shape inference,pupil_left,shape,True,False,0.79197,0.05030
+1,62207,turn3,False,image-based (third peak + median),pupil_left,peak3,True,False,0.79197,0.03299
+1,62207,turn3,False,all (shape as fallback),pupil_left,peak3,True,False,0.79197,0.03299
+1,6680,turn3,False,+ shape inference,pupil_top,shape,True,False,0.90012,0.07151
+1,6680,turn3,False,+ shape inference,eyelid_top,shape,True,False,0.83745,0.04383
+1,6680,turn3,False,+ shape inference,eyelid_bottom,shape,True,False,0.03405,0.01051
+1,6680,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.14981,0.06163
+1,6680,turn3,False,all (shape as fallback),pupil_top,shape,True,False,0.90012,0.07151
+1,6680,turn3,False,all (shape as fallback),eyelid_top,shape,True,False,0.83745,0.04383
+1,6680,turn3,False,all (shape as fallback),eyelid_bottom,shape,True,False,0.03405,0.01051
+1,6680,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,0.14981,0.06163
+1,91,turn3,False,current (second peak),pupil_top,peak2,False,False,0.19518,0.12353
+1,91,turn3,False,+ third peak,pupil_top,peak2,False,False,0.19518,0.12353
+1,91,turn3,False,+ changed-copy median,pupil_top,peak2,False,False,0.19518,0.12353
+1,91,turn3,False,+ shape inference,pupil_top,peak2,False,False,0.19518,0.12353
+1,91,turn3,False,image-based (third peak + median),pupil_top,peak2,False,False,0.19518,0.12353
+1,91,turn3,False,all (shape as fallback),pupil_top,peak2,False,False,0.19518,0.12353
+1,62111,turn3,False,current (second peak),eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,+ third peak,eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,+ changed-copy median,pupil_bottom,median,True,False,0.01617,0.01112
+1,62111,turn3,False,+ shape inference,eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,image-based (third peak + median),pupil_bottom,median,True,False,0.01617,0.01112
+1,62111,turn3,False,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.49747,0.01432
+1,62111,turn3,False,all (shape as fallback),pupil_bottom,median,True,False,0.01617,0.01112
+1,58,turn3,False,+ shape inference,pupil_top,shape,True,False,0.72229,0.06997
+1,58,turn3,False,+ shape inference,pupil_right,shape,True,False,0.03292,0.05222
+1,58,turn3,False,all (shape as fallback),pupil_top,shape,True,False,0.72229,0.06997
+1,58,turn3,False,all (shape as fallback),pupil_right,shape,True,False,0.03292,0.05222
+1,79,turn3,False,current (second peak),pupil_top,peak2,True,False,0.82692,0.01983
+1,79,turn3,False,+ third peak,pupil_top,peak2,True,False,0.82692,0.01983
+1,79,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.82692,0.01983
+1,79,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.82692,0.01983
+1,79,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.82692,0.01983
+1,79,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.82692,0.01983
+1,6485,turn3,False,+ third peak,pupil_top,peak3,True,False,0.71329,0.04070
+1,6485,turn3,False,+ shape inference,pupil_top,shape,True,False,0.71329,0.12073
+1,6485,turn3,False,+ shape inference,pupil_right,shape,True,False,0.08469,0.02796
+1,6485,turn3,False,+ shape inference,eye_nasal_corner,shape,True,False,0.16504,0.11259
+1,6485,turn3,False,image-based (third peak + median),pupil_top,peak3,True,False,0.71329,0.04070
+1,6485,turn3,False,image-based (third peak + median),eye_nasal_corner,median,True,False,0.16504,0.07574
+1,6485,turn3,False,all (shape as fallback),pupil_top,peak3,True,False,0.71329,0.04070
+1,6485,turn3,False,all (shape as fallback),eye_nasal_corner,median,True,False,0.16504,0.07574
+1,6682,turn3,False,current (second peak),pupil_top,peak2,True,False,0.61525,0.04509
+1,6682,turn3,False,+ third peak,pupil_top,peak2,True,False,0.61525,0.04509
+1,6682,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.61525,0.04509
+1,6682,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.61525,0.04509
+1,6682,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.61525,0.04509
+1,6682,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.61525,0.04509
+2,67793,truth,True,+ shape inference,eye_temporal_corner,shape,True,False,0.91427,0.22372
+2,67793,truth,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.91427,0.22372
+2,68086,truth,True,current (second peak),eyelid_top,peak2,True,False,0.41188,0.08669
+2,68086,truth,True,+ third peak,eyelid_top,peak2,True,False,0.41188,0.08669
+2,68086,truth,True,+ changed-copy median,eyelid_top,peak2,True,False,0.41188,0.08669
+2,68086,truth,True,+ shape inference,eyelid_top,peak2,True,False,0.41188,0.08669
+2,68086,truth,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.41188,0.08669
+2,68086,truth,True,all (shape as fallback),eyelid_top,peak2,True,False,0.41188,0.08669
+2,68379,truth,True,current (second peak),eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,current (second peak),pupil_top,peak2,True,False,0.43701,0.05835
+2,68379,truth,True,+ third peak,eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,+ third peak,pupil_top,peak2,True,False,0.43701,0.05835
+2,68379,truth,True,+ changed-copy median,eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,+ changed-copy median,pupil_top,peak2,True,False,0.43701,0.05835
+2,68379,truth,True,+ shape inference,eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,+ shape inference,pupil_top,peak2,True,False,0.43701,0.05835
+2,68379,truth,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,image-based (third peak + median),pupil_top,peak2,True,False,0.43701,0.05835
+2,68379,truth,True,all (shape as fallback),eyelid_top,peak2,True,False,0.37902,0.07605
+2,68379,truth,True,all (shape as fallback),pupil_top,peak2,True,False,0.43701,0.05835
+2,68672,truth,True,current (second peak),pupil_top,peak2,True,False,0.46806,0.03711
+2,68672,truth,True,+ third peak,pupil_top,peak2,True,False,0.46806,0.03711
+2,68672,truth,True,+ changed-copy median,pupil_top,peak2,True,False,0.46806,0.03711
+2,68672,truth,True,+ shape inference,pupil_top,peak2,True,False,0.46806,0.03711
+2,68672,truth,True,image-based (third peak + median),pupil_top,peak2,True,False,0.46806,0.03711
+2,68672,truth,True,all (shape as fallback),pupil_top,peak2,True,False,0.46806,0.03711
+2,16591,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.92929,0.02582
+2,16591,final,True,+ third peak,eye_temporal_corner,peak3,True,False,0.92929,0.04877
+2,16591,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.92929,0.02983
+2,16591,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.92929,0.02582
+2,16591,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.92929,0.04877
+2,16591,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.92929,0.04877
+2,67657,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.43902,0.15469
+2,67657,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.43902,0.07631
+2,67657,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.43902,0.05506
+2,67657,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.43902,0.15469
+2,67657,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.43902,0.05506
+2,67657,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.43902,0.05506
+2,65873,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,65873,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,65873,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,65873,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,65873,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,65873,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.31702,0.05907
+2,21246,final,True,+ third peak,pupil_left,peak3,True,False,1.00481,0.16440
+2,21246,final,True,+ changed-copy median,pupil_left,median,True,False,1.00481,0.14914
+2,21246,final,True,+ shape inference,pupil_left,shape,True,False,1.00481,0.07781
+2,21246,final,True,image-based (third peak + median),pupil_left,median,True,False,1.00481,0.14914
+2,21246,final,True,all (shape as fallback),pupil_left,median,True,False,1.00481,0.14914
+2,51366,final,True,current (second peak),pupil_top,peak2,True,False,0.95447,0.03860
+2,51366,final,True,+ third peak,pupil_top,peak2,True,False,0.95447,0.03860
+2,51366,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.95447,0.03860
+2,51366,final,True,+ shape inference,pupil_top,peak2,True,False,0.95447,0.03860
+2,51366,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.95447,0.03860
+2,51366,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.95447,0.03860
+2,46452,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.95021,0.06793
+2,46452,final,True,+ third peak,pupil_left,peak3,True,False,0.94858,0.22831
+2,46452,final,True,+ shape inference,pupil_left,shape,True,False,0.94858,0.07503
+2,46452,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.95021,0.04784
+2,46452,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.95021,0.06595
+2,46452,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.94858,0.22831
+2,46452,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.95021,0.06595
+2,46452,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.94858,0.22831
+2,69434,final,True,current (second peak),pupil_left,peak2,True,False,0.46916,0.23686
+2,69434,final,True,+ third peak,pupil_left,peak3,True,False,0.46916,0.03313
+2,69434,final,True,+ changed-copy median,pupil_left,median,True,False,0.46916,0.03616
+2,69434,final,True,+ shape inference,pupil_left,peak2,True,False,0.46916,0.23686
+2,69434,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.46916,0.03313
+2,69434,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.46916,0.03313
+2,16341,final,True,current (second peak),eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,current (second peak),pupil_top,peak2,True,False,0.35723,0.03374
+2,16341,final,True,+ third peak,eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,+ third peak,pupil_top,peak2,True,False,0.35723,0.03374
+2,16341,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.35723,0.03374
+2,16341,final,True,+ shape inference,eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,+ shape inference,pupil_top,peak2,True,False,0.35723,0.03374
+2,16341,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.35723,0.03374
+2,16341,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.37824,0.03879
+2,16341,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.35723,0.03374
+2,67512,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.88022,0.00775
+2,67512,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,67512,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.88022,0.00775
+2,67512,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,67512,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.88022,0.01926
+2,67512,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,67512,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.88022,0.00775
+2,67512,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,67512,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.88022,0.01926
+2,67512,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,67512,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.88022,0.01926
+2,67512,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.09964,0.07038
+2,68848,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,68848,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,68848,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,68848,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,68848,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,68848,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.95682,0.08075
+2,5245,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,5245,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,5245,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,5245,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,5245,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,5245,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.61021,0.02077
+2,46902,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.44460,0.05846
+2,46902,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.44460,0.05846
+2,46902,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.44460,0.04767
+2,46902,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.44460,0.05846
+2,46902,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.44460,0.04767
+2,46902,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.87376,0.02741
+2,46902,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.44460,0.04767
+2,70253,final,True,+ third peak,pupil_left,peak3,True,False,0.55509,0.15726
+2,70253,final,True,+ changed-copy median,pupil_left,median,True,False,0.55509,0.03239
+2,70253,final,True,+ shape inference,pupil_left,shape,True,False,0.55509,0.08970
+2,70253,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.55509,0.15726
+2,70253,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.55509,0.15726
+2,67806,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.39169,0.03079
+2,67806,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.39169,0.15988
+2,67806,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,1.39169,0.03079
+2,67806,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,1.39169,0.03079
+2,48123,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.90951,0.03230
+2,48123,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.29242,0.06367
+2,48123,final,True,+ shape inference,eye_nasal_corner,shape,True,False,1.29242,0.09369
+2,48123,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.90951,0.09543
+2,48123,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.90951,0.03230
+2,48123,final,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.29242,0.06367
+2,48123,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.90951,0.03230
+2,48123,final,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.29242,0.06367
+2,58430,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.10318,0.03148
+2,58430,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.10318,0.03148
+2,58430,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.10318,0.03518
+2,58430,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.10318,0.03148
+2,58430,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.10318,0.03518
+2,58430,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.10318,0.03518
+2,58437,turn3,False,current (second peak),eye_temporal_corner,peak2,True,False,1.12449,0.09931
+2,58437,turn3,False,+ third peak,eye_temporal_corner,peak2,True,False,1.12449,0.09931
+2,58437,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.12449,0.04373
+2,58437,turn3,False,+ shape inference,eye_temporal_corner,peak2,True,False,1.12449,0.09931
+2,58437,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.12449,0.04373
+2,58437,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.12449,0.04373
+2,67767,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.87707,0.13515
+2,67767,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,0.87707,0.13515
+2,32774,turn3,False,current (second peak),pupil_left,peak2,True,False,0.60954,0.02245
+2,32774,turn3,False,+ third peak,pupil_left,peak2,True,False,0.60954,0.02245
+2,32774,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.60954,0.02245
+2,32774,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.60954,0.02245
+2,32774,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,0.60954,0.02245
+2,32774,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,0.60954,0.02245
+2,64693,turn3,False,current (second peak),pupil_left,peak2,True,False,0.57472,0.08499
+2,64693,turn3,False,+ third peak,pupil_left,peak2,True,False,0.57472,0.08499
+2,64693,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.57472,0.08499
+2,64693,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.57472,0.08499
+2,64693,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,0.57472,0.08499
+2,64693,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,0.57472,0.08499
+2,67765,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.55852,0.03079
+2,67765,turn3,False,+ changed-copy median,eyelid_top,peak2,True,False,0.11073,0.02344
+2,67765,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.12923,0.02548
+2,67765,turn3,False,+ shape inference,pupil_top,shape,True,False,0.12923,0.04648
+2,67765,turn3,False,+ shape inference,eyelid_top,shape,True,False,0.11073,0.01428
+2,67765,turn3,False,+ shape inference,eye_nasal_corner,shape,True,False,0.07473,0.01137
+2,67765,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.55852,0.01480
+2,67765,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.55852,0.03079
+2,67765,turn3,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.11073,0.02344
+2,67765,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.12923,0.02548
+2,67765,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.55852,0.03079
+2,67765,turn3,False,all (shape as fallback),eyelid_top,peak2,True,False,0.11073,0.02344
+2,67765,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.12923,0.02548
+2,67763,turn3,False,current (second peak),pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,current (second peak),eyelid_top,peak2,True,False,0.76115,0.05934
+2,67763,turn3,False,+ third peak,pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,+ third peak,eyelid_top,peak2,True,False,0.76115,0.05934
+2,67763,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,+ changed-copy median,eyelid_top,median,True,False,0.76115,0.00561
+2,67763,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,0.18034,0.18104
+2,67763,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,+ shape inference,eyelid_top,peak2,True,False,0.76115,0.05934
+2,67763,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,image-based (third peak + median),eyelid_top,median,True,False,0.76115,0.00561
+2,67763,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,0.18034,0.18104
+2,67763,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.73563,0.06927
+2,67763,turn3,False,all (shape as fallback),eyelid_top,median,True,False,0.76115,0.00561
+2,67763,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,0.18034,0.18104
+2,67770,turn3,False,+ shape inference,pupil_left,shape,True,False,0.04705,0.05402
+2,67770,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.85170,0.10592
+2,67770,turn3,False,all (shape as fallback),pupil_left,shape,True,False,0.04705,0.05402
+2,67770,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,0.85170,0.10592
+2,47080,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,47080,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,47080,turn3,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,47080,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,47080,turn3,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,47080,turn3,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.24384,0.06034
+2,65861,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.29322,0.03961
+2,65861,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.29322,0.03961
+2,65861,turn3,False,+ changed-copy median,eye_nasal_corner,median,True,False,1.29322,0.03619
+2,65861,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.29322,0.03961
+2,65861,turn3,False,image-based (third peak + median),eye_nasal_corner,median,True,False,1.29322,0.03619
+2,65861,turn3,False,all (shape as fallback),eye_nasal_corner,median,True,False,1.29322,0.03619
+2,68497,turn3,False,current (second peak),eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,current (second peak),pupil_top,peak2,True,False,0.42824,0.12027
+2,68497,turn3,False,+ third peak,eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,+ third peak,pupil_top,peak3,True,False,0.42824,0.09377
+2,68497,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,0.03992,0.04357
+2,68497,turn3,False,+ changed-copy median,eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.42824,0.12027
+2,68497,turn3,False,+ shape inference,eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,+ shape inference,pupil_top,peak2,True,False,0.42824,0.12027
+2,68497,turn3,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,image-based (third peak + median),pupil_top,peak3,True,False,0.42824,0.09377
+2,68497,turn3,False,all (shape as fallback),eyelid_top,peak2,True,False,0.37205,0.07510
+2,68497,turn3,False,all (shape as fallback),pupil_top,peak3,True,False,0.42824,0.09377
+2,67800,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.84605,0.09496
+2,67800,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,0.84605,0.09496
+2,21231,turn3,False,current (second peak),pupil_left,peak2,True,False,0.83034,0.18020
+2,21231,turn3,False,+ third peak,pupil_left,peak2,True,False,0.83034,0.18020
+2,21231,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.83034,0.18020
+2,21231,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.83034,0.18020
+2,21231,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,0.83034,0.18020
+2,21231,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,0.83034,0.18020
+3,63192,final,True,current (second peak),pupil_bottom,peak2,True,False,0.95167,0.09358
+3,63192,final,True,+ third peak,pupil_bottom,peak2,True,False,0.95167,0.09358
+3,63192,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,0.95167,0.09358
+3,63192,final,True,+ shape inference,pupil_bottom,peak2,True,False,0.95167,0.09358
+3,63192,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.95167,0.09358
+3,63192,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.95167,0.09358
+3,9976,final,True,current (second peak),pupil_left,peak2,True,False,1.10454,0.13094
+3,9976,final,True,+ third peak,pupil_left,peak2,True,False,1.10454,0.13094
+3,9976,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.10454,0.13094
+3,9976,final,True,+ shape inference,pupil_left,peak2,True,False,1.10454,0.13094
+3,9976,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.10454,0.13094
+3,9976,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.10454,0.13094
+3,13325,final,True,current (second peak),pupil_left,peak2,True,False,1.22473,0.13315
+3,13325,final,True,+ third peak,pupil_left,peak2,True,False,1.22473,0.13315
+3,13325,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.22473,0.13315
+3,13325,final,True,+ shape inference,pupil_left,peak2,True,False,1.22473,0.13315
+3,13325,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.22473,0.13315
+3,13325,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.22473,0.13315
+3,2073,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.34350,0.03054
+3,2073,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.34350,0.03054
+3,2073,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.34350,0.03008
+3,2073,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.34350,0.03054
+3,2073,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.34350,0.03008
+3,2073,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.34350,0.03008
+3,2196,final,True,+ shape inference,pupil_left,shape,True,False,0.01076,0.13951
+3,2196,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.55246,0.05704
+3,2196,final,True,all (shape as fallback),pupil_left,shape,True,False,0.01076,0.13951
+3,2196,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.55246,0.05704
+3,64067,final,True,current (second peak),pupil_left,peak2,True,False,0.62642,0.11976
+3,64067,final,True,+ third peak,pupil_left,peak2,True,False,0.62642,0.11976
+3,64067,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.62642,0.11976
+3,64067,final,True,+ shape inference,pupil_left,peak2,True,False,0.62642,0.11976
+3,64067,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.62642,0.11976
+3,64067,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.62642,0.11976
+3,2077,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.89481,0.10519
+3,2077,final,True,+ changed-copy median,pupil_top,median,True,False,0.32637,0.04711
+3,2077,final,True,+ shape inference,pupil_top,shape,True,False,0.32637,0.00431
+3,2077,final,True,+ shape inference,pupil_left,shape,True,False,0.01340,0.21205
+3,2077,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.89481,0.06581
+3,2077,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.89481,0.10519
+3,2077,final,True,image-based (third peak + median),pupil_top,peak3,True,False,0.32637,0.05758
+3,2077,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.89481,0.10519
+3,2077,final,True,all (shape as fallback),pupil_top,peak3,True,False,0.32637,0.05758
+3,22277,final,True,+ third peak,pupil_left,peak3,True,False,0.77626,0.18248
+3,22277,final,True,+ shape inference,pupil_left,shape,True,False,0.77626,0.07791
+3,22277,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.77626,0.18248
+3,22277,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.77626,0.18248
+3,1334,final,True,current (second peak),eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,1334,final,True,+ third peak,eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,1334,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,1334,final,True,+ shape inference,eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,1334,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,1334,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,1.06094,0.04598
+3,34043,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,True,0.05309,0.07027
+3,34043,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,True,0.05309,0.07027
+3,34043,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,True,0.05309,0.07027
+3,64047,turn3,False,current (second peak),pupil_left,peak2,True,False,0.57497,0.02273
+3,64047,turn3,False,+ third peak,pupil_left,peak2,True,False,0.57497,0.02273
+3,64047,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,0.57497,0.02273
+3,64047,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.57497,0.02273
+3,64047,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,0.57497,0.02273
+3,64047,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,0.57497,0.02273
+3,34042,turn3,False,current (second peak),eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,34042,turn3,False,+ third peak,eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,34042,turn3,False,+ changed-copy median,eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,34042,turn3,False,+ shape inference,eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,34042,turn3,False,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,34042,turn3,False,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.92205,0.02396
+3,39552,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.33207,0.06093
+3,39552,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.33207,0.06093
+3,39552,turn3,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.33207,0.06093
+3,39552,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.33207,0.06093
+3,39552,turn3,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.33207,0.06093
+3,39552,turn3,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.33207,0.06093
+4,62186,truth,True,current (second peak),pupil_top,peak2,True,False,0.75977,0.14671
+4,62186,truth,True,+ third peak,pupil_top,peak3,True,False,0.75977,0.09944
+4,62186,truth,True,+ changed-copy median,pupil_top,median,True,False,0.75977,0.12656
+4,62186,truth,True,+ shape inference,pupil_top,peak2,True,False,0.75977,0.14671
+4,62186,truth,True,image-based (third peak + median),pupil_top,peak3,True,False,0.75977,0.09944
+4,62186,truth,True,all (shape as fallback),pupil_top,peak3,True,False,0.75977,0.09944
+4,70429,truth,True,current (second peak),pupil_bottom,peak2,True,False,0.73524,0.04498
+4,70429,truth,True,+ third peak,pupil_bottom,peak2,True,False,0.73524,0.04498
+4,70429,truth,True,+ changed-copy median,pupil_bottom,peak2,True,False,0.73524,0.04498
+4,70429,truth,True,+ shape inference,pupil_bottom,peak2,True,False,0.73524,0.04498
+4,70429,truth,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.73524,0.04498
+4,70429,truth,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.73524,0.04498
+4,2893,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.15973,0.07335
+4,2893,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.15973,0.05674
+4,2893,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,0.04470,0.20941
+4,2893,final,True,+ shape inference,pupil_bottom,shape,True,False,0.04470,0.02716
+4,2893,final,True,+ shape inference,eye_nasal_corner,shape,True,False,1.15973,0.08985
+4,2893,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.15973,0.05674
+4,2893,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.04470,0.20941
+4,2893,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.15973,0.05674
+4,2893,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.04470,0.20941
+4,61779,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.95710,0.08398
+4,61779,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.95710,0.08398
+4,61779,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.95710,0.06238
+4,61779,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.95710,0.08398
+4,61779,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.95710,0.06238
+4,61779,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.95710,0.06238
+4,54309,final,True,current (second peak),pupil_left,peak2,True,False,0.80743,0.03843
+4,54309,final,True,+ third peak,pupil_left,peak2,True,False,0.80743,0.03843
+4,54309,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.80743,0.03843
+4,54309,final,True,+ shape inference,pupil_left,peak2,True,False,0.80743,0.03843
+4,54309,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.80743,0.03843
+4,54309,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.80743,0.03843
+4,69229,final,True,current (second peak),pupil_bottom,peak2,True,False,0.70429,0.03811
+4,69229,final,True,+ third peak,pupil_bottom,peak2,True,False,0.70429,0.03811
+4,69229,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,0.70429,0.03811
+4,69229,final,True,+ shape inference,pupil_bottom,peak2,True,False,0.70429,0.03811
+4,69229,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.70429,0.03811
+4,69229,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.70429,0.03811
+4,46425,final,True,current (second peak),pupil_left,peak2,False,False,0.10181,0.19474
+4,46425,final,True,+ third peak,pupil_left,peak2,False,False,0.10181,0.19474
+4,46425,final,True,+ changed-copy median,pupil_left,peak2,False,False,0.10181,0.19474
+4,46425,final,True,+ shape inference,pupil_left,peak2,False,False,0.10181,0.19474
+4,46425,final,True,image-based (third peak + median),pupil_left,peak2,False,False,0.10181,0.19474
+4,46425,final,True,all (shape as fallback),pupil_left,peak2,False,False,0.10181,0.19474
+4,22283,final,True,current (second peak),pupil_top,peak2,True,False,0.98578,0.09008
+4,22283,final,True,+ third peak,pupil_top,peak2,True,False,0.98578,0.09008
+4,22283,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.98578,0.09008
+4,22283,final,True,+ shape inference,pupil_top,peak2,True,False,0.98578,0.09008
+4,22283,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.98578,0.09008
+4,22283,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.98578,0.09008
+4,66644,final,True,current (second peak),pupil_left,peak2,False,False,0.20818,0.09012
+4,66644,final,True,+ third peak,pupil_left,peak2,False,False,0.20818,0.09012
+4,66644,final,True,+ changed-copy median,pupil_left,peak2,False,False,0.20818,0.09012
+4,66644,final,True,+ shape inference,pupil_left,peak2,False,False,0.20818,0.09012
+4,66644,final,True,image-based (third peak + median),pupil_left,peak2,False,False,0.20818,0.09012
+4,66644,final,True,all (shape as fallback),pupil_left,peak2,False,False,0.20818,0.09012
+4,2918,final,True,current (second peak),pupil_top,peak2,True,False,0.90919,0.07988
+4,2918,final,True,+ third peak,pupil_top,peak2,True,False,0.90919,0.07988
+4,2918,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.90919,0.07988
+4,2918,final,True,+ shape inference,pupil_top,peak2,True,False,0.90919,0.07988
+4,2918,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.90919,0.07988
+4,2918,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.90919,0.07988
+4,2076,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.46939,0.08288
+4,2076,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.46939,0.08288
+4,2076,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.46939,0.07893
+4,2076,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.46939,0.08288
+4,2076,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.46939,0.07893
+4,2076,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.46939,0.07893
+4,68663,final,True,current (second peak),eye_nasal_corner,peak2,False,False,0.18443,0.06343
+4,68663,final,True,+ third peak,eye_nasal_corner,peak2,False,False,0.18443,0.06343
+4,68663,final,True,+ changed-copy median,eye_nasal_corner,median,False,False,0.18443,0.05139
+4,68663,final,True,+ shape inference,eye_nasal_corner,peak2,False,False,0.18443,0.06343
+4,68663,final,True,image-based (third peak + median),eye_nasal_corner,median,False,False,0.18443,0.05139
+4,68663,final,True,all (shape as fallback),eye_nasal_corner,median,False,False,0.18443,0.05139
+4,41431,final,True,current (second peak),pupil_left,peak2,True,False,0.77269,0.09323
+4,41431,final,True,+ third peak,pupil_left,peak2,True,False,0.77269,0.09323
+4,41431,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.77269,0.09323
+4,41431,final,True,+ shape inference,pupil_left,peak2,True,False,0.77269,0.09323
+4,41431,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.77269,0.09323
+4,41431,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.77269,0.09323
+4,22298,turn3,False,+ third peak,eye_temporal_corner,peak3,True,False,0.51106,0.13421
+4,22298,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,0.51106,0.08627
+4,22298,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.51106,0.08857
+4,22298,turn3,False,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.51106,0.13421
+4,22298,turn3,False,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.51106,0.13421
+4,3294,turn3,False,+ third peak,pupil_top,peak3,False,False,0.02889,0.12018
+4,3294,turn3,False,+ shape inference,pupil_top,shape,False,False,0.02889,0.08539
+4,3294,turn3,False,image-based (third peak + median),pupil_top,peak3,False,False,0.02889,0.12018
+4,3294,turn3,False,all (shape as fallback),pupil_top,peak3,False,False,0.02889,0.12018
+4,46898,turn3,False,current (second peak),pupil_left,peak2,False,False,0.08777,0.24132
+4,46898,turn3,False,+ third peak,pupil_left,peak2,False,False,0.08777,0.24132
+4,46898,turn3,False,+ changed-copy median,pupil_left,median,False,False,0.08777,0.22281
+4,46898,turn3,False,+ shape inference,pupil_left,peak2,False,False,0.08777,0.24132
+4,46898,turn3,False,image-based (third peak + median),pupil_left,median,False,False,0.08777,0.22281
+4,46898,turn3,False,all (shape as fallback),pupil_left,median,False,False,0.08777,0.22281
+4,61560,turn3,False,current (second peak),pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,+ third peak,pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,+ third peak,eyelid_top,peak3,True,True,0.00472,0.17490
+4,61560,turn3,False,+ changed-copy median,pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,+ changed-copy median,pupil_top,median,True,True,0.23985,0.21553
+4,61560,turn3,False,+ changed-copy median,eyelid_top,median,True,True,0.00472,0.14158
+4,61560,turn3,False,+ shape inference,pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,image-based (third peak + median),pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,image-based (third peak + median),pupil_top,median,True,True,0.23985,0.21553
+4,61560,turn3,False,image-based (third peak + median),eyelid_top,median,True,True,0.00472,0.14158
+4,61560,turn3,False,all (shape as fallback),pupil_left,peak2,True,True,0.44427,0.23181
+4,61560,turn3,False,all (shape as fallback),pupil_top,median,True,True,0.23985,0.21553
+4,61560,turn3,False,all (shape as fallback),eyelid_top,median,True,True,0.00472,0.14158
+5,56790,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.11584,0.03853
+5,56790,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.11584,0.03853
+5,56790,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.11584,0.04666
+5,56790,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.11584,0.03853
+5,56790,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.11584,0.04666
+5,56790,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.11584,0.04666
+5,7544,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.47105,0.04428
+5,7544,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.47105,0.06222
+5,7544,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.47105,0.04428
+5,7544,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.47105,0.04428
+5,32468,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,32468,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,32468,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,32468,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,32468,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,32468,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.97692,0.04731
+5,3746,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.21454,0.05386
+5,3746,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.21454,0.04147
+5,3746,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.21454,0.04644
+5,3746,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.21454,0.04147
+5,3746,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.21454,0.04147
+5,6629,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.48871,0.04025
+5,6629,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.48871,0.04025
+5,63289,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.04413,0.01412
+5,63289,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.04413,0.01412
+5,63289,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.04413,0.02352
+5,63289,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.04413,0.01412
+5,63289,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.04413,0.02352
+5,63289,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.04413,0.02352
+5,46726,final,True,+ third peak,eye_temporal_corner,peak3,True,False,0.51665,0.07490
+5,46726,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.51665,0.01642
+5,46726,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.51665,0.07490
+5,46726,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.51665,0.07490
+5,6628,final,True,+ shape inference,eye_temporal_corner,shape,False,False,0.28086,0.01882
+5,6628,final,True,all (shape as fallback),eye_temporal_corner,shape,False,False,0.28086,0.01882
+5,36425,final,True,+ shape inference,pupil_left,shape,True,False,0.71157,0.06664
+5,36425,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.21416,0.04257
+5,36425,final,True,all (shape as fallback),pupil_left,shape,True,False,0.71157,0.06664
+5,36425,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.21416,0.04257
+5,19031,final,True,current (second peak),pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,current (second peak),eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,current (second peak),pupil_left,peak2,True,False,0.16699,0.08643
+5,19031,final,True,+ third peak,pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,+ third peak,eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,+ third peak,pupil_left,peak2,True,False,0.16699,0.08643
+5,19031,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.16699,0.08643
+5,19031,final,True,+ shape inference,pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,+ shape inference,eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,+ shape inference,pupil_left,peak2,True,False,0.16699,0.08643
+5,19031,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.16699,0.08643
+5,19031,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.26564,0.07141
+5,19031,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.20750,0.05243
+5,19031,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.16699,0.08643
+5,32472,final,True,current (second peak),pupil_left,peak2,True,False,1.04291,0.06678
+5,32472,final,True,+ third peak,pupil_left,peak2,True,False,1.04291,0.06678
+5,32472,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.04291,0.06678
+5,32472,final,True,+ shape inference,pupil_left,peak2,True,False,1.04291,0.06678
+5,32472,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.04291,0.06678
+5,32472,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.04291,0.06678
+5,46694,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.59685,0.03354
+5,46694,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.59685,0.03354
+5,66640,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,66640,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,66640,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,66640,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,66640,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,66640,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.58734,0.04003
+5,36427,final,True,+ shape inference,pupil_left,shape,True,False,0.02821,0.04833
+5,36427,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.91395,0.00802
+5,36427,final,True,all (shape as fallback),pupil_left,shape,True,False,0.02821,0.04833
+5,36427,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.91395,0.00802
+5,59388,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.90342,0.12461
+5,59388,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.90342,0.04493
+5,59388,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.90342,0.12461
+5,59388,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.90342,0.12461
+5,36426,final,True,+ third peak,eye_temporal_corner,peak3,True,False,0.89123,0.06849
+5,36426,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.89123,0.10914
+5,36426,final,True,+ shape inference,pupil_left,shape,True,False,0.02961,0.06591
+5,36426,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.89123,0.05480
+5,36426,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.89123,0.06849
+5,36426,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.89123,0.06849
+5,7542,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.62232,0.01445
+5,7542,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.62232,0.01445
+5,46723,final,True,+ shape inference,pupil_right,shape,True,False,0.06581,0.07075
+5,46723,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.56675,0.01055
+5,46723,final,True,all (shape as fallback),pupil_right,shape,True,False,0.06581,0.07075
+5,46723,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.56675,0.01055
+5,36424,final,True,+ shape inference,pupil_left,shape,True,False,1.07961,0.07073
+5,36424,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.24420,0.03164
+5,36424,final,True,all (shape as fallback),pupil_left,shape,True,False,1.07961,0.07073
+5,36424,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.24420,0.03164
+5,36397,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.60712,0.03204
+5,36397,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,1.60712,0.03204
+5,36408,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.58374,0.07636
+5,36408,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.58374,0.01303
+5,36408,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.58374,0.07636
+5,36408,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.58374,0.07636
+5,36399,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.60269,0.10888
+5,36399,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.60269,0.01862
+5,36399,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.60269,0.10888
+5,36399,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.60269,0.10888
+5,36401,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.92149,0.02199
+5,36401,turn3,False,all (shape as fallback),eye_temporal_corner,shape,True,False,0.92149,0.02199
+5,36402,turn3,False,+ third peak,eye_temporal_corner,peak3,True,False,0.90980,0.12525
+5,36402,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,0.90980,0.02994
+5,36402,turn3,False,image-based (third peak + median),eye_temporal_corner,peak3,True,False,0.90980,0.12525
+5,36402,turn3,False,all (shape as fallback),eye_temporal_corner,peak3,True,False,0.90980,0.12525
+5,36404,turn3,False,current (second peak),eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36404,turn3,False,+ third peak,eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36404,turn3,False,+ changed-copy median,eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36404,turn3,False,+ shape inference,eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36404,turn3,False,image-based (third peak + median),eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36404,turn3,False,all (shape as fallback),eye_temporal_corner,peak2,False,False,0.25665,0.10354
+5,36403,turn3,False,+ shape inference,eye_temporal_corner,shape,False,False,0.25180,0.01032
+5,36403,turn3,False,all (shape as fallback),eye_temporal_corner,shape,False,False,0.25180,0.01032
+5,36407,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.58774,0.14046
+5,36407,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.58774,0.01564
+5,36407,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.58774,0.14046
+5,36407,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.58774,0.14046
+5,23089,turn3,False,current (second peak),eyelid_top,peak2,False,False,0.15064,0.02516
+5,23089,turn3,False,+ third peak,eyelid_top,peak2,False,False,0.15064,0.02516
+5,23089,turn3,False,+ changed-copy median,eyelid_top,peak2,False,False,0.15064,0.02516
+5,23089,turn3,False,+ shape inference,eyelid_top,peak2,False,False,0.15064,0.02516
+5,23089,turn3,False,image-based (third peak + median),eyelid_top,peak2,False,False,0.15064,0.02516
+5,23089,turn3,False,all (shape as fallback),eyelid_top,peak2,False,False,0.15064,0.02516
+5,6635,turn3,False,current (second peak),eye_temporal_corner,peak2,True,False,1.02912,0.05585
+5,6635,turn3,False,+ third peak,eye_temporal_corner,peak2,True,False,1.02912,0.05585
+5,6635,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.02912,0.05063
+5,6635,turn3,False,+ shape inference,eye_temporal_corner,peak2,True,False,1.02912,0.05585
+5,6635,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.02912,0.05063
+5,6635,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.02912,0.05063
+5,66745,turn3,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.59029,0.04017
+5,66745,turn3,False,+ shape inference,eye_temporal_corner,shape,True,False,1.59029,0.06260
+5,66745,turn3,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.59029,0.04017
+5,66745,turn3,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.59029,0.04017
+6,17084,blind,True,current (second peak),pupil_left,peak2,True,False,1.08205,0.08549
+6,17084,blind,True,+ third peak,pupil_left,peak2,True,False,1.08205,0.08549
+6,17084,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.08205,0.08549
+6,17084,blind,True,+ shape inference,pupil_left,peak2,True,False,1.08205,0.08549
+6,17084,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.08205,0.08549
+6,17084,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.08205,0.08549
+6,17742,blind,True,current (second peak),pupil_left,peak2,True,False,0.75931,0.13211
+6,17742,blind,True,+ third peak,pupil_left,peak2,True,False,0.75931,0.13211
+6,17742,blind,True,+ changed-copy median,pupil_left,peak2,True,False,0.75931,0.13211
+6,17742,blind,True,+ shape inference,pupil_left,peak2,True,False,0.75931,0.13211
+6,17742,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,0.75931,0.13211
+6,17742,blind,True,all (shape as fallback),pupil_left,peak2,True,False,0.75931,0.13211
+6,17081,blind,True,current (second peak),pupil_left,peak2,True,False,1.06186,0.10702
+6,17081,blind,True,+ third peak,pupil_left,peak2,True,False,1.06186,0.10702
+6,17081,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.06186,0.10702
+6,17081,blind,True,+ shape inference,pupil_left,peak2,True,False,1.06186,0.10702
+6,17081,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.06186,0.10702
+6,17081,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.06186,0.10702
+6,9207,blind,True,current (second peak),eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,9207,blind,True,+ third peak,eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,9207,blind,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,9207,blind,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,9207,blind,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,9207,blind,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.46844,0.14491
+6,27081,blind,True,+ third peak,eye_nasal_corner,peak3,True,False,1.16484,0.06983
+6,27081,blind,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.16484,0.03115
+6,27081,blind,True,+ shape inference,eye_nasal_corner,shape,True,False,1.16484,0.06901
+6,27081,blind,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.16484,0.06983
+6,27081,blind,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.16484,0.06983
+6,40077,blind,True,+ third peak,pupil_left,peak3,True,False,1.22568,0.02560
+6,40077,blind,True,+ changed-copy median,pupil_left,median,True,False,1.22568,0.05232
+6,40077,blind,True,+ shape inference,pupil_left,shape,True,False,1.22568,0.08354
+6,40077,blind,True,image-based (third peak + median),pupil_left,peak3,True,False,1.22568,0.02560
+6,40077,blind,True,all (shape as fallback),pupil_left,peak3,True,False,1.22568,0.02560
+6,14924,supplement,True,current (second peak),eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,current (second peak),eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,14924,supplement,True,+ third peak,eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,+ third peak,eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,14924,supplement,True,+ changed-copy median,eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,+ changed-copy median,eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,14924,supplement,True,+ shape inference,eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,+ shape inference,eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,14924,supplement,True,image-based (third peak + median),eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,image-based (third peak + median),eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,14924,supplement,True,all (shape as fallback),eyelid_bottom,peak2,False,False,0.23176,0.04520
+6,14924,supplement,True,all (shape as fallback),eye_nasal_corner,peak2,False,False,0.24861,0.03750
+6,15018,supplement,True,current (second peak),eye_nasal_corner,peak2,True,False,1.14383,0.20290
+6,15018,supplement,True,+ third peak,eye_nasal_corner,peak2,True,False,1.14383,0.20290
+6,15018,supplement,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.14383,0.07592
+6,15018,supplement,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.14383,0.20290
+6,15018,supplement,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.14383,0.07592
+6,15018,supplement,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.14383,0.07592
+6,11320,turn2,False,+ shape inference,pupil_top,shape,False,False,0.04047,0.06234
+6,11320,turn2,False,+ shape inference,pupil_bottom,shape,False,False,0.07296,0.11414
+6,11320,turn2,False,+ shape inference,eye_nasal_corner,shape,False,False,0.22944,0.08999
+6,11320,turn2,False,all (shape as fallback),pupil_top,shape,False,False,0.04047,0.06234
+6,11320,turn2,False,all (shape as fallback),pupil_bottom,shape,False,False,0.07296,0.11414
+6,11320,turn2,False,all (shape as fallback),eye_nasal_corner,shape,False,False,0.22944,0.08999
+6,27140,turn2,False,+ third peak,pupil_left,peak2,True,False,0.91486,0.16117
+6,27140,turn2,False,+ third peak,eye_nasal_corner,peak3,True,False,0.12430,0.15355
+6,27140,turn2,False,+ shape inference,pupil_left,shape,True,False,0.91486,0.05072
+6,27140,turn2,False,+ shape inference,eye_nasal_corner,shape,True,False,0.12430,0.04669
+6,27140,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.91486,0.16117
+6,27140,turn2,False,image-based (third peak + median),eye_nasal_corner,peak3,True,False,0.12430,0.15355
+6,27140,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.91486,0.16117
+6,27140,turn2,False,all (shape as fallback),eye_nasal_corner,peak3,True,False,0.12430,0.15355
+6,40069,turn2,False,current (second peak),pupil_left,peak2,True,False,1.18217,0.03306
+6,40069,turn2,False,+ third peak,pupil_left,peak2,True,False,1.18217,0.03306
+6,40069,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.18217,0.03306
+6,40069,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.18217,0.03306
+6,40069,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.18217,0.03306
+6,40069,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.18217,0.03306
+6,27172,turn2,False,current (second peak),eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27172,turn2,False,+ third peak,eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27172,turn2,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27172,turn2,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27172,turn2,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27172,turn2,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.25345,0.18156
+6,27541,turn2,False,current (second peak),eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,27541,turn2,False,+ third peak,eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,27541,turn2,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,27541,turn2,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,27541,turn2,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,27541,turn2,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.23375,0.08316
+6,15026,turn2,False,+ changed-copy median,eye_nasal_corner,median,True,False,1.22270,0.06613
+6,15026,turn2,False,+ shape inference,eye_nasal_corner,shape,True,False,1.22270,0.04481
+6,15026,turn2,False,image-based (third peak + median),eye_nasal_corner,median,True,False,1.22270,0.06613
+6,15026,turn2,False,all (shape as fallback),eye_nasal_corner,median,True,False,1.22270,0.06613
+6,24935,turn3,False,+ shape inference,pupil_left,shape,True,False,1.07916,0.03331
+6,24935,turn3,False,+ shape inference,pupil_right,shape,True,False,0.17615,0.23004
+6,24935,turn3,False,all (shape as fallback),pupil_left,shape,True,False,1.07916,0.03331
+6,24935,turn3,False,all (shape as fallback),pupil_right,shape,True,False,0.17615,0.23004
+6,15032,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,15032,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,15032,turn3,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,15032,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,15032,turn3,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,15032,turn3,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.12377,0.05366
+6,27148,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.16020,0.04809
+6,27148,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.16020,0.04809
+6,27148,turn3,False,+ changed-copy median,eye_nasal_corner,median,True,False,1.16020,0.03707
+6,27148,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.16020,0.04809
+6,27148,turn3,False,image-based (third peak + median),eye_nasal_corner,median,True,False,1.16020,0.03707
+6,27148,turn3,False,all (shape as fallback),eye_nasal_corner,median,True,False,1.16020,0.03707
+6,17771,turn3,False,current (second peak),pupil_left,peak2,True,False,1.03471,0.03247
+6,17771,turn3,False,+ third peak,pupil_left,peak2,True,False,1.03471,0.03247
+6,17771,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,1.03471,0.03247
+6,17771,turn3,False,+ shape inference,pupil_left,peak2,True,False,1.03471,0.03247
+6,17771,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,1.03471,0.03247
+6,17771,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,1.03471,0.03247
+6,9114,turn3,False,+ third peak,eyelid_bottom,peak3,True,False,1.20162,0.03956
+6,9114,turn3,False,+ third peak,pupil_top,peak2,True,False,0.28788,0.06590
+6,9114,turn3,False,+ changed-copy median,eyelid_bottom,median,True,False,1.20162,0.02258
+6,9114,turn3,False,+ changed-copy median,pupil_top,peak2,True,False,0.28788,0.06590
+6,9114,turn3,False,+ shape inference,pupil_top,shape,True,False,0.28788,0.01657
+6,9114,turn3,False,+ shape inference,eyelid_bottom,shape,True,False,1.20162,0.03510
+6,9114,turn3,False,image-based (third peak + median),eyelid_bottom,peak3,True,False,1.20162,0.03956
+6,9114,turn3,False,image-based (third peak + median),pupil_top,peak2,True,False,0.28788,0.06590
+6,9114,turn3,False,all (shape as fallback),eyelid_bottom,peak3,True,False,1.20162,0.03956
+6,9114,turn3,False,all (shape as fallback),pupil_top,peak2,True,False,0.28788,0.06590
+7,57655,truth,True,current (second peak),pupil_bottom,peak2,False,False,0.15271,0.00798
+7,57655,truth,True,+ third peak,pupil_bottom,peak2,False,False,0.15271,0.00798
+7,57655,truth,True,+ changed-copy median,pupil_bottom,peak2,False,False,0.15271,0.00798
+7,57655,truth,True,+ shape inference,pupil_bottom,peak2,False,False,0.15271,0.00798
+7,57655,truth,True,image-based (third peak + median),pupil_bottom,peak2,False,False,0.15271,0.00798
+7,57655,truth,True,all (shape as fallback),pupil_bottom,peak2,False,False,0.15271,0.00798
+7,9443,final,True,current (second peak),eyelid_top,peak2,True,False,0.96695,0.07130
+7,9443,final,True,+ third peak,eyelid_top,peak2,True,False,0.96695,0.07130
+7,9443,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.96695,0.07130
+7,9443,final,True,+ shape inference,eyelid_top,peak2,True,False,0.96695,0.07130
+7,9443,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.96695,0.07130
+7,9443,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.96695,0.07130
+7,16712,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,16712,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,16712,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,16712,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,16712,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,16712,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.57518,0.03259
+7,78,final,True,current (second peak),pupil_top,peak2,False,False,0.34362,0.04115
+7,78,final,True,+ third peak,pupil_top,peak2,False,False,0.34362,0.04115
+7,78,final,True,+ changed-copy median,pupil_top,peak2,False,False,0.34362,0.04115
+7,78,final,True,+ shape inference,pupil_top,peak2,False,False,0.34362,0.04115
+7,78,final,True,image-based (third peak + median),pupil_top,peak2,False,False,0.34362,0.04115
+7,78,final,True,all (shape as fallback),pupil_top,peak2,False,False,0.34362,0.04115
+7,57809,final,True,current (second peak),pupil_bottom,peak2,False,False,0.13342,0.01230
+7,57809,final,True,+ third peak,pupil_bottom,peak2,False,False,0.13342,0.01230
+7,57809,final,True,+ changed-copy median,pupil_bottom,peak2,False,False,0.13342,0.01230
+7,57809,final,True,+ shape inference,pupil_bottom,peak2,False,False,0.13342,0.01230
+7,57809,final,True,image-based (third peak + median),pupil_bottom,peak2,False,False,0.13342,0.01230
+7,57809,final,True,all (shape as fallback),pupil_bottom,peak2,False,False,0.13342,0.01230
+7,54379,final,True,current (second peak),pupil_left,peak2,True,False,0.96882,0.28980
+7,54379,final,True,+ third peak,pupil_left,peak3,True,False,0.96882,0.01984
+7,54379,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.96882,0.28980
+7,54379,final,True,+ shape inference,pupil_left,peak2,True,False,0.96882,0.28980
+7,54379,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.96882,0.01984
+7,54379,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.96882,0.01984
+7,66,final,True,current (second peak),pupil_top,peak2,False,False,0.33046,0.03088
+7,66,final,True,+ third peak,pupil_top,peak2,False,False,0.33046,0.03088
+7,66,final,True,+ changed-copy median,pupil_top,peak2,False,False,0.33046,0.03088
+7,66,final,True,+ shape inference,pupil_top,peak2,False,False,0.33046,0.03088
+7,66,final,True,image-based (third peak + median),pupil_top,peak2,False,False,0.33046,0.03088
+7,66,final,True,all (shape as fallback),pupil_top,peak2,False,False,0.33046,0.03088
+7,22509,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.11406,0.03877
+7,22509,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.11406,0.03877
+7,22509,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.11406,0.02637
+7,22509,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.11406,0.03877
+7,22509,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.11406,0.02637
+7,22509,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.11406,0.02637
+7,20715,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.87890,0.10224
+7,20715,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.87890,0.10224
+7,63,final,True,current (second peak),pupil_top,peak2,False,False,0.33346,0.06755
+7,63,final,True,+ third peak,pupil_top,peak2,False,False,0.33346,0.06755
+7,63,final,True,+ changed-copy median,pupil_top,peak2,False,False,0.33346,0.06755
+7,63,final,True,+ shape inference,pupil_top,peak2,False,False,0.33346,0.06755
+7,63,final,True,image-based (third peak + median),pupil_top,peak2,False,False,0.33346,0.06755
+7,63,final,True,all (shape as fallback),pupil_top,peak2,False,False,0.33346,0.06755
+7,22140,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.28108,0.05069
+7,22140,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.28108,0.05069
+7,22140,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.28108,0.06853
+7,22140,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.28108,0.05069
+7,22140,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.28108,0.06853
+7,22140,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.28108,0.06853
+7,19671,final,True,current (second peak),pupil_top,peak2,True,False,0.94576,0.03638
+7,19671,final,True,+ third peak,pupil_top,peak2,True,False,0.94576,0.03638
+7,19671,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.94576,0.03638
+7,19671,final,True,+ shape inference,pupil_top,peak2,True,False,0.94576,0.03638
+7,19671,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.94576,0.03638
+7,19671,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.94576,0.03638
+7,20711,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.02837,0.07872
+7,20711,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.02837,0.07872
+7,22112,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.80947,0.07339
+7,22112,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,0.80947,0.07339
+7,22503,turn3,False,current (second peak),eye_nasal_corner,peak2,True,False,1.09335,0.06038
+7,22503,turn3,False,+ third peak,eye_nasal_corner,peak2,True,False,1.09335,0.06038
+7,22503,turn3,False,+ changed-copy median,eye_nasal_corner,median,True,False,1.09335,0.04351
+7,22503,turn3,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.09335,0.06038
+7,22503,turn3,False,image-based (third peak + median),eye_nasal_corner,median,True,False,1.09335,0.04351
+7,22503,turn3,False,all (shape as fallback),eye_nasal_corner,median,True,False,1.09335,0.04351
+8,58033,truth,True,current (second peak),pupil_left,peak2,True,False,0.53603,0.26981
+8,58033,truth,True,+ third peak,pupil_left,peak2,True,False,0.53603,0.26981
+8,58033,truth,True,+ changed-copy median,pupil_left,median,True,False,0.53603,0.24946
+8,58033,truth,True,+ shape inference,pupil_left,peak2,True,False,0.53603,0.26981
+8,58033,truth,True,image-based (third peak + median),pupil_left,median,True,False,0.53603,0.24946
+8,58033,truth,True,all (shape as fallback),pupil_left,median,True,False,0.53603,0.24946
+8,70136,truth,True,current (second peak),pupil_left,peak2,False,False,0.07723,0.21220
+8,70136,truth,True,+ third peak,pupil_left,peak2,False,False,0.07723,0.21220
+8,70136,truth,True,+ changed-copy median,pupil_left,median,False,False,0.07723,0.20474
+8,70136,truth,True,+ shape inference,pupil_left,peak2,False,False,0.07723,0.21220
+8,70136,truth,True,image-based (third peak + median),pupil_left,median,False,False,0.07723,0.20474
+8,70136,truth,True,all (shape as fallback),pupil_left,median,False,False,0.07723,0.20474
+8,29957,blind,True,current (second peak),pupil_top,peak2,True,False,0.50283,0.04508
+8,29957,blind,True,+ third peak,pupil_top,peak2,True,False,0.50283,0.04508
+8,29957,blind,True,+ changed-copy median,pupil_top,peak2,True,False,0.50283,0.04508
+8,29957,blind,True,+ shape inference,pupil_top,peak2,True,False,0.50283,0.04508
+8,29957,blind,True,image-based (third peak + median),pupil_top,peak2,True,False,0.50283,0.04508
+8,29957,blind,True,all (shape as fallback),pupil_top,peak2,True,False,0.50283,0.04508
+8,57177,blind,True,+ third peak,pupil_left,peak3,True,False,0.52888,0.21242
+8,57177,blind,True,+ changed-copy median,pupil_left,median,True,False,0.52888,0.12451
+8,57177,blind,True,+ shape inference,pupil_left,shape,True,False,0.52888,0.18109
+8,57177,blind,True,image-based (third peak + median),pupil_left,peak3,True,False,0.52888,0.21242
+8,57177,blind,True,all (shape as fallback),pupil_left,peak3,True,False,0.52888,0.21242
+8,31687,blind,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.78747,0.10589
+8,31687,blind,True,+ shape inference,eye_temporal_corner,shape,True,False,1.78747,0.02745
+8,31687,blind,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.78747,0.10589
+8,31687,blind,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.78747,0.10589
+8,54469,blind,True,current (second peak),pupil_left,peak2,True,False,0.75969,0.05921
+8,54469,blind,True,+ third peak,pupil_left,peak2,True,False,0.75969,0.05921
+8,54469,blind,True,+ changed-copy median,pupil_left,median,True,False,0.75969,0.18858
+8,54469,blind,True,+ shape inference,pupil_left,peak2,True,False,0.75969,0.05921
+8,54469,blind,True,image-based (third peak + median),pupil_left,median,True,False,0.75969,0.18858
+8,54469,blind,True,all (shape as fallback),pupil_left,median,True,False,0.75969,0.18858
+8,53471,blind,True,current (second peak),pupil_left,peak2,True,False,1.29746,0.04075
+8,53471,blind,True,+ third peak,pupil_left,peak3,True,False,1.29746,0.23656
+8,53471,blind,True,+ changed-copy median,pupil_left,median,True,False,1.29746,0.10703
+8,53471,blind,True,+ shape inference,pupil_left,peak2,True,False,1.29746,0.04075
+8,53471,blind,True,image-based (third peak + median),pupil_left,peak3,True,False,1.29746,0.23656
+8,53471,blind,True,all (shape as fallback),pupil_left,peak3,True,False,1.29746,0.23656
+8,2770,blind,True,current (second peak),eye_nasal_corner,peak2,True,False,1.24328,0.21963
+8,2770,blind,True,+ third peak,eye_nasal_corner,peak3,True,False,1.24328,0.10633
+8,2770,blind,True,+ third peak,pupil_bottom,peak2,True,False,0.09161,0.05824
+8,2770,blind,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.24328,0.21963
+8,2770,blind,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.24328,0.21963
+8,2770,blind,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.24328,0.10633
+8,2770,blind,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.09161,0.05824
+8,2770,blind,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.24328,0.10633
+8,2770,blind,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.09161,0.05824
+8,1182,blind,True,current (second peak),pupil_right,peak2,True,False,0.88636,0.03853
+8,1182,blind,True,+ third peak,pupil_right,peak2,True,False,0.88636,0.03853
+8,1182,blind,True,+ changed-copy median,pupil_right,peak2,True,False,0.88636,0.03853
+8,1182,blind,True,+ shape inference,pupil_right,peak2,True,False,0.88636,0.03853
+8,1182,blind,True,image-based (third peak + median),pupil_right,peak2,True,False,0.88636,0.03853
+8,1182,blind,True,all (shape as fallback),pupil_right,peak2,True,False,0.88636,0.03853
+8,50798,supplement,True,current (second peak),pupil_left,peak2,True,True,0.53389,0.24780
+8,50798,supplement,True,+ third peak,pupil_left,peak2,True,True,0.53389,0.24780
+8,50798,supplement,True,+ changed-copy median,pupil_left,peak2,True,True,0.53389,0.24780
+8,50798,supplement,True,+ shape inference,pupil_left,peak2,True,True,0.53389,0.24780
+8,50798,supplement,True,image-based (third peak + median),pupil_left,peak2,True,True,0.53389,0.24780
+8,50798,supplement,True,all (shape as fallback),pupil_left,peak2,True,True,0.53389,0.24780
+8,53673,supplement,True,current (second peak),pupil_left,peak2,True,False,1.34499,0.05836
+8,53673,supplement,True,+ third peak,pupil_left,peak3,True,False,1.34499,0.11711
+8,53673,supplement,True,+ changed-copy median,pupil_left,median,True,False,1.34499,0.14208
+8,53673,supplement,True,+ shape inference,pupil_left,peak2,True,False,1.34499,0.05836
+8,53673,supplement,True,image-based (third peak + median),pupil_left,peak3,True,False,1.34499,0.11711
+8,53673,supplement,True,all (shape as fallback),pupil_left,peak3,True,False,1.34499,0.11711
+8,70470,turn2,False,+ third peak,pupil_left,peak3,True,False,0.89784,0.16020
+8,70470,turn2,False,+ changed-copy median,pupil_left,median,True,False,0.89784,0.15415
+8,70470,turn2,False,+ shape inference,pupil_left,shape,True,False,0.89784,0.09218
+8,70470,turn2,False,image-based (third peak + median),pupil_left,median,True,False,0.89784,0.15415
+8,70470,turn2,False,all (shape as fallback),pupil_left,median,True,False,0.89784,0.15415
+8,69837,turn2,False,current (second peak),pupil_left,peak2,True,False,0.72985,0.07124
+8,69837,turn2,False,+ third peak,pupil_left,peak2,True,False,0.72985,0.07124
+8,69837,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,0.72985,0.07124
+8,69837,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.72985,0.07124
+8,69837,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.72985,0.07124
+8,69837,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.72985,0.07124
+8,33764,turn2,False,current (second peak),pupil_left,peak2,True,False,1.20712,0.09471
+8,33764,turn2,False,+ third peak,pupil_left,peak2,True,False,1.20712,0.09471
+8,33764,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.20712,0.09471
+8,33764,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.20712,0.09471
+8,33764,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.20712,0.09471
+8,33764,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.20712,0.09471
+8,53487,turn2,False,current (second peak),pupil_left,peak2,True,False,0.74843,0.05629
+8,53487,turn2,False,+ third peak,pupil_left,peak3,True,False,0.74843,0.23500
+8,53487,turn2,False,+ changed-copy median,pupil_left,median,True,False,0.74843,0.06252
+8,53487,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.74843,0.05629
+8,53487,turn2,False,image-based (third peak + median),pupil_left,peak3,True,False,0.74843,0.23500
+8,53487,turn2,False,all (shape as fallback),pupil_left,peak3,True,False,0.74843,0.23500
+8,59176,turn2,False,current (second peak),pupil_left,peak2,True,False,0.62065,0.03779
+8,59176,turn2,False,+ third peak,pupil_left,peak2,True,False,0.62065,0.03779
+8,59176,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,0.62065,0.03779
+8,59176,turn2,False,+ shape inference,pupil_left,peak2,True,False,0.62065,0.03779
+8,59176,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,0.62065,0.03779
+8,59176,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,0.62065,0.03779
+8,65438,turn2,False,+ changed-copy median,pupil_bottom,median,True,False,0.77232,0.17847
+8,65438,turn2,False,+ changed-copy median,pupil_left,median,True,False,0.46463,0.26546
+8,65438,turn2,False,+ shape inference,pupil_bottom,shape,True,False,0.77232,0.12612
+8,65438,turn2,False,+ shape inference,pupil_left,shape,True,False,0.46463,0.08002
+8,65438,turn2,False,+ shape inference,eye_nasal_corner,shape,True,False,0.15670,0.06016
+8,65438,turn2,False,image-based (third peak + median),pupil_bottom,median,True,False,0.77232,0.17847
+8,65438,turn2,False,image-based (third peak + median),pupil_left,median,True,False,0.46463,0.26546
+8,65438,turn2,False,all (shape as fallback),pupil_bottom,median,True,False,0.77232,0.17847
+8,65438,turn2,False,all (shape as fallback),pupil_left,median,True,False,0.46463,0.26546
+8,53519,turn3,False,current (second peak),pupil_left,peak2,True,False,1.25141,0.02007
+8,53519,turn3,False,+ third peak,pupil_left,peak2,True,False,1.25141,0.02007
+8,53519,turn3,False,+ changed-copy median,pupil_left,peak2,True,False,1.25141,0.02007
+8,53519,turn3,False,+ shape inference,pupil_left,peak2,True,False,1.25141,0.02007
+8,53519,turn3,False,image-based (third peak + median),pupil_left,peak2,True,False,1.25141,0.02007
+8,53519,turn3,False,all (shape as fallback),pupil_left,peak2,True,False,1.25141,0.02007
+8,69532,turn3,False,current (second peak),pupil_left,peak2,True,False,0.84330,0.05113
+8,69532,turn3,False,+ third peak,pupil_left,peak2,True,False,0.84330,0.05113
+8,69532,turn3,False,+ changed-copy median,pupil_left,median,True,False,0.84330,0.06074
+8,69532,turn3,False,+ shape inference,pupil_left,peak2,True,False,0.84330,0.05113
+8,69532,turn3,False,image-based (third peak + median),pupil_left,median,True,False,0.84330,0.06074
+8,69532,turn3,False,all (shape as fallback),pupil_left,median,True,False,0.84330,0.06074
+9,8207,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8207,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8207,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8207,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8207,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8207,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.98896,0.06524
+9,8171,final,True,current (second peak),eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,8171,final,True,+ third peak,eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,8171,final,True,+ changed-copy median,eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,8171,final,True,+ shape inference,eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,8171,final,True,image-based (third peak + median),eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,8171,final,True,all (shape as fallback),eye_nasal_corner,peak2,False,False,0.10169,0.09388
+9,16078,final,True,current (second peak),pupil_bottom,peak2,True,False,1.21183,0.04268
+9,16078,final,True,+ third peak,pupil_bottom,peak2,True,False,1.21183,0.04268
+9,16078,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.21183,0.04268
+9,16078,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.21183,0.04268
+9,16078,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.21183,0.04268
+9,16078,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.21183,0.04268
+9,8174,final,True,+ changed-copy median,eyelid_top,median,True,False,0.02859,0.03039
+9,8174,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.00535,0.03519
+9,8174,final,True,+ shape inference,eyelid_top,shape,True,False,0.02859,0.03829
+9,8174,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.00535,0.05862
+9,8174,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,0.02859,0.07489
+9,8174,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.00535,0.03519
+9,8174,final,True,all (shape as fallback),eyelid_top,peak3,True,False,0.02859,0.07489
+9,8174,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.00535,0.03519
+9,8700,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.45162,0.15841
+9,8700,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.45162,0.15841
+9,8700,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.45162,0.15694
+9,8700,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.45162,0.15841
+9,8700,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.45162,0.15694
+9,8700,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.45162,0.15694
+9,57841,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.69171,0.13366
+9,57841,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.69171,0.13366
+9,57841,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.69171,0.12560
+9,57841,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.69171,0.13366
+9,57841,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.69171,0.12560
+9,57841,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.69171,0.12560
+9,20046,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,20046,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,20046,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,20046,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,20046,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,20046,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.82415,0.04885
+9,17465,final,True,current (second peak),pupil_left,peak2,True,False,0.91823,0.24711
+9,17465,final,True,+ third peak,pupil_left,peak2,True,False,0.91823,0.24711
+9,17465,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.91823,0.24711
+9,17465,final,True,+ shape inference,pupil_left,peak2,True,False,0.91823,0.24711
+9,17465,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.91823,0.24711
+9,17465,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.91823,0.24711
+9,17181,final,True,current (second peak),eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.27868,0.24849
+9,17181,final,True,+ third peak,eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.27868,0.11836
+9,17181,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.27868,0.15857
+9,17181,final,True,+ shape inference,eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.27868,0.24849
+9,17181,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.27868,0.11836
+9,17181,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,0.31278,0.00429
+9,17181,final,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.27868,0.11836
+9,48276,sample,False,+ third peak,eye_nasal_corner,peak3,True,False,0.30846,0.04013
+9,48276,sample,False,+ shape inference,eyelid_bottom,shape,True,False,0.03457,0.08733
+9,48276,sample,False,+ shape inference,eye_nasal_corner,shape,True,False,0.30846,0.03025
+9,48276,sample,False,image-based (third peak + median),eyelid_bottom,median,True,False,0.03457,0.04255
+9,48276,sample,False,image-based (third peak + median),eye_nasal_corner,peak3,True,False,0.30846,0.04013
+9,48276,sample,False,all (shape as fallback),eyelid_bottom,median,True,False,0.03457,0.04255
+9,48276,sample,False,all (shape as fallback),eye_nasal_corner,peak3,True,False,0.30846,0.04013
+9,19379,sample,False,current (second peak),eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,19379,sample,False,+ third peak,eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,19379,sample,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,19379,sample,False,+ shape inference,eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,19379,sample,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,19379,sample,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.72037,0.14413
+9,8605,sample,False,+ third peak,pupil_bottom,peak3,True,False,0.19217,0.09343
+9,8605,sample,False,+ shape inference,pupil_bottom,shape,True,False,0.19217,0.09745
+9,8605,sample,False,image-based (third peak + median),pupil_bottom,peak3,True,False,0.19217,0.09343
+9,8605,sample,False,all (shape as fallback),pupil_bottom,peak3,True,False,0.19217,0.09343
+9,8054,sample,False,+ shape inference,eye_nasal_corner,shape,True,False,0.64539,0.19866
+9,8054,sample,False,all (shape as fallback),eye_nasal_corner,shape,True,False,0.64539,0.19866
+10,70282,truth,True,current (second peak),pupil_left,peak2,True,False,1.40924,0.04561
+10,70282,truth,True,+ third peak,pupil_left,peak3,True,False,1.40924,0.11392
+10,70282,truth,True,+ changed-copy median,pupil_left,peak2,True,False,1.40924,0.04561
+10,70282,truth,True,+ shape inference,pupil_left,peak2,True,False,1.40924,0.04561
+10,70282,truth,True,image-based (third peak + median),pupil_left,peak3,True,False,1.40924,0.11392
+10,70282,truth,True,all (shape as fallback),pupil_left,peak3,True,False,1.40924,0.11392
+10,43165,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.38226,0.13810
+10,43165,final,True,+ shape inference,eye_nasal_corner,shape,True,False,1.38226,0.12048
+10,43165,final,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.38226,0.13810
+10,43165,final,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.38226,0.13810
+10,43152,final,True,+ shape inference,pupil_left,shape,True,False,0.13576,0.10093
+10,43152,final,True,+ shape inference,eye_nasal_corner,shape,True,False,0.81981,0.10506
+10,43152,final,True,all (shape as fallback),pupil_left,shape,True,False,0.13576,0.10093
+10,43152,final,True,all (shape as fallback),eye_nasal_corner,shape,True,False,0.81981,0.10506
+10,8667,final,True,+ third peak,eyelid_top,peak3,True,False,0.63383,0.10308
+10,8667,final,True,+ third peak,pupil_left,peak2,True,False,1.05709,0.03016
+10,8667,final,True,+ shape inference,pupil_top,shape,True,False,0.15942,0.04147
+10,8667,final,True,+ shape inference,pupil_left,shape,True,False,1.05709,0.08389
+10,8667,final,True,+ shape inference,eyelid_top,shape,True,False,0.63383,0.02684
+10,8667,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,0.63383,0.10308
+10,8667,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.05709,0.03016
+10,8667,final,True,all (shape as fallback),eyelid_top,peak3,True,False,0.63383,0.10308
+10,8667,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.05709,0.03016
+10,57452,final,True,current (second peak),pupil_right,peak2,True,False,0.75210,0.12390
+10,57452,final,True,+ third peak,pupil_right,peak2,True,False,0.75210,0.12390
+10,57452,final,True,+ changed-copy median,pupil_right,peak2,True,False,0.75210,0.12390
+10,57452,final,True,+ shape inference,pupil_right,peak2,True,False,0.75210,0.12390
+10,57452,final,True,image-based (third peak + median),pupil_right,peak2,True,False,0.75210,0.12390
+10,57452,final,True,all (shape as fallback),pupil_right,peak2,True,False,0.75210,0.12390
+10,43079,sample,False,current (second peak),eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,43079,sample,False,+ third peak,eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,43079,sample,False,+ changed-copy median,eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,43079,sample,False,+ shape inference,eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,43079,sample,False,image-based (third peak + median),eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,43079,sample,False,all (shape as fallback),eye_nasal_corner,peak2,True,True,0.40297,0.29335
+10,25027,sample,False,+ third peak,pupil_left,peak3,True,False,1.49958,0.10822
+10,25027,sample,False,+ changed-copy median,pupil_left,median,True,False,1.49958,0.08355
+10,25027,sample,False,+ shape inference,pupil_left,shape,True,False,1.49958,0.04317
+10,25027,sample,False,image-based (third peak + median),pupil_left,peak3,True,False,1.49958,0.10822
+10,25027,sample,False,all (shape as fallback),pupil_left,peak3,True,False,1.49958,0.10822
+10,68477,sample,False,current (second peak),pupil_left,peak2,True,False,1.43590,0.23769
+10,68477,sample,False,+ third peak,pupil_left,peak2,True,False,1.43590,0.23769
+10,68477,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.43590,0.23769
+10,68477,sample,False,+ shape inference,pupil_left,peak2,True,False,1.43590,0.23769
+10,68477,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.43590,0.23769
+10,68477,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.43590,0.23769
+10,8643,sample,False,current (second peak),eye_nasal_corner,peak2,True,True,1.42443,0.30759
+10,8643,sample,False,+ third peak,eye_nasal_corner,peak3,True,False,1.42443,0.22683
+10,8643,sample,False,+ changed-copy median,eye_nasal_corner,peak2,True,True,1.42443,0.30759
+10,8643,sample,False,+ shape inference,eye_nasal_corner,peak2,True,True,1.42443,0.30759
+10,8643,sample,False,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.42443,0.22683
+10,8643,sample,False,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.42443,0.22683
+10,43087,sample,False,current (second peak),eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,43087,sample,False,+ third peak,eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,43087,sample,False,+ changed-copy median,eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,43087,sample,False,+ shape inference,eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,43087,sample,False,image-based (third peak + median),eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,43087,sample,False,all (shape as fallback),eye_nasal_corner,peak2,False,False,0.14773,0.12038
+10,61274,sample,False,current (second peak),pupil_left,peak2,True,False,1.35778,0.15616
+10,61274,sample,False,+ third peak,pupil_left,peak3,True,False,1.35778,0.01968
+10,61274,sample,False,+ changed-copy median,pupil_left,median,True,False,1.35778,0.01491
+10,61274,sample,False,+ shape inference,pupil_left,peak2,True,False,1.35778,0.15616
+10,61274,sample,False,image-based (third peak + median),pupil_left,peak3,True,False,1.35778,0.01968
+10,61274,sample,False,all (shape as fallback),pupil_left,peak3,True,False,1.35778,0.01968
+11,59165,truth,True,current (second peak),pupil_left,peak2,True,False,1.15817,0.04398
+11,59165,truth,True,+ third peak,pupil_left,peak2,True,False,1.15817,0.04398
+11,59165,truth,True,+ changed-copy median,pupil_left,peak2,True,False,1.15817,0.04398
+11,59165,truth,True,+ shape inference,pupil_left,peak2,True,False,1.15817,0.04398
+11,59165,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,1.15817,0.04398
+11,59165,truth,True,all (shape as fallback),pupil_left,peak2,True,False,1.15817,0.04398
+11,59543,truth,True,current (second peak),pupil_left,peak2,True,False,1.18403,0.06394
+11,59543,truth,True,+ third peak,pupil_left,peak2,True,False,1.18403,0.06394
+11,59543,truth,True,+ changed-copy median,pupil_left,peak2,True,False,1.18403,0.06394
+11,59543,truth,True,+ shape inference,pupil_left,peak2,True,False,1.18403,0.06394
+11,59543,truth,True,image-based (third peak + median),pupil_left,peak2,True,False,1.18403,0.06394
+11,59543,truth,True,all (shape as fallback),pupil_left,peak2,True,False,1.18403,0.06394
+11,70136,truth,True,current (second peak),eye_nasal_corner,peak2,True,False,1.08956,0.02970
+11,70136,truth,True,+ third peak,eye_nasal_corner,peak3,True,False,1.08956,0.06904
+11,70136,truth,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.08956,0.02970
+11,70136,truth,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.08956,0.02970
+11,70136,truth,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.08956,0.06904
+11,70136,truth,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.08956,0.06904
+11,31866,final,True,current (second peak),pupil_left,peak2,True,False,1.19515,0.03290
+11,31866,final,True,+ third peak,pupil_left,peak2,True,False,1.19515,0.03290
+11,31866,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.19515,0.03290
+11,31866,final,True,+ shape inference,pupil_left,peak2,True,False,1.19515,0.03290
+11,31866,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.19515,0.03290
+11,31866,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.19515,0.03290
+11,59532,final,True,current (second peak),pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,current (second peak),pupil_bottom,peak2,True,False,1.21080,0.05596
+11,59532,final,True,+ third peak,pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,+ third peak,pupil_bottom,peak2,True,False,1.21080,0.05596
+11,59532,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.21080,0.05596
+11,59532,final,True,+ shape inference,pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.21080,0.05596
+11,59532,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.21080,0.05596
+11,59532,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.20269,0.03470
+11,59532,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.21080,0.05596
+11,58214,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.11363,0.07117
+11,58214,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.11363,0.07117
+11,58214,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.11363,0.09221
+11,58214,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.11363,0.07117
+11,58214,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.11363,0.09221
+11,58214,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.11363,0.09221
+11,2831,final,True,+ shape inference,pupil_bottom,shape,True,False,1.17679,0.02634
+11,2831,final,True,+ shape inference,eyelid_bottom,shape,True,False,1.24112,0.03851
+11,2831,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.94502,0.04410
+11,2831,final,True,all (shape as fallback),pupil_bottom,shape,True,False,1.17679,0.02634
+11,2831,final,True,all (shape as fallback),eyelid_bottom,shape,True,False,1.24112,0.03851
+11,2831,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.94502,0.04410
+11,60843,final,True,current (second peak),pupil_bottom,peak2,True,False,1.26791,0.06824
+11,60843,final,True,+ third peak,pupil_bottom,peak2,True,False,1.26791,0.06824
+11,60843,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.26791,0.06824
+11,60843,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.26791,0.06824
+11,60843,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.26791,0.06824
+11,60843,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.26791,0.06824
+11,9905,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,9905,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,9905,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,9905,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,9905,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,9905,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.77602,0.02311
+11,14134,final,True,current (second peak),pupil_bottom,peak2,True,False,1.16256,0.07287
+11,14134,final,True,+ third peak,pupil_bottom,peak2,True,False,1.16256,0.07287
+11,14134,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.16256,0.07287
+11,14134,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.16256,0.07287
+11,14134,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.16256,0.07287
+11,14134,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.16256,0.07287
+11,59557,final,True,current (second peak),pupil_bottom,peak2,True,False,1.23841,0.02280
+11,59557,final,True,+ third peak,pupil_bottom,peak2,True,False,1.23841,0.02280
+11,59557,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.23841,0.02280
+11,59557,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.23841,0.02280
+11,59557,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.23841,0.02280
+11,59557,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.23841,0.02280
+11,58204,final,True,current (second peak),pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.04610,0.05961
+11,58204,final,True,+ third peak,pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.04610,0.11747
+11,58204,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.04610,0.04607
+11,58204,final,True,+ shape inference,pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.04610,0.05961
+11,58204,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,1.04610,0.11747
+11,58204,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.18989,0.06085
+11,58204,final,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,1.04610,0.11747
+11,3092,final,True,+ third peak,eyelid_bottom,peak2,True,False,0.09707,0.11933
+11,3092,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.64299,0.12715
+11,3092,final,True,+ shape inference,eyelid_bottom,shape,True,False,0.09707,0.06188
+11,3092,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.64299,0.02255
+11,3092,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,0.09707,0.11933
+11,3092,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,1.64299,0.12715
+11,3092,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,0.09707,0.11933
+11,3092,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,1.64299,0.12715
+11,3104,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.06279,0.08879
+11,3104,final,True,+ third peak,eye_nasal_corner,peak3,True,False,1.06279,0.11266
+11,3104,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.06279,0.06775
+11,3104,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.06279,0.08879
+11,3104,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.06279,0.06775
+11,3104,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.06279,0.06775
+11,43573,final,True,current (second peak),pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,43573,final,True,+ third peak,pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,43573,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,43573,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,43573,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,43573,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.30596,0.02770
+11,43573,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.11622,0.02587
+11,3570,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.42275,0.07283
+11,3570,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.42275,0.07283
+11,3570,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.42275,0.06872
+11,3570,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.42275,0.07283
+11,3570,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.42275,0.06872
+11,3570,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.42275,0.06872
+11,3091,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.82876,0.01289
+11,3091,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.82876,0.01289
+11,23364,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.69248,0.02352
+11,23364,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.69248,0.02352
+11,23359,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,23359,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,23359,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,23359,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,23359,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,23359,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.72375,0.11472
+11,33933,final,True,current (second peak),eye_nasal_corner,peak2,True,False,1.09922,0.04819
+11,33933,final,True,+ third peak,eye_nasal_corner,peak2,True,False,1.09922,0.04819
+11,33933,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,1.09922,0.08518
+11,33933,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,1.09922,0.04819
+11,33933,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,1.09922,0.08518
+11,33933,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,1.09922,0.08518
+12,20404,final,True,current (second peak),pupil_right,peak2,True,False,1.85564,0.01319
+12,20404,final,True,+ third peak,pupil_right,peak2,True,False,1.85564,0.01319
+12,20404,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.85564,0.01319
+12,20404,final,True,+ shape inference,pupil_right,peak2,True,False,1.85564,0.01319
+12,20404,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.85564,0.01319
+12,20404,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.85564,0.01319
+12,47954,final,True,current (second peak),pupil_bottom,peak2,True,False,1.12944,0.10106
+12,47954,final,True,+ third peak,pupil_bottom,peak3,True,False,1.12944,0.01394
+12,47954,final,True,+ changed-copy median,pupil_bottom,median,True,False,1.12944,0.01883
+12,47954,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.12944,0.10106
+12,47954,final,True,image-based (third peak + median),pupil_bottom,peak3,True,False,1.12944,0.01394
+12,47954,final,True,all (shape as fallback),pupil_bottom,peak3,True,False,1.12944,0.01394
+12,8867,final,True,current (second peak),eyelid_top,peak2,False,False,0.25972,0.03156
+12,8867,final,True,+ third peak,eyelid_top,peak2,False,False,0.25972,0.03156
+12,8867,final,True,+ changed-copy median,eyelid_top,peak2,False,False,0.25972,0.03156
+12,8867,final,True,+ shape inference,eyelid_top,peak2,False,False,0.25972,0.03156
+12,8867,final,True,image-based (third peak + median),eyelid_top,peak2,False,False,0.25972,0.03156
+12,8867,final,True,all (shape as fallback),eyelid_top,peak2,False,False,0.25972,0.03156
+12,16079,final,True,current (second peak),pupil_right,peak2,True,False,1.86494,0.12533
+12,16079,final,True,+ third peak,pupil_right,peak2,True,False,1.86494,0.12533
+12,16079,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.86494,0.12533
+12,16079,final,True,+ shape inference,pupil_right,peak2,True,False,1.86494,0.12533
+12,16079,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.86494,0.12533
+12,16079,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.86494,0.12533
+12,14328,final,True,+ third peak,pupil_right,peak2,True,False,1.80352,0.01147
+12,14328,final,True,+ third peak,eyelid_top,peak3,True,False,0.43155,0.04662
+12,14328,final,True,+ shape inference,pupil_right,shape,True,False,1.80352,0.03456
+12,14328,final,True,+ shape inference,eyelid_top,shape,True,False,0.43155,0.11024
+12,14328,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.80352,0.01147
+12,14328,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,0.43155,0.04662
+12,14328,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.80352,0.01147
+12,14328,final,True,all (shape as fallback),eyelid_top,peak3,True,False,0.43155,0.04662
+12,12920,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.07068,0.11696
+12,12920,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.07068,0.11696
+12,12934,final,True,current (second peak),pupil_top,peak2,True,False,0.37571,0.15657
+12,12934,final,True,+ third peak,pupil_top,peak3,True,False,0.37571,0.06742
+12,12934,final,True,+ third peak,eyelid_top,peak2,True,False,0.12044,0.09990
+12,12934,final,True,+ changed-copy median,pupil_top,median,True,False,0.37571,0.12752
+12,12934,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.12044,0.09990
+12,12934,final,True,+ shape inference,pupil_top,peak2,True,False,0.37571,0.15657
+12,12934,final,True,image-based (third peak + median),pupil_top,peak3,True,False,0.37571,0.06742
+12,12934,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.12044,0.09990
+12,12934,final,True,all (shape as fallback),pupil_top,peak3,True,False,0.37571,0.06742
+12,12934,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.12044,0.09990
+12,13648,final,True,+ third peak,eyelid_top,peak3,True,False,1.09812,0.03393
+12,13648,final,True,+ third peak,pupil_right,peak2,True,False,0.27420,0.10797
+12,13648,final,True,+ third peak,pupil_top,peak2,True,False,0.32761,0.04869
+12,13648,final,True,+ shape inference,pupil_top,shape,True,False,0.32761,0.02671
+12,13648,final,True,+ shape inference,pupil_right,shape,True,False,0.27420,0.02550
+12,13648,final,True,+ shape inference,eyelid_top,shape,True,False,1.09812,0.05671
+12,13648,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.04739,0.07327
+12,13648,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,1.09812,0.03393
+12,13648,final,True,image-based (third peak + median),pupil_right,peak2,True,False,0.27420,0.10797
+12,13648,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.32761,0.04869
+12,13648,final,True,all (shape as fallback),eyelid_top,peak3,True,False,1.09812,0.03393
+12,13648,final,True,all (shape as fallback),pupil_right,peak2,True,False,0.27420,0.10797
+12,13648,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.32761,0.04869
+12,13660,final,True,current (second peak),eyelid_top,peak2,True,False,0.44795,0.07967
+12,13660,final,True,+ third peak,eyelid_top,peak2,True,False,0.44795,0.07967
+12,13660,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.44795,0.07967
+12,13660,final,True,+ shape inference,eyelid_top,peak2,True,False,0.44795,0.07967
+12,13660,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.44795,0.07967
+12,13660,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.44795,0.07967
+12,56664,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.07577,0.14294
+12,56664,final,True,+ third peak,pupil_bottom,peak2,True,False,1.18164,0.16323
+12,56664,final,True,+ third peak,eyelid_bottom,peak3,True,False,1.14705,0.17506
+12,56664,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.18164,0.16323
+12,56664,final,True,+ changed-copy median,eyelid_bottom,median,True,False,1.14705,0.13454
+12,56664,final,True,+ shape inference,pupil_bottom,shape,True,False,1.18164,0.09864
+12,56664,final,True,+ shape inference,eyelid_bottom,shape,True,False,1.14705,0.11277
+12,56664,final,True,+ shape inference,eye_nasal_corner,shape,True,False,0.07577,0.09740
+12,56664,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.18164,0.16323
+12,56664,final,True,image-based (third peak + median),eyelid_bottom,median,True,False,1.14705,0.13454
+12,56664,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.18164,0.16323
+12,56664,final,True,all (shape as fallback),eyelid_bottom,median,True,False,1.14705,0.13454
+12,13654,final,True,current (second peak),pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,current (second peak),pupil_top,peak2,True,False,0.36123,0.06523
+12,13654,final,True,+ third peak,pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,+ third peak,pupil_top,peak2,True,False,0.36123,0.06523
+12,13654,final,True,+ changed-copy median,pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.36123,0.06523
+12,13654,final,True,+ shape inference,pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,+ shape inference,pupil_top,peak2,True,False,0.36123,0.06523
+12,13654,final,True,image-based (third peak + median),pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.36123,0.06523
+12,13654,final,True,all (shape as fallback),pupil_right,peak2,True,False,0.18999,0.04396
+12,13654,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.36123,0.06523
+12,14041,final,True,+ third peak,eyelid_top,peak2,True,False,0.38337,0.03753
+12,14041,final,True,+ third peak,pupil_top,peak3,True,False,0.33227,0.03799
+12,14041,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.38337,0.03753
+12,14041,final,True,+ changed-copy median,pupil_top,median,True,False,0.33227,0.03088
+12,14041,final,True,+ shape inference,pupil_top,shape,True,False,0.33227,0.02675
+12,14041,final,True,+ shape inference,pupil_right,shape,True,False,0.28144,0.02035
+12,14041,final,True,+ shape inference,eyelid_top,shape,True,False,0.38337,0.04321
+12,14041,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.38337,0.03753
+12,14041,final,True,image-based (third peak + median),pupil_top,peak3,True,False,0.33227,0.03799
+12,14041,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.38337,0.03753
+12,14041,final,True,all (shape as fallback),pupil_top,peak3,True,False,0.33227,0.03799
+12,14044,final,True,current (second peak),eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,+ third peak,eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.05780,0.05379
+12,14044,final,True,+ shape inference,eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.05780,0.05379
+12,14044,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,1.18932,0.11311
+12,14044,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.05780,0.05379
+12,56660,final,True,current (second peak),eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,56660,final,True,+ third peak,eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,56660,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,56660,final,True,+ shape inference,eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,56660,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,56660,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,0.28362,0.10014
+12,10993,final,True,current (second peak),pupil_bottom,peak2,True,False,1.22811,0.02637
+12,10993,final,True,+ third peak,pupil_bottom,peak2,True,False,1.22811,0.02637
+12,10993,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.22811,0.02637
+12,10993,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.22811,0.02637
+12,10993,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.22811,0.02637
+12,10993,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.22811,0.02637
+12,62202,final,True,current (second peak),pupil_left,peak2,True,False,1.09376,0.13230
+12,62202,final,True,+ third peak,pupil_left,peak2,True,False,1.09376,0.13230
+12,62202,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.09376,0.13230
+12,62202,final,True,+ shape inference,pupil_left,peak2,True,False,1.09376,0.13230
+12,62202,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.09376,0.13230
+12,62202,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.09376,0.13230
+13,50467,final,True,current (second peak),pupil_top,peak2,True,False,0.48586,0.14459
+13,50467,final,True,+ third peak,pupil_top,peak2,True,False,0.48586,0.14459
+13,50467,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.48586,0.14459
+13,50467,final,True,+ shape inference,pupil_top,peak2,True,False,0.48586,0.14459
+13,50467,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.48586,0.14459
+13,50467,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.48586,0.14459
+13,55097,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,55097,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,55097,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,55097,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,55097,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,55097,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.12502,0.01288
+13,50421,final,True,+ shape inference,pupil_top,shape,True,False,0.51311,0.14909
+13,50421,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.65756,0.07471
+13,50421,final,True,all (shape as fallback),pupil_top,shape,True,False,0.51311,0.14909
+13,50421,final,True,all (shape as fallback),eye_temporal_corner,shape,True,False,1.65756,0.07471
+13,21564,final,True,current (second peak),pupil_left,peak2,True,False,0.95848,0.11403
+13,21564,final,True,current (second peak),pupil_bottom,peak2,True,False,0.97757,0.04616
+13,21564,final,True,+ third peak,pupil_left,peak3,True,False,0.95848,0.07780
+13,21564,final,True,+ third peak,pupil_bottom,peak2,True,False,0.97757,0.04616
+13,21564,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.95848,0.11403
+13,21564,final,True,+ changed-copy median,pupil_bottom,median,True,False,0.97757,0.03098
+13,21564,final,True,+ shape inference,pupil_left,peak2,True,False,0.95848,0.11403
+13,21564,final,True,+ shape inference,pupil_bottom,peak2,True,False,0.97757,0.04616
+13,21564,final,True,image-based (third peak + median),pupil_left,peak3,True,False,0.95848,0.07780
+13,21564,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,0.97757,0.04616
+13,21564,final,True,all (shape as fallback),pupil_left,peak3,True,False,0.95848,0.07780
+13,21564,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,0.97757,0.04616
+13,50680,final,True,current (second peak),eyelid_top,peak2,True,False,0.41855,0.11137
+13,50680,final,True,+ third peak,eyelid_top,peak2,True,False,0.41855,0.11137
+13,50680,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.41855,0.11137
+13,50680,final,True,+ shape inference,eyelid_top,peak2,True,False,0.41855,0.11137
+13,50680,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.41855,0.11137
+13,50680,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.41855,0.11137
+13,44194,final,True,+ third peak,pupil_top,peak3,True,False,0.45166,0.08140
+13,44194,final,True,+ third peak,eyelid_top,peak2,True,False,0.42488,0.03164
+13,44194,final,True,+ shape inference,pupil_top,shape,True,False,0.45166,0.04722
+13,44194,final,True,+ shape inference,eyelid_top,shape,True,False,0.42488,0.02802
+13,44194,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.05316,0.04225
+13,44194,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.05316,0.03524
+13,44194,final,True,image-based (third peak + median),pupil_top,peak3,True,False,0.45166,0.08140
+13,44194,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.42488,0.03164
+13,44194,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.05316,0.03524
+13,44194,final,True,all (shape as fallback),pupil_top,peak3,True,False,0.45166,0.08140
+13,44194,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.42488,0.03164
+13,21551,final,True,current (second peak),pupil_top,peak2,True,False,0.68482,0.04768
+13,21551,final,True,+ third peak,pupil_top,peak2,True,False,0.68482,0.04768
+13,21551,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.68482,0.04768
+13,21551,final,True,+ shape inference,pupil_top,peak2,True,False,0.68482,0.04768
+13,21551,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.68482,0.04768
+13,21551,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.68482,0.04768
+13,41260,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,41260,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,41260,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,41260,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,41260,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,41260,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.72790,0.07916
+13,29354,final,True,current (second peak),eyelid_top,peak2,True,False,0.61608,0.01837
+13,29354,final,True,+ third peak,eyelid_top,peak2,True,False,0.61608,0.01837
+13,29354,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.61608,0.01837
+13,29354,final,True,+ shape inference,eyelid_top,peak2,True,False,0.61608,0.01837
+13,29354,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.61608,0.01837
+13,29354,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.61608,0.01837
+13,50671,final,True,current (second peak),eyelid_top,peak2,True,False,0.47773,0.03715
+13,50671,final,True,+ third peak,eyelid_top,peak2,True,False,0.47773,0.03715
+13,50671,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.47773,0.03715
+13,50671,final,True,+ shape inference,eyelid_top,peak2,True,False,0.47773,0.03715
+13,50671,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.47773,0.03715
+13,50671,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.47773,0.03715
+13,22523,final,True,current (second peak),pupil_top,peak2,True,False,0.49092,0.06902
+13,22523,final,True,+ third peak,pupil_top,peak2,True,False,0.49092,0.06902
+13,22523,final,True,+ third peak,eyelid_top,peak3,True,False,0.10666,0.01732
+13,22523,final,True,+ changed-copy median,pupil_top,median,True,False,0.49092,0.05492
+13,22523,final,True,+ changed-copy median,eyelid_top,median,True,False,0.10666,0.05027
+13,22523,final,True,+ shape inference,pupil_top,peak2,True,False,0.49092,0.06902
+13,22523,final,True,image-based (third peak + median),pupil_top,median,True,False,0.49092,0.05492
+13,22523,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,0.10666,0.01732
+13,22523,final,True,all (shape as fallback),pupil_top,median,True,False,0.49092,0.05492
+13,22523,final,True,all (shape as fallback),eyelid_top,peak3,True,False,0.10666,0.01732
+13,21563,final,True,+ third peak,pupil_top,peak3,True,False,1.42701,0.15059
+13,21563,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.08332,0.08357
+13,21563,final,True,+ third peak,eyelid_top,peak2,True,False,0.41237,0.05494
+13,21563,final,True,+ shape inference,pupil_top,shape,True,False,1.42701,0.17462
+13,21563,final,True,+ shape inference,eyelid_top,shape,True,False,0.41237,0.10033
+13,21563,final,True,+ shape inference,eye_temporal_corner,shape,True,False,0.08332,0.02818
+13,21563,final,True,image-based (third peak + median),pupil_top,peak3,True,False,1.42701,0.15059
+13,21563,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.08332,0.07984
+13,21563,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.41237,0.05494
+13,21563,final,True,all (shape as fallback),pupil_top,peak3,True,False,1.42701,0.15059
+13,21563,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.08332,0.07984
+13,21563,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.41237,0.05494
+13,50658,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,+ third peak,eyelid_top,peak3,True,False,0.08495,0.08193
+13,50658,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.02643,0.02696
+13,50658,final,True,image-based (third peak + median),eyelid_top,peak3,True,False,0.08495,0.08193
+13,50658,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.52791,0.18688
+13,50658,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.02643,0.02696
+13,50658,final,True,all (shape as fallback),eyelid_top,peak3,True,False,0.08495,0.08193
+13,4267,final,True,current (second peak),pupil_top,peak2,True,False,0.52484,0.10823
+13,4267,final,True,current (second peak),eyelid_top,peak2,True,False,0.48104,0.01746
+13,4267,final,True,+ third peak,pupil_top,peak2,True,False,0.52484,0.10823
+13,4267,final,True,+ third peak,eyelid_top,peak2,True,False,0.48104,0.01746
+13,4267,final,True,+ changed-copy median,pupil_top,median,True,False,0.52484,0.09448
+13,4267,final,True,+ changed-copy median,eyelid_top,median,True,False,0.48104,0.02476
+13,4267,final,True,+ shape inference,pupil_top,peak2,True,False,0.52484,0.10823
+13,4267,final,True,+ shape inference,eyelid_top,peak2,True,False,0.48104,0.01746
+13,4267,final,True,image-based (third peak + median),pupil_top,median,True,False,0.52484,0.09448
+13,4267,final,True,image-based (third peak + median),eyelid_top,median,True,False,0.48104,0.02476
+13,4267,final,True,all (shape as fallback),pupil_top,median,True,False,0.52484,0.09448
+13,4267,final,True,all (shape as fallback),eyelid_top,median,True,False,0.48104,0.02476
+13,44188,final,True,current (second peak),pupil_top,peak2,True,False,0.50034,0.12581
+13,44188,final,True,+ third peak,pupil_top,peak2,True,False,0.50034,0.12581
+13,44188,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.50034,0.12581
+13,44188,final,True,+ shape inference,pupil_top,peak2,True,False,0.50034,0.12581
+13,44188,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.50034,0.12581
+13,44188,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.50034,0.12581
+14,7277,final,True,current (second peak),eyelid_top,peak2,True,False,0.54517,0.07085
+14,7277,final,True,+ third peak,eyelid_top,peak2,True,False,0.54517,0.07085
+14,7277,final,True,+ changed-copy median,eyelid_top,peak2,True,False,0.54517,0.07085
+14,7277,final,True,+ shape inference,eyelid_top,peak2,True,False,0.54517,0.07085
+14,7277,final,True,image-based (third peak + median),eyelid_top,peak2,True,False,0.54517,0.07085
+14,7277,final,True,all (shape as fallback),eyelid_top,peak2,True,False,0.54517,0.07085
+14,58974,final,True,current (second peak),pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,current (second peak),pupil_right,peak2,True,False,1.11371,0.12150
+14,58974,final,True,+ third peak,pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,+ third peak,pupil_right,peak2,True,False,1.11371,0.12150
+14,58974,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.11371,0.12150
+14,58974,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,+ shape inference,pupil_right,peak2,True,False,1.11371,0.12150
+14,58974,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.11371,0.12150
+14,58974,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.27785,0.06403
+14,58974,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.11371,0.12150
+14,43339,final,True,current (second peak),pupil_right,peak2,True,False,1.19792,0.14591
+14,43339,final,True,+ third peak,pupil_right,peak2,True,False,1.19792,0.14591
+14,43339,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.19792,0.14591
+14,43339,final,True,+ shape inference,pupil_right,peak2,True,False,1.19792,0.14591
+14,43339,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.19792,0.14591
+14,43339,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.19792,0.14591
+14,22246,final,True,current (second peak),pupil_right,peak2,True,False,1.00487,0.21090
+14,22246,final,True,current (second peak),eye_temporal_corner,peak2,True,False,0.64269,0.05062
+14,22246,final,True,+ third peak,pupil_right,peak3,True,False,1.00487,0.08282
+14,22246,final,True,+ third peak,eye_temporal_corner,peak2,True,False,0.64269,0.05062
+14,22246,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.00487,0.21090
+14,22246,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.64269,0.02370
+14,22246,final,True,+ shape inference,pupil_right,peak2,True,False,1.00487,0.21090
+14,22246,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,0.64269,0.05062
+14,22246,final,True,image-based (third peak + median),pupil_right,peak3,True,False,1.00487,0.08282
+14,22246,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,0.64269,0.05062
+14,22246,final,True,all (shape as fallback),pupil_right,peak3,True,False,1.00487,0.08282
+14,22246,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,0.64269,0.05062
+14,43365,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.58557,0.05805
+14,43365,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.58557,0.05805
+14,43365,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.58557,0.11794
+14,43365,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.58557,0.05805
+14,43365,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.58557,0.11794
+14,43365,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.58557,0.11794
+14,1932,final,True,current (second peak),pupil_right,peak2,True,False,1.04977,0.06092
+14,1932,final,True,+ third peak,pupil_right,peak2,True,False,1.04977,0.06092
+14,1932,final,True,+ changed-copy median,pupil_right,peak2,True,False,1.04977,0.06092
+14,1932,final,True,+ shape inference,pupil_right,peak2,True,False,1.04977,0.06092
+14,1932,final,True,image-based (third peak + median),pupil_right,peak2,True,False,1.04977,0.06092
+14,1932,final,True,all (shape as fallback),pupil_right,peak2,True,False,1.04977,0.06092
+14,43359,final,True,current (second peak),pupil_bottom,peak2,True,False,1.23716,0.07281
+14,43359,final,True,+ third peak,pupil_bottom,peak2,True,False,1.23716,0.07281
+14,43359,final,True,+ changed-copy median,pupil_bottom,median,True,False,1.23716,0.06887
+14,43359,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.23716,0.07281
+14,43359,final,True,image-based (third peak + median),pupil_bottom,median,True,False,1.23716,0.06887
+14,43359,final,True,all (shape as fallback),pupil_bottom,median,True,False,1.23716,0.06887
+14,22238,final,True,current (second peak),eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,22238,final,True,+ third peak,eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,22238,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,22238,final,True,+ shape inference,eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,22238,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,22238,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,True,0.62710,0.29348
+14,27162,final,True,current (second peak),pupil_bottom,peak2,True,False,1.29519,0.08075
+14,27162,final,True,+ third peak,pupil_bottom,peak2,True,False,1.29519,0.08075
+14,27162,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.29519,0.08075
+14,27162,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.29519,0.08075
+14,27162,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.29519,0.08075
+14,27162,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.29519,0.08075
+14,22504,final,True,current (second peak),pupil_right,peak2,False,False,0.20975,0.10149
+14,22504,final,True,+ third peak,pupil_right,peak3,False,False,0.20975,0.03104
+14,22504,final,True,+ changed-copy median,pupil_right,peak2,False,False,0.20975,0.10149
+14,22504,final,True,+ shape inference,pupil_right,peak2,False,False,0.20975,0.10149
+14,22504,final,True,image-based (third peak + median),pupil_right,peak3,False,False,0.20975,0.03104
+14,22504,final,True,all (shape as fallback),pupil_right,peak3,False,False,0.20975,0.03104
+14,13844,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,13844,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,13844,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,13844,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,13844,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,13844,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.09116,0.04559
+14,43362,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.51364,0.08115
+14,43362,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.51364,0.08115
+14,43362,final,True,+ changed-copy median,eye_nasal_corner,median,True,False,0.51364,0.05126
+14,43362,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.51364,0.08115
+14,43362,final,True,image-based (third peak + median),eye_nasal_corner,median,True,False,0.51364,0.05126
+14,43362,final,True,all (shape as fallback),eye_nasal_corner,median,True,False,0.51364,0.05126
+15,26830,blind,True,current (second peak),eye_temporal_corner,peak2,True,False,1.97773,0.08262
+15,26830,blind,True,+ third peak,eye_temporal_corner,peak2,True,False,1.97773,0.08262
+15,26830,blind,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.97773,0.08703
+15,26830,blind,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.97773,0.08262
+15,26830,blind,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.97773,0.08703
+15,26830,blind,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.97773,0.08703
+15,36746,blind,True,current (second peak),pupil_left,peak2,True,False,1.24934,0.13506
+15,36746,blind,True,+ third peak,pupil_left,peak2,True,False,1.24934,0.13506
+15,36746,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.24934,0.13506
+15,36746,blind,True,+ shape inference,pupil_left,peak2,True,False,1.24934,0.13506
+15,36746,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.24934,0.13506
+15,36746,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.24934,0.13506
+15,56221,blind,True,current (second peak),pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,current (second peak),pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,current (second peak),eyelid_bottom,peak2,True,False,1.07703,0.08773
+15,56221,blind,True,+ third peak,pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,+ third peak,pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,+ third peak,eyelid_bottom,peak2,True,False,1.07703,0.08773
+15,56221,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,+ changed-copy median,eyelid_bottom,median,True,False,1.07703,0.08559
+15,56221,blind,True,+ shape inference,pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,+ shape inference,pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,+ shape inference,eyelid_bottom,peak2,True,False,1.07703,0.08773
+15,56221,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,image-based (third peak + median),eyelid_bottom,median,True,False,1.07703,0.08559
+15,56221,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.25858,0.04408
+15,56221,blind,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.15150,0.08247
+15,56221,blind,True,all (shape as fallback),eyelid_bottom,median,True,False,1.07703,0.08559
+15,47005,blind,True,current (second peak),pupil_left,peak2,True,False,1.28088,0.06276
+15,47005,blind,True,+ third peak,pupil_left,peak2,True,False,1.28088,0.06276
+15,47005,blind,True,+ changed-copy median,pupil_left,peak2,True,False,1.28088,0.06276
+15,47005,blind,True,+ shape inference,pupil_left,peak2,True,False,1.28088,0.06276
+15,47005,blind,True,image-based (third peak + median),pupil_left,peak2,True,False,1.28088,0.06276
+15,47005,blind,True,all (shape as fallback),pupil_left,peak2,True,False,1.28088,0.06276
+15,1708,blind,True,current (second peak),pupil_left,peak2,False,False,0.35893,0.05803
+15,1708,blind,True,+ third peak,pupil_left,peak2,False,False,0.35893,0.05803
+15,1708,blind,True,+ changed-copy median,pupil_left,peak2,False,False,0.35893,0.05803
+15,1708,blind,True,+ shape inference,pupil_left,peak2,False,False,0.35893,0.05803
+15,1708,blind,True,image-based (third peak + median),pupil_left,peak2,False,False,0.35893,0.05803
+15,1708,blind,True,all (shape as fallback),pupil_left,peak2,False,False,0.35893,0.05803
+15,41047,blind,True,current (second peak),pupil_bottom,peak2,True,False,1.16317,0.07265
+15,41047,blind,True,+ third peak,pupil_bottom,peak2,True,False,1.16317,0.07265
+15,41047,blind,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.16317,0.07265
+15,41047,blind,True,+ shape inference,pupil_bottom,peak2,True,False,1.16317,0.07265
+15,41047,blind,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.16317,0.07265
+15,41047,blind,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.16317,0.07265
+15,51116,supplement,True,+ shape inference,eyelid_bottom,shape,True,True,0.09830,0.11243
+15,51116,supplement,True,all (shape as fallback),eyelid_bottom,shape,True,True,0.09830,0.11243
+15,35831,supplement,True,current (second peak),pupil_left,peak2,True,False,1.18372,0.01123
+15,35831,supplement,True,+ third peak,pupil_left,peak2,True,False,1.18372,0.01123
+15,35831,supplement,True,+ changed-copy median,pupil_left,peak2,True,False,1.18372,0.01123
+15,35831,supplement,True,+ shape inference,pupil_left,peak2,True,False,1.18372,0.01123
+15,35831,supplement,True,image-based (third peak + median),pupil_left,peak2,True,False,1.18372,0.01123
+15,35831,supplement,True,all (shape as fallback),pupil_left,peak2,True,False,1.18372,0.01123
+15,35624,supplement,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.93611,0.18249
+15,35624,supplement,True,+ shape inference,eye_temporal_corner,shape,True,False,1.93611,0.04796
+15,35624,supplement,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.93611,0.18249
+15,35624,supplement,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.93611,0.18249
+15,36177,sample,False,current (second peak),pupil_left,peak2,True,False,1.18860,0.04154
+15,36177,sample,False,+ third peak,pupil_left,peak2,True,False,1.18860,0.04154
+15,36177,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.18860,0.04154
+15,36177,sample,False,+ shape inference,pupil_left,peak2,True,False,1.18860,0.04154
+15,36177,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.18860,0.04154
+15,36177,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.18860,0.04154
+15,48799,sample,False,+ third peak,pupil_left,peak3,True,False,1.25496,0.06527
+15,48799,sample,False,+ shape inference,pupil_left,shape,True,False,1.25496,0.07512
+15,48799,sample,False,image-based (third peak + median),pupil_left,peak3,True,False,1.25496,0.06527
+15,48799,sample,False,all (shape as fallback),pupil_left,peak3,True,False,1.25496,0.06527
+15,43543,sample,False,current (second peak),pupil_left,peak2,True,False,1.23649,0.09539
+15,43543,sample,False,+ third peak,pupil_left,peak2,True,False,1.23649,0.09539
+15,43543,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.23649,0.09539
+15,43543,sample,False,+ shape inference,pupil_left,peak2,True,False,1.23649,0.09539
+15,43543,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.23649,0.09539
+15,43543,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.23649,0.09539
+15,36456,sample,False,current (second peak),pupil_left,peak2,True,False,1.21606,0.03646
+15,36456,sample,False,+ third peak,pupil_left,peak2,True,False,1.21606,0.03646
+15,36456,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.21606,0.03646
+15,36456,sample,False,+ shape inference,pupil_left,peak2,True,False,1.21606,0.03646
+15,36456,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.21606,0.03646
+15,36456,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.21606,0.03646
+15,45494,sample,False,current (second peak),pupil_left,peak2,True,False,1.20331,0.00236
+15,45494,sample,False,+ third peak,pupil_left,peak2,True,False,1.20331,0.00236
+15,45494,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.20331,0.00236
+15,45494,sample,False,+ shape inference,pupil_left,peak2,True,False,1.20331,0.00236
+15,45494,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.20331,0.00236
+15,45494,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.20331,0.00236
+15,36623,sample,False,+ third peak,pupil_bottom,peak3,True,False,1.26811,0.15853
+15,36623,sample,False,+ changed-copy median,pupil_bottom,median,True,False,1.26811,0.15926
+15,36623,sample,False,+ changed-copy median,pupil_left,median,True,False,0.24252,0.24113
+15,36623,sample,False,+ shape inference,pupil_bottom,shape,True,False,1.26811,0.13203
+15,36623,sample,False,+ shape inference,pupil_left,shape,True,False,0.24252,0.13188
+15,36623,sample,False,image-based (third peak + median),pupil_bottom,peak3,True,False,1.26811,0.15853
+15,36623,sample,False,image-based (third peak + median),pupil_left,median,True,False,0.24252,0.24113
+15,36623,sample,False,all (shape as fallback),pupil_bottom,peak3,True,False,1.26811,0.15853
+15,36623,sample,False,all (shape as fallback),pupil_left,median,True,False,0.24252,0.24113
+15,35546,sample,False,+ third peak,eye_temporal_corner,peak3,True,False,1.90069,0.15233
+15,35546,sample,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.90069,0.07882
+15,35546,sample,False,+ shape inference,eye_temporal_corner,shape,True,False,1.90069,0.12154
+15,35546,sample,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.90069,0.07882
+15,35546,sample,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.90069,0.07882
+15,35894,sample,False,current (second peak),pupil_left,peak2,True,False,1.25748,0.11663
+15,35894,sample,False,current (second peak),eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,35894,sample,False,+ third peak,pupil_left,peak3,True,False,1.25748,0.19644
+15,35894,sample,False,+ third peak,eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,35894,sample,False,+ changed-copy median,pupil_left,median,True,False,1.25748,0.10839
+15,35894,sample,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,35894,sample,False,+ shape inference,pupil_left,peak2,True,False,1.25748,0.11663
+15,35894,sample,False,+ shape inference,eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,35894,sample,False,image-based (third peak + median),pupil_left,peak3,True,False,1.25748,0.19644
+15,35894,sample,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,35894,sample,False,all (shape as fallback),pupil_left,peak3,True,False,1.25748,0.19644
+15,35894,sample,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.03384,0.13693
+15,50265,sample,False,current (second peak),pupil_left,peak2,True,False,1.21540,0.00967
+15,50265,sample,False,+ third peak,pupil_left,peak2,True,False,1.21540,0.00967
+15,50265,sample,False,+ changed-copy median,pupil_left,peak2,True,False,1.21540,0.00967
+15,50265,sample,False,+ shape inference,pupil_left,peak2,True,False,1.21540,0.00967
+15,50265,sample,False,image-based (third peak + median),pupil_left,peak2,True,False,1.21540,0.00967
+15,50265,sample,False,all (shape as fallback),pupil_left,peak2,True,False,1.21540,0.00967
+15,10534,turn2,False,current (second peak),pupil_left,peak2,True,False,1.15936,0.04004
+15,10534,turn2,False,+ third peak,pupil_left,peak2,True,False,1.15936,0.04004
+15,10534,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.15936,0.04004
+15,10534,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.15936,0.04004
+15,10534,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.15936,0.04004
+15,10534,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.15936,0.04004
+15,35394,turn2,False,current (second peak),eyelid_top,peak2,True,False,0.57279,0.01657
+15,35394,turn2,False,+ third peak,eyelid_top,peak2,True,False,0.57279,0.01657
+15,35394,turn2,False,+ changed-copy median,eyelid_top,peak2,True,False,0.57279,0.01657
+15,35394,turn2,False,+ shape inference,eyelid_top,peak2,True,False,0.57279,0.01657
+15,35394,turn2,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.57279,0.01657
+15,35394,turn2,False,all (shape as fallback),eyelid_top,peak2,True,False,0.57279,0.01657
+15,35574,turn2,False,current (second peak),eye_temporal_corner,peak2,True,False,1.93238,0.03461
+15,35574,turn2,False,+ third peak,eye_temporal_corner,peak2,True,False,1.93238,0.03461
+15,35574,turn2,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.93238,0.01100
+15,35574,turn2,False,+ shape inference,eye_temporal_corner,peak2,True,False,1.93238,0.03461
+15,35574,turn2,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.93238,0.01100
+15,35574,turn2,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.93238,0.01100
+15,11355,turn2,False,current (second peak),pupil_top,peak2,True,False,0.86099,0.05627
+15,11355,turn2,False,+ third peak,pupil_top,peak2,True,False,0.86099,0.05627
+15,11355,turn2,False,+ changed-copy median,pupil_top,peak2,True,False,0.86099,0.05627
+15,11355,turn2,False,+ shape inference,pupil_top,peak2,True,False,0.86099,0.05627
+15,11355,turn2,False,image-based (third peak + median),pupil_top,peak2,True,False,0.86099,0.05627
+15,11355,turn2,False,all (shape as fallback),pupil_top,peak2,True,False,0.86099,0.05627
+15,45490,turn2,False,current (second peak),eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,45490,turn2,False,+ third peak,eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,45490,turn2,False,+ changed-copy median,eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,45490,turn2,False,+ shape inference,eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,45490,turn2,False,image-based (third peak + median),eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,45490,turn2,False,all (shape as fallback),eye_nasal_corner,peak2,True,False,1.54183,0.14951
+15,51128,turn2,False,current (second peak),pupil_left,peak2,True,False,1.26587,0.10527
+15,51128,turn2,False,+ third peak,pupil_left,peak2,True,False,1.26587,0.10527
+15,51128,turn2,False,+ changed-copy median,pupil_left,peak2,True,False,1.26587,0.10527
+15,51128,turn2,False,+ shape inference,pupil_left,peak2,True,False,1.26587,0.10527
+15,51128,turn2,False,image-based (third peak + median),pupil_left,peak2,True,False,1.26587,0.10527
+15,51128,turn2,False,all (shape as fallback),pupil_left,peak2,True,False,1.26587,0.10527
+17,23222,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.65925,0.01773
+17,23222,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.65925,0.01773
+17,23222,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,1.65925,0.03135
+17,23222,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.65925,0.01773
+17,23222,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,1.65925,0.03135
+17,23222,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,1.65925,0.03135
+17,3706,final,True,current (second peak),pupil_bottom,peak2,True,False,1.04624,0.02646
+17,3706,final,True,+ third peak,pupil_bottom,peak2,True,False,1.04624,0.02646
+17,3706,final,True,+ changed-copy median,pupil_bottom,peak2,True,False,1.04624,0.02646
+17,3706,final,True,+ shape inference,pupil_bottom,peak2,True,False,1.04624,0.02646
+17,3706,final,True,image-based (third peak + median),pupil_bottom,peak2,True,False,1.04624,0.02646
+17,3706,final,True,all (shape as fallback),pupil_bottom,peak2,True,False,1.04624,0.02646
+17,2014,final,True,current (second peak),pupil_left,peak2,True,False,0.65946,0.06013
+17,2014,final,True,+ third peak,pupil_left,peak2,True,False,0.65946,0.06013
+17,2014,final,True,+ changed-copy median,eye_temporal_corner,median,True,False,0.07905,0.07794
+17,2014,final,True,+ changed-copy median,eyelid_top,median,True,False,0.01762,0.02395
+17,2014,final,True,+ changed-copy median,pupil_left,peak2,True,False,0.65946,0.06013
+17,2014,final,True,+ shape inference,pupil_left,peak2,True,False,0.65946,0.06013
+17,2014,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.07905,0.07794
+17,2014,final,True,image-based (third peak + median),eyelid_top,median,True,False,0.01762,0.02395
+17,2014,final,True,image-based (third peak + median),pupil_left,peak2,True,False,0.65946,0.06013
+17,2014,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.07905,0.07794
+17,2014,final,True,all (shape as fallback),eyelid_top,median,True,False,0.01762,0.02395
+17,2014,final,True,all (shape as fallback),pupil_left,peak2,True,False,0.65946,0.06013
+17,3264,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3264,final,True,+ third peak,eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3264,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3264,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3264,final,True,image-based (third peak + median),eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3264,final,True,all (shape as fallback),eye_temporal_corner,peak2,True,False,1.91731,0.06747
+17,3681,final,True,current (second peak),eyelid_top,peak2,False,False,0.23335,0.01129
+17,3681,final,True,+ third peak,eyelid_top,peak2,False,False,0.23335,0.01129
+17,3681,final,True,+ changed-copy median,eyelid_top,peak2,False,False,0.23335,0.01129
+17,3681,final,True,+ shape inference,eyelid_top,peak2,False,False,0.23335,0.01129
+17,3681,final,True,image-based (third peak + median),eyelid_top,peak2,False,False,0.23335,0.01129
+17,3681,final,True,all (shape as fallback),eyelid_top,peak2,False,False,0.23335,0.01129
+17,1997,final,True,current (second peak),pupil_top,peak2,False,False,0.22194,0.05880
+17,1997,final,True,+ third peak,pupil_top,peak2,False,False,0.22194,0.05880
+17,1997,final,True,+ changed-copy median,pupil_top,peak2,False,False,0.22194,0.05880
+17,1997,final,True,+ shape inference,pupil_top,peak2,False,False,0.22194,0.05880
+17,1997,final,True,image-based (third peak + median),pupil_top,peak2,False,False,0.22194,0.05880
+17,1997,final,True,all (shape as fallback),pupil_top,peak2,False,False,0.22194,0.05880
+17,3272,final,True,current (second peak),pupil_right,peak2,True,False,0.32190,0.09767
+17,3272,final,True,+ third peak,pupil_right,peak2,True,False,0.32190,0.09767
+17,3272,final,True,+ changed-copy median,pupil_right,peak2,True,False,0.32190,0.09767
+17,3272,final,True,+ shape inference,pupil_right,peak2,True,False,0.32190,0.09767
+17,3272,final,True,image-based (third peak + median),pupil_right,peak2,True,False,0.32190,0.09767
+17,3272,final,True,all (shape as fallback),pupil_right,peak2,True,False,0.32190,0.09767
+17,2008,final,True,current (second peak),pupil_left,peak2,False,False,0.37045,0.13596
+17,2008,final,True,+ third peak,pupil_left,peak2,False,False,0.37045,0.13596
+17,2008,final,True,+ changed-copy median,pupil_left,median,False,False,0.37045,0.08755
+17,2008,final,True,+ shape inference,pupil_left,peak2,False,False,0.37045,0.13596
+17,2008,final,True,image-based (third peak + median),pupil_left,median,False,False,0.37045,0.08755
+17,2008,final,True,all (shape as fallback),pupil_left,median,False,False,0.37045,0.08755
+17,2158,sample,False,+ changed-copy median,eye_temporal_corner,median,True,False,1.93170,0.13009
+17,2158,sample,False,+ shape inference,pupil_left,shape,True,False,0.17925,0.06506
+17,2158,sample,False,+ shape inference,eye_temporal_corner,shape,True,False,1.93170,0.12188
+17,2158,sample,False,image-based (third peak + median),eye_temporal_corner,median,True,False,1.93170,0.13009
+17,2158,sample,False,all (shape as fallback),eye_temporal_corner,median,True,False,1.93170,0.13009
+17,2451,sample,False,current (second peak),eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,current (second peak),pupil_top,peak2,True,False,0.30347,0.04647
+17,2451,sample,False,+ third peak,eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,+ third peak,pupil_top,peak2,True,False,0.30347,0.04647
+17,2451,sample,False,+ changed-copy median,eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,+ changed-copy median,pupil_top,peak2,True,False,0.30347,0.04647
+17,2451,sample,False,+ shape inference,eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,+ shape inference,pupil_top,peak2,True,False,0.30347,0.04647
+17,2451,sample,False,image-based (third peak + median),eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,image-based (third peak + median),pupil_top,peak2,True,False,0.30347,0.04647
+17,2451,sample,False,all (shape as fallback),eyelid_top,peak2,True,False,0.30906,0.04312
+17,2451,sample,False,all (shape as fallback),pupil_top,peak2,True,False,0.30347,0.04647
+17,3457,sample,False,+ shape inference,pupil_top,shape,False,False,0.05439,0.14092
+17,3457,sample,False,+ shape inference,eye_temporal_corner,shape,False,False,0.16806,0.07945
+17,3457,sample,False,all (shape as fallback),pupil_top,shape,False,False,0.05439,0.14092
+17,3457,sample,False,all (shape as fallback),eye_temporal_corner,shape,False,False,0.16806,0.07945
+18,13454,final,True,current (second peak),pupil_left,peak2,True,False,0.97957,0.28704
+18,13454,final,True,+ third peak,pupil_left,peak3,True,False,0.97957,0.23013
+18,13454,final,True,+ changed-copy median,pupil_left,median,True,False,0.97957,0.09409
+18,13454,final,True,+ changed-copy median,pupil_right,median,True,False,0.21079,0.02260
+18,13454,final,True,+ shape inference,pupil_left,peak2,True,False,0.97957,0.28704
+18,13454,final,True,image-based (third peak + median),pupil_left,median,True,False,0.97957,0.09409
+18,13454,final,True,image-based (third peak + median),pupil_right,median,True,False,0.21079,0.02260
+18,13454,final,True,all (shape as fallback),pupil_left,median,True,False,0.97957,0.09409
+18,13454,final,True,all (shape as fallback),pupil_right,median,True,False,0.21079,0.02260
+18,6185,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.63079,0.09589
+18,6185,final,True,+ shape inference,eyelid_top,shape,True,False,0.04729,0.04175
+18,6185,final,True,+ shape inference,eye_temporal_corner,shape,True,False,1.63079,0.06453
+18,6185,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,1.63079,0.09589
+18,6185,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,1.63079,0.09589
+18,6189,final,True,image-based (third peak + median),eye_nasal_corner,peak3,True,False,0.87865,0.11950
+18,6189,final,True,image-based (third peak + median),eye_temporal_corner,median,True,False,0.83503,0.05885
+18,6189,final,True,all (shape as fallback),eye_nasal_corner,peak3,True,False,0.87865,0.11950
+18,6189,final,True,all (shape as fallback),eye_temporal_corner,median,True,False,0.83503,0.05885
+18,14882,final,True,current (second peak),pupil_left,peak2,True,False,1.01543,0.16985
+18,14882,final,True,+ third peak,pupil_left,peak2,True,False,1.01543,0.16985
+18,14882,final,True,+ changed-copy median,pupil_left,peak2,True,False,1.01543,0.16985
+18,14882,final,True,+ shape inference,pupil_left,peak2,True,False,1.01543,0.16985
+18,14882,final,True,image-based (third peak + median),pupil_left,peak2,True,False,1.01543,0.16985
+18,14882,final,True,all (shape as fallback),pupil_left,peak2,True,False,1.01543,0.16985
+18,13276,final,True,current (second peak),pupil_top,peak2,True,False,0.88905,0.07903
+18,13276,final,True,+ third peak,pupil_top,peak2,True,False,0.88905,0.07903
+18,13276,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.88905,0.07903
+18,13276,final,True,+ shape inference,pupil_top,peak2,True,False,0.88905,0.07903
+18,13276,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.88905,0.07903
+18,13276,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.88905,0.07903
+18,9875,final,True,+ third peak,pupil_left,peak3,True,True,1.08577,0.28655
+18,9875,final,True,+ changed-copy median,pupil_left,median,True,False,1.08577,0.14199
+18,9875,final,True,+ shape inference,pupil_top,shape,True,True,0.19468,0.19471
+18,9875,final,True,+ shape inference,pupil_left,shape,True,True,1.08577,0.15797
+18,9875,final,True,image-based (third peak + median),pupil_left,median,True,False,1.08577,0.14199
+18,9875,final,True,all (shape as fallback),pupil_left,median,True,False,1.08577,0.14199
+18,6182,final,True,current (second peak),eye_temporal_corner,peak2,True,False,1.62672,0.08449
+18,6182,final,True,+ third peak,eye_temporal_corner,peak3,True,False,1.62672,0.14449
+18,6182,final,True,+ changed-copy median,eye_temporal_corner,peak2,True,False,1.62672,0.08449
+18,6182,final,True,+ shape inference,eye_temporal_corner,peak2,True,False,1.62672,0.08449
+18,6182,final,True,image-based (third peak + median),eye_temporal_corner,peak3,True,False,1.62672,0.14449
+18,6182,final,True,all (shape as fallback),eye_temporal_corner,peak3,True,False,1.62672,0.14449
+18,7670,final,True,current (second peak),eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,7670,final,True,+ third peak,eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,7670,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,7670,final,True,+ shape inference,eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,7670,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,7670,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,1.12906,0.15098
+18,13267,final,True,current (second peak),pupil_top,peak2,True,False,0.86525,0.08798
+18,13267,final,True,+ third peak,pupil_top,peak2,True,False,0.86525,0.08798
+18,13267,final,True,+ changed-copy median,pupil_top,peak2,True,False,0.86525,0.08798
+18,13267,final,True,+ shape inference,pupil_top,peak2,True,False,0.86525,0.08798
+18,13267,final,True,image-based (third peak + median),pupil_top,peak2,True,False,0.86525,0.08798
+18,13267,final,True,all (shape as fallback),pupil_top,peak2,True,False,0.86525,0.08798
+18,7628,final,True,current (second peak),eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,7628,final,True,+ third peak,eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,7628,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,7628,final,True,+ shape inference,eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,7628,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,7628,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,1.09158,0.06749
+18,9575,final,True,current (second peak),eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,9575,final,True,+ third peak,eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,9575,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,9575,final,True,+ shape inference,eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,9575,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,9575,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,0.18168,0.08399
+18,7654,final,True,current (second peak),eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,7654,final,True,+ third peak,eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,7654,final,True,+ changed-copy median,eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,7654,final,True,+ shape inference,eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,7654,final,True,image-based (third peak + median),eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,7654,final,True,all (shape as fallback),eyelid_bottom,peak2,True,False,1.07987,0.07812
+18,6207,final,True,current (second peak),eye_nasal_corner,peak2,True,False,0.81768,0.03014
+18,6207,final,True,+ third peak,eye_nasal_corner,peak2,True,False,0.81768,0.03014
+18,6207,final,True,+ changed-copy median,eye_nasal_corner,peak2,True,False,0.81768,0.03014
+18,6207,final,True,+ shape inference,eye_nasal_corner,peak2,True,False,0.81768,0.03014
+18,6207,final,True,image-based (third peak + median),eye_nasal_corner,peak2,True,False,0.81768,0.03014
+18,6207,final,True,all (shape as fallback),eye_nasal_corner,peak2,True,False,0.81768,0.03014

@@ -1,0 +1,100 @@
+video,estimate,lowest_pct,models_at_lowest,models_compared,teacher_pct
+0,truth_pct,0.0,teacher; teacher + repair; round1_formal + repair; round0_noal + repair,9,0.0
+1,truth_pct,1.429,round1_both; round1_both + repair; round1_formal; round1_formal + repair; round1_formal_seed43; round1_reopened; round1_reopened + repair; round1_repaired + repair; round2_both; round2_formal + repair; round2_repaired; round3_formal,17,11.429
+2,truth_pct,0.0,round2_formal; round2_formal + repair,7,5.714
+3,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal,7,0.0
+4,truth_pct,0.0,teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round0_noal + repair; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal,14,2.857
+5,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal,7,0.0
+6,truth_pct,0.0,teacher; teacher + repair; round1_both; round1_both + repair; round1_formal; round1_formal + repair; round1_formal_seed43; round1_repaired; round1_repaired + repair; round2_both; round2_both + repair; round2_formal; round2_formal + repair; round2_repaired; round2_repaired + repair; round3_both; round3_formal; round3_repaired; round3_repaired + repair; round4_repaired,20,0.0
+7,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal,7,0.0
+8,truth_pct,0.0,teacher + repair; round1_both; round1_both + repair; round1_both_seed43; round1_formal; round1_formal + repair; round1_formal_seed43; round1_repaired; round1_repaired + repair; round2_both; round2_formal; round2_formal + repair; round3_formal; human40,16,1.429
+9,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal,15,0.0
+10,truth_pct,1.429,round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round2_noal; round2_noal + repair; round3_noal,15,4.286
+11,truth_pct,0.0,round1_reopened,10,5.714
+12,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal,7,0.0
+13,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal,7,0.0
+14,truth_pct,1.429,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round0_noal; round0_noal + repair,9,1.429
+15,truth_pct,0.0,teacher; teacher + repair; round1_both; round1_both + repair; round1_formal; round1_formal + repair; round1_formal_seed43; round1_reopened; round1_reopened + repair; round1_repaired; round1_repaired + repair; round2_both; round2_formal; round2_formal + repair; round2_reopened; round2_repaired; round3_formal; round0_noal; round0_noal + repair; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal; original_model,25,0.0
+16,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal,14,0.0
+17,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round0_noal; round0_noal + repair; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal; original_model,15,0.0
+18,truth_pct,0.0,teacher; teacher + repair; round1_formal; round1_formal + repair; round2_formal; round2_formal + repair; round3_formal; round0_noal; round0_noal + repair; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair; round3_noal,14,0.0
+9,sample_pct,0.775,round2_noal,8,1.083
+10,sample_pct,0.987,round3_noal,8,9.676
+15,sample_pct,0.61,round2_formal,8,3.383
+17,sample_pct,0.212,round3_noal,8,0.467
+0,groups_local_pct,0.165,round1_formal + repair,9,0.635
+1,groups_local_pct,0.364,round1_both + repair,17,12.915
+2,groups_local_pct,0.304,round2_formal + repair,7,3.409
+3,groups_local_pct,0.638,round3_formal,7,1.332
+4,groups_local_pct,0.41,round2_formal + repair,14,2.672
+5,groups_local_pct,0.054,round2_formal + repair,7,0.916
+6,groups_local_pct,0.085,round1_formal + repair,20,2.769
+7,groups_local_pct,0.046,round1_formal + repair,7,0.408
+8,groups_local_pct,1.027,round1_repaired + repair,15,4.929
+9,groups_local_pct,0.401,round2_formal + repair,15,1.024
+10,groups_local_pct,0.619,round3_noal,15,2.404
+11,groups_local_pct,0.071,round2_formal + repair,10,3.083
+12,groups_local_pct,0.529,round1_formal + repair,7,3.19
+13,groups_local_pct,0.035,round1_formal + repair,7,1.224
+14,groups_local_pct,0.437,round1_formal,9,2.049
+15,groups_local_pct,0.685,round2_formal,25,4.847
+16,groups_local_pct,0.0,teacher; teacher + repair; round1_formal; round2_formal; round3_formal; round1_noal; round1_noal + repair; round2_noal; round2_noal + repair,14,0.0
+17,groups_local_pct,0.24,round3_noal,15,0.481
+18,groups_local_pct,0.493,round3_formal,14,4.88
+0,groups_pooled_pct,0.514,round1_formal + repair,9,0.806
+1,groups_pooled_pct,0.322,round1_both + repair,17,9.23
+2,groups_pooled_pct,0.5,round2_formal + repair,7,2.762
+3,groups_pooled_pct,0.635,round1_formal + repair,7,1.315
+4,groups_pooled_pct,0.309,round1_noal + repair,14,2.272
+5,groups_pooled_pct,0.234,round3_formal,7,1.212
+6,groups_pooled_pct,0.143,round3_both,20,3.311
+7,groups_pooled_pct,0.218,round1_formal + repair,7,0.666
+8,groups_pooled_pct,0.951,round2_formal + repair,15,5.394
+9,groups_pooled_pct,0.438,round1_formal + repair,15,1.125
+10,groups_pooled_pct,0.509,round2_formal + repair,15,1.69
+11,groups_pooled_pct,0.155,round2_formal + repair,10,2.48
+12,groups_pooled_pct,0.66,round2_formal + repair,7,2.528
+13,groups_pooled_pct,0.218,round2_formal + repair,7,1.093
+14,groups_pooled_pct,0.676,round1_formal + repair,9,1.837
+15,groups_pooled_pct,0.706,round2_formal + repair,25,4.659
+16,groups_pooled_pct,0.129,round2_formal + repair; round2_noal + repair,14,0.478
+17,groups_pooled_pct,0.405,round1_noal + repair,15,0.905
+18,groups_pooled_pct,1.234,round2_noal + repair,14,4.023
+0,lower_pooled_pct,0.405,round3_formal,9,0.731
+1,lower_pooled_pct,0.279,round1_formal + repair,17,9.166
+2,lower_pooled_pct,0.427,round2_formal + repair,7,2.69
+3,lower_pooled_pct,0.562,round1_formal + repair,7,1.241
+4,lower_pooled_pct,0.309,round1_noal + repair,14,2.199
+5,lower_pooled_pct,0.087,round3_formal,7,1.137
+6,lower_pooled_pct,0.137,round1_formal + repair,20,3.239
+7,lower_pooled_pct,0.144,round1_formal + repair,7,0.591
+8,lower_pooled_pct,0.879,round2_formal + repair,15,5.325
+9,lower_pooled_pct,0.364,round1_formal + repair,15,1.05
+10,lower_pooled_pct,0.436,round2_formal + repair,15,1.616
+11,lower_pooled_pct,0.082,round2_formal + repair,10,2.407
+12,lower_pooled_pct,0.587,round2_formal + repair,7,2.455
+13,lower_pooled_pct,0.145,round2_formal + repair,7,1.018
+14,lower_pooled_pct,0.603,round1_formal + repair,9,1.763
+15,lower_pooled_pct,0.633,round2_formal + repair,25,4.588
+16,lower_pooled_pct,0.055,round2_formal + repair,14,0.402
+17,lower_pooled_pct,0.355,round1_formal + repair,15,0.83
+18,lower_pooled_pct,1.234,round2_noal + repair,14,3.952
+0,groups_corrected_pct,0.183,round1_formal + repair,9,0.64
+1,groups_corrected_pct,0.364,round1_both + repair,17,12.885
+2,groups_corrected_pct,0.31,round2_formal + repair,7,3.406
+3,groups_corrected_pct,0.658,round3_formal,7,1.335
+4,groups_corrected_pct,0.416,round2_formal + repair,14,2.671
+5,groups_corrected_pct,0.061,round2_formal + repair,7,0.919
+6,groups_corrected_pct,0.103,round1_formal + repair,20,2.763
+7,groups_corrected_pct,0.064,round1_formal + repair,7,0.414
+8,groups_corrected_pct,0.985,round1_repaired + repair,15,4.915
+9,groups_corrected_pct,0.407,round2_formal + repair,15,1.027
+10,groups_corrected_pct,0.611,round3_noal,15,2.406
+11,groups_corrected_pct,0.078,round2_formal + repair,10,3.081
+12,groups_corrected_pct,0.541,round1_formal + repair,7,3.188
+13,groups_corrected_pct,0.054,round1_formal + repair,7,1.228
+14,groups_corrected_pct,0.449,round1_formal,9,2.049
+15,groups_corrected_pct,0.688,round2_formal,25,4.836
+16,groups_corrected_pct,0.0,round1_noal; round1_noal + repair; round2_noal; round2_noal + repair,14,0.008
+17,groups_corrected_pct,0.235,round3_noal,15,0.486
+18,groups_corrected_pct,0.511,round3_formal,14,4.872

@@ -1,0 +1,69 @@
+model,labels_on_this_video,estimator,videos,mean_error_of_rate_pct,mean_error_whole_video_pp,median_error_whole_video_pp,max_error_whole_video_pp
+round1_formal,0,zero labels,19,14.095,0.168,0.151,0.506
+round1_formal,3,n + prior 10,18,13.161,0.17,0.133,0.601
+round1_formal,3,n + prior 20,18,13.397,0.164,0.131,0.543
+round1_formal,3,n + prior 5,18,13.928,0.19,0.153,0.683
+round1_formal,3,n labels,18,23.453,0.343,0.305,1.04
+round1_formal,5,n + prior 10,12,11.607,0.164,0.154,0.288
+round1_formal,5,n + prior 20,12,11.853,0.164,0.14,0.287
+round1_formal,5,n + prior 5,12,12.3,0.182,0.183,0.377
+round1_formal,5,n labels,12,19.216,0.288,0.262,0.644
+round1_formal,10,n + prior 10,12,11.545,0.167,0.158,0.333
+round1_formal,10,n + prior 20,12,11.533,0.163,0.151,0.302
+round1_formal,10,n + prior 5,12,12.063,0.178,0.169,0.368
+round1_formal,10,n labels,12,14.944,0.226,0.201,0.509
+round1_formal,20,n + prior 10,10,11.97,0.179,0.175,0.343
+round1_formal,20,n + prior 20,10,11.982,0.175,0.172,0.312
+round1_formal,20,n + prior 5,10,12.035,0.184,0.177,0.368
+round1_formal,20,n labels,10,12.833,0.197,0.18,0.406
+round2_formal,0,zero labels,17,11.482,0.14,0.112,0.409
+round2_formal,3,n + prior 10,13,11.804,0.138,0.111,0.332
+round2_formal,3,n + prior 20,13,11.469,0.132,0.113,0.358
+round2_formal,3,n + prior 5,13,13.024,0.157,0.129,0.357
+round2_formal,3,n labels,13,24.738,0.312,0.285,0.682
+round2_formal,5,n + prior 10,12,11.38,0.145,0.121,0.314
+round2_formal,5,n + prior 20,12,11.186,0.139,0.124,0.346
+round2_formal,5,n + prior 5,12,12.489,0.165,0.142,0.349
+round2_formal,5,n labels,12,18.75,0.252,0.218,0.494
+round2_formal,10,n + prior 10,12,11.327,0.147,0.126,0.306
+round2_formal,10,n + prior 20,12,11.184,0.141,0.119,0.311
+round2_formal,10,n + prior 5,12,11.878,0.158,0.134,0.325
+round2_formal,10,n labels,12,14.527,0.196,0.166,0.377
+round2_formal,20,n + prior 10,10,12.97,0.188,0.144,0.357
+round2_formal,20,n + prior 20,10,12.861,0.183,0.143,0.365
+round2_formal,20,n + prior 5,10,13.189,0.192,0.151,0.35
+round2_formal,20,n labels,10,13.813,0.203,0.164,0.366
+round3_formal,0,zero labels,14,11.395,0.16,0.071,1.134
+round3_formal,3,n + prior 10,12,12.42,0.171,0.109,0.854
+round3_formal,3,n + prior 20,12,12.392,0.173,0.104,0.971
+round3_formal,3,n + prior 5,12,13.223,0.176,0.129,0.686
+round3_formal,3,n labels,12,24.356,0.311,0.253,0.73
+round3_formal,5,n + prior 10,11,11.329,0.115,0.113,0.229
+round3_formal,5,n + prior 20,11,10.926,0.104,0.106,0.203
+round3_formal,5,n + prior 5,11,12.757,0.135,0.125,0.261
+round3_formal,5,n labels,11,19.53,0.214,0.193,0.373
+round3_formal,10,n + prior 10,11,11.853,0.123,0.106,0.254
+round3_formal,10,n + prior 20,11,11.367,0.114,0.107,0.236
+round3_formal,10,n + prior 5,11,12.748,0.136,0.123,0.272
+round3_formal,10,n labels,11,15.51,0.167,0.158,0.324
+round3_formal,20,n + prior 10,4,12.121,0.152,0.147,0.206
+round3_formal,20,n + prior 20,4,11.651,0.145,0.134,0.194
+round3_formal,20,n + prior 5,4,12.562,0.159,0.156,0.219
+round3_formal,20,n labels,4,13.803,0.175,0.171,0.243
+teacher,0,zero labels,19,15.856,0.605,0.413,4.164
+teacher,3,n + prior 10,19,13.496,0.521,0.369,3.286
+teacher,3,n + prior 20,19,14.263,0.546,0.385,3.673
+teacher,3,n + prior 5,19,13.524,0.521,0.366,2.729
+teacher,3,n labels,19,22.063,0.92,0.665,3.076
+teacher,5,n + prior 10,19,12.85,0.491,0.346,2.785
+teacher,5,n + prior 20,19,13.646,0.519,0.373,3.337
+teacher,5,n + prior 5,19,12.985,0.491,0.353,2.094
+teacher,5,n labels,19,17.337,0.698,0.575,2.064
+teacher,10,n + prior 10,19,12.017,0.452,0.368,2.107
+teacher,10,n + prior 20,19,12.717,0.48,0.36,2.795
+teacher,10,n + prior 5,19,12.026,0.455,0.401,1.616
+teacher,10,n labels,19,13.56,0.548,0.458,1.641
+teacher,20,n + prior 10,12,9.732,0.466,0.371,1.517
+teacher,20,n + prior 20,12,10.067,0.506,0.402,2.116
+teacher,20,n + prior 5,12,9.908,0.458,0.375,1.199
+teacher,20,n labels,12,10.929,0.499,0.408,1.165

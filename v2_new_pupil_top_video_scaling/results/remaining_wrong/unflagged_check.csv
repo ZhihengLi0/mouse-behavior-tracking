@@ -1,0 +1,73 @@
+model,truth,frames,wrong,videos,wrong_pct
+original_model,False,164,1,4,0.61
+original_model,True,246,0,4,0.0
+round0_noal,False,260,2,9,0.77
+round0_noal,True,577,0,9,0.0
+round0_noal + repair,False,259,2,9,0.77
+round0_noal + repair,True,577,0,9,0.0
+round1_both,False,238,1,4,0.42
+round1_both,True,272,0,4,0.0
+round1_both + repair,False,238,1,4,0.42
+round1_both + repair,True,272,0,4,0.0
+round1_both_seed43,False,64,0,1,0.0
+round1_both_seed43,True,66,0,1,0.0
+round1_every30,False,232,2,4,0.86
+round1_every30,True,276,0,4,0.0
+round1_every30_seed43,False,31,0,1,0.0
+round1_every30_seed43,True,66,0,1,0.0
+round1_formal,False,737,17,19,2.31
+round1_formal,True,1301,0,19,0.0
+round1_formal + repair,False,737,17,19,2.31
+round1_formal + repair,True,1301,0,19,0.0
+round1_formal_seed43,False,252,0,4,0.0
+round1_formal_seed43,True,276,0,4,0.0
+round1_noal,False,333,7,7,2.1
+round1_noal,True,483,0,7,0.0
+round1_noal + repair,False,333,7,7,2.1
+round1_noal + repair,True,483,0,7,0.0
+round1_reopened,False,151,2,3,1.32
+round1_reopened,True,208,0,3,0.0
+round1_reopened + repair,False,127,2,2,1.57
+round1_reopened + repair,True,139,0,2,0.0
+round1_repaired,False,230,0,4,0.0
+round1_repaired,True,271,0,4,0.0
+round1_repaired + repair,False,230,0,4,0.0
+round1_repaired + repair,True,271,0,4,0.0
+round2_both,False,253,4,4,1.58
+round2_both,True,277,0,4,0.0
+round2_both + repair,False,52,0,1,0.0
+round2_both + repair,True,70,0,1,0.0
+round2_every30,False,135,0,2,0.0
+round2_every30,True,140,0,2,0.0
+round2_formal,False,765,15,19,1.96
+round2_formal,True,1306,0,19,0.0
+round2_formal + repair,False,764,15,19,1.96
+round2_formal + repair,True,1306,0,19,0.0
+round2_noal,False,360,7,7,1.94
+round2_noal,True,486,0,7,0.0
+round2_noal + repair,False,360,7,7,1.94
+round2_noal + repair,True,486,0,7,0.0
+round2_reopened,False,98,1,2,1.02
+round2_reopened,True,126,0,2,0.0
+round2_repaired,False,256,4,4,1.56
+round2_repaired,True,267,0,4,0.0
+round2_repaired + repair,False,44,0,1,0.0
+round2_repaired + repair,True,70,0,1,0.0
+round3_both,False,51,0,1,0.0
+round3_both,True,70,0,1,0.0
+round3_every30,False,183,4,3,2.19
+round3_every30,True,209,0,3,0.0
+round3_formal,False,826,18,19,2.18
+round3_formal,True,1314,1,19,0.08
+round3_noal,False,344,8,6,2.33
+round3_noal,True,417,0,6,0.0
+round3_repaired,False,41,0,1,0.0
+round3_repaired,True,70,0,1,0.0
+round3_repaired + repair,False,41,0,1,0.0
+round3_repaired + repair,True,70,0,1,0.0
+round4_repaired,False,35,0,1,0.0
+round4_repaired,True,70,0,1,0.0
+teacher,False,438,9,19,2.05
+teacher,True,1267,0,19,0.0
+teacher + repair,False,438,9,19,2.05
+teacher + repair,True,1267,0,19,0.0

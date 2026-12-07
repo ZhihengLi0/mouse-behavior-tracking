@@ -1,0 +1,2 @@
+video,model,shuffle,teacher_shuffle,train_human,train_pseudo,val,teacher_iterations,epochs,iterations,milestones,snapshot_every,final_snapshot,train_minutes,predict_minutes,prediction_h5
+10,round2_noal,6602,1111,520,1944,20,31200,26,32032,21/25,2,snapshot-026.pt,96.1,87.9,10_20251022_Pluto1DLC_Resnet50_EyePupilEllipseSep20shuffle6602_snapshot_026.h5

@@ -1,0 +1,600 @@
+video,model,sample_video,estimator,labeled_frames_used,leverage_pp,se_pp,interval_width_pp
+0,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+0,teacher,False,"groups, own rates",94.0,1.4316,0.4187,5.301
+0,teacher,False,"groups, corrected",94.0,1.4316,0.4195,5.301
+0,teacher,False,lower limit (flagged frames only),25.0,0.0489,0.1197,
+0,teacher,False,"groups, pooled rates",0.0,0.0751,0.0942,0.442
+0,round1_formal,False,truth frames,70.0,1.4286,0.9521,9.045
+0,round1_formal,False,"groups, own rates",89.0,1.4707,0.4295,5.569
+0,round1_formal,False,"groups, corrected",89.0,1.4707,0.4304,5.569
+0,round1_formal,False,lower limit (flagged frames only),22.0,0.0664,0.1536,
+0,round1_formal,False,"groups, pooled rates",0.0,0.073,0.095,0.446
+0,round2_formal,False,truth frames,70.0,1.4286,0.9521,10.392
+0,round2_formal,False,"groups, own rates",97.0,1.4987,0.4616,5.982
+0,round2_formal,False,"groups, corrected",97.0,1.4987,0.4625,5.982
+0,round2_formal,False,lower limit (flagged frames only),32.0,0.0808,0.2273,
+0,round2_formal,False,"groups, pooled rates",0.0,0.0719,0.1063,0.516
+0,round3_formal,False,truth frames,70.0,1.4286,0.8947,7.405
+0,round3_formal,False,"groups, own rates",80.0,1.4586,0.528,5.469
+0,round3_formal,False,"groups, corrected",80.0,1.4586,0.5287,5.469
+0,round3_formal,False,lower limit (flagged frames only),12.0,0.068,0.1178,
+0,round3_formal,False,"groups, pooled rates",0.0,0.0728,0.1168,0.52
+0,round0_noal,False,truth frames,70.0,1.4286,2.1514,7.405
+0,round0_noal,False,"groups, own rates",89.0,1.5074,0.479,6.201
+0,round0_noal,False,"groups, corrected",89.0,1.5074,0.4794,6.201
+0,round0_noal,False,lower limit (flagged frames only),25.0,0.141,0.3524,
+0,round0_noal,False,"groups, pooled rates",0.0,0.14,0.13,0.709
+1,teacher,False,truth frames,70.0,1.4286,1.5741,15.058
+1,teacher,False,"groups, own rates",141.0,1.4601,0.9054,6.791
+1,teacher,False,"groups, corrected",141.0,1.4601,0.9063,6.791
+1,teacher,False,lower limit (flagged frames only),83.0,0.1845,0.824,
+1,teacher,False,"groups, pooled rates",0.0,0.0644,0.2719,1.151
+1,round1_formal,False,truth frames,70.0,1.4286,0.9521,7.405
+1,round1_formal,False,"groups, own rates",102.0,1.4377,0.4038,5.226
+1,round1_formal,False,"groups, corrected",102.0,1.4377,0.4047,5.226
+1,round1_formal,False,lower limit (flagged frames only),33.0,0.0243,0.0688,
+1,round1_formal,False,"groups, pooled rates",0.0,0.0735,0.0917,0.425
+1,round2_formal,False,truth frames,70.0,1.4286,0.9521,9.045
+1,round2_formal,False,"groups, own rates",109.0,1.4563,0.4064,5.375
+1,round2_formal,False,"groups, corrected",109.0,1.4563,0.4073,5.375
+1,round2_formal,False,lower limit (flagged frames only),41.0,0.0237,0.0755,
+1,round2_formal,False,"groups, pooled rates",0.0,0.0731,0.0923,0.428
+1,round3_formal,False,truth frames,70.0,1.4286,0.8947,7.405
+1,round3_formal,False,"groups, own rates",104.0,1.4365,0.516,5.363
+1,round3_formal,False,"groups, corrected",104.0,1.4365,0.5168,5.363
+1,round3_formal,False,lower limit (flagged frames only),35.0,0.0252,0.0747,
+1,round3_formal,False,"groups, pooled rates",0.0,0.0728,0.117,0.524
+2,teacher,False,truth frames,70.0,1.4286,1.5741,11.548
+2,teacher,False,"groups, own rates",116.0,1.6467,0.5126,6.587
+2,teacher,False,"groups, corrected",116.0,1.6467,0.5132,6.587
+2,teacher,False,lower limit (flagged frames only),58.0,0.0775,0.2892,
+2,teacher,False,"groups, pooled rates",0.0,0.0726,0.1172,0.543
+2,round1_formal,False,truth frames,70.0,1.4286,0.9521,9.045
+2,round1_formal,False,"groups, own rates",99.0,1.538,0.4302,5.781
+2,round1_formal,False,"groups, corrected",99.0,1.538,0.4311,5.781
+2,round1_formal,False,lower limit (flagged frames only),35.0,0.0447,0.1305,
+2,round1_formal,False,"groups, pooled rates",0.0,0.073,0.0957,0.45
+2,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+2,round2_formal,False,"groups, own rates",100.0,1.5203,0.4195,5.724
+2,round2_formal,False,"groups, corrected",100.0,1.5203,0.4204,5.724
+2,round2_formal,False,lower limit (flagged frames only),35.0,0.0338,0.0993,
+2,round2_formal,False,"groups, pooled rates",0.0,0.073,0.0934,0.443
+2,round3_formal,False,truth frames,70.0,1.4286,0.8947,7.405
+2,round3_formal,False,"groups, own rates",92.0,1.4565,0.5231,5.491
+2,round3_formal,False,"groups, corrected",92.0,1.4565,0.5239,5.491
+2,round3_formal,False,lower limit (flagged frames only),24.0,0.04,0.0979,
+2,round3_formal,False,"groups, pooled rates",0.0,0.0727,0.1173,0.533
+3,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+3,teacher,False,"groups, own rates",109.0,1.4616,0.4331,5.702
+3,teacher,False,"groups, corrected",109.0,1.4616,0.4338,5.702
+3,teacher,False,lower limit (flagged frames only),42.0,0.0493,0.1568,
+3,teacher,False,"groups, pooled rates",0.0,0.0745,0.0977,0.463
+3,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+3,round1_formal,False,"groups, own rates",98.0,1.4895,0.4294,5.676
+3,round1_formal,False,"groups, corrected",98.0,1.4895,0.4303,5.676
+3,round1_formal,False,lower limit (flagged frames only),32.0,0.053,0.1478,
+3,round1_formal,False,"groups, pooled rates",0.0,0.0729,0.0967,0.463
+3,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+3,round2_formal,False,"groups, own rates",100.0,1.486,0.4337,5.732
+3,round2_formal,False,"groups, corrected",100.0,1.486,0.4345,5.732
+3,round2_formal,False,lower limit (flagged frames only),34.0,0.0566,0.1641,
+3,round2_formal,False,"groups, pooled rates",0.0,0.0724,0.0991,0.473
+3,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+3,round3_formal,False,"groups, own rates",93.0,1.4914,0.5399,5.655
+3,round3_formal,False,"groups, corrected",93.0,1.4914,0.5406,5.655
+3,round3_formal,False,lower limit (flagged frames only),27.0,0.058,0.1506,
+3,round3_formal,False,"groups, pooled rates",0.0,0.0723,0.1207,0.547
+4,teacher,False,truth frames,70.0,1.4286,1.5741,9.045
+4,teacher,False,"groups, own rates",112.0,1.4166,0.4786,5.723
+4,teacher,False,"groups, corrected",112.0,1.4166,0.4793,5.723
+4,teacher,False,lower limit (flagged frames only),44.0,0.0835,0.2715,
+4,teacher,False,"groups, pooled rates",0.0,0.0733,0.1092,0.521
+4,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+4,round1_formal,False,"groups, own rates",93.0,1.4141,0.4077,5.356
+4,round1_formal,False,"groups, corrected",93.0,1.4141,0.4087,5.356
+4,round1_formal,False,lower limit (flagged frames only),23.0,0.0441,0.1044,
+4,round1_formal,False,"groups, pooled rates",0.0,0.0734,0.0925,0.43
+4,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+4,round2_formal,False,"groups, own rates",100.0,1.434,0.4072,5.463
+4,round2_formal,False,"groups, corrected",100.0,1.434,0.4081,5.463
+4,round2_formal,False,lower limit (flagged frames only),31.0,0.0341,0.0943,
+4,round2_formal,False,"groups, pooled rates",0.0,0.0731,0.0927,0.436
+4,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+4,round3_formal,False,"groups, own rates",96.0,1.4367,0.5174,5.388
+4,round3_formal,False,"groups, corrected",96.0,1.4367,0.5182,5.388
+4,round3_formal,False,lower limit (flagged frames only),27.0,0.0321,0.0833,
+4,round3_formal,False,"groups, pooled rates",0.0,0.0728,0.117,0.521
+4,round0_noal,False,truth frames,70.0,1.4286,2.1514,7.405
+4,round0_noal,False,"groups, own rates",98.0,1.5289,0.6399,6.685
+4,round0_noal,False,"groups, corrected",98.0,1.5289,0.6405,6.685
+4,round0_noal,False,lower limit (flagged frames only),37.0,0.182,0.5534,
+4,round0_noal,False,"groups, pooled rates",0.0,0.1354,0.1874,0.925
+4,round1_noal,False,truth frames,70.0,1.4286,0.8507,5.202
+4,round1_noal,False,"groups, own rates",93.0,1.4361,0.3767,5.344
+4,round1_noal,False,"groups, corrected",93.0,1.4361,0.3809,5.344
+4,round1_noal,False,lower limit (flagged frames only),24.0,0.0379,0.0911,
+4,round1_noal,False,"groups, pooled rates",0.0,0.1866,0.1351,0.75
+4,round2_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+4,round2_noal,False,"groups, own rates",94.0,1.4359,0.3759,5.41
+4,round2_noal,False,"groups, corrected",94.0,1.4359,0.3807,5.41
+4,round2_noal,False,lower limit (flagged frames only),25.0,0.0369,0.0921,
+4,round2_noal,False,"groups, pooled rates",0.0,0.1855,0.1351,0.761
+4,round3_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+4,round3_noal,False,"groups, own rates",90.0,1.4172,0.3727,5.385
+4,round3_noal,False,"groups, corrected",90.0,1.4172,0.3776,5.385
+4,round3_noal,False,lower limit (flagged frames only),20.0,0.0397,0.0886,
+4,round3_noal,False,"groups, pooled rates",0.0,0.1854,0.1344,0.746
+5,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+5,teacher,False,"groups, own rates",121.0,1.5092,0.429,5.717
+5,teacher,False,"groups, corrected",121.0,1.5092,0.4297,5.717
+5,teacher,False,lower limit (flagged frames only),56.0,0.0339,0.1244,
+5,teacher,False,"groups, pooled rates",0.0,0.0746,0.0968,0.455
+5,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+5,round1_formal,False,"groups, own rates",104.0,1.5168,0.4223,5.709
+5,round1_formal,False,"groups, corrected",104.0,1.5168,0.4232,5.709
+5,round1_formal,False,lower limit (flagged frames only),39.0,0.0361,0.1113,
+5,round1_formal,False,"groups, pooled rates",0.0,0.0731,0.0947,0.449
+5,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+5,round2_formal,False,"groups, own rates",99.0,1.4423,0.4008,5.261
+5,round2_formal,False,"groups, corrected",99.0,1.4423,0.4017,5.261
+5,round2_formal,False,lower limit (flagged frames only),30.0,0.016,0.0436,
+5,round2_formal,False,"groups, pooled rates",0.0,0.0735,0.0906,0.414
+5,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+5,round3_formal,False,"groups, own rates",93.0,1.4261,0.5108,5.174
+5,round3_formal,False,"groups, corrected",93.0,1.4261,0.5116,5.174
+5,round3_formal,False,lower limit (flagged frames only),23.0,0.0076,0.0183,
+5,round3_formal,False,"groups, pooled rates",0.0,0.0733,0.1158,0.504
+6,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+6,teacher,False,"groups, own rates",113.0,1.3513,0.5561,5.751
+6,teacher,False,"groups, corrected",113.0,1.3513,0.5567,5.751
+6,teacher,False,lower limit (flagged frames only),43.0,0.1259,0.4046,
+6,teacher,False,"groups, pooled rates",0.0,0.0719,0.1273,0.592
+6,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+6,round1_formal,False,"groups, own rates",103.0,1.4222,0.3983,5.199
+6,round1_formal,False,"groups, corrected",103.0,1.4222,0.3992,5.199
+6,round1_formal,False,lower limit (flagged frames only),33.0,0.0136,0.0385,
+6,round1_formal,False,"groups, pooled rates",0.0,0.0738,0.0908,0.412
+6,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+6,round2_formal,False,"groups, own rates",98.0,1.4226,0.3977,5.113
+6,round2_formal,False,"groups, corrected",98.0,1.4226,0.3987,5.113
+6,round2_formal,False,lower limit (flagged frames only),28.0,0.0148,0.039,
+6,round2_formal,False,"groups, pooled rates",0.0,0.0735,0.0905,0.414
+6,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+6,round3_formal,False,"groups, own rates",96.0,1.4232,0.5108,5.091
+6,round3_formal,False,"groups, corrected",96.0,1.4232,0.5116,5.091
+6,round3_formal,False,lower limit (flagged frames only),26.0,0.0146,0.0372,
+6,round3_formal,False,"groups, pooled rates",0.0,0.0731,0.1159,0.514
+7,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+7,teacher,False,"groups, own rates",98.0,1.435,0.4121,5.333
+7,teacher,False,"groups, corrected",98.0,1.435,0.4129,5.333
+7,teacher,False,lower limit (flagged frames only),29.0,0.034,0.0898,
+7,teacher,False,"groups, pooled rates",0.0,0.0753,0.0936,0.435
+7,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+7,round1_formal,False,"groups, own rates",83.0,1.4224,0.4009,5.32
+7,round1_formal,False,"groups, corrected",83.0,1.4224,0.4018,5.32
+7,round1_formal,False,lower limit (flagged frames only),13.0,0.0332,0.0591,
+7,round1_formal,False,"groups, pooled rates",0.0,0.0738,0.0908,0.419
+7,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+7,round2_formal,False,"groups, own rates",81.0,1.4223,0.4012,5.188
+7,round2_formal,False,"groups, corrected",81.0,1.4223,0.4021,5.188
+7,round2_formal,False,lower limit (flagged frames only),11.0,0.0402,0.0662,
+7,round2_formal,False,"groups, pooled rates",0.0,0.0735,0.0905,0.425
+7,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+7,round3_formal,False,"groups, own rates",79.0,1.4244,0.5123,5.213
+7,round3_formal,False,"groups, corrected",79.0,1.4244,0.513,5.213
+7,round3_formal,False,lower limit (flagged frames only),9.0,0.0327,0.049,
+7,round3_formal,False,"groups, pooled rates",0.0,0.0732,0.1158,0.507
+8,teacher,False,truth frames,70.0,1.4286,1.5741,7.405
+8,teacher,False,"groups, own rates",131.0,1.5983,0.6502,6.892
+8,teacher,False,"groups, corrected",131.0,1.5983,0.651,6.892
+8,teacher,False,lower limit (flagged frames only),74.0,0.1202,0.507,
+8,teacher,False,"groups, pooled rates",0.0,0.0693,0.1733,0.775
+8,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+8,round1_formal,False,"groups, own rates",108.0,1.4634,0.4737,5.787
+8,round1_formal,False,"groups, corrected",108.0,1.4634,0.4746,5.787
+8,round1_formal,False,lower limit (flagged frames only),42.0,0.0813,0.2599,
+8,round1_formal,False,"groups, pooled rates",0.0,0.0716,0.1156,0.548
+8,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+8,round2_formal,False,"groups, own rates",108.0,1.4121,0.4402,5.456
+8,round2_formal,False,"groups, corrected",108.0,1.4121,0.441,5.456
+8,round2_formal,False,lower limit (flagged frames only),39.0,0.0657,0.2039,
+8,round2_formal,False,"groups, pooled rates",0.0,0.072,0.106,0.501
+8,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+8,round3_formal,False,"groups, own rates",97.0,1.3985,0.5401,5.507
+8,round3_formal,False,"groups, corrected",97.0,1.3985,0.5409,5.507
+8,round3_formal,False,lower limit (flagged frames only),27.0,0.078,0.2026,
+8,round3_formal,False,"groups, pooled rates",0.0,0.0719,0.1252,0.567
+9,teacher,True,truth frames,70.0,1.4286,1.5741,5.202
+9,teacher,True,"groups, own rates",130.0,1.1981,0.3866,4.563
+9,teacher,True,"groups, corrected",130.0,1.1981,0.3874,4.563
+9,teacher,True,lower limit (flagged frames only),48.0,0.0366,0.1242,
+9,teacher,True,"groups, pooled rates",0.0,0.0747,0.0962,0.453
+9,teacher,True,stratified sample,68.0,7.6517,1.0519,25.614
+9,round1_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+9,round1_formal,True,"groups, own rates",113.0,1.2062,0.3765,4.513
+9,round1_formal,True,"groups, corrected",113.0,1.2062,0.3776,4.513
+9,round1_formal,True,lower limit (flagged frames only),31.0,0.0352,0.0968,
+9,round1_formal,True,"groups, pooled rates",0.0,0.0733,0.0929,0.438
+9,round1_formal,True,stratified sample,68.0,7.6517,0.9634,25.305
+9,round2_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+9,round2_formal,True,"groups, own rates",112.0,1.2071,0.3751,4.588
+9,round2_formal,True,"groups, corrected",112.0,1.2071,0.376,4.588
+9,round2_formal,True,lower limit (flagged frames only),30.0,0.034,0.0925,
+9,round2_formal,True,"groups, pooled rates",0.0,0.0731,0.0925,0.436
+9,round2_formal,True,stratified sample,68.0,7.6517,0.943,25.387
+9,round3_formal,True,truth frames,70.0,1.4286,0.8947,5.202
+9,round3_formal,True,"groups, own rates",114.0,1.2068,0.4765,4.59
+9,round3_formal,True,"groups, corrected",114.0,1.2068,0.4774,4.59
+9,round3_formal,True,lower limit (flagged frames only),32.0,0.0325,0.0919,
+9,round3_formal,True,"groups, pooled rates",0.0,0.0727,0.1177,0.533
+9,round3_formal,True,stratified sample,68.0,7.6517,1.1821,25.792
+9,round0_noal,True,truth frames,70.0,1.4286,2.1514,11.548
+9,round0_noal,True,"groups, own rates",152.0,1.305,0.5038,5.602
+9,round0_noal,True,"groups, corrected",152.0,1.305,0.5047,5.602
+9,round0_noal,True,lower limit (flagged frames only),81.0,0.0906,0.4078,
+9,round0_noal,True,"groups, pooled rates",0.0,0.1345,0.1998,0.952
+9,round0_noal,True,stratified sample,68.0,7.6517,0.9595,25.837
+9,round1_noal,True,truth frames,70.0,1.4286,0.8507,5.202
+9,round1_noal,True,"groups, own rates",121.0,1.2171,0.3532,4.583
+9,round1_noal,True,"groups, corrected",121.0,1.2171,0.3576,4.583
+9,round1_noal,True,lower limit (flagged frames only),40.0,0.0354,0.1099,
+9,round1_noal,True,"groups, pooled rates",0.0,0.1857,0.139,0.792
+9,round1_noal,True,stratified sample,68.0,7.6517,0.8572,25.347
+9,round2_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+9,round2_noal,True,"groups, own rates",121.0,1.2023,0.3513,4.639
+9,round2_noal,True,"groups, corrected",121.0,1.2023,0.3565,4.639
+9,round2_noal,True,lower limit (flagged frames only),39.0,0.0362,0.1129,
+9,round2_noal,True,"groups, pooled rates",0.0,0.1846,0.1398,0.796
+9,round2_noal,True,stratified sample,68.0,7.6517,0.8549,25.491
+9,round3_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+9,round3_noal,True,"groups, own rates",115.0,1.2059,0.3472,4.581
+9,round3_noal,True,"groups, corrected",115.0,1.2059,0.3525,4.581
+9,round3_noal,True,lower limit (flagged frames only),33.0,0.0339,0.097,
+9,round3_noal,True,"groups, pooled rates",0.0,0.1848,0.1374,0.788
+9,round3_noal,True,stratified sample,68.0,7.6517,0.8748,25.638
+10,teacher,True,truth frames,70.0,1.4286,1.5741,10.392
+10,teacher,True,"groups, own rates",141.0,1.2474,0.4074,6.855
+10,teacher,True,"groups, corrected",141.0,1.2474,0.4082,6.855
+10,teacher,True,lower limit (flagged frames only),63.0,0.0429,0.1667,
+10,teacher,True,"groups, pooled rates",0.0,0.074,0.1015,0.485
+10,teacher,True,stratified sample,69.0,7.8187,0.9666,35.727
+10,round1_formal,True,truth frames,70.0,1.4286,0.9521,7.405
+10,round1_formal,True,"groups, own rates",113.0,1.2318,0.3878,6.823
+10,round1_formal,True,"groups, corrected",113.0,1.2318,0.3888,6.823
+10,round1_formal,True,lower limit (flagged frames only),33.0,0.0442,0.1252,
+10,round1_formal,True,"groups, pooled rates",0.0,0.073,0.095,0.457
+10,round1_formal,True,stratified sample,69.0,7.8187,0.9381,36.567
+10,round2_formal,True,truth frames,70.0,1.4286,0.9521,7.405
+10,round2_formal,True,"groups, own rates",110.0,1.2205,0.3801,6.678
+10,round2_formal,True,"groups, corrected",110.0,1.2205,0.3811,6.678
+10,round2_formal,True,lower limit (flagged frames only),29.0,0.0393,0.1052,
+10,round2_formal,True,"groups, pooled rates",0.0,0.073,0.0931,0.444
+10,round2_formal,True,stratified sample,69.0,7.8187,0.9317,35.829
+10,round3_formal,True,truth frames,70.0,1.4286,0.8947,9.045
+10,round3_formal,True,"groups, own rates",119.0,1.2321,0.4853,8.254
+10,round3_formal,True,"groups, corrected",119.0,1.2321,0.4861,8.254
+10,round3_formal,True,lower limit (flagged frames only),39.0,0.0367,0.1147,
+10,round3_formal,True,"groups, pooled rates",0.0,0.0724,0.1198,0.537
+10,round3_formal,True,stratified sample,69.0,7.8187,1.1809,36.007
+10,round0_noal,True,truth frames,70.0,1.4286,2.1514,9.045
+10,round0_noal,True,"groups, own rates",141.0,1.2444,0.3933,5.163
+10,round0_noal,True,"groups, corrected",141.0,1.2444,0.3938,5.163
+10,round0_noal,True,lower limit (flagged frames only),64.0,0.0654,0.2614,
+10,round0_noal,True,"groups, pooled rates",0.0,0.1391,0.1403,0.764
+10,round0_noal,True,stratified sample,69.0,7.8187,0.8089,25.892
+10,round1_noal,True,truth frames,70.0,1.4286,0.8507,9.045
+10,round1_noal,True,"groups, own rates",130.0,1.2262,0.3611,4.624
+10,round1_noal,True,"groups, corrected",130.0,1.2262,0.3654,4.624
+10,round1_noal,True,lower limit (flagged frames only),50.0,0.0381,0.1322,
+10,round1_noal,True,"groups, pooled rates",0.0,0.1847,0.1445,0.827
+10,round1_noal,True,stratified sample,69.0,7.8187,0.8562,25.271
+10,round2_noal,True,truth frames,70.0,1.4286,0.6596,7.405
+10,round2_noal,True,"groups, own rates",118.0,1.2329,0.3547,4.669
+10,round2_noal,True,"groups, corrected",118.0,1.2329,0.3598,4.669
+10,round2_noal,True,lower limit (flagged frames only),38.0,0.036,0.1107,
+10,round2_noal,True,"groups, pooled rates",0.0,0.1847,0.1392,0.793
+10,round2_noal,True,stratified sample,69.0,7.8187,0.8551,25.703
+10,round3_noal,True,truth frames,70.0,1.4286,0.6596,7.405
+10,round3_noal,True,"groups, own rates",110.0,1.2334,0.3577,4.759
+10,round3_noal,True,"groups, corrected",110.0,1.2334,0.363,4.759
+10,round3_noal,True,lower limit (flagged frames only),30.0,0.0442,0.1206,
+10,round3_noal,True,"groups, pooled rates",0.0,0.1844,0.1398,0.788
+10,round3_noal,True,stratified sample,69.0,7.8187,0.8565,25.679
+11,teacher,False,truth frames,70.0,1.4286,1.5741,11.548
+11,teacher,False,"groups, own rates",96.0,1.4542,0.5371,5.929
+11,teacher,False,"groups, corrected",96.0,1.4542,0.5377,5.929
+11,teacher,False,lower limit (flagged frames only),30.0,0.134,0.3599,
+11,teacher,False,"groups, pooled rates",0.0,0.073,0.1125,0.527
+11,round1_formal,False,truth frames,70.0,1.4286,0.9521,7.405
+11,round1_formal,False,"groups, own rates",83.0,1.4438,0.4026,5.249
+11,round1_formal,False,"groups, corrected",83.0,1.4438,0.4036,5.249
+11,round1_formal,False,lower limit (flagged frames only),14.0,0.027,0.0498,
+11,round1_formal,False,"groups, pooled rates",0.0,0.0738,0.0907,0.417
+11,round2_formal,False,truth frames,70.0,1.4286,0.9521,7.405
+11,round2_formal,False,"groups, own rates",82.0,1.4461,0.4006,5.152
+11,round2_formal,False,"groups, corrected",82.0,1.4461,0.4015,5.152
+11,round2_formal,False,lower limit (flagged frames only),13.0,0.017,0.0306,
+11,round2_formal,False,"groups, pooled rates",0.0,0.0737,0.0903,0.409
+11,round3_formal,False,truth frames,70.0,1.4286,0.8947,7.405
+11,round3_formal,False,"groups, own rates",81.0,1.4464,0.5149,5.294
+11,round3_formal,False,"groups, corrected",81.0,1.4464,0.5156,5.294
+11,round3_formal,False,lower limit (flagged frames only),12.0,0.0164,0.0284,
+11,round3_formal,False,"groups, pooled rates",0.0,0.0733,0.1158,0.512
+11,round0_noal,False,truth frames,70.0,1.4286,2.1514,18.039
+11,round0_noal,False,"groups, own rates",94.0,1.4985,1.8198,10.124
+11,round0_noal,False,"groups, corrected",94.0,1.4985,1.8219,10.124
+11,round0_noal,False,lower limit (flagged frames only),43.0,0.5482,1.7968,
+11,round0_noal,False,"groups, pooled rates",0.0,0.1109,0.5697,2.386
+12,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+12,teacher,False,"groups, own rates",96.0,1.3898,0.5491,5.917
+12,teacher,False,"groups, corrected",96.0,1.3898,0.5497,5.917
+12,teacher,False,lower limit (flagged frames only),27.0,0.1519,0.387,
+12,teacher,False,"groups, pooled rates",0.0,0.0729,0.1132,0.532
+12,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+12,round1_formal,False,"groups, own rates",83.0,1.4027,0.4628,5.592
+12,round1_formal,False,"groups, corrected",83.0,1.4027,0.4636,5.592
+12,round1_formal,False,lower limit (flagged frames only),13.0,0.1392,0.2476,
+12,round1_formal,False,"groups, pooled rates",0.0,0.0728,0.0976,0.466
+12,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+12,round2_formal,False,"groups, own rates",82.0,1.4041,0.4614,5.585
+12,round2_formal,False,"groups, corrected",82.0,1.4041,0.4622,5.585
+12,round2_formal,False,lower limit (flagged frames only),12.0,0.1426,0.2456,
+12,round2_formal,False,"groups, pooled rates",0.0,0.0726,0.0972,0.463
+12,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+12,round3_formal,False,"groups, own rates",79.0,1.4085,0.5558,5.51
+12,round3_formal,False,"groups, corrected",79.0,1.4085,0.5565,5.51
+12,round3_formal,False,lower limit (flagged frames only),9.0,0.1558,0.2337,
+12,round3_formal,False,"groups, pooled rates",0.0,0.0724,0.1196,0.548
+13,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+13,teacher,False,"groups, own rates",93.0,1.4456,0.4354,5.556
+13,teacher,False,"groups, corrected",93.0,1.4456,0.4361,5.556
+13,teacher,False,lower limit (flagged frames only),25.0,0.068,0.1667,
+13,teacher,False,"groups, pooled rates",0.0,0.0748,0.0959,0.453
+13,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+13,round1_formal,False,"groups, own rates",83.0,1.4216,0.4018,5.224
+13,round1_formal,False,"groups, corrected",83.0,1.4216,0.4028,5.224
+13,round1_formal,False,lower limit (flagged frames only),13.0,0.0375,0.0668,
+13,round1_formal,False,"groups, pooled rates",0.0,0.0738,0.0909,0.419
+13,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+13,round2_formal,False,"groups, own rates",77.0,1.4228,0.4031,5.281
+13,round2_formal,False,"groups, corrected",77.0,1.4228,0.404,5.281
+13,round2_formal,False,lower limit (flagged frames only),7.0,0.0577,0.0759,
+13,round2_formal,False,"groups, pooled rates",0.0,0.0736,0.0905,0.418
+13,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+13,round3_formal,False,"groups, own rates",76.0,1.4226,0.5163,5.346
+13,round3_formal,False,"groups, corrected",76.0,1.4226,0.5171,5.346
+13,round3_formal,False,lower limit (flagged frames only),6.0,0.0694,0.0851,
+13,round3_formal,False,"groups, pooled rates",0.0,0.0731,0.1159,0.508
+14,teacher,False,truth frames,70.0,1.4286,1.5741,7.405
+14,teacher,False,"groups, own rates",92.0,1.4066,0.496,5.737
+14,teacher,False,"groups, corrected",92.0,1.4066,0.4967,5.737
+14,teacher,False,lower limit (flagged frames only),23.0,0.128,0.301,
+14,teacher,False,"groups, pooled rates",0.0,0.0738,0.1032,0.49
+14,round1_formal,False,truth frames,70.0,1.4286,0.9521,7.405
+14,round1_formal,False,"groups, own rates",81.0,1.4239,0.4662,5.572
+14,round1_formal,False,"groups, corrected",81.0,1.4239,0.467,5.572
+14,round1_formal,False,lower limit (flagged frames only),12.0,0.1458,0.2491,
+14,round1_formal,False,"groups, pooled rates",0.0,0.0728,0.0971,0.461
+14,round2_formal,False,truth frames,70.0,1.4286,0.9521,7.405
+14,round2_formal,False,"groups, own rates",80.0,1.4412,0.4883,5.85
+14,round2_formal,False,"groups, corrected",80.0,1.4412,0.4891,5.85
+14,round2_formal,False,lower limit (flagged frames only),12.0,0.1666,0.2868,
+14,round2_formal,False,"groups, pooled rates",0.0,0.0724,0.0998,0.474
+14,round3_formal,False,truth frames,70.0,1.4286,0.8947,7.405
+14,round3_formal,False,"groups, own rates",77.0,1.4273,0.5737,5.677
+14,round3_formal,False,"groups, corrected",77.0,1.4273,0.5743,5.677
+14,round3_formal,False,lower limit (flagged frames only),8.0,0.1894,0.2678,
+14,round3_formal,False,"groups, pooled rates",0.0,0.0723,0.1203,0.551
+14,round0_noal,False,truth frames,70.0,1.4286,2.1514,7.405
+14,round0_noal,False,"groups, own rates",90.0,1.3496,1.0411,7.276
+14,round0_noal,False,"groups, corrected",90.0,1.3496,1.0418,7.276
+14,round0_noal,False,lower limit (flagged frames only),23.0,0.4163,0.9978,
+14,round0_noal,False,"groups, pooled rates",0.0,0.1312,0.2472,1.143
+15,teacher,True,truth frames,70.0,1.4286,1.5741,5.202
+15,teacher,True,"groups, own rates",150.0,1.126,0.571,5.185
+15,teacher,True,"groups, corrected",150.0,1.126,0.5717,5.185
+15,teacher,True,lower limit (flagged frames only),68.0,0.1127,0.4557,
+15,teacher,True,"groups, pooled rates",0.0,0.0702,0.1561,0.702
+15,teacher,True,stratified sample,69.0,7.2403,1.119,25.154
+15,round1_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+15,round1_formal,True,"groups, own rates",129.0,1.1866,0.4072,4.7
+15,round1_formal,True,"groups, corrected",129.0,1.1866,0.4082,4.7
+15,round1_formal,True,lower limit (flagged frames only),47.0,0.0574,0.1941,
+15,round1_formal,True,"groups, pooled rates",0.0,0.0721,0.1065,0.503
+15,round1_formal,True,stratified sample,69.0,7.2403,0.9956,24.274
+15,round2_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+15,round2_formal,True,"groups, own rates",113.0,1.1979,0.3938,4.677
+15,round2_formal,True,"groups, corrected",113.0,1.1979,0.3947,4.677
+15,round2_formal,True,lower limit (flagged frames only),31.0,0.0571,0.1579,
+15,round2_formal,True,"groups, pooled rates",0.0,0.0725,0.0977,0.47
+15,round2_formal,True,stratified sample,69.0,7.2403,0.9647,23.906
+15,round3_formal,True,truth frames,70.0,1.4286,0.8947,5.202
+15,round3_formal,True,"groups, own rates",117.0,1.1986,0.4864,4.617
+15,round3_formal,True,"groups, corrected",117.0,1.1986,0.4873,4.617
+15,round3_formal,True,lower limit (flagged frames only),35.0,0.0489,0.1446,
+15,round3_formal,True,"groups, pooled rates",0.0,0.0722,0.1218,0.55
+15,round3_formal,True,stratified sample,69.0,7.2403,1.1711,24.138
+15,round0_noal,True,truth frames,70.0,1.4286,2.1514,5.202
+15,round0_noal,True,"groups, own rates",146.0,1.1664,0.4983,5.209
+15,round0_noal,True,"groups, corrected",146.0,1.1664,0.4991,5.209
+15,round0_noal,True,lower limit (flagged frames only),66.0,0.1014,0.4117,
+15,round0_noal,True,"groups, pooled rates",0.0,0.1354,0.1866,0.924
+15,round0_noal,True,stratified sample,69.0,7.2403,1.076,24.97
+15,round1_noal,True,truth frames,70.0,1.4286,0.8507,5.202
+15,round1_noal,True,"groups, own rates",126.0,1.1867,0.3848,4.729
+15,round1_noal,True,"groups, corrected",126.0,1.1867,0.3889,4.729
+15,round1_noal,True,lower limit (flagged frames only),44.0,0.0612,0.1991,
+15,round1_noal,True,"groups, pooled rates",0.0,0.1833,0.1564,0.876
+15,round1_noal,True,stratified sample,69.0,7.2403,0.8687,24.289
+15,round2_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+15,round2_noal,True,"groups, own rates",125.0,1.1904,0.3762,4.691
+15,round2_noal,True,"groups, corrected",125.0,1.1904,0.3811,4.691
+15,round2_noal,True,lower limit (flagged frames only),43.0,0.0555,0.1817,
+15,round2_noal,True,"groups, pooled rates",0.0,0.1828,0.1546,0.872
+15,round2_noal,True,stratified sample,69.0,7.2403,0.8708,24.623
+15,round3_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+15,round3_noal,True,"groups, own rates",123.0,1.1932,0.3701,4.68
+15,round3_noal,True,"groups, corrected",123.0,1.1932,0.3753,4.68
+15,round3_noal,True,lower limit (flagged frames only),41.0,0.0526,0.1679,
+15,round3_noal,True,"groups, pooled rates",0.0,0.1829,0.1533,0.86
+15,round3_noal,True,stratified sample,69.0,7.2403,0.8953,24.175
+16,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+16,teacher,False,"groups, own rates",90.0,1.4607,0.4125,5.283
+16,teacher,False,"groups, corrected",90.0,1.4607,0.4132,5.283
+16,teacher,False,lower limit (flagged frames only),22.0,0.0305,0.0702,
+16,teacher,False,"groups, pooled rates",0.0,0.0755,0.0931,0.425
+16,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+16,round1_formal,False,"groups, own rates",83.0,1.4442,0.4023,5.23
+16,round1_formal,False,"groups, corrected",83.0,1.4442,0.4033,5.23
+16,round1_formal,False,lower limit (flagged frames only),14.0,0.0251,0.0463,
+16,round1_formal,False,"groups, pooled rates",0.0,0.0739,0.0907,0.415
+16,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+16,round2_formal,False,"groups, own rates",76.0,1.4469,0.4008,5.297
+16,round2_formal,False,"groups, corrected",76.0,1.4469,0.4018,5.297
+16,round2_formal,False,lower limit (flagged frames only),7.0,0.0231,0.0304,
+16,round2_formal,False,"groups, pooled rates",0.0,0.0737,0.0903,0.411
+16,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+16,round3_formal,False,"groups, own rates",74.0,1.4473,0.5153,5.203
+16,round3_formal,False,"groups, corrected",74.0,1.4473,0.5161,5.203
+16,round3_formal,False,lower limit (flagged frames only),5.0,0.0279,0.0312,
+16,round3_formal,False,"groups, pooled rates",0.0,0.0733,0.1158,0.507
+16,round0_noal,False,truth frames,70.0,1.4286,2.1514,7.405
+16,round0_noal,False,"groups, own rates",90.0,1.4794,0.3385,5.413
+16,round0_noal,False,"groups, corrected",90.0,1.4794,0.3388,5.413
+16,round0_noal,False,lower limit (flagged frames only),23.0,0.0382,0.0915,
+16,round0_noal,False,"groups, pooled rates",0.0,0.1439,0.1038,0.573
+16,round1_noal,False,truth frames,70.0,1.4286,0.8507,5.202
+16,round1_noal,False,"groups, own rates",84.0,1.4437,0.3707,5.202
+16,round1_noal,False,"groups, corrected",84.0,1.4437,0.3749,5.202
+16,round1_noal,False,lower limit (flagged frames only),15.0,0.0256,0.0485,
+16,round1_noal,False,"groups, pooled rates",0.0,0.1876,0.1331,0.719
+16,round2_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+16,round2_noal,False,"groups, own rates",83.0,1.4447,0.3691,5.242
+16,round2_noal,False,"groups, corrected",83.0,1.4447,0.374,5.242
+16,round2_noal,False,lower limit (flagged frames only),14.0,0.0226,0.0422,
+16,round2_noal,False,"groups, pooled rates",0.0,0.1867,0.1323,0.714
+16,round3_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+16,round3_noal,False,"groups, own rates",79.0,1.4451,0.3692,5.203
+16,round3_noal,False,"groups, corrected",79.0,1.4451,0.3743,5.202
+16,round3_noal,False,lower limit (flagged frames only),10.0,0.0286,0.045,
+16,round3_noal,False,"groups, pooled rates",0.0,0.1864,0.1321,0.722
+17,teacher,True,truth frames,70.0,1.4286,1.5741,5.202
+17,teacher,True,"groups, own rates",131.0,1.2026,0.3801,4.591
+17,teacher,True,"groups, corrected",131.0,1.2026,0.3809,4.591
+17,teacher,True,lower limit (flagged frames only),49.0,0.0283,0.0971,
+17,teacher,True,"groups, pooled rates",0.0,0.075,0.0947,0.451
+17,teacher,True,stratified sample,70.0,8.0519,0.9605,26.032
+17,round1_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+17,round1_formal,True,"groups, own rates",119.0,1.2067,0.3739,4.558
+17,round1_formal,True,"groups, corrected",119.0,1.2067,0.3749,4.558
+17,round1_formal,True,lower limit (flagged frames only),37.0,0.0284,0.0852,
+17,round1_formal,True,"groups, pooled rates",0.0,0.0733,0.0927,0.442
+17,round1_formal,True,stratified sample,70.0,8.0519,0.9418,26.343
+17,round2_formal,True,truth frames,70.0,1.4286,0.9521,5.202
+17,round2_formal,True,"groups, own rates",115.0,1.2068,0.3744,4.521
+17,round2_formal,True,"groups, corrected",115.0,1.2068,0.3754,4.521
+17,round2_formal,True,lower limit (flagged frames only),33.0,0.0315,0.0901,
+17,round2_formal,True,"groups, pooled rates",0.0,0.0731,0.0926,0.431
+17,round2_formal,True,stratified sample,70.0,8.0519,0.9382,26.225
+17,round3_formal,True,truth frames,70.0,1.4286,0.8947,5.202
+17,round3_formal,True,"groups, own rates",110.0,1.2093,0.4751,4.563
+17,round3_formal,True,"groups, corrected",110.0,1.2093,0.476,4.563
+17,round3_formal,True,lower limit (flagged frames only),28.0,0.0298,0.0788,
+17,round3_formal,True,"groups, pooled rates",0.0,0.0728,0.1169,0.522
+17,round3_formal,True,stratified sample,70.0,8.0519,1.2013,26.485
+17,round0_noal,True,truth frames,70.0,1.4286,2.1514,5.202
+17,round0_noal,True,"groups, own rates",146.0,1.1992,0.3405,4.616
+17,round0_noal,True,"groups, corrected",146.0,1.1992,0.341,4.616
+17,round0_noal,True,lower limit (flagged frames only),65.0,0.0441,0.1777,
+17,round0_noal,True,"groups, pooled rates",0.0,0.141,0.1209,0.673
+17,round0_noal,True,stratified sample,70.0,8.0519,0.7809,26.041
+17,round1_noal,True,truth frames,70.0,1.4286,0.8507,5.202
+17,round1_noal,True,"groups, own rates",124.0,1.2056,0.3455,4.428
+17,round1_noal,True,"groups, corrected",124.0,1.2056,0.35,4.428
+17,round1_noal,True,lower limit (flagged frames only),42.0,0.0271,0.0862,
+17,round1_noal,True,"groups, pooled rates",0.0,0.1862,0.1366,0.758
+17,round1_noal,True,stratified sample,70.0,8.0519,0.8641,25.61
+17,round2_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+17,round2_noal,True,"groups, own rates",114.0,1.2069,0.3462,4.598
+17,round2_noal,True,"groups, corrected",114.0,1.2069,0.3514,4.598
+17,round2_noal,True,lower limit (flagged frames only),32.0,0.0323,0.0911,
+17,round2_noal,True,"groups, pooled rates",0.0,0.1853,0.1359,0.753
+17,round2_noal,True,stratified sample,70.0,8.0519,0.8616,26.167
+17,round3_noal,True,truth frames,70.0,1.4286,0.6596,5.202
+17,round3_noal,True,"groups, own rates",112.0,1.2085,0.344,4.56
+17,round3_noal,True,"groups, corrected",112.0,1.2085,0.3494,4.56
+17,round3_noal,True,lower limit (flagged frames only),30.0,0.03,0.082,
+17,round3_noal,True,"groups, pooled rates",0.0,0.1852,0.1353,0.744
+17,round3_noal,True,stratified sample,70.0,8.0519,0.8622,25.854
+18,teacher,False,truth frames,70.0,1.4286,1.5741,5.202
+18,teacher,False,"groups, own rates",93.0,1.3343,0.7729,6.564
+18,teacher,False,"groups, corrected",93.0,1.3343,0.7734,6.564
+18,teacher,False,lower limit (flagged frames only),23.0,0.2871,0.6749,
+18,teacher,False,"groups, pooled rates",0.0,0.071,0.1419,0.653
+18,round1_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+18,round1_formal,False,"groups, own rates",82.0,1.385,0.7181,6.353
+18,round1_formal,False,"groups, corrected",82.0,1.385,0.7187,6.353
+18,round1_formal,False,lower limit (flagged frames only),13.0,0.3414,0.6073,
+18,round1_formal,False,"groups, pooled rates",0.0,0.0708,0.1308,0.601
+18,round2_formal,False,truth frames,70.0,1.4286,0.9521,5.202
+18,round2_formal,False,"groups, own rates",81.0,1.3789,0.6472,6.046
+18,round2_formal,False,"groups, corrected",81.0,1.3789,0.6478,6.046
+18,round2_formal,False,lower limit (flagged frames only),11.0,0.3161,0.5212,
+18,round2_formal,False,"groups, pooled rates",0.0,0.0713,0.1184,0.558
+18,round3_formal,False,truth frames,70.0,1.4286,0.8947,5.202
+18,round3_formal,False,"groups, own rates",82.0,1.4029,0.6677,5.714
+18,round3_formal,False,"groups, corrected",82.0,1.4029,0.6684,5.714
+18,round3_formal,False,lower limit (flagged frames only),13.0,0.2464,0.4441,
+18,round3_formal,False,"groups, pooled rates",0.0,0.0711,0.138,0.624
+18,round0_noal,False,truth frames,70.0,1.4286,2.1514,5.202
+18,round0_noal,False,"groups, own rates",79.0,1.3364,1.1166,6.957
+18,round0_noal,False,"groups, corrected",79.0,1.3364,1.117,6.957
+18,round0_noal,False,lower limit (flagged frames only),9.0,0.7172,1.0753,
+18,round0_noal,False,"groups, pooled rates",0.0,0.1358,0.1818,0.903
+18,round1_noal,False,truth frames,70.0,1.4286,0.8507,5.202
+18,round1_noal,False,"groups, own rates",79.0,1.4193,0.628,6.205
+18,round1_noal,False,"groups, corrected",79.0,1.4193,0.6306,6.205
+18,round1_noal,False,lower limit (flagged frames only),11.0,0.3169,0.5155,
+18,round1_noal,False,"groups, pooled rates",0.0,0.1818,0.1715,0.948
+18,round2_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+18,round2_noal,False,"groups, own rates",75.0,1.3854,0.762,6.714
+18,round2_noal,False,"groups, corrected",75.0,1.3854,0.7645,6.714
+18,round2_noal,False,lower limit (flagged frames only),5.0,0.6046,0.6747,
+18,round2_noal,False,"groups, pooled rates",0.0,0.1816,0.1675,0.926
+18,round3_noal,False,truth frames,70.0,1.4286,0.6596,5.202
+18,round3_noal,False,"groups, own rates",75.0,1.3881,0.7239,6.58
+18,round3_noal,False,"groups, corrected",75.0,1.3881,0.7266,6.58
+18,round3_noal,False,lower limit (flagged frames only),5.0,0.5661,0.6311,
+18,round3_noal,False,"groups, pooled rates",0.0,0.1816,0.168,0.933
+9,teacher,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.564,5.487
+9,round1_formal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.4736,5.466
+9,round2_formal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.4506,5.387
+9,round3_formal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.5376,5.442
+9,round0_noal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.5732,6.158
+9,round1_noal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.4014,5.381
+9,round2_noal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.4004,5.441
+9,round3_noal,True,"by layers (sample + truth frames), corrected",138.0,1.3131,0.4244,5.45
+10,teacher,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.4685,7.568
+10,round1_formal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.4351,7.402
+10,round2_formal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.4259,7.452
+10,round3_formal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.5132,7.348
+10,round0_noal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.436,5.47
+10,round1_noal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.3882,5.224
+10,round2_noal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.3891,5.297
+10,round3_noal,True,"by layers (sample + truth frames), corrected",139.0,1.286,0.3915,5.385
+15,teacher,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.7697,6.16
+15,round1_formal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.6107,5.346
+15,round2_formal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.5661,5.284
+15,round3_formal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.6113,5.176
+15,round0_noal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.8383,5.92
+15,round1_noal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.4895,5.288
+15,round2_noal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.4962,5.199
+15,round3_noal,True,"by layers (sample + truth frames), corrected",139.0,1.087,0.5332,5.128
+17,teacher,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.408,4.712
+17,round1_formal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3882,4.623
+17,round2_formal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3833,4.674
+17,round3_formal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.4787,4.658
+17,round0_noal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3574,4.831
+17,round1_noal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3522,4.622
+17,round2_noal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3511,4.654
+17,round3_noal,True,"by layers (sample + truth frames), corrected",140.0,1.1928,0.3538,4.63

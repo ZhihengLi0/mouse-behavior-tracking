@@ -1,0 +1,56 @@
+{
+ "video": 9,
+ "frames": 71748,
+ "rule": {
+  "version": 2,
+  "seed": 20261129,
+  "population": "every frame of the video",
+  "stages": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "layers": {
+   "S4": "flagged at all four stages",
+   "S23": "flagged at two or three stages",
+   "S1": "flagged at one stage",
+   "D": "never flagged, two models more than 0.07 eye width apart",
+   "E": "never flagged, predictions stable"
+  },
+  "quota": {
+   "S4": 20,
+   "S23": 14,
+   "S1": 16,
+   "D": 8,
+   "E": 12
+  },
+  "move": 0.07,
+  "line": 0.14
+ },
+ "layer_frames": {
+  "S4": 754,
+  "S23": 448,
+  "S1": 4574,
+  "D": 93,
+  "E": 65879
+ },
+ "layer_sampled": {
+  "S4": 20,
+  "S23": 14,
+  "S1": 16,
+  "D": 8,
+  "E": 12
+ },
+ "models": [
+  "teacher",
+  "round1_formal",
+  "round2_formal",
+  "round3_formal",
+  "round0_noal",
+  "round1_noal",
+  "round2_noal",
+  "round3_noal"
+ ],
+ "digest": "20053fcdcc5c"
+}

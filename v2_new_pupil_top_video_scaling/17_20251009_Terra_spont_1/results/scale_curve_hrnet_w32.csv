@@ -1,0 +1,3 @@
+label,unit,seed,training_frames_this_video,median_frame_rmse_px,median_frame_mean_abs_px,overall_rmse_px,p90_frame_rmse_px,frac_frames_rmse_gt_50px,frac_points_conf_ge_0.6,n_test_frames,n_test_points,snapshot_rule,median_pupil_top_px,median_pupil_bottom_px,median_pupil_left_px,median_pupil_right_px,median_eyelid_top_px,median_eyelid_bottom_px,median_eye_nasal_corner_px,median_eye_temporal_corner_px
+x020_step01_final_hrnet_w32,17_20251009_Terra_spont_1,42,20,5.5,4.18,5.95,7.49,0.0,1.0,50,400,final snapshot (120),5.99,2.31,1.79,4.23,8.85,2.18,2.22,3.16
+x020_step01_mAPlate_hrnet_w32,17_20251009_Terra_spont_1,42,20,5.61,4.3,5.94,7.46,0.0,1.0,50,400,best validation mAP among epochs >= 96 (100),6.32,2.25,1.93,4.19,8.78,2.54,2.08,3.38

@@ -1,0 +1,655 @@
+video,model,group,n,x
+0,round0_noal,flagged,25,13
+0,round0_noal,not flagged,64,0
+0,round0_noal + repair,not flagged,64,0
+0,round0_noal + repair,other flagged,12,1
+0,round0_noal + repair,repaired,7,0
+0,round0_noal + repair,still flagged,6,6
+0,round1_every30_seed43,flagged,25,20
+0,round1_every30_seed43,not flagged,66,0
+0,round1_formal,flagged,22,10
+0,round1_formal,not flagged,67,0
+0,round1_formal + repair,not flagged,67,0
+0,round1_formal + repair,other flagged,10,0
+0,round1_formal + repair,repaired,12,0
+0,round2_formal,flagged,32,19
+0,round2_formal,not flagged,65,0
+0,round2_formal + repair,not flagged,65,0
+0,round2_formal + repair,other flagged,15,2
+0,round2_formal + repair,repaired,9,0
+0,round2_formal + repair,still flagged,8,8
+0,round3_formal,flagged,12,6
+0,round3_formal,not flagged,68,0
+0,teacher,flagged,25,13
+0,teacher,not flagged,69,0
+0,teacher + repair,not flagged,69,0
+0,teacher + repair,other flagged,11,0
+0,teacher + repair,repaired,7,0
+0,teacher + repair,still flagged,7,6
+1,round1_both,flagged,34,21
+1,round1_both,not flagged,67,0
+1,round1_both + repair,not flagged,67,0
+1,round1_both + repair,other flagged,18,6
+1,round1_both + repair,repaired,3,0
+1,round1_both + repair,still flagged,13,12
+1,round1_every30,flagged,42,30
+1,round1_every30,not flagged,67,0
+1,round1_formal,flagged,33,21
+1,round1_formal,not flagged,69,0
+1,round1_formal + repair,not flagged,69,0
+1,round1_formal + repair,other flagged,30,19
+1,round1_formal + repair,repaired,2,0
+1,round1_formal + repair,still flagged,1,0
+1,round1_formal_seed43,flagged,30,19
+1,round1_formal_seed43,not flagged,69,0
+1,round1_reopened,flagged,51,39
+1,round1_reopened,not flagged,69,0
+1,round1_reopened + repair,not flagged,69,0
+1,round1_reopened + repair,other flagged,15,7
+1,round1_reopened + repair,repaired,12,0
+1,round1_reopened + repair,still flagged,24,23
+1,round1_repaired,flagged,39,26
+1,round1_repaired,not flagged,68,0
+1,round1_repaired + repair,not flagged,68,0
+1,round1_repaired + repair,other flagged,13,4
+1,round1_repaired + repair,repaired,7,0
+1,round1_repaired + repair,still flagged,19,18
+1,round2_both,flagged,36,26
+1,round2_both,not flagged,69,0
+1,round2_formal,flagged,41,29
+1,round2_formal,not flagged,68,0
+1,round2_formal + repair,not flagged,68,0
+1,round2_formal + repair,other flagged,28,15
+1,round2_formal + repair,repaired,5,0
+1,round2_formal + repair,still flagged,9,9
+1,round2_reopened,flagged,73,60
+1,round2_reopened,not flagged,59,0
+1,round2_repaired,flagged,29,22
+1,round2_repaired,not flagged,69,0
+1,round3_every30,flagged,35,30
+1,round3_every30,not flagged,69,0
+1,round3_formal,flagged,35,24
+1,round3_formal,not flagged,69,0
+1,teacher,flagged,83,70
+1,teacher,not flagged,58,0
+1,teacher + repair,not flagged,58,0
+1,teacher + repair,other flagged,38,27
+1,teacher + repair,repaired,23,0
+1,teacher + repair,still flagged,22,22
+2,round1_formal,flagged,35,21
+2,round1_formal,not flagged,64,0
+2,round1_formal + repair,not flagged,64,0
+2,round1_formal + repair,other flagged,21,8
+2,round1_formal + repair,repaired,3,0
+2,round1_formal + repair,still flagged,11,10
+2,round2_formal,flagged,35,13
+2,round2_formal,not flagged,65,0
+2,round2_formal + repair,not flagged,65,0
+2,round2_formal + repair,other flagged,26,7
+2,round2_formal + repair,repaired,7,0
+2,round2_formal + repair,still flagged,2,1
+2,round3_formal,flagged,24,15
+2,round3_formal,not flagged,68,0
+2,teacher,flagged,58,44
+2,teacher,not flagged,58,0
+2,teacher + repair,not flagged,58,0
+2,teacher + repair,other flagged,25,11
+2,teacher + repair,repaired,22,0
+2,teacher + repair,still flagged,11,11
+3,round1_formal,flagged,32,14
+3,round1_formal,not flagged,66,0
+3,round1_formal + repair,not flagged,66,0
+3,round1_formal + repair,other flagged,27,10
+3,round1_formal + repair,repaired,4,1
+3,round1_formal + repair,still flagged,1,1
+3,round2_formal,flagged,34,19
+3,round2_formal,not flagged,66,0
+3,round2_formal + repair,not flagged,66,0
+3,round2_formal + repair,other flagged,23,9
+3,round2_formal + repair,repaired,6,1
+3,round2_formal + repair,still flagged,5,5
+3,round3_formal,flagged,27,11
+3,round3_formal,not flagged,66,0
+3,teacher,flagged,42,27
+3,teacher,not flagged,67,0
+3,teacher + repair,not flagged,67,0
+3,teacher + repair,other flagged,26,13
+3,teacher + repair,repaired,11,1
+3,teacher + repair,still flagged,5,4
+4,round0_noal,flagged,37,16
+4,round0_noal,not flagged,61,0
+4,round0_noal + repair,not flagged,61,0
+4,round0_noal + repair,other flagged,27,11
+4,round0_noal + repair,repaired,9,1
+4,round0_noal + repair,still flagged,1,0
+4,round1_formal,flagged,23,12
+4,round1_formal,not flagged,70,0
+4,round1_formal + repair,not flagged,70,0
+4,round1_formal + repair,other flagged,16,9
+4,round1_formal + repair,repaired,1,0
+4,round1_formal + repair,still flagged,6,3
+4,round1_noal,flagged,24,13
+4,round1_noal,not flagged,69,0
+4,round1_noal + repair,not flagged,69,0
+4,round1_noal + repair,other flagged,17,9
+4,round1_noal + repair,repaired,5,2
+4,round1_noal + repair,still flagged,2,1
+4,round2_formal,flagged,31,15
+4,round2_formal,not flagged,69,0
+4,round2_formal + repair,not flagged,69,0
+4,round2_formal + repair,other flagged,25,11
+4,round2_formal + repair,repaired,1,0
+4,round2_formal + repair,still flagged,5,4
+4,round2_noal,flagged,25,15
+4,round2_noal,not flagged,69,0
+4,round2_noal + repair,not flagged,69,0
+4,round2_noal + repair,other flagged,18,11
+4,round2_noal + repair,repaired,4,1
+4,round2_noal + repair,still flagged,3,2
+4,round3_formal,flagged,27,15
+4,round3_formal,not flagged,69,0
+4,round3_noal,flagged,20,15
+4,round3_noal,not flagged,70,0
+4,teacher,flagged,44,32
+4,teacher,not flagged,68,0
+4,teacher + repair,not flagged,68,0
+4,teacher + repair,other flagged,18,12
+4,teacher + repair,repaired,14,1
+4,teacher + repair,still flagged,12,10
+5,round1_formal,flagged,39,10
+5,round1_formal,not flagged,65,0
+5,round1_formal + repair,not flagged,65,0
+5,round1_formal + repair,other flagged,33,4
+5,round1_formal + repair,repaired,6,0
+5,round2_formal,flagged,30,6
+5,round2_formal,not flagged,69,0
+5,round2_formal + repair,not flagged,69,0
+5,round2_formal + repair,other flagged,27,3
+5,round2_formal + repair,repaired,3,0
+5,round3_formal,flagged,23,17
+5,round3_formal,not flagged,70,0
+5,teacher,flagged,56,27
+5,teacher,not flagged,65,0
+5,teacher + repair,not flagged,65,0
+5,teacher + repair,other flagged,25,1
+5,teacher + repair,repaired,9,0
+5,teacher + repair,still flagged,22,19
+6,round1_both,flagged,29,9
+6,round1_both,not flagged,70,0
+6,round1_both + repair,not flagged,70,0
+6,round1_both + repair,other flagged,23,5
+6,round1_both + repair,repaired,2,0
+6,round1_both + repair,still flagged,4,3
+6,round1_every30,flagged,24,15
+6,round1_every30,not flagged,70,0
+6,round1_formal,flagged,33,10
+6,round1_formal,not flagged,70,0
+6,round1_formal + repair,not flagged,70,0
+6,round1_formal + repair,other flagged,22,5
+6,round1_formal + repair,repaired,8,0
+6,round1_formal + repair,still flagged,3,1
+6,round1_formal_seed43,flagged,26,10
+6,round1_formal_seed43,not flagged,70,0
+6,round1_repaired,flagged,33,9
+6,round1_repaired,not flagged,70,0
+6,round1_repaired + repair,not flagged,70,0
+6,round1_repaired + repair,other flagged,24,4
+6,round1_repaired + repair,repaired,7,0
+6,round1_repaired + repair,still flagged,2,2
+6,round2_both,flagged,22,8
+6,round2_both,not flagged,70,0
+6,round2_both + repair,not flagged,70,0
+6,round2_both + repair,other flagged,15,5
+6,round2_both + repair,repaired,3,0
+6,round2_both + repair,still flagged,4,3
+6,round2_every30,flagged,24,11
+6,round2_every30,not flagged,70,0
+6,round2_formal,flagged,28,10
+6,round2_formal,not flagged,70,0
+6,round2_formal + repair,not flagged,70,0
+6,round2_formal + repair,other flagged,22,8
+6,round2_formal + repair,repaired,2,0
+6,round2_formal + repair,still flagged,4,1
+6,round2_repaired,flagged,30,14
+6,round2_repaired,not flagged,70,0
+6,round2_repaired + repair,not flagged,70,0
+6,round2_repaired + repair,other flagged,19,5
+6,round2_repaired + repair,repaired,4,0
+6,round2_repaired + repair,still flagged,7,5
+6,round3_both,flagged,23,9
+6,round3_both,not flagged,70,0
+6,round3_every30,flagged,18,7
+6,round3_every30,not flagged,70,0
+6,round3_formal,flagged,26,10
+6,round3_formal,not flagged,70,0
+6,round3_repaired,flagged,33,7
+6,round3_repaired,not flagged,70,0
+6,round3_repaired + repair,not flagged,70,0
+6,round3_repaired + repair,other flagged,25,2
+6,round3_repaired + repair,repaired,1,0
+6,round3_repaired + repair,still flagged,7,4
+6,round4_repaired,flagged,39,12
+6,round4_repaired,not flagged,70,0
+6,teacher,flagged,43,22
+6,teacher,not flagged,70,0
+6,teacher + repair,not flagged,70,0
+6,teacher + repair,other flagged,23,4
+6,teacher + repair,repaired,12,0
+6,teacher + repair,still flagged,8,7
+7,round1_formal,flagged,13,3
+7,round1_formal,not flagged,70,0
+7,round1_formal + repair,not flagged,70,0
+7,round1_formal + repair,other flagged,11,1
+7,round1_formal + repair,repaired,2,0
+7,round2_formal,flagged,11,3
+7,round2_formal,not flagged,70,0
+7,round2_formal + repair,not flagged,70,0
+7,round2_formal + repair,other flagged,11,3
+7,round3_formal,flagged,9,2
+7,round3_formal,not flagged,70,0
+7,teacher,flagged,29,12
+7,teacher,not flagged,69,0
+7,teacher + repair,not flagged,69,0
+7,teacher + repair,other flagged,12,2
+7,teacher + repair,repaired,14,0
+7,teacher + repair,still flagged,3,3
+8,round1_both,flagged,37,15
+8,round1_both,not flagged,65,0
+8,round1_both + repair,not flagged,65,0
+8,round1_both + repair,other flagged,26,7
+8,round1_both + repair,repaired,1,0
+8,round1_both + repair,still flagged,10,8
+8,round1_both_seed43,flagged,29,16
+8,round1_both_seed43,not flagged,66,0
+8,round1_every30,flagged,41,20
+8,round1_every30,not flagged,69,0
+8,round1_formal,flagged,42,14
+8,round1_formal,not flagged,66,0
+8,round1_formal + repair,not flagged,66,0
+8,round1_formal + repair,other flagged,38,11
+8,round1_formal + repair,repaired,1,0
+8,round1_formal + repair,still flagged,3,3
+8,round1_formal_seed43,flagged,33,18
+8,round1_formal_seed43,not flagged,67,0
+8,round1_repaired,flagged,36,15
+8,round1_repaired,not flagged,63,0
+8,round1_repaired + repair,not flagged,63,0
+8,round1_repaired + repair,other flagged,25,6
+8,round1_repaired + repair,still flagged,11,9
+8,round2_both,flagged,28,15
+8,round2_both,not flagged,68,0
+8,round2_formal,flagged,39,17
+8,round2_formal,not flagged,69,0
+8,round2_formal + repair,not flagged,69,0
+8,round2_formal + repair,other flagged,30,13
+8,round2_formal + repair,repaired,3,1
+8,round2_formal + repair,still flagged,6,3
+8,round2_repaired,flagged,42,17
+8,round2_repaired,not flagged,59,0
+8,round3_every30,flagged,18,13
+8,round3_every30,not flagged,70,0
+8,round3_formal,flagged,27,16
+8,round3_formal,not flagged,70,0
+8,teacher,flagged,74,41
+8,teacher,not flagged,57,0
+8,teacher + repair,not flagged,57,0
+8,teacher + repair,other flagged,53,22
+8,teacher + repair,repaired,16,1
+8,teacher + repair,still flagged,5,5
+9,original_model,flagged,84,52
+9,original_model,not flagged,62,0
+9,round0_noal,flagged,81,48
+9,round0_noal,not flagged,71,0
+9,round0_noal + repair,not flagged,71,0
+9,round0_noal + repair,other flagged,52,25
+9,round0_noal + repair,repaired,15,1
+9,round0_noal + repair,still flagged,14,11
+9,round1_formal,flagged,31,17
+9,round1_formal,not flagged,82,0
+9,round1_formal + repair,not flagged,82,0
+9,round1_formal + repair,other flagged,21,9
+9,round1_formal + repair,repaired,4,1
+9,round1_formal + repair,still flagged,6,5
+9,round1_noal,flagged,40,16
+9,round1_noal,not flagged,81,0
+9,round1_noal + repair,not flagged,81,0
+9,round1_noal + repair,other flagged,25,9
+9,round1_noal + repair,repaired,7,2
+9,round1_noal + repair,still flagged,8,3
+9,round2_formal,flagged,30,15
+9,round2_formal,not flagged,82,0
+9,round2_formal + repair,not flagged,82,0
+9,round2_formal + repair,other flagged,21,8
+9,round2_formal + repair,repaired,4,0
+9,round2_formal + repair,still flagged,5,4
+9,round2_noal,flagged,39,14
+9,round2_noal,not flagged,82,0
+9,round2_noal + repair,not flagged,82,0
+9,round2_noal + repair,other flagged,26,7
+9,round2_noal + repair,repaired,4,3
+9,round2_noal + repair,still flagged,9,3
+9,round3_formal,flagged,32,15
+9,round3_formal,not flagged,82,0
+9,round3_noal,flagged,33,16
+9,round3_noal,not flagged,82,0
+9,teacher,flagged,48,28
+9,teacher,not flagged,82,0
+9,teacher + repair,not flagged,82,0
+9,teacher + repair,other flagged,30,14
+9,teacher + repair,repaired,12,0
+9,teacher + repair,still flagged,6,5
+10,original_model,flagged,74,33
+10,original_model,not flagged,68,0
+10,round0_noal,flagged,64,31
+10,round0_noal,not flagged,77,0
+10,round0_noal + repair,not flagged,77,0
+10,round0_noal + repair,other flagged,53,24
+10,round0_noal + repair,repaired,6,0
+10,round0_noal + repair,still flagged,5,4
+10,round1_formal,flagged,33,21
+10,round1_formal,not flagged,80,1
+10,round1_formal + repair,not flagged,80,1
+10,round1_formal + repair,other flagged,24,16
+10,round1_formal + repair,repaired,5,0
+10,round1_formal + repair,still flagged,4,2
+10,round1_noal,flagged,50,22
+10,round1_noal,not flagged,80,0
+10,round1_noal + repair,not flagged,80,0
+10,round1_noal + repair,other flagged,35,16
+10,round1_noal + repair,repaired,9,0
+10,round1_noal + repair,still flagged,6,3
+10,round2_formal,flagged,29,17
+10,round2_formal,not flagged,81,1
+10,round2_formal + repair,not flagged,81,1
+10,round2_formal + repair,other flagged,24,12
+10,round2_formal + repair,repaired,2,0
+10,round2_formal + repair,still flagged,3,3
+10,round2_noal,flagged,38,20
+10,round2_noal,not flagged,80,0
+10,round2_noal + repair,not flagged,80,0
+10,round2_noal + repair,other flagged,23,14
+10,round2_noal + repair,repaired,10,0
+10,round2_noal + repair,still flagged,5,3
+10,round3_formal,flagged,39,20
+10,round3_formal,not flagged,80,2
+10,round3_noal,flagged,30,14
+10,round3_noal,not flagged,80,0
+10,teacher,flagged,63,27
+10,teacher,not flagged,78,1
+10,teacher + repair,not flagged,78,1
+10,teacher + repair,other flagged,50,17
+10,teacher + repair,repaired,9,2
+10,teacher + repair,still flagged,4,4
+11,round0_noal,flagged,43,29
+11,round0_noal,not flagged,51,0
+11,round0_noal + repair,not flagged,51,0
+11,round0_noal + repair,other flagged,16,5
+11,round0_noal + repair,repaired,23,0
+11,round0_noal + repair,still flagged,4,2
+11,round1_formal,flagged,14,7
+11,round1_formal,not flagged,69,0
+11,round1_formal + repair,not flagged,69,0
+11,round1_formal + repair,other flagged,8,2
+11,round1_formal + repair,repaired,3,0
+11,round1_formal + repair,still flagged,3,3
+11,round1_reopened,flagged,11,3
+11,round1_reopened,not flagged,69,0
+11,round2_formal,flagged,13,7
+11,round2_formal,not flagged,69,0
+11,round2_formal + repair,not flagged,69,0
+11,round2_formal + repair,other flagged,8,2
+11,round2_formal + repair,repaired,1,0
+11,round2_formal + repair,still flagged,4,4
+11,round3_formal,flagged,12,6
+11,round3_formal,not flagged,69,0
+11,teacher,flagged,30,23
+11,teacher,not flagged,66,0
+11,teacher + repair,not flagged,66,0
+11,teacher + repair,other flagged,10,3
+11,teacher + repair,repaired,16,0
+11,teacher + repair,still flagged,4,4
+12,round1_formal,flagged,13,5
+12,round1_formal,not flagged,70,0
+12,round1_formal + repair,not flagged,70,0
+12,round1_formal + repair,other flagged,10,3
+12,round1_formal + repair,repaired,1,0
+12,round1_formal + repair,still flagged,2,1
+12,round2_formal,flagged,12,4
+12,round2_formal,not flagged,70,0
+12,round2_formal + repair,not flagged,70,0
+12,round2_formal + repair,other flagged,7,3
+12,round2_formal + repair,repaired,4,0
+12,round2_formal + repair,still flagged,1,0
+12,round3_formal,flagged,9,4
+12,round3_formal,not flagged,70,0
+12,teacher,flagged,27,21
+12,teacher,not flagged,69,0
+12,teacher + repair,not flagged,69,0
+12,teacher + repair,other flagged,7,2
+12,teacher + repair,repaired,11,0
+12,teacher + repair,still flagged,9,9
+13,round1_formal,flagged,13,7
+13,round1_formal,not flagged,70,0
+13,round1_formal + repair,not flagged,70,0
+13,round1_formal + repair,other flagged,6,0
+13,round1_formal + repair,repaired,7,0
+13,round2_formal,flagged,7,2
+13,round2_formal,not flagged,70,0
+13,round2_formal + repair,not flagged,70,0
+13,round2_formal + repair,other flagged,4,0
+13,round2_formal + repair,repaired,1,0
+13,round2_formal + repair,still flagged,2,2
+13,round3_formal,flagged,6,2
+13,round3_formal,not flagged,70,0
+13,teacher,flagged,25,18
+13,teacher,not flagged,68,0
+13,teacher + repair,not flagged,68,0
+13,teacher + repair,other flagged,10,3
+13,teacher + repair,repaired,12,0
+13,teacher + repair,still flagged,3,3
+14,round0_noal,flagged,23,8
+14,round0_noal,not flagged,67,0
+14,round0_noal + repair,not flagged,67,0
+14,round0_noal + repair,other flagged,13,3
+14,round0_noal + repair,repaired,6,0
+14,round0_noal + repair,still flagged,4,3
+14,round1_formal,flagged,12,3
+14,round1_formal,not flagged,69,0
+14,round1_formal + repair,not flagged,69,0
+14,round1_formal + repair,other flagged,12,3
+14,round2_formal,flagged,12,5
+14,round2_formal,not flagged,68,0
+14,round2_formal + repair,not flagged,68,0
+14,round2_formal + repair,other flagged,6,2
+14,round2_formal + repair,repaired,6,1
+14,round3_formal,flagged,8,3
+14,round3_formal,not flagged,69,0
+14,teacher,flagged,23,16
+14,teacher,not flagged,69,0
+14,teacher + repair,not flagged,69,0
+14,teacher + repair,other flagged,10,4
+14,teacher + repair,repaired,12,1
+14,teacher + repair,still flagged,1,1
+15,original_model,flagged,82,50
+15,original_model,not flagged,77,0
+15,round0_noal,flagged,66,36
+15,round0_noal,not flagged,80,0
+15,round0_noal + repair,not flagged,80,0
+15,round0_noal + repair,other flagged,52,24
+15,round0_noal + repair,repaired,9,0
+15,round0_noal + repair,still flagged,5,5
+15,round1_both,flagged,50,25
+15,round1_both,not flagged,82,0
+15,round1_both + repair,not flagged,82,0
+15,round1_both + repair,other flagged,33,9
+15,round1_both + repair,repaired,2,0
+15,round1_both + repair,still flagged,15,14
+15,round1_every30,flagged,45,20
+15,round1_every30,not flagged,82,0
+15,round1_formal,flagged,47,20
+15,round1_formal,not flagged,82,0
+15,round1_formal + repair,not flagged,82,0
+15,round1_formal + repair,other flagged,35,16
+15,round1_formal + repair,repaired,7,1
+15,round1_formal + repair,still flagged,5,1
+15,round1_formal_seed43,flagged,43,24
+15,round1_formal_seed43,not flagged,82,0
+15,round1_noal,flagged,44,25
+15,round1_noal,not flagged,82,0
+15,round1_noal + repair,not flagged,82,0
+15,round1_noal + repair,other flagged,33,17
+15,round1_noal + repair,repaired,8,2
+15,round1_noal + repair,still flagged,3,3
+15,round1_reopened,flagged,40,22
+15,round1_reopened,not flagged,82,0
+15,round1_reopened + repair,not flagged,82,0
+15,round1_reopened + repair,other flagged,24,9
+15,round1_reopened + repair,repaired,6,0
+15,round1_reopened + repair,still flagged,10,8
+15,round1_repaired,flagged,51,22
+15,round1_repaired,not flagged,81,0
+15,round1_repaired + repair,not flagged,81,0
+15,round1_repaired + repair,other flagged,43,15
+15,round1_repaired + repair,repaired,2,0
+15,round1_repaired + repair,still flagged,6,5
+15,round2_both,flagged,44,26
+15,round2_both,not flagged,82,0
+15,round2_every30,flagged,42,25
+15,round2_every30,not flagged,82,0
+15,round2_formal,flagged,31,12
+15,round2_formal,not flagged,82,0
+15,round2_formal + repair,not flagged,82,0
+15,round2_formal + repair,other flagged,28,10
+15,round2_formal + repair,repaired,2,1
+15,round2_formal + repair,still flagged,1,1
+15,round2_noal,flagged,43,25
+15,round2_noal,not flagged,82,0
+15,round2_noal + repair,not flagged,82,0
+15,round2_noal + repair,other flagged,25,13
+15,round2_noal + repair,repaired,8,1
+15,round2_noal + repair,still flagged,10,6
+15,round2_reopened,flagged,60,33
+15,round2_reopened,not flagged,77,0
+15,round2_repaired,flagged,36,17
+15,round2_repaired,not flagged,81,0
+15,round3_formal,flagged,35,19
+15,round3_formal,not flagged,82,0
+15,round3_noal,flagged,41,21
+15,round3_noal,not flagged,82,0
+15,teacher,flagged,68,43
+15,teacher,not flagged,82,0
+15,teacher + repair,not flagged,82,0
+15,teacher + repair,other flagged,38,18
+15,teacher + repair,repaired,21,0
+15,teacher + repair,still flagged,9,7
+16,round0_noal,flagged,23,2
+16,round0_noal,not flagged,67,0
+16,round0_noal + repair,not flagged,67,0
+16,round0_noal + repair,other flagged,18,1
+16,round0_noal + repair,repaired,2,0
+16,round0_noal + repair,still flagged,3,1
+16,round1_formal,flagged,14,0
+16,round1_formal,not flagged,69,0
+16,round1_formal + repair,not flagged,69,0
+16,round1_formal + repair,other flagged,14,0
+16,round1_noal,flagged,15,0
+16,round1_noal,not flagged,69,0
+16,round1_noal + repair,not flagged,69,0
+16,round1_noal + repair,other flagged,15,0
+16,round2_formal,flagged,7,0
+16,round2_formal,not flagged,69,0
+16,round2_formal + repair,not flagged,69,0
+16,round2_formal + repair,other flagged,7,0
+16,round2_noal,flagged,14,0
+16,round2_noal,not flagged,69,0
+16,round2_noal + repair,not flagged,69,0
+16,round2_noal + repair,other flagged,12,0
+16,round2_noal + repair,repaired,1,0
+16,round2_noal + repair,still flagged,1,0
+16,round3_formal,flagged,5,0
+16,round3_formal,not flagged,69,0
+16,round3_noal,flagged,10,1
+16,round3_noal,not flagged,69,0
+16,teacher,flagged,22,0
+16,teacher,not flagged,68,0
+16,teacher + repair,not flagged,68,0
+16,teacher + repair,other flagged,22,0
+17,original_model,flagged,59,28
+17,original_model,not flagged,82,0
+17,round0_noal,flagged,65,27
+17,round0_noal,not flagged,81,0
+17,round0_noal + repair,not flagged,81,0
+17,round0_noal + repair,other flagged,37,11
+17,round0_noal + repair,repaired,23,0
+17,round0_noal + repair,still flagged,6,4
+17,round1_formal,flagged,37,10
+17,round1_formal,not flagged,82,0
+17,round1_formal + repair,not flagged,82,0
+17,round1_formal + repair,other flagged,29,8
+17,round1_formal + repair,repaired,3,1
+17,round1_formal + repair,still flagged,5,1
+17,round1_noal,flagged,42,11
+17,round1_noal,not flagged,82,0
+17,round1_noal + repair,not flagged,82,0
+17,round1_noal + repair,other flagged,34,8
+17,round1_noal + repair,repaired,4,0
+17,round1_noal + repair,still flagged,4,2
+17,round2_formal,flagged,33,11
+17,round2_formal,not flagged,82,0
+17,round2_formal + repair,not flagged,82,0
+17,round2_formal + repair,other flagged,25,8
+17,round2_formal + repair,repaired,5,0
+17,round2_formal + repair,still flagged,3,1
+17,round2_noal,flagged,32,15
+17,round2_noal,not flagged,82,0
+17,round2_noal + repair,not flagged,82,0
+17,round2_noal + repair,other flagged,24,9
+17,round2_noal + repair,repaired,2,0
+17,round2_noal + repair,still flagged,6,4
+17,round3_formal,flagged,28,10
+17,round3_formal,not flagged,82,0
+17,round3_noal,flagged,30,8
+17,round3_noal,not flagged,82,0
+17,teacher,flagged,49,17
+17,teacher,not flagged,82,0
+17,teacher + repair,not flagged,82,0
+17,teacher + repair,other flagged,35,9
+17,teacher + repair,repaired,10,0
+17,teacher + repair,still flagged,4,2
+18,round0_noal,flagged,9,2
+18,round0_noal,not flagged,70,0
+18,round0_noal + repair,not flagged,70,0
+18,round0_noal + repair,other flagged,8,2
+18,round0_noal + repair,repaired,1,0
+18,round1_formal,flagged,13,4
+18,round1_formal,not flagged,69,0
+18,round1_formal + repair,not flagged,69,0
+18,round1_formal + repair,other flagged,11,3
+18,round1_formal + repair,repaired,2,1
+18,round1_noal,flagged,11,4
+18,round1_noal,not flagged,68,0
+18,round1_noal + repair,not flagged,68,0
+18,round1_noal + repair,other flagged,8,2
+18,round1_noal + repair,repaired,2,0
+18,round1_noal + repair,still flagged,1,1
+18,round2_formal,flagged,11,4
+18,round2_formal,not flagged,70,0
+18,round2_formal + repair,not flagged,70,0
+18,round2_formal + repair,other flagged,8,2
+18,round2_formal + repair,repaired,2,0
+18,round2_formal + repair,still flagged,1,1
+18,round2_noal,flagged,5,3
+18,round2_noal,not flagged,70,0
+18,round2_noal + repair,not flagged,70,0
+18,round2_noal + repair,other flagged,3,2
+18,round2_noal + repair,still flagged,2,1
+18,round3_formal,flagged,13,2
+18,round3_formal,not flagged,69,0
+18,round3_noal,flagged,5,3
+18,round3_noal,not flagged,70,0
+18,teacher,flagged,23,17
+18,teacher,not flagged,70,0
+18,teacher + repair,not flagged,70,0
+18,teacher + repair,other flagged,9,4
+18,teacher + repair,repaired,11,0
+18,teacher + repair,still flagged,3,3

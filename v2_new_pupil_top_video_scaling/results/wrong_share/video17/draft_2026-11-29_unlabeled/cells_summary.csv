@@ -1,0 +1,8 @@
+layer,video,meaning,frames,never_trained,train_A,train_C,share_pct,models,eye_width_px,seed
+A,17,flagged by a latest model and by an earlier one,471,129,59,87,0.656,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+B,17,flagged by a latest model only,24,7,2,3,0.033,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+C,17,"flagged by an earlier model, by no latest model",1266,503,44,357,1.765,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+D,17,"never flagged, two models more than 0.07 eye width apart",20,13,0,0,0.028,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+E,17,"never flagged, predictions stable",67613,13529,1806,1801,94.237,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+X,17,within 5 frames of a human-labeled frame: left out,2354,1489,50,57,3.281,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129
+all,17,,71748,15670,1961,2305,100.0,teacher round1_formal round2_formal round0_noal round1_noal round2_noal,461.2,20261129

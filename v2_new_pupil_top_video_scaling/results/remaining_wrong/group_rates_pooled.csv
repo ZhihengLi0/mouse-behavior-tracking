@@ -1,0 +1,97 @@
+model,group,n,x,wrong_pct
+original_model,flagged,299,163,54.52
+original_model,not flagged,289,0,0.0
+round0_noal,flagged,436,212,48.62
+round0_noal,not flagged,689,0,0.0
+round0_noal + repair,not flagged,689,0,0.0
+round0_noal + repair,other flagged,288,107,37.15
+round0_noal + repair,repaired,101,2,1.98
+round0_noal + repair,still flagged,48,36,75.0
+round1_both,flagged,150,70,46.67
+round1_both,not flagged,284,0,0.0
+round1_both + repair,not flagged,284,0,0.0
+round1_both + repair,other flagged,100,27,27.0
+round1_both + repair,repaired,8,0,0.0
+round1_both + repair,still flagged,42,37,88.1
+round1_both_seed43,flagged,29,16,55.17
+round1_both_seed43,not flagged,66,0,0.0
+round1_every30,flagged,152,85,55.92
+round1_every30,not flagged,288,0,0.0
+round1_every30_seed43,flagged,25,20,80.0
+round1_every30_seed43,not flagged,66,0,0.0
+round1_formal,flagged,499,209,41.88
+round1_formal,not flagged,1349,1,0.07
+round1_formal + repair,not flagged,1349,1,0.07
+round1_formal + repair,other flagged,378,127,33.6
+round1_formal + repair,repaired,71,5,7.04
+round1_formal + repair,still flagged,50,31,62.0
+round1_formal_seed43,flagged,132,71,53.79
+round1_formal_seed43,not flagged,288,0,0.0
+round1_noal,flagged,226,91,40.27
+round1_noal,not flagged,531,0,0.0
+round1_noal + repair,not flagged,531,0,0.0
+round1_noal + repair,other flagged,167,61,36.53
+round1_noal + repair,repaired,35,6,17.14
+round1_noal + repair,still flagged,24,13,54.17
+round1_reopened,flagged,102,64,62.75
+round1_reopened,not flagged,220,0,0.0
+round1_reopened + repair,not flagged,151,0,0.0
+round1_reopened + repair,other flagged,39,16,41.03
+round1_reopened + repair,repaired,18,0,0.0
+round1_reopened + repair,still flagged,34,31,91.18
+round1_repaired,flagged,159,72,45.28
+round1_repaired,not flagged,282,0,0.0
+round1_repaired + repair,not flagged,282,0,0.0
+round1_repaired + repair,other flagged,105,29,27.62
+round1_repaired + repair,repaired,16,0,0.0
+round1_repaired + repair,still flagged,38,34,89.47
+round2_both,flagged,130,75,57.69
+round2_both,not flagged,289,0,0.0
+round2_both + repair,not flagged,70,0,0.0
+round2_both + repair,other flagged,15,5,33.33
+round2_both + repair,repaired,3,0,0.0
+round2_both + repair,still flagged,4,3,75.0
+round2_every30,flagged,66,36,54.55
+round2_every30,not flagged,152,0,0.0
+round2_formal,flagged,466,208,44.64
+round2_formal,not flagged,1354,1,0.07
+round2_formal + repair,not flagged,1354,1,0.07
+round2_formal + repair,other flagged,345,118,34.2
+round2_formal + repair,repaired,63,4,6.35
+round2_formal + repair,still flagged,59,47,79.66
+round2_noal,flagged,196,92,46.94
+round2_noal,not flagged,534,0,0.0
+round2_noal + repair,not flagged,534,0,0.0
+round2_noal + repair,other flagged,131,56,42.75
+round2_noal + repair,repaired,29,5,17.24
+round2_noal + repair,still flagged,36,19,52.78
+round2_reopened,flagged,133,93,69.92
+round2_reopened,not flagged,136,0,0.0
+round2_repaired,flagged,137,70,51.09
+round2_repaired,not flagged,279,0,0.0
+round2_repaired + repair,not flagged,70,0,0.0
+round2_repaired + repair,other flagged,19,5,26.32
+round2_repaired + repair,repaired,4,0,0.0
+round2_repaired + repair,still flagged,7,5,71.43
+round3_both,flagged,23,9,39.13
+round3_both,not flagged,70,0,0.0
+round3_every30,flagged,71,50,70.42
+round3_every30,not flagged,209,0,0.0
+round3_formal,flagged,397,197,49.62
+round3_formal,not flagged,1362,2,0.15
+round3_noal,flagged,169,78,46.15
+round3_noal,not flagged,535,0,0.0
+round3_repaired,flagged,33,7,21.21
+round3_repaired,not flagged,70,0,0.0
+round3_repaired + repair,not flagged,70,0,0.0
+round3_repaired + repair,other flagged,25,2,8.0
+round3_repaired + repair,repaired,1,0,0.0
+round3_repaired + repair,still flagged,7,4,57.14
+round4_repaired,flagged,39,12,30.77
+round4_repaired,not flagged,70,0,0.0
+teacher,flagged,832,498,59.86
+teacher,not flagged,1315,1,0.08
+teacher + repair,not flagged,1315,1,0.08
+teacher + repair,other flagged,452,166,36.73
+teacher + repair,repaired,242,6,2.48
+teacher + repair,still flagged,138,125,90.58

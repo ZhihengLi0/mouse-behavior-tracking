@@ -1,0 +1,9 @@
+video,model,arm,stage,flagged_pct,flagged_judged,flagged_wrong,precision_pct,precision_lo,precision_hi,unflagged_judged,unflagged_wrong,wrong_among_unflagged_pct,unflagged_lo,unflagged_hi,wrong_and_flagged_pct_of_video,wrong_and_unflagged_pct_of_video,recall_pct,recall_lo,recall_hi,flagged_layers_without_judged_sample
+9,teacher,A,0,1.755,21,13,61.086,25.715,87.546,47,2,0.391,0.021,25.577,1.072,0.384,73.6,1.8,98.7,S1
+9,round1_formal,A,1,1.093,19,11,56.944,34.11,81.694,49,3,0.485,0.045,25.579,0.622,0.48,56.5,1.5,95.3,
+9,round2_formal,A,2,1.019,18,9,51.434,25.601,76.985,50,3,0.467,0.049,25.977,0.524,0.462,53.1,1.0,94.2,S1
+9,round3_formal,A,3,1.04,20,8,44.748,21.873,70.286,48,3,0.472,0.049,25.437,0.465,0.467,49.9,0.9,93.8,S1
+9,round0_noal,C,0,7.342,46,26,45.477,25.615,68.572,22,1,0.017,0.0,26.324,3.339,0.016,99.5,7.2,100.0,
+9,round1_noal,C,1,1.417,25,8,32.686,14.318,58.508,43,2,0.416,0.022,25.645,0.463,0.41,53.0,0.8,97.5,S1
+9,round2_noal,C,2,1.413,22,6,26.458,9.183,58.957,46,3,0.449,0.045,25.894,0.374,0.443,45.8,0.5,94.9,S1
+9,round3_noal,C,3,1.118,17,8,46.641,22.944,74.395,51,3,0.461,0.044,25.585,0.521,0.456,53.4,1.0,95.0,S1

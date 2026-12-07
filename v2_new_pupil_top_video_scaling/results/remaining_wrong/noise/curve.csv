@@ -1,0 +1,1021 @@
+model,group,line,share_above_pct,frames
+round1_formal,flagged,0.05,84.369,499
+round1_formal,flagged,0.055,79.158,499
+round1_formal,flagged,0.06,76.553,499
+round1_formal,flagged,0.065,72.946,499
+round1_formal,flagged,0.07,70.341,499
+round1_formal,flagged,0.075,66.132,499
+round1_formal,flagged,0.08,63.928,499
+round1_formal,flagged,0.085,60.922,499
+round1_formal,flagged,0.09,59.92,499
+round1_formal,flagged,0.095,56.914,499
+round1_formal,flagged,0.1,54.709,499
+round1_formal,flagged,0.105,51.703,499
+round1_formal,flagged,0.11,50.501,499
+round1_formal,flagged,0.115,48.497,499
+round1_formal,flagged,0.12,46.693,499
+round1_formal,flagged,0.125,45.491,499
+round1_formal,flagged,0.13,44.289,499
+round1_formal,flagged,0.135,42.886,499
+round1_formal,flagged,0.14,41.884,499
+round1_formal,flagged,0.145,41.082,499
+round1_formal,flagged,0.15,40.681,499
+round1_formal,flagged,0.155,40.481,499
+round1_formal,flagged,0.16,40.08,499
+round1_formal,flagged,0.165,39.88,499
+round1_formal,flagged,0.17,39.479,499
+round1_formal,flagged,0.175,38.477,499
+round1_formal,flagged,0.18,37.675,499
+round1_formal,flagged,0.185,37.675,499
+round1_formal,flagged,0.19,37.074,499
+round1_formal,flagged,0.195,36.673,499
+round1_formal,flagged,0.2,36.273,499
+round1_formal,flagged,0.205,36.273,499
+round1_formal,flagged,0.21,36.072,499
+round1_formal,flagged,0.215,36.072,499
+round1_formal,flagged,0.22,35.671,499
+round1_formal,flagged,0.225,35.271,499
+round1_formal,flagged,0.23,35.07,499
+round1_formal,flagged,0.235,34.87,499
+round1_formal,flagged,0.24,34.469,499
+round1_formal,flagged,0.245,33.868,499
+round1_formal,flagged,0.25,33.467,499
+round1_formal,flagged,0.255,33.066,499
+round1_formal,flagged,0.26,32.265,499
+round1_formal,flagged,0.265,32.265,499
+round1_formal,flagged,0.27,31.864,499
+round1_formal,flagged,0.275,31.864,499
+round1_formal,flagged,0.28,31.663,499
+round1_formal,flagged,0.285,31.663,499
+round1_formal,flagged,0.29,31.263,499
+round1_formal,flagged,0.295,31.062,499
+round1_formal,flagged,0.3,30.661,499
+round1_formal,not flagged,0.05,9.266,1349
+round1_formal,not flagged,0.055,7.561,1349
+round1_formal,not flagged,0.06,5.782,1349
+round1_formal,not flagged,0.065,4.003,1349
+round1_formal,not flagged,0.07,3.262,1349
+round1_formal,not flagged,0.075,2.669,1349
+round1_formal,not flagged,0.08,2.076,1349
+round1_formal,not flagged,0.085,1.631,1349
+round1_formal,not flagged,0.09,1.408,1349
+round1_formal,not flagged,0.095,1.038,1349
+round1_formal,not flagged,0.1,0.815,1349
+round1_formal,not flagged,0.105,0.667,1349
+round1_formal,not flagged,0.11,0.593,1349
+round1_formal,not flagged,0.115,0.519,1349
+round1_formal,not flagged,0.12,0.297,1349
+round1_formal,not flagged,0.125,0.074,1349
+round1_formal,not flagged,0.13,0.074,1349
+round1_formal,not flagged,0.135,0.074,1349
+round1_formal,not flagged,0.14,0.074,1349
+round1_formal,not flagged,0.145,0.0,1349
+round1_formal,not flagged,0.15,0.0,1349
+round1_formal,not flagged,0.155,0.0,1349
+round1_formal,not flagged,0.16,0.0,1349
+round1_formal,not flagged,0.165,0.0,1349
+round1_formal,not flagged,0.17,0.0,1349
+round1_formal,not flagged,0.175,0.0,1349
+round1_formal,not flagged,0.18,0.0,1349
+round1_formal,not flagged,0.185,0.0,1349
+round1_formal,not flagged,0.19,0.0,1349
+round1_formal,not flagged,0.195,0.0,1349
+round1_formal,not flagged,0.2,0.0,1349
+round1_formal,not flagged,0.205,0.0,1349
+round1_formal,not flagged,0.21,0.0,1349
+round1_formal,not flagged,0.215,0.0,1349
+round1_formal,not flagged,0.22,0.0,1349
+round1_formal,not flagged,0.225,0.0,1349
+round1_formal,not flagged,0.23,0.0,1349
+round1_formal,not flagged,0.235,0.0,1349
+round1_formal,not flagged,0.24,0.0,1349
+round1_formal,not flagged,0.245,0.0,1349
+round1_formal,not flagged,0.25,0.0,1349
+round1_formal,not flagged,0.255,0.0,1349
+round1_formal,not flagged,0.26,0.0,1349
+round1_formal,not flagged,0.265,0.0,1349
+round1_formal,not flagged,0.27,0.0,1349
+round1_formal,not flagged,0.275,0.0,1349
+round1_formal,not flagged,0.28,0.0,1349
+round1_formal,not flagged,0.285,0.0,1349
+round1_formal,not flagged,0.29,0.0,1349
+round1_formal,not flagged,0.295,0.0,1349
+round1_formal,not flagged,0.3,0.0,1349
+round1_formal + repair,not flagged,0.05,9.266,1349
+round1_formal + repair,not flagged,0.055,7.561,1349
+round1_formal + repair,not flagged,0.06,5.782,1349
+round1_formal + repair,not flagged,0.065,4.003,1349
+round1_formal + repair,not flagged,0.07,3.262,1349
+round1_formal + repair,not flagged,0.075,2.669,1349
+round1_formal + repair,not flagged,0.08,2.076,1349
+round1_formal + repair,not flagged,0.085,1.631,1349
+round1_formal + repair,not flagged,0.09,1.408,1349
+round1_formal + repair,not flagged,0.095,1.038,1349
+round1_formal + repair,not flagged,0.1,0.815,1349
+round1_formal + repair,not flagged,0.105,0.667,1349
+round1_formal + repair,not flagged,0.11,0.593,1349
+round1_formal + repair,not flagged,0.115,0.519,1349
+round1_formal + repair,not flagged,0.12,0.297,1349
+round1_formal + repair,not flagged,0.125,0.074,1349
+round1_formal + repair,not flagged,0.13,0.074,1349
+round1_formal + repair,not flagged,0.135,0.074,1349
+round1_formal + repair,not flagged,0.14,0.074,1349
+round1_formal + repair,not flagged,0.145,0.0,1349
+round1_formal + repair,not flagged,0.15,0.0,1349
+round1_formal + repair,not flagged,0.155,0.0,1349
+round1_formal + repair,not flagged,0.16,0.0,1349
+round1_formal + repair,not flagged,0.165,0.0,1349
+round1_formal + repair,not flagged,0.17,0.0,1349
+round1_formal + repair,not flagged,0.175,0.0,1349
+round1_formal + repair,not flagged,0.18,0.0,1349
+round1_formal + repair,not flagged,0.185,0.0,1349
+round1_formal + repair,not flagged,0.19,0.0,1349
+round1_formal + repair,not flagged,0.195,0.0,1349
+round1_formal + repair,not flagged,0.2,0.0,1349
+round1_formal + repair,not flagged,0.205,0.0,1349
+round1_formal + repair,not flagged,0.21,0.0,1349
+round1_formal + repair,not flagged,0.215,0.0,1349
+round1_formal + repair,not flagged,0.22,0.0,1349
+round1_formal + repair,not flagged,0.225,0.0,1349
+round1_formal + repair,not flagged,0.23,0.0,1349
+round1_formal + repair,not flagged,0.235,0.0,1349
+round1_formal + repair,not flagged,0.24,0.0,1349
+round1_formal + repair,not flagged,0.245,0.0,1349
+round1_formal + repair,not flagged,0.25,0.0,1349
+round1_formal + repair,not flagged,0.255,0.0,1349
+round1_formal + repair,not flagged,0.26,0.0,1349
+round1_formal + repair,not flagged,0.265,0.0,1349
+round1_formal + repair,not flagged,0.27,0.0,1349
+round1_formal + repair,not flagged,0.275,0.0,1349
+round1_formal + repair,not flagged,0.28,0.0,1349
+round1_formal + repair,not flagged,0.285,0.0,1349
+round1_formal + repair,not flagged,0.29,0.0,1349
+round1_formal + repair,not flagged,0.295,0.0,1349
+round1_formal + repair,not flagged,0.3,0.0,1349
+round1_formal + repair,other flagged,0.05,80.159,378
+round1_formal + repair,other flagged,0.055,73.545,378
+round1_formal + repair,other flagged,0.06,70.106,378
+round1_formal + repair,other flagged,0.065,65.344,378
+round1_formal + repair,other flagged,0.07,62.169,378
+round1_formal + repair,other flagged,0.075,57.407,378
+round1_formal + repair,other flagged,0.08,54.497,378
+round1_formal + repair,other flagged,0.085,50.529,378
+round1_formal + repair,other flagged,0.09,49.206,378
+round1_formal + repair,other flagged,0.095,47.09,378
+round1_formal + repair,other flagged,0.1,44.974,378
+round1_formal + repair,other flagged,0.105,41.534,378
+round1_formal + repair,other flagged,0.11,41.005,378
+round1_formal + repair,other flagged,0.115,39.153,378
+round1_formal + repair,other flagged,0.12,38.095,378
+round1_formal + repair,other flagged,0.125,36.508,378
+round1_formal + repair,other flagged,0.13,35.45,378
+round1_formal + repair,other flagged,0.135,34.392,378
+round1_formal + repair,other flagged,0.14,33.598,378
+round1_formal + repair,other flagged,0.145,32.804,378
+round1_formal + repair,other flagged,0.15,32.804,378
+round1_formal + repair,other flagged,0.155,32.804,378
+round1_formal + repair,other flagged,0.16,32.804,378
+round1_formal + repair,other flagged,0.165,32.54,378
+round1_formal + repair,other flagged,0.17,32.011,378
+round1_formal + repair,other flagged,0.175,31.481,378
+round1_formal + repair,other flagged,0.18,30.688,378
+round1_formal + repair,other flagged,0.185,30.688,378
+round1_formal + repair,other flagged,0.19,30.423,378
+round1_formal + repair,other flagged,0.195,29.894,378
+round1_formal + repair,other flagged,0.2,29.894,378
+round1_formal + repair,other flagged,0.205,29.894,378
+round1_formal + repair,other flagged,0.21,29.63,378
+round1_formal + repair,other flagged,0.215,29.63,378
+round1_formal + repair,other flagged,0.22,29.365,378
+round1_formal + repair,other flagged,0.225,29.101,378
+round1_formal + repair,other flagged,0.23,29.101,378
+round1_formal + repair,other flagged,0.235,28.836,378
+round1_formal + repair,other flagged,0.24,28.571,378
+round1_formal + repair,other flagged,0.245,28.042,378
+round1_formal + repair,other flagged,0.25,27.778,378
+round1_formal + repair,other flagged,0.255,27.249,378
+round1_formal + repair,other flagged,0.26,26.19,378
+round1_formal + repair,other flagged,0.265,26.19,378
+round1_formal + repair,other flagged,0.27,26.19,378
+round1_formal + repair,other flagged,0.275,26.19,378
+round1_formal + repair,other flagged,0.28,26.19,378
+round1_formal + repair,other flagged,0.285,26.19,378
+round1_formal + repair,other flagged,0.29,25.926,378
+round1_formal + repair,other flagged,0.295,25.926,378
+round1_formal + repair,other flagged,0.3,25.661,378
+round1_formal + repair,repaired,0.05,70.423,71
+round1_formal + repair,repaired,0.055,59.155,71
+round1_formal + repair,repaired,0.06,56.338,71
+round1_formal + repair,repaired,0.065,52.113,71
+round1_formal + repair,repaired,0.07,49.296,71
+round1_formal + repair,repaired,0.075,42.254,71
+round1_formal + repair,repaired,0.08,38.028,71
+round1_formal + repair,repaired,0.085,32.394,71
+round1_formal + repair,repaired,0.09,30.986,71
+round1_formal + repair,repaired,0.095,28.169,71
+round1_formal + repair,repaired,0.1,22.535,71
+round1_formal + repair,repaired,0.105,19.718,71
+round1_formal + repair,repaired,0.11,18.31,71
+round1_formal + repair,repaired,0.115,15.493,71
+round1_formal + repair,repaired,0.12,11.268,71
+round1_formal + repair,repaired,0.125,9.859,71
+round1_formal + repair,repaired,0.13,8.451,71
+round1_formal + repair,repaired,0.135,8.451,71
+round1_formal + repair,repaired,0.14,7.042,71
+round1_formal + repair,repaired,0.145,5.634,71
+round1_formal + repair,repaired,0.15,5.634,71
+round1_formal + repair,repaired,0.155,4.225,71
+round1_formal + repair,repaired,0.16,2.817,71
+round1_formal + repair,repaired,0.165,2.817,71
+round1_formal + repair,repaired,0.17,2.817,71
+round1_formal + repair,repaired,0.175,2.817,71
+round1_formal + repair,repaired,0.18,2.817,71
+round1_formal + repair,repaired,0.185,2.817,71
+round1_formal + repair,repaired,0.19,2.817,71
+round1_formal + repair,repaired,0.195,2.817,71
+round1_formal + repair,repaired,0.2,1.408,71
+round1_formal + repair,repaired,0.205,1.408,71
+round1_formal + repair,repaired,0.21,0.0,71
+round1_formal + repair,repaired,0.215,0.0,71
+round1_formal + repair,repaired,0.22,0.0,71
+round1_formal + repair,repaired,0.225,0.0,71
+round1_formal + repair,repaired,0.23,0.0,71
+round1_formal + repair,repaired,0.235,0.0,71
+round1_formal + repair,repaired,0.24,0.0,71
+round1_formal + repair,repaired,0.245,0.0,71
+round1_formal + repair,repaired,0.25,0.0,71
+round1_formal + repair,repaired,0.255,0.0,71
+round1_formal + repair,repaired,0.26,0.0,71
+round1_formal + repair,repaired,0.265,0.0,71
+round1_formal + repair,repaired,0.27,0.0,71
+round1_formal + repair,repaired,0.275,0.0,71
+round1_formal + repair,repaired,0.28,0.0,71
+round1_formal + repair,repaired,0.285,0.0,71
+round1_formal + repair,repaired,0.29,0.0,71
+round1_formal + repair,repaired,0.295,0.0,71
+round1_formal + repair,repaired,0.3,0.0,71
+round1_formal + repair,still flagged,0.05,100.0,50
+round1_formal + repair,still flagged,0.055,100.0,50
+round1_formal + repair,still flagged,0.06,100.0,50
+round1_formal + repair,still flagged,0.065,100.0,50
+round1_formal + repair,still flagged,0.07,100.0,50
+round1_formal + repair,still flagged,0.075,96.0,50
+round1_formal + repair,still flagged,0.08,96.0,50
+round1_formal + repair,still flagged,0.085,96.0,50
+round1_formal + repair,still flagged,0.09,96.0,50
+round1_formal + repair,still flagged,0.095,86.0,50
+round1_formal + repair,still flagged,0.1,84.0,50
+round1_formal + repair,still flagged,0.105,80.0,50
+round1_formal + repair,still flagged,0.11,76.0,50
+round1_formal + repair,still flagged,0.115,76.0,50
+round1_formal + repair,still flagged,0.12,74.0,50
+round1_formal + repair,still flagged,0.125,74.0,50
+round1_formal + repair,still flagged,0.13,70.0,50
+round1_formal + repair,still flagged,0.135,66.0,50
+round1_formal + repair,still flagged,0.14,62.0,50
+round1_formal + repair,still flagged,0.145,60.0,50
+round1_formal + repair,still flagged,0.15,56.0,50
+round1_formal + repair,still flagged,0.155,56.0,50
+round1_formal + repair,still flagged,0.16,56.0,50
+round1_formal + repair,still flagged,0.165,56.0,50
+round1_formal + repair,still flagged,0.17,56.0,50
+round1_formal + repair,still flagged,0.175,56.0,50
+round1_formal + repair,still flagged,0.18,56.0,50
+round1_formal + repair,still flagged,0.185,56.0,50
+round1_formal + repair,still flagged,0.19,52.0,50
+round1_formal + repair,still flagged,0.195,52.0,50
+round1_formal + repair,still flagged,0.2,50.0,50
+round1_formal + repair,still flagged,0.205,50.0,50
+round1_formal + repair,still flagged,0.21,50.0,50
+round1_formal + repair,still flagged,0.215,50.0,50
+round1_formal + repair,still flagged,0.22,50.0,50
+round1_formal + repair,still flagged,0.225,50.0,50
+round1_formal + repair,still flagged,0.23,48.0,50
+round1_formal + repair,still flagged,0.235,48.0,50
+round1_formal + repair,still flagged,0.24,46.0,50
+round1_formal + repair,still flagged,0.245,46.0,50
+round1_formal + repair,still flagged,0.25,46.0,50
+round1_formal + repair,still flagged,0.255,46.0,50
+round1_formal + repair,still flagged,0.26,46.0,50
+round1_formal + repair,still flagged,0.265,46.0,50
+round1_formal + repair,still flagged,0.27,46.0,50
+round1_formal + repair,still flagged,0.275,46.0,50
+round1_formal + repair,still flagged,0.28,46.0,50
+round1_formal + repair,still flagged,0.285,46.0,50
+round1_formal + repair,still flagged,0.29,46.0,50
+round1_formal + repair,still flagged,0.295,46.0,50
+round1_formal + repair,still flagged,0.3,44.0,50
+round2_formal,flagged,0.05,87.339,466
+round2_formal,flagged,0.055,84.12,466
+round2_formal,flagged,0.06,81.116,466
+round2_formal,flagged,0.065,77.468,466
+round2_formal,flagged,0.07,74.464,466
+round2_formal,flagged,0.075,72.318,466
+round2_formal,flagged,0.08,66.953,466
+round2_formal,flagged,0.085,64.592,466
+round2_formal,flagged,0.09,61.373,466
+round2_formal,flagged,0.095,58.798,466
+round2_formal,flagged,0.1,55.794,466
+round2_formal,flagged,0.105,53.219,466
+round2_formal,flagged,0.11,51.288,466
+round2_formal,flagged,0.115,50.215,466
+round2_formal,flagged,0.12,48.927,466
+round2_formal,flagged,0.125,46.996,466
+round2_formal,flagged,0.13,45.923,466
+round2_formal,flagged,0.135,45.494,466
+round2_formal,flagged,0.14,44.635,466
+round2_formal,flagged,0.145,43.991,466
+round2_formal,flagged,0.15,43.348,466
+round2_formal,flagged,0.155,43.133,466
+round2_formal,flagged,0.16,42.704,466
+round2_formal,flagged,0.165,42.06,466
+round2_formal,flagged,0.17,41.845,466
+round2_formal,flagged,0.175,41.202,466
+round2_formal,flagged,0.18,40.987,466
+round2_formal,flagged,0.185,40.773,466
+round2_formal,flagged,0.19,40.558,466
+round2_formal,flagged,0.195,39.914,466
+round2_formal,flagged,0.2,39.27,466
+round2_formal,flagged,0.205,39.27,466
+round2_formal,flagged,0.21,38.841,466
+round2_formal,flagged,0.215,38.841,466
+round2_formal,flagged,0.22,38.412,466
+round2_formal,flagged,0.225,37.983,466
+round2_formal,flagged,0.23,37.339,466
+round2_formal,flagged,0.235,36.481,466
+round2_formal,flagged,0.24,35.837,466
+round2_formal,flagged,0.245,34.764,466
+round2_formal,flagged,0.25,34.549,466
+round2_formal,flagged,0.255,34.335,466
+round2_formal,flagged,0.26,33.476,466
+round2_formal,flagged,0.265,33.476,466
+round2_formal,flagged,0.27,33.262,466
+round2_formal,flagged,0.275,33.047,466
+round2_formal,flagged,0.28,32.618,466
+round2_formal,flagged,0.285,32.403,466
+round2_formal,flagged,0.29,31.974,466
+round2_formal,flagged,0.295,31.545,466
+round2_formal,flagged,0.3,31.116,466
+round2_formal,not flagged,0.05,9.306,1354
+round2_formal,not flagged,0.055,7.607,1354
+round2_formal,not flagged,0.06,6.499,1354
+round2_formal,not flagged,0.065,4.948,1354
+round2_formal,not flagged,0.07,3.988,1354
+round2_formal,not flagged,0.075,3.619,1354
+round2_formal,not flagged,0.08,2.806,1354
+round2_formal,not flagged,0.085,2.437,1354
+round2_formal,not flagged,0.09,2.068,1354
+round2_formal,not flagged,0.095,1.551,1354
+round2_formal,not flagged,0.1,1.256,1354
+round2_formal,not flagged,0.105,1.034,1354
+round2_formal,not flagged,0.11,0.886,1354
+round2_formal,not flagged,0.115,0.739,1354
+round2_formal,not flagged,0.12,0.443,1354
+round2_formal,not flagged,0.125,0.148,1354
+round2_formal,not flagged,0.13,0.074,1354
+round2_formal,not flagged,0.135,0.074,1354
+round2_formal,not flagged,0.14,0.074,1354
+round2_formal,not flagged,0.145,0.0,1354
+round2_formal,not flagged,0.15,0.0,1354
+round2_formal,not flagged,0.155,0.0,1354
+round2_formal,not flagged,0.16,0.0,1354
+round2_formal,not flagged,0.165,0.0,1354
+round2_formal,not flagged,0.17,0.0,1354
+round2_formal,not flagged,0.175,0.0,1354
+round2_formal,not flagged,0.18,0.0,1354
+round2_formal,not flagged,0.185,0.0,1354
+round2_formal,not flagged,0.19,0.0,1354
+round2_formal,not flagged,0.195,0.0,1354
+round2_formal,not flagged,0.2,0.0,1354
+round2_formal,not flagged,0.205,0.0,1354
+round2_formal,not flagged,0.21,0.0,1354
+round2_formal,not flagged,0.215,0.0,1354
+round2_formal,not flagged,0.22,0.0,1354
+round2_formal,not flagged,0.225,0.0,1354
+round2_formal,not flagged,0.23,0.0,1354
+round2_formal,not flagged,0.235,0.0,1354
+round2_formal,not flagged,0.24,0.0,1354
+round2_formal,not flagged,0.245,0.0,1354
+round2_formal,not flagged,0.25,0.0,1354
+round2_formal,not flagged,0.255,0.0,1354
+round2_formal,not flagged,0.26,0.0,1354
+round2_formal,not flagged,0.265,0.0,1354
+round2_formal,not flagged,0.27,0.0,1354
+round2_formal,not flagged,0.275,0.0,1354
+round2_formal,not flagged,0.28,0.0,1354
+round2_formal,not flagged,0.285,0.0,1354
+round2_formal,not flagged,0.29,0.0,1354
+round2_formal,not flagged,0.295,0.0,1354
+round2_formal,not flagged,0.3,0.0,1354
+round2_formal + repair,not flagged,0.05,9.306,1354
+round2_formal + repair,not flagged,0.055,7.607,1354
+round2_formal + repair,not flagged,0.06,6.499,1354
+round2_formal + repair,not flagged,0.065,4.948,1354
+round2_formal + repair,not flagged,0.07,3.988,1354
+round2_formal + repair,not flagged,0.075,3.619,1354
+round2_formal + repair,not flagged,0.08,2.806,1354
+round2_formal + repair,not flagged,0.085,2.437,1354
+round2_formal + repair,not flagged,0.09,2.068,1354
+round2_formal + repair,not flagged,0.095,1.551,1354
+round2_formal + repair,not flagged,0.1,1.256,1354
+round2_formal + repair,not flagged,0.105,1.034,1354
+round2_formal + repair,not flagged,0.11,0.886,1354
+round2_formal + repair,not flagged,0.115,0.739,1354
+round2_formal + repair,not flagged,0.12,0.443,1354
+round2_formal + repair,not flagged,0.125,0.148,1354
+round2_formal + repair,not flagged,0.13,0.074,1354
+round2_formal + repair,not flagged,0.135,0.074,1354
+round2_formal + repair,not flagged,0.14,0.074,1354
+round2_formal + repair,not flagged,0.145,0.0,1354
+round2_formal + repair,not flagged,0.15,0.0,1354
+round2_formal + repair,not flagged,0.155,0.0,1354
+round2_formal + repair,not flagged,0.16,0.0,1354
+round2_formal + repair,not flagged,0.165,0.0,1354
+round2_formal + repair,not flagged,0.17,0.0,1354
+round2_formal + repair,not flagged,0.175,0.0,1354
+round2_formal + repair,not flagged,0.18,0.0,1354
+round2_formal + repair,not flagged,0.185,0.0,1354
+round2_formal + repair,not flagged,0.19,0.0,1354
+round2_formal + repair,not flagged,0.195,0.0,1354
+round2_formal + repair,not flagged,0.2,0.0,1354
+round2_formal + repair,not flagged,0.205,0.0,1354
+round2_formal + repair,not flagged,0.21,0.0,1354
+round2_formal + repair,not flagged,0.215,0.0,1354
+round2_formal + repair,not flagged,0.22,0.0,1354
+round2_formal + repair,not flagged,0.225,0.0,1354
+round2_formal + repair,not flagged,0.23,0.0,1354
+round2_formal + repair,not flagged,0.235,0.0,1354
+round2_formal + repair,not flagged,0.24,0.0,1354
+round2_formal + repair,not flagged,0.245,0.0,1354
+round2_formal + repair,not flagged,0.25,0.0,1354
+round2_formal + repair,not flagged,0.255,0.0,1354
+round2_formal + repair,not flagged,0.26,0.0,1354
+round2_formal + repair,not flagged,0.265,0.0,1354
+round2_formal + repair,not flagged,0.27,0.0,1354
+round2_formal + repair,not flagged,0.275,0.0,1354
+round2_formal + repair,not flagged,0.28,0.0,1354
+round2_formal + repair,not flagged,0.285,0.0,1354
+round2_formal + repair,not flagged,0.29,0.0,1354
+round2_formal + repair,not flagged,0.295,0.0,1354
+round2_formal + repair,not flagged,0.3,0.0,1354
+round2_formal + repair,other flagged,0.05,83.188,345
+round2_formal + repair,other flagged,0.055,78.841,345
+round2_formal + repair,other flagged,0.06,74.783,345
+round2_formal + repair,other flagged,0.065,70.435,345
+round2_formal + repair,other flagged,0.07,66.667,345
+round2_formal + repair,other flagged,0.075,64.058,345
+round2_formal + repair,other flagged,0.08,57.681,345
+round2_formal + repair,other flagged,0.085,54.493,345
+round2_formal + repair,other flagged,0.09,50.145,345
+round2_formal + repair,other flagged,0.095,47.536,345
+round2_formal + repair,other flagged,0.1,44.638,345
+round2_formal + repair,other flagged,0.105,42.029,345
+round2_formal + repair,other flagged,0.11,39.71,345
+round2_formal + repair,other flagged,0.115,38.841,345
+round2_formal + repair,other flagged,0.12,38.261,345
+round2_formal + repair,other flagged,0.125,36.812,345
+round2_formal + repair,other flagged,0.13,35.362,345
+round2_formal + repair,other flagged,0.135,35.072,345
+round2_formal + repair,other flagged,0.14,34.203,345
+round2_formal + repair,other flagged,0.145,33.333,345
+round2_formal + repair,other flagged,0.15,32.754,345
+round2_formal + repair,other flagged,0.155,32.754,345
+round2_formal + repair,other flagged,0.16,32.174,345
+round2_formal + repair,other flagged,0.165,31.884,345
+round2_formal + repair,other flagged,0.17,31.594,345
+round2_formal + repair,other flagged,0.175,31.304,345
+round2_formal + repair,other flagged,0.18,31.014,345
+round2_formal + repair,other flagged,0.185,30.725,345
+round2_formal + repair,other flagged,0.19,30.725,345
+round2_formal + repair,other flagged,0.195,30.725,345
+round2_formal + repair,other flagged,0.2,29.855,345
+round2_formal + repair,other flagged,0.205,29.855,345
+round2_formal + repair,other flagged,0.21,29.855,345
+round2_formal + repair,other flagged,0.215,29.855,345
+round2_formal + repair,other flagged,0.22,29.565,345
+round2_formal + repair,other flagged,0.225,29.565,345
+round2_formal + repair,other flagged,0.23,28.986,345
+round2_formal + repair,other flagged,0.235,28.986,345
+round2_formal + repair,other flagged,0.24,28.406,345
+round2_formal + repair,other flagged,0.245,28.406,345
+round2_formal + repair,other flagged,0.25,28.406,345
+round2_formal + repair,other flagged,0.255,28.406,345
+round2_formal + repair,other flagged,0.26,27.826,345
+round2_formal + repair,other flagged,0.265,27.826,345
+round2_formal + repair,other flagged,0.27,27.536,345
+round2_formal + repair,other flagged,0.275,27.246,345
+round2_formal + repair,other flagged,0.28,26.667,345
+round2_formal + repair,other flagged,0.285,26.667,345
+round2_formal + repair,other flagged,0.29,26.377,345
+round2_formal + repair,other flagged,0.295,25.797,345
+round2_formal + repair,other flagged,0.3,25.507,345
+round2_formal + repair,repaired,0.05,74.603,63
+round2_formal + repair,repaired,0.055,66.667,63
+round2_formal + repair,repaired,0.06,57.143,63
+round2_formal + repair,repaired,0.065,46.032,63
+round2_formal + repair,repaired,0.07,41.27,63
+round2_formal + repair,repaired,0.075,36.508,63
+round2_formal + repair,repaired,0.08,31.746,63
+round2_formal + repair,repaired,0.085,28.571,63
+round2_formal + repair,repaired,0.09,23.81,63
+round2_formal + repair,repaired,0.095,20.635,63
+round2_formal + repair,repaired,0.1,19.048,63
+round2_formal + repair,repaired,0.105,17.46,63
+round2_formal + repair,repaired,0.11,17.46,63
+round2_formal + repair,repaired,0.115,12.698,63
+round2_formal + repair,repaired,0.12,12.698,63
+round2_formal + repair,repaired,0.125,9.524,63
+round2_formal + repair,repaired,0.13,7.937,63
+round2_formal + repair,repaired,0.135,6.349,63
+round2_formal + repair,repaired,0.14,6.349,63
+round2_formal + repair,repaired,0.145,4.762,63
+round2_formal + repair,repaired,0.15,3.175,63
+round2_formal + repair,repaired,0.155,1.587,63
+round2_formal + repair,repaired,0.16,1.587,63
+round2_formal + repair,repaired,0.165,1.587,63
+round2_formal + repair,repaired,0.17,1.587,63
+round2_formal + repair,repaired,0.175,1.587,63
+round2_formal + repair,repaired,0.18,1.587,63
+round2_formal + repair,repaired,0.185,1.587,63
+round2_formal + repair,repaired,0.19,1.587,63
+round2_formal + repair,repaired,0.195,1.587,63
+round2_formal + repair,repaired,0.2,1.587,63
+round2_formal + repair,repaired,0.205,1.587,63
+round2_formal + repair,repaired,0.21,1.587,63
+round2_formal + repair,repaired,0.215,1.587,63
+round2_formal + repair,repaired,0.22,1.587,63
+round2_formal + repair,repaired,0.225,1.587,63
+round2_formal + repair,repaired,0.23,1.587,63
+round2_formal + repair,repaired,0.235,1.587,63
+round2_formal + repair,repaired,0.24,0.0,63
+round2_formal + repair,repaired,0.245,0.0,63
+round2_formal + repair,repaired,0.25,0.0,63
+round2_formal + repair,repaired,0.255,0.0,63
+round2_formal + repair,repaired,0.26,0.0,63
+round2_formal + repair,repaired,0.265,0.0,63
+round2_formal + repair,repaired,0.27,0.0,63
+round2_formal + repair,repaired,0.275,0.0,63
+round2_formal + repair,repaired,0.28,0.0,63
+round2_formal + repair,repaired,0.285,0.0,63
+round2_formal + repair,repaired,0.29,0.0,63
+round2_formal + repair,repaired,0.295,0.0,63
+round2_formal + repair,repaired,0.3,0.0,63
+round2_formal + repair,still flagged,0.05,100.0,59
+round2_formal + repair,still flagged,0.055,100.0,59
+round2_formal + repair,still flagged,0.06,100.0,59
+round2_formal + repair,still flagged,0.065,100.0,59
+round2_formal + repair,still flagged,0.07,100.0,59
+round2_formal + repair,still flagged,0.075,98.305,59
+round2_formal + repair,still flagged,0.08,94.915,59
+round2_formal + repair,still flagged,0.085,93.22,59
+round2_formal + repair,still flagged,0.09,93.22,59
+round2_formal + repair,still flagged,0.095,91.525,59
+round2_formal + repair,still flagged,0.1,86.441,59
+round2_formal + repair,still flagged,0.105,83.051,59
+round2_formal + repair,still flagged,0.11,81.356,59
+round2_formal + repair,still flagged,0.115,81.356,59
+round2_formal + repair,still flagged,0.12,81.356,59
+round2_formal + repair,still flagged,0.125,81.356,59
+round2_formal + repair,still flagged,0.13,81.356,59
+round2_formal + repair,still flagged,0.135,81.356,59
+round2_formal + repair,still flagged,0.14,79.661,59
+round2_formal + repair,still flagged,0.145,79.661,59
+round2_formal + repair,still flagged,0.15,79.661,59
+round2_formal + repair,still flagged,0.155,79.661,59
+round2_formal + repair,still flagged,0.16,79.661,59
+round2_formal + repair,still flagged,0.165,77.966,59
+round2_formal + repair,still flagged,0.17,77.966,59
+round2_formal + repair,still flagged,0.175,74.576,59
+round2_formal + repair,still flagged,0.18,74.576,59
+round2_formal + repair,still flagged,0.185,74.576,59
+round2_formal + repair,still flagged,0.19,72.881,59
+round2_formal + repair,still flagged,0.195,69.492,59
+round2_formal + repair,still flagged,0.2,69.492,59
+round2_formal + repair,still flagged,0.205,69.492,59
+round2_formal + repair,still flagged,0.21,69.492,59
+round2_formal + repair,still flagged,0.215,69.492,59
+round2_formal + repair,still flagged,0.22,67.797,59
+round2_formal + repair,still flagged,0.225,67.797,59
+round2_formal + repair,still flagged,0.23,67.797,59
+round2_formal + repair,still flagged,0.235,64.407,59
+round2_formal + repair,still flagged,0.24,62.712,59
+round2_formal + repair,still flagged,0.245,61.017,59
+round2_formal + repair,still flagged,0.25,61.017,59
+round2_formal + repair,still flagged,0.255,59.322,59
+round2_formal + repair,still flagged,0.26,59.322,59
+round2_formal + repair,still flagged,0.265,59.322,59
+round2_formal + repair,still flagged,0.27,59.322,59
+round2_formal + repair,still flagged,0.275,59.322,59
+round2_formal + repair,still flagged,0.28,59.322,59
+round2_formal + repair,still flagged,0.285,57.627,59
+round2_formal + repair,still flagged,0.29,57.627,59
+round2_formal + repair,still flagged,0.295,57.627,59
+round2_formal + repair,still flagged,0.3,57.627,59
+round3_formal,flagged,0.05,92.443,397
+round3_formal,flagged,0.055,87.154,397
+round3_formal,flagged,0.06,84.383,397
+round3_formal,flagged,0.065,82.116,397
+round3_formal,flagged,0.07,79.849,397
+round3_formal,flagged,0.075,75.315,397
+round3_formal,flagged,0.08,71.788,397
+round3_formal,flagged,0.085,69.018,397
+round3_formal,flagged,0.09,67.254,397
+round3_formal,flagged,0.095,65.239,397
+round3_formal,flagged,0.1,61.965,397
+round3_formal,flagged,0.105,59.446,397
+round3_formal,flagged,0.11,57.935,397
+round3_formal,flagged,0.115,55.919,397
+round3_formal,flagged,0.12,54.408,397
+round3_formal,flagged,0.125,52.645,397
+round3_formal,flagged,0.13,51.637,397
+round3_formal,flagged,0.135,50.63,397
+round3_formal,flagged,0.14,49.622,397
+round3_formal,flagged,0.145,48.866,397
+round3_formal,flagged,0.15,48.111,397
+round3_formal,flagged,0.155,47.103,397
+round3_formal,flagged,0.16,46.348,397
+round3_formal,flagged,0.165,44.836,397
+round3_formal,flagged,0.17,44.584,397
+round3_formal,flagged,0.175,43.325,397
+round3_formal,flagged,0.18,42.821,397
+round3_formal,flagged,0.185,42.569,397
+round3_formal,flagged,0.19,41.814,397
+round3_formal,flagged,0.195,40.05,397
+round3_formal,flagged,0.2,39.798,397
+round3_formal,flagged,0.205,39.798,397
+round3_formal,flagged,0.21,38.791,397
+round3_formal,flagged,0.215,38.287,397
+round3_formal,flagged,0.22,37.783,397
+round3_formal,flagged,0.225,37.28,397
+round3_formal,flagged,0.23,37.028,397
+round3_formal,flagged,0.235,36.524,397
+round3_formal,flagged,0.24,35.516,397
+round3_formal,flagged,0.245,35.516,397
+round3_formal,flagged,0.25,34.761,397
+round3_formal,flagged,0.255,34.509,397
+round3_formal,flagged,0.26,34.509,397
+round3_formal,flagged,0.265,34.005,397
+round3_formal,flagged,0.27,33.753,397
+round3_formal,flagged,0.275,33.249,397
+round3_formal,flagged,0.28,32.746,397
+round3_formal,flagged,0.285,32.242,397
+round3_formal,flagged,0.29,31.99,397
+round3_formal,flagged,0.295,31.486,397
+round3_formal,flagged,0.3,30.982,397
+round3_formal,not flagged,0.05,9.104,1362
+round3_formal,not flagged,0.055,7.562,1362
+round3_formal,not flagged,0.06,6.094,1362
+round3_formal,not flagged,0.065,4.626,1362
+round3_formal,not flagged,0.07,4.038,1362
+round3_formal,not flagged,0.075,3.377,1362
+round3_formal,not flagged,0.08,2.57,1362
+round3_formal,not flagged,0.085,2.203,1362
+round3_formal,not flagged,0.09,1.836,1362
+round3_formal,not flagged,0.095,1.395,1362
+round3_formal,not flagged,0.1,1.101,1362
+round3_formal,not flagged,0.105,0.881,1362
+round3_formal,not flagged,0.11,0.734,1362
+round3_formal,not flagged,0.115,0.587,1362
+round3_formal,not flagged,0.12,0.367,1362
+round3_formal,not flagged,0.125,0.147,1362
+round3_formal,not flagged,0.13,0.147,1362
+round3_formal,not flagged,0.135,0.147,1362
+round3_formal,not flagged,0.14,0.147,1362
+round3_formal,not flagged,0.145,0.073,1362
+round3_formal,not flagged,0.15,0.073,1362
+round3_formal,not flagged,0.155,0.073,1362
+round3_formal,not flagged,0.16,0.0,1362
+round3_formal,not flagged,0.165,0.0,1362
+round3_formal,not flagged,0.17,0.0,1362
+round3_formal,not flagged,0.175,0.0,1362
+round3_formal,not flagged,0.18,0.0,1362
+round3_formal,not flagged,0.185,0.0,1362
+round3_formal,not flagged,0.19,0.0,1362
+round3_formal,not flagged,0.195,0.0,1362
+round3_formal,not flagged,0.2,0.0,1362
+round3_formal,not flagged,0.205,0.0,1362
+round3_formal,not flagged,0.21,0.0,1362
+round3_formal,not flagged,0.215,0.0,1362
+round3_formal,not flagged,0.22,0.0,1362
+round3_formal,not flagged,0.225,0.0,1362
+round3_formal,not flagged,0.23,0.0,1362
+round3_formal,not flagged,0.235,0.0,1362
+round3_formal,not flagged,0.24,0.0,1362
+round3_formal,not flagged,0.245,0.0,1362
+round3_formal,not flagged,0.25,0.0,1362
+round3_formal,not flagged,0.255,0.0,1362
+round3_formal,not flagged,0.26,0.0,1362
+round3_formal,not flagged,0.265,0.0,1362
+round3_formal,not flagged,0.27,0.0,1362
+round3_formal,not flagged,0.275,0.0,1362
+round3_formal,not flagged,0.28,0.0,1362
+round3_formal,not flagged,0.285,0.0,1362
+round3_formal,not flagged,0.29,0.0,1362
+round3_formal,not flagged,0.295,0.0,1362
+round3_formal,not flagged,0.3,0.0,1362
+teacher,flagged,0.05,90.264,832
+teacher,flagged,0.055,87.26,832
+teacher,flagged,0.06,84.615,832
+teacher,flagged,0.065,82.091,832
+teacher,flagged,0.07,80.649,832
+teacher,flagged,0.075,78.486,832
+teacher,flagged,0.08,76.442,832
+teacher,flagged,0.085,74.639,832
+teacher,flagged,0.09,72.356,832
+teacher,flagged,0.095,71.274,832
+teacher,flagged,0.1,70.072,832
+teacher,flagged,0.105,68.269,832
+teacher,flagged,0.11,66.587,832
+teacher,flagged,0.115,66.346,832
+teacher,flagged,0.12,65.264,832
+teacher,flagged,0.125,63.462,832
+teacher,flagged,0.13,62.38,832
+teacher,flagged,0.135,60.697,832
+teacher,flagged,0.14,59.856,832
+teacher,flagged,0.145,58.413,832
+teacher,flagged,0.15,58.413,832
+teacher,flagged,0.155,58.053,832
+teacher,flagged,0.16,57.452,832
+teacher,flagged,0.165,57.212,832
+teacher,flagged,0.17,56.49,832
+teacher,flagged,0.175,55.889,832
+teacher,flagged,0.18,55.529,832
+teacher,flagged,0.185,54.928,832
+teacher,flagged,0.19,54.327,832
+teacher,flagged,0.195,53.846,832
+teacher,flagged,0.2,53.005,832
+teacher,flagged,0.205,52.284,832
+teacher,flagged,0.21,51.562,832
+teacher,flagged,0.215,50.962,832
+teacher,flagged,0.22,50.24,832
+teacher,flagged,0.225,49.399,832
+teacher,flagged,0.23,49.279,832
+teacher,flagged,0.235,48.918,832
+teacher,flagged,0.24,48.317,832
+teacher,flagged,0.245,47.476,832
+teacher,flagged,0.25,47.236,832
+teacher,flagged,0.255,47.115,832
+teacher,flagged,0.26,46.394,832
+teacher,flagged,0.265,45.793,832
+teacher,flagged,0.27,45.192,832
+teacher,flagged,0.275,44.712,832
+teacher,flagged,0.28,43.99,832
+teacher,flagged,0.285,43.87,832
+teacher,flagged,0.29,43.269,832
+teacher,flagged,0.295,43.029,832
+teacher,flagged,0.3,42.788,832
+teacher,not flagged,0.05,8.365,1315
+teacher,not flagged,0.055,6.92,1315
+teacher,not flagged,0.06,5.247,1315
+teacher,not flagged,0.065,4.106,1315
+teacher,not flagged,0.07,3.498,1315
+teacher,not flagged,0.075,2.89,1315
+teacher,not flagged,0.08,2.433,1315
+teacher,not flagged,0.085,1.825,1315
+teacher,not flagged,0.09,1.597,1315
+teacher,not flagged,0.095,1.217,1315
+teacher,not flagged,0.1,0.989,1315
+teacher,not flagged,0.105,0.684,1315
+teacher,not flagged,0.11,0.684,1315
+teacher,not flagged,0.115,0.532,1315
+teacher,not flagged,0.12,0.304,1315
+teacher,not flagged,0.125,0.228,1315
+teacher,not flagged,0.13,0.076,1315
+teacher,not flagged,0.135,0.076,1315
+teacher,not flagged,0.14,0.076,1315
+teacher,not flagged,0.145,0.0,1315
+teacher,not flagged,0.15,0.0,1315
+teacher,not flagged,0.155,0.0,1315
+teacher,not flagged,0.16,0.0,1315
+teacher,not flagged,0.165,0.0,1315
+teacher,not flagged,0.17,0.0,1315
+teacher,not flagged,0.175,0.0,1315
+teacher,not flagged,0.18,0.0,1315
+teacher,not flagged,0.185,0.0,1315
+teacher,not flagged,0.19,0.0,1315
+teacher,not flagged,0.195,0.0,1315
+teacher,not flagged,0.2,0.0,1315
+teacher,not flagged,0.205,0.0,1315
+teacher,not flagged,0.21,0.0,1315
+teacher,not flagged,0.215,0.0,1315
+teacher,not flagged,0.22,0.0,1315
+teacher,not flagged,0.225,0.0,1315
+teacher,not flagged,0.23,0.0,1315
+teacher,not flagged,0.235,0.0,1315
+teacher,not flagged,0.24,0.0,1315
+teacher,not flagged,0.245,0.0,1315
+teacher,not flagged,0.25,0.0,1315
+teacher,not flagged,0.255,0.0,1315
+teacher,not flagged,0.26,0.0,1315
+teacher,not flagged,0.265,0.0,1315
+teacher,not flagged,0.27,0.0,1315
+teacher,not flagged,0.275,0.0,1315
+teacher,not flagged,0.28,0.0,1315
+teacher,not flagged,0.285,0.0,1315
+teacher,not flagged,0.29,0.0,1315
+teacher,not flagged,0.295,0.0,1315
+teacher,not flagged,0.3,0.0,1315
+teacher + repair,not flagged,0.05,8.365,1315
+teacher + repair,not flagged,0.055,6.92,1315
+teacher + repair,not flagged,0.06,5.247,1315
+teacher + repair,not flagged,0.065,4.106,1315
+teacher + repair,not flagged,0.07,3.498,1315
+teacher + repair,not flagged,0.075,2.89,1315
+teacher + repair,not flagged,0.08,2.433,1315
+teacher + repair,not flagged,0.085,1.825,1315
+teacher + repair,not flagged,0.09,1.597,1315
+teacher + repair,not flagged,0.095,1.217,1315
+teacher + repair,not flagged,0.1,0.989,1315
+teacher + repair,not flagged,0.105,0.684,1315
+teacher + repair,not flagged,0.11,0.684,1315
+teacher + repair,not flagged,0.115,0.532,1315
+teacher + repair,not flagged,0.12,0.304,1315
+teacher + repair,not flagged,0.125,0.228,1315
+teacher + repair,not flagged,0.13,0.076,1315
+teacher + repair,not flagged,0.135,0.076,1315
+teacher + repair,not flagged,0.14,0.076,1315
+teacher + repair,not flagged,0.145,0.0,1315
+teacher + repair,not flagged,0.15,0.0,1315
+teacher + repair,not flagged,0.155,0.0,1315
+teacher + repair,not flagged,0.16,0.0,1315
+teacher + repair,not flagged,0.165,0.0,1315
+teacher + repair,not flagged,0.17,0.0,1315
+teacher + repair,not flagged,0.175,0.0,1315
+teacher + repair,not flagged,0.18,0.0,1315
+teacher + repair,not flagged,0.185,0.0,1315
+teacher + repair,not flagged,0.19,0.0,1315
+teacher + repair,not flagged,0.195,0.0,1315
+teacher + repair,not flagged,0.2,0.0,1315
+teacher + repair,not flagged,0.205,0.0,1315
+teacher + repair,not flagged,0.21,0.0,1315
+teacher + repair,not flagged,0.215,0.0,1315
+teacher + repair,not flagged,0.22,0.0,1315
+teacher + repair,not flagged,0.225,0.0,1315
+teacher + repair,not flagged,0.23,0.0,1315
+teacher + repair,not flagged,0.235,0.0,1315
+teacher + repair,not flagged,0.24,0.0,1315
+teacher + repair,not flagged,0.245,0.0,1315
+teacher + repair,not flagged,0.25,0.0,1315
+teacher + repair,not flagged,0.255,0.0,1315
+teacher + repair,not flagged,0.26,0.0,1315
+teacher + repair,not flagged,0.265,0.0,1315
+teacher + repair,not flagged,0.27,0.0,1315
+teacher + repair,not flagged,0.275,0.0,1315
+teacher + repair,not flagged,0.28,0.0,1315
+teacher + repair,not flagged,0.285,0.0,1315
+teacher + repair,not flagged,0.29,0.0,1315
+teacher + repair,not flagged,0.295,0.0,1315
+teacher + repair,not flagged,0.3,0.0,1315
+teacher + repair,other flagged,0.05,83.628,452
+teacher + repair,other flagged,0.055,78.761,452
+teacher + repair,other flagged,0.06,74.115,452
+teacher + repair,other flagged,0.065,69.469,452
+teacher + repair,other flagged,0.07,67.035,452
+teacher + repair,other flagged,0.075,63.717,452
+teacher + repair,other flagged,0.08,61.062,452
+teacher + repair,other flagged,0.085,58.407,452
+teacher + repair,other flagged,0.09,54.204,452
+teacher + repair,other flagged,0.095,53.319,452
+teacher + repair,other flagged,0.1,51.549,452
+teacher + repair,other flagged,0.105,49.115,452
+teacher + repair,other flagged,0.11,46.681,452
+teacher + repair,other flagged,0.115,46.239,452
+teacher + repair,other flagged,0.12,44.248,452
+teacher + repair,other flagged,0.125,41.593,452
+teacher + repair,other flagged,0.13,40.044,452
+teacher + repair,other flagged,0.135,37.611,452
+teacher + repair,other flagged,0.14,36.726,452
+teacher + repair,other flagged,0.145,35.398,452
+teacher + repair,other flagged,0.15,35.398,452
+teacher + repair,other flagged,0.155,35.177,452
+teacher + repair,other flagged,0.16,34.735,452
+teacher + repair,other flagged,0.165,34.735,452
+teacher + repair,other flagged,0.17,34.513,452
+teacher + repair,other flagged,0.175,34.513,452
+teacher + repair,other flagged,0.18,34.292,452
+teacher + repair,other flagged,0.185,33.85,452
+teacher + repair,other flagged,0.19,33.628,452
+teacher + repair,other flagged,0.195,33.407,452
+teacher + repair,other flagged,0.2,33.186,452
+teacher + repair,other flagged,0.205,32.965,452
+teacher + repair,other flagged,0.21,32.522,452
+teacher + repair,other flagged,0.215,32.08,452
+teacher + repair,other flagged,0.22,31.637,452
+teacher + repair,other flagged,0.225,31.195,452
+teacher + repair,other flagged,0.23,31.195,452
+teacher + repair,other flagged,0.235,30.973,452
+teacher + repair,other flagged,0.24,30.752,452
+teacher + repair,other flagged,0.245,30.531,452
+teacher + repair,other flagged,0.25,30.531,452
+teacher + repair,other flagged,0.255,30.531,452
+teacher + repair,other flagged,0.26,29.867,452
+teacher + repair,other flagged,0.265,29.867,452
+teacher + repair,other flagged,0.27,29.646,452
+teacher + repair,other flagged,0.275,29.646,452
+teacher + repair,other flagged,0.28,29.425,452
+teacher + repair,other flagged,0.285,29.425,452
+teacher + repair,other flagged,0.29,28.761,452
+teacher + repair,other flagged,0.295,28.761,452
+teacher + repair,other flagged,0.3,28.761,452
+teacher + repair,repaired,0.05,60.744,242
+teacher + repair,repaired,0.055,56.198,242
+teacher + repair,repaired,0.06,47.521,242
+teacher + repair,repaired,0.065,41.322,242
+teacher + repair,repaired,0.07,33.058,242
+teacher + repair,repaired,0.075,27.686,242
+teacher + repair,repaired,0.08,23.14,242
+teacher + repair,repaired,0.085,21.488,242
+teacher + repair,repaired,0.09,18.595,242
+teacher + repair,repaired,0.095,14.876,242
+teacher + repair,repaired,0.1,12.81,242
+teacher + repair,repaired,0.105,10.331,242
+teacher + repair,repaired,0.11,9.504,242
+teacher + repair,repaired,0.115,8.678,242
+teacher + repair,repaired,0.12,7.025,242
+teacher + repair,repaired,0.125,4.545,242
+teacher + repair,repaired,0.13,4.545,242
+teacher + repair,repaired,0.135,3.719,242
+teacher + repair,repaired,0.14,2.479,242
+teacher + repair,repaired,0.145,1.24,242
+teacher + repair,repaired,0.15,1.24,242
+teacher + repair,repaired,0.155,0.826,242
+teacher + repair,repaired,0.16,0.826,242
+teacher + repair,repaired,0.165,0.413,242
+teacher + repair,repaired,0.17,0.413,242
+teacher + repair,repaired,0.175,0.0,242
+teacher + repair,repaired,0.18,0.0,242
+teacher + repair,repaired,0.185,0.0,242
+teacher + repair,repaired,0.19,0.0,242
+teacher + repair,repaired,0.195,0.0,242
+teacher + repair,repaired,0.2,0.0,242
+teacher + repair,repaired,0.205,0.0,242
+teacher + repair,repaired,0.21,0.0,242
+teacher + repair,repaired,0.215,0.0,242
+teacher + repair,repaired,0.22,0.0,242
+teacher + repair,repaired,0.225,0.0,242
+teacher + repair,repaired,0.23,0.0,242
+teacher + repair,repaired,0.235,0.0,242
+teacher + repair,repaired,0.24,0.0,242
+teacher + repair,repaired,0.245,0.0,242
+teacher + repair,repaired,0.25,0.0,242
+teacher + repair,repaired,0.255,0.0,242
+teacher + repair,repaired,0.26,0.0,242
+teacher + repair,repaired,0.265,0.0,242
+teacher + repair,repaired,0.27,0.0,242
+teacher + repair,repaired,0.275,0.0,242
+teacher + repair,repaired,0.28,0.0,242
+teacher + repair,repaired,0.285,0.0,242
+teacher + repair,repaired,0.29,0.0,242
+teacher + repair,repaired,0.295,0.0,242
+teacher + repair,repaired,0.3,0.0,242
+teacher + repair,still flagged,0.05,100.0,138
+teacher + repair,still flagged,0.055,100.0,138
+teacher + repair,still flagged,0.06,100.0,138
+teacher + repair,still flagged,0.065,100.0,138
+teacher + repair,still flagged,0.07,100.0,138
+teacher + repair,still flagged,0.075,100.0,138
+teacher + repair,still flagged,0.08,99.275,138
+teacher + repair,still flagged,0.085,98.551,138
+teacher + repair,still flagged,0.09,98.551,138
+teacher + repair,still flagged,0.095,96.377,138
+teacher + repair,still flagged,0.1,95.652,138
+teacher + repair,still flagged,0.105,94.203,138
+teacher + repair,still flagged,0.11,92.754,138
+teacher + repair,still flagged,0.115,92.754,138
+teacher + repair,still flagged,0.12,92.754,138
+teacher + repair,still flagged,0.125,92.754,138
+teacher + repair,still flagged,0.13,91.304,138
+teacher + repair,still flagged,0.135,91.304,138
+teacher + repair,still flagged,0.14,90.58,138
+teacher + repair,still flagged,0.145,89.13,138
+teacher + repair,still flagged,0.15,89.13,138
+teacher + repair,still flagged,0.155,89.13,138
+teacher + repair,still flagged,0.16,87.681,138
+teacher + repair,still flagged,0.165,87.681,138
+teacher + repair,still flagged,0.17,87.681,138
+teacher + repair,still flagged,0.175,86.232,138
+teacher + repair,still flagged,0.18,85.507,138
+teacher + repair,still flagged,0.185,85.507,138
+teacher + repair,still flagged,0.19,84.058,138
+teacher + repair,still flagged,0.195,83.333,138
+teacher + repair,still flagged,0.2,81.884,138
+teacher + repair,still flagged,0.205,81.159,138
+teacher + repair,still flagged,0.21,81.159,138
+teacher + repair,still flagged,0.215,79.71,138
+teacher + repair,still flagged,0.22,79.71,138
+teacher + repair,still flagged,0.225,78.986,138
+teacher + repair,still flagged,0.23,78.986,138
+teacher + repair,still flagged,0.235,78.986,138
+teacher + repair,still flagged,0.24,78.261,138
+teacher + repair,still flagged,0.245,76.087,138
+teacher + repair,still flagged,0.25,76.087,138
+teacher + repair,still flagged,0.255,76.087,138
+teacher + repair,still flagged,0.26,75.362,138
+teacher + repair,still flagged,0.265,73.913,138
+teacher + repair,still flagged,0.27,73.188,138
+teacher + repair,still flagged,0.275,72.464,138
+teacher + repair,still flagged,0.28,71.739,138
+teacher + repair,still flagged,0.285,71.014,138
+teacher + repair,still flagged,0.29,70.29,138
+teacher + repair,still flagged,0.295,70.29,138
+teacher + repair,still flagged,0.3,70.29,138

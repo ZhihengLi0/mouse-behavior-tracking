@@ -1,0 +1,2 @@
+video,model,shuffle,teacher_shuffle,train_human,train_pseudo,val,teacher_iterations,epochs,iterations,milestones,snapshot_every,final_snapshot,train_minutes,predict_minutes,prediction_h5
+15,round3_noal,6653,1611,680,1995,20,40800,34,45492,27/32,2,snapshot-034.pt,138.2,91.6,15_20251013_Terra_spont_1DLC_Resnet50_EyePupilEllipseSep20shuffle6653_snapshot_034.h5

@@ -1,0 +1,833 @@
+video,frame,set,primary,closed,status,category
+0,15295,truth,True,False,flagged_passes_check,false alarm
+0,16454,final,True,False,repaired,fixed
+0,17508,final,True,False,repaired,fixed
+0,15284,final,True,False,flagged_passes_check,false alarm
+0,16463,final,True,False,flagged_passes_check,false alarm
+0,224,final,True,False,flagged_passes_check,false alarm
+0,1831,final,True,False,flagged_passes_check,false alarm
+0,12566,final,True,False,flagged_passes_check,false alarm
+0,17514,final,True,False,repaired,fixed
+0,17512,final,True,False,repaired,fixed
+0,184,final,True,False,flagged_passes_check,false alarm
+0,17511,final,True,False,flagged_not_repaired,"wrong, not repaired"
+0,16930,final,True,False,repaired,fixed
+0,12558,final,True,False,flagged_passes_check,false alarm
+0,17527,final,True,False,flagged_passes_check,false alarm
+0,16452,final,True,False,repaired,fixed
+0,16240,final,True,False,flagged_not_repaired,"wrong, not repaired"
+0,16456,final,True,False,flagged_passes_check,false alarm
+0,16226,final,True,False,flagged_not_repaired,"wrong, not repaired"
+0,16244,final,True,False,flagged_not_repaired,"wrong, not repaired"
+0,17594,final,True,False,flagged_passes_check,false alarm
+0,16234,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+0,16233,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+0,16232,turn3,False,False,repaired,fixed
+0,16220,turn3,False,False,flagged_not_repaired,false alarm
+1,58033,truth,True,False,repaired,fixed
+1,59921,truth,True,False,flagged_passes_check,false alarm
+1,61431,truth,True,False,flagged_not_repaired,"wrong, not repaired"
+1,62186,truth,True,True,closed,"wrong, called closed"
+1,62941,truth,True,False,repaired,fixed
+1,63319,truth,True,False,repaired,fixed
+1,63696,truth,True,False,repaired,fixed
+1,64452,truth,True,False,flagged_passes_check,false alarm
+1,64573,truth,True,False,flagged_passes_check,false alarm
+1,64719,truth,True,False,flagged_passes_check,false alarm
+1,66769,truth,True,False,repaired,fixed
+1,68233,truth,True,False,repaired,fixed
+1,1459,blind,True,False,repaired,false alarm
+1,66265,blind,True,True,closed,"wrong, called closed"
+1,6710,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,62092,blind,True,False,repaired,fixed
+1,60055,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,51710,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,51680,blind,True,True,closed,"wrong, called closed"
+1,6842,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,51646,blind,True,True,closed,"wrong, called closed"
+1,56441,blind,True,False,flagged_passes_check,false alarm
+1,50788,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,897,blind,True,False,repaired,fixed
+1,59755,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+1,35171,supplement,True,False,flagged_not_repaired,"wrong, not repaired"
+1,51628,supplement,True,True,closed,"wrong, called closed"
+1,51658,supplement,True,True,closed,"wrong, called closed"
+1,50752,supplement,True,False,flagged_not_repaired,"wrong, not repaired"
+1,51627,supplement,True,True,closed,"wrong, called closed"
+1,51796,supplement,True,False,flagged_passes_check,false alarm
+1,51739,supplement,True,False,repaired,fixed
+1,66604,turn2,False,False,flagged_passes_check,false alarm
+1,6397,turn2,False,True,closed,"wrong, called closed"
+1,66750,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,58056,turn2,False,True,closed,"wrong, called closed"
+1,62162,turn2,False,True,closed,"wrong, called closed"
+1,58053,turn2,False,False,flagged_passes_check,false alarm
+1,50741,turn2,False,True,closed,"wrong, called closed"
+1,51664,turn2,False,True,closed,"wrong, called closed"
+1,50739,turn2,False,True,closed,"wrong, called closed"
+1,64310,turn2,False,False,repaired,fixed
+1,66747,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,63300,turn2,False,False,repaired,fixed
+1,62086,turn2,False,False,repaired,fixed
+1,66748,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,50738,turn2,False,True,closed,"wrong, called closed"
+1,62194,turn2,False,True,closed,"wrong, called closed"
+1,51731,turn2,False,False,repaired,fixed
+1,6827,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,51599,turn2,False,True,closed,"wrong, called closed"
+1,50766,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,51765,turn2,False,False,repaired,fixed
+1,62173,turn2,False,True,closed,"wrong, called closed"
+1,70583,turn2,False,True,closed,"wrong, called closed"
+1,6735,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+1,62158,turn2,False,True,closed,"wrong, called closed"
+1,50,turn2,False,False,repaired,fixed
+1,45018,turn3,False,False,repaired,fixed
+1,51608,turn3,False,True,closed,"wrong, called closed"
+1,51610,turn3,False,True,closed,"wrong, called closed"
+1,66259,turn3,False,True,closed,"wrong, called closed"
+1,62209,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,51636,turn3,False,True,closed,"wrong, called closed"
+1,66901,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,3253,turn3,False,False,repaired,fixed
+1,66612,turn3,False,False,flagged_passes_check,false alarm
+1,6473,turn3,False,False,repaired,fixed
+1,51635,turn3,False,True,closed,"wrong, called closed"
+1,60,turn3,False,False,flagged_passes_check,false alarm
+1,6308,turn3,False,True,closed,"wrong, called closed"
+1,62207,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,6680,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,91,turn3,False,False,repaired,false alarm
+1,66795,turn3,False,False,flagged_passes_check,false alarm
+1,65037,turn3,False,True,closed,"wrong, called closed"
+1,62111,turn3,False,False,repaired,fixed
+1,58,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,79,turn3,False,False,repaired,fixed
+1,6302,turn3,False,True,closed,"wrong, called closed"
+1,6485,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,65042,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+1,6682,turn3,False,False,repaired,fixed
+2,58410,truth,True,False,flagged_passes_check,false alarm
+2,59165,truth,True,False,flagged_passes_check,false alarm
+2,65890,truth,True,False,flagged_passes_check,false alarm
+2,66183,truth,True,False,flagged_passes_check,false alarm
+2,67793,truth,True,False,flagged_not_repaired,"wrong, not repaired"
+2,67940,truth,True,False,flagged_passes_check,false alarm
+2,68086,truth,True,False,repaired,fixed
+2,68379,truth,True,False,repaired,fixed
+2,68526,truth,True,False,flagged_passes_check,false alarm
+2,68672,truth,True,False,repaired,fixed
+2,68818,truth,True,False,flagged_passes_check,false alarm
+2,69550,truth,True,False,flagged_passes_check,false alarm
+2,12531,final,True,False,flagged_passes_check,false alarm
+2,45583,final,True,True,closed,"wrong, called closed"
+2,16591,final,True,False,repaired,fixed
+2,67657,final,True,False,repaired,fixed
+2,15066,final,True,True,closed,"wrong, called closed"
+2,65873,final,True,False,repaired,fixed
+2,68243,final,True,False,flagged_passes_check,false alarm
+2,21246,final,True,False,flagged_not_repaired,"wrong, not repaired"
+2,47061,final,True,True,closed,"wrong, called closed"
+2,45575,final,True,True,closed,"wrong, called closed"
+2,51366,final,True,False,repaired,fixed
+2,46452,final,True,False,flagged_not_repaired,"wrong, not repaired"
+2,46161,final,True,True,closed,"wrong, called closed"
+2,69434,final,True,False,repaired,fixed
+2,28072,final,True,True,closed,"wrong, called closed"
+2,16341,final,True,False,repaired,fixed
+2,46447,final,True,True,closed,"wrong, called closed"
+2,67512,final,True,False,repaired,fixed
+2,68848,final,True,False,repaired,fixed
+2,5245,final,True,False,repaired,fixed
+2,28055,final,True,True,closed,false alarm
+2,46902,final,True,False,repaired,fixed
+2,68366,final,True,False,flagged_passes_check,false alarm
+2,70253,final,True,False,flagged_not_repaired,"wrong, not repaired"
+2,67806,final,True,False,flagged_not_repaired,"wrong, not repaired"
+2,48123,final,True,False,flagged_not_repaired,"wrong, not repaired"
+2,58430,final,True,False,repaired,fixed
+2,64691,turn3,False,False,flagged_passes_check,false alarm
+2,58437,turn3,False,False,repaired,fixed
+2,32736,turn3,False,True,closed,"wrong, called closed"
+2,67767,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+2,32759,turn3,False,True,closed,"wrong, called closed"
+2,69577,turn3,False,False,flagged_passes_check,false alarm
+2,32774,turn3,False,False,repaired,fixed
+2,64693,turn3,False,False,repaired,fixed
+2,67765,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+2,67763,turn3,False,False,repaired,fixed
+2,67770,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+2,47080,turn3,False,False,repaired,fixed
+2,65861,turn3,False,False,repaired,fixed
+2,28066,turn3,False,True,closed,"wrong, called closed"
+2,68497,turn3,False,False,repaired,fixed
+2,32757,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+2,47050,turn3,False,True,closed,"wrong, called closed"
+2,67800,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+2,21231,turn3,False,False,repaired,fixed
+3,59921,truth,True,False,flagged_passes_check,false alarm
+3,64074,truth,True,False,flagged_passes_check,false alarm
+3,70575,truth,True,False,flagged_passes_check,false alarm
+3,63192,final,True,False,repaired,fixed
+3,35240,final,True,True,closed,"wrong, called closed"
+3,9976,final,True,False,repaired,fixed
+3,34081,final,True,False,flagged_passes_check,false alarm
+3,1114,final,True,False,flagged_not_repaired,false alarm
+3,58020,final,True,False,flagged_passes_check,false alarm
+3,13325,final,True,False,repaired,fixed
+3,55344,final,True,True,closed,"wrong, called closed"
+3,2073,final,True,False,repaired,fixed
+3,11674,final,True,False,flagged_passes_check,false alarm
+3,2196,final,True,False,flagged_not_repaired,"wrong, not repaired"
+3,59942,final,True,False,flagged_passes_check,false alarm
+3,22249,final,True,False,flagged_passes_check,false alarm
+3,1119,final,True,False,flagged_passes_check,false alarm
+3,15988,final,True,False,flagged_not_repaired,"wrong, not repaired"
+3,63181,final,True,True,closed,"wrong, called closed"
+3,64067,final,True,False,repaired,fixed
+3,35676,final,True,True,closed,"wrong, called closed"
+3,2077,final,True,False,flagged_not_repaired,"wrong, not repaired"
+3,22277,final,True,False,flagged_not_repaired,"wrong, not repaired"
+3,22258,final,True,False,flagged_passes_check,false alarm
+3,63187,final,True,False,repaired,false alarm
+3,1334,final,True,False,repaired,fixed
+3,35664,final,True,True,closed,"wrong, called closed"
+3,34043,turn3,False,False,repaired,"wrong, repaired but still wrong"
+3,35230,turn3,False,True,closed,"wrong, called closed"
+3,34060,turn3,False,True,closed,"wrong, called closed"
+3,64047,turn3,False,False,repaired,fixed
+3,34042,turn3,False,False,repaired,fixed
+3,35645,turn3,False,False,flagged_passes_check,false alarm
+3,59911,turn3,False,False,flagged_passes_check,false alarm
+3,29478,turn3,False,True,closed,"wrong, called closed"
+3,35670,turn3,False,True,closed,"wrong, called closed"
+3,35231,turn3,False,True,closed,"wrong, called closed"
+3,55335,turn3,False,True,closed,"wrong, called closed"
+3,55330,turn3,False,True,closed,"wrong, called closed"
+3,39552,turn3,False,False,repaired,fixed
+3,35648,turn3,False,False,flagged_passes_check,false alarm
+3,55334,turn3,False,True,closed,"wrong, called closed"
+4,62186,truth,True,False,repaired,fixed
+4,70429,truth,True,False,repaired,fixed
+4,2893,final,True,False,flagged_not_repaired,"wrong, not repaired"
+4,19801,final,True,True,closed,"wrong, called closed"
+4,2079,final,True,False,flagged_passes_check,false alarm
+4,61779,final,True,False,repaired,fixed
+4,22643,final,True,True,closed,"wrong, called closed"
+4,56230,final,True,False,flagged_passes_check,false alarm
+4,54309,final,True,False,repaired,fixed
+4,2880,final,True,False,flagged_not_repaired,"wrong, not repaired"
+4,61566,final,True,True,closed,"wrong, called closed"
+4,56104,final,True,True,closed,"wrong, called closed"
+4,69229,final,True,False,repaired,fixed
+4,46425,final,True,False,repaired,false alarm
+4,22283,final,True,False,repaired,fixed
+4,66644,final,True,False,repaired,false alarm
+4,2918,final,True,False,repaired,fixed
+4,56120,final,True,False,flagged_not_repaired,"wrong, not repaired"
+4,2891,final,True,False,flagged_not_repaired,"wrong, not repaired"
+4,2888,final,True,False,flagged_not_repaired,"wrong, not repaired"
+4,2076,final,True,False,repaired,fixed
+4,57629,final,True,True,closed,false alarm
+4,56115,final,True,True,closed,"wrong, called closed"
+4,29152,final,True,True,closed,"wrong, called closed"
+4,68663,final,True,False,repaired,false alarm
+4,41431,final,True,False,repaired,fixed
+4,22298,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+4,46893,turn3,False,True,closed,"wrong, called closed"
+4,36733,turn3,False,False,flagged_passes_check,false alarm
+4,22295,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+4,68656,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+4,36719,turn3,False,True,closed,"wrong, called closed"
+4,70418,turn3,False,False,flagged_passes_check,false alarm
+4,36721,turn3,False,True,closed,"wrong, called closed"
+4,3294,turn3,False,False,flagged_not_repaired,false alarm
+4,2868,turn3,False,False,flagged_not_repaired,false alarm
+4,61558,turn3,False,True,closed,"wrong, called closed"
+4,46898,turn3,False,False,repaired,false alarm
+4,36720,turn3,False,True,closed,"wrong, called closed"
+4,2865,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+4,61786,turn3,False,True,closed,"wrong, called closed"
+4,61560,turn3,False,False,repaired,"wrong, repaired but still wrong"
+4,29143,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+4,22297,turn3,False,False,flagged_passes_check,false alarm
+5,69843,truth,True,False,flagged_passes_check,false alarm
+5,69990,truth,True,False,flagged_passes_check,false alarm
+5,70136,truth,True,False,flagged_passes_check,false alarm
+5,70282,truth,True,False,flagged_passes_check,false alarm
+5,70429,truth,True,False,flagged_passes_check,false alarm
+5,56790,final,True,False,repaired,fixed
+5,23083,final,True,False,flagged_passes_check,false alarm
+5,7544,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,32468,final,True,False,repaired,fixed
+5,3746,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,13815,final,True,False,flagged_passes_check,false alarm
+5,7523,final,True,False,flagged_passes_check,false alarm
+5,6629,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,19047,final,True,False,flagged_passes_check,false alarm
+5,32318,final,True,True,closed,"wrong, called closed"
+5,63289,final,True,False,repaired,fixed
+5,69860,final,True,False,flagged_passes_check,false alarm
+5,46726,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,6628,final,True,False,flagged_not_repaired,false alarm
+5,36425,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,19031,final,True,False,repaired,fixed
+5,23082,final,True,False,flagged_not_repaired,false alarm
+5,32472,final,True,False,repaired,fixed
+5,46694,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,66640,final,True,False,repaired,fixed
+5,36414,final,True,False,flagged_passes_check,false alarm
+5,36427,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,59388,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,36426,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,7542,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,46723,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,36424,final,True,False,flagged_not_repaired,"wrong, not repaired"
+5,19032,final,True,True,closed,false alarm
+5,36397,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,69836,turn3,False,False,flagged_passes_check,false alarm
+5,36408,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,36399,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,70450,turn3,False,False,flagged_passes_check,false alarm
+5,19040,turn3,False,True,closed,false alarm
+5,36401,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,36402,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,70443,turn3,False,False,flagged_passes_check,false alarm
+5,69866,turn3,False,False,flagged_passes_check,false alarm
+5,33869,turn3,False,False,flagged_passes_check,false alarm
+5,69705,turn3,False,False,flagged_passes_check,false alarm
+5,36404,turn3,False,False,repaired,false alarm
+5,32462,turn3,False,False,flagged_passes_check,false alarm
+5,36403,turn3,False,False,flagged_not_repaired,false alarm
+5,36407,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,23089,turn3,False,False,repaired,false alarm
+5,6635,turn3,False,False,repaired,fixed
+5,70400,turn3,False,False,flagged_passes_check,false alarm
+5,36433,turn3,False,False,flagged_passes_check,false alarm
+5,69706,turn3,False,False,flagged_passes_check,false alarm
+5,66745,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+5,19041,turn3,False,True,closed,false alarm
+6,47591,blind,True,False,flagged_passes_check,false alarm
+6,40209,blind,True,False,flagged_passes_check,false alarm
+6,17084,blind,True,False,repaired,fixed
+6,17742,blind,True,False,repaired,fixed
+6,36468,blind,True,True,closed,false alarm
+6,27591,blind,True,False,flagged_passes_check,false alarm
+6,17081,blind,True,False,repaired,fixed
+6,46036,blind,True,True,closed,"wrong, called closed"
+6,11559,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+6,27162,blind,True,False,flagged_passes_check,false alarm
+6,9207,blind,True,False,repaired,fixed
+6,27081,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+6,40077,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+6,14924,supplement,True,False,repaired,false alarm
+6,15018,supplement,True,False,repaired,fixed
+6,36489,turn2,False,False,flagged_passes_check,false alarm
+6,11320,turn2,False,False,flagged_not_repaired,false alarm
+6,36484,turn2,False,True,closed,"wrong, called closed"
+6,27054,turn2,False,False,flagged_passes_check,false alarm
+6,24908,turn2,False,True,closed,false alarm
+6,24907,turn2,False,True,closed,false alarm
+6,36485,turn2,False,True,closed,"wrong, called closed"
+6,27140,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+6,36486,turn2,False,True,closed,false alarm
+6,40069,turn2,False,False,repaired,fixed
+6,27172,turn2,False,False,repaired,fixed
+6,27541,turn2,False,False,repaired,fixed
+6,38139,turn2,False,False,flagged_passes_check,false alarm
+6,15026,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+6,42473,turn2,False,False,flagged_passes_check,false alarm
+6,11299,turn2,False,True,closed,false alarm
+6,27192,turn2,False,False,flagged_passes_check,false alarm
+6,9200,turn2,False,False,flagged_passes_check,false alarm
+6,24935,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+6,15032,turn3,False,False,repaired,fixed
+6,24932,turn3,False,True,closed,false alarm
+6,27148,turn3,False,False,repaired,fixed
+6,27147,turn3,False,False,flagged_passes_check,false alarm
+6,17771,turn3,False,False,repaired,fixed
+6,9114,turn3,False,False,flagged_not_repaired,"wrong, not repaired"
+6,24934,turn3,False,True,closed,"wrong, called closed"
+6,24928,turn3,False,True,closed,false alarm
+6,24927,turn3,False,True,closed,false alarm
+7,57655,truth,True,False,repaired,false alarm
+7,54364,final,True,True,closed,"wrong, called closed"
+7,15573,final,True,False,flagged_passes_check,false alarm
+7,9443,final,True,False,repaired,fixed
+7,22159,final,True,True,closed,"wrong, called closed"
+7,16712,final,True,False,repaired,fixed
+7,78,final,True,False,repaired,false alarm
+7,57809,final,True,False,repaired,false alarm
+7,54379,final,True,False,repaired,fixed
+7,66,final,True,False,repaired,false alarm
+7,20717,final,True,False,flagged_passes_check,false alarm
+7,22509,final,True,False,repaired,fixed
+7,54373,final,True,False,flagged_passes_check,false alarm
+7,54384,final,True,False,repaired,false alarm
+7,79,final,True,False,flagged_passes_check,false alarm
+7,54378,final,True,False,flagged_passes_check,false alarm
+7,59417,final,True,False,flagged_passes_check,false alarm
+7,20715,final,True,False,flagged_not_repaired,"wrong, not repaired"
+7,54372,final,True,False,repaired,false alarm
+7,54376,final,True,False,flagged_passes_check,false alarm
+7,63,final,True,False,repaired,false alarm
+7,54377,final,True,False,flagged_passes_check,false alarm
+7,22157,final,True,False,flagged_passes_check,false alarm
+7,22140,final,True,False,repaired,fixed
+7,60319,final,True,False,flagged_passes_check,false alarm
+7,19671,final,True,False,repaired,fixed
+7,20711,final,True,False,flagged_not_repaired,"wrong, not repaired"
+7,22112,final,True,False,flagged_not_repaired,"wrong, not repaired"
+7,22503,turn3,False,False,repaired,fixed
+8,57655,truth,True,False,flagged_passes_check,false alarm
+8,58033,truth,True,False,repaired,fixed
+8,58788,truth,True,False,flagged_passes_check,false alarm
+8,59165,truth,True,False,flagged_passes_check,false alarm
+8,67793,truth,True,False,flagged_passes_check,false alarm
+8,68379,truth,True,False,flagged_passes_check,false alarm
+8,69258,truth,True,False,flagged_passes_check,false alarm
+8,69843,truth,True,False,flagged_passes_check,false alarm
+8,69990,truth,True,False,flagged_passes_check,false alarm
+8,70136,truth,True,False,repaired,false alarm
+8,70575,truth,True,False,flagged_passes_check,false alarm
+8,71161,truth,True,False,flagged_passes_check,false alarm
+8,71307,truth,True,False,flagged_passes_check,false alarm
+8,36671,blind,True,False,flagged_passes_check,false alarm
+8,55606,blind,True,False,flagged_passes_check,false alarm
+8,29957,blind,True,False,repaired,fixed
+8,57177,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+8,31687,blind,True,False,flagged_not_repaired,"wrong, not repaired"
+8,54287,blind,True,True,closed,"wrong, called closed"
+8,30677,blind,True,True,closed,"wrong, called closed"
+8,53353,blind,True,False,flagged_passes_check,false alarm
+8,54469,blind,True,False,repaired,fixed
+8,31615,blind,True,False,flagged_passes_check,false alarm
+8,53471,blind,True,False,repaired,fixed
+8,2770,blind,True,False,repaired,fixed
+8,1182,blind,True,False,repaired,fixed
+8,50798,supplement,True,False,repaired,"wrong, repaired but still wrong"
+8,53431,supplement,True,True,closed,"wrong, called closed"
+8,34313,supplement,True,False,flagged_passes_check,false alarm
+8,53673,supplement,True,False,repaired,fixed
+8,59158,turn2,False,False,flagged_passes_check,false alarm
+8,53444,turn2,False,True,closed,"wrong, called closed"
+8,70470,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+8,50529,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+8,53650,turn2,False,True,closed,"wrong, called closed"
+8,69837,turn2,False,False,repaired,fixed
+8,33764,turn2,False,False,repaired,fixed
+8,38364,turn2,False,False,flagged_passes_check,false alarm
+8,29471,turn2,False,True,closed,"wrong, called closed"
+8,54424,turn2,False,False,flagged_passes_check,false alarm
+8,53160,turn2,False,False,flagged_passes_check,false alarm
+8,29944,turn2,False,True,closed,"wrong, called closed"
+8,51227,turn2,False,False,flagged_passes_check,false alarm
+8,32465,turn2,False,True,closed,"wrong, called closed"
+8,54280,turn2,False,True,closed,"wrong, called closed"
+8,53487,turn2,False,False,repaired,fixed
+8,29946,turn2,False,True,closed,"wrong, called closed"
+8,54294,turn2,False,True,closed,"wrong, called closed"
+8,31647,turn2,False,True,closed,false alarm
+8,29718,turn2,False,True,closed,false alarm
+8,29480,turn2,False,True,closed,"wrong, called closed"
+8,60134,turn2,False,False,flagged_passes_check,false alarm
+8,59176,turn2,False,False,repaired,fixed
+8,65438,turn2,False,False,flagged_not_repaired,"wrong, not repaired"
+8,53448,turn2,False,True,closed,"wrong, called closed"
+8,53519,turn3,False,False,repaired,fixed
+8,69532,turn3,False,False,repaired,fixed
+8,29983,turn3,False,True,closed,"wrong, called closed"
+8,32489,turn3,False,True,closed,"wrong, called closed"
+8,30697,turn3,False,True,closed,"wrong, called closed"
+8,54442,turn3,False,True,closed,"wrong, called closed"
+8,53408,turn3,False,True,closed,"wrong, called closed"
+8,31672,turn3,False,False,flagged_passes_check,false alarm
+8,30699,turn3,False,True,closed,"wrong, called closed"
+8,32873,turn3,False,True,closed,"wrong, called closed"
+8,2797,turn3,False,False,flagged_passes_check,false alarm
+8,54313,turn3,False,False,repaired,false alarm
+8,68935,turn3,False,False,flagged_passes_check,false alarm
+8,30703,turn3,False,True,closed,"wrong, called closed"
+8,32488,turn3,False,True,closed,"wrong, called closed"
+8,65462,turn3,False,True,closed,false alarm
+8,29987,turn3,False,False,flagged_passes_check,false alarm
+8,53665,turn3,False,False,flagged_passes_check,false alarm
+8,67672,turn3,False,False,flagged_passes_check,false alarm
+9,57856,final,True,True,closed,"wrong, called closed"
+9,48257,final,True,True,closed,"wrong, called closed"
+9,44425,final,True,False,flagged_passes_check,"wrong, passes the check"
+9,8207,final,True,False,repaired,fixed
+9,20040,final,True,False,flagged_passes_check,false alarm
+9,20360,final,True,True,closed,false alarm
+9,20355,final,True,True,closed,false alarm
+9,37277,final,True,True,closed,false alarm
+9,20361,final,True,True,closed,false alarm
+9,8171,final,True,False,repaired,false alarm
+9,70151,final,True,False,repaired,false alarm
+9,16078,final,True,False,repaired,fixed
+9,8174,final,True,False,flagged_not_repaired,"wrong, not repaired"
+9,21467,final,True,True,closed,false alarm
+9,20363,final,True,False,repaired,false alarm
+9,8700,final,True,False,repaired,fixed
+9,57855,final,True,True,closed,"wrong, called closed"
+9,57841,final,True,False,repaired,fixed
+9,20046,final,True,False,repaired,fixed
+9,48007,final,True,True,closed,"wrong, called closed"
+9,21472,final,True,True,closed,false alarm
+9,17465,final,True,False,repaired,fixed
+9,65287,final,True,False,repaired,false alarm
+9,17181,final,True,False,repaired,fixed
+9,57845,final,True,False,flagged_passes_check,"wrong, passes the check"
+9,21470,final,True,True,closed,false alarm
+9,24078,final,True,True,closed,"wrong, called closed"
+9,20362,final,True,True,closed,false alarm
+9,66711,sample,False,True,closed,"wrong, called closed"
+9,48291,sample,False,False,flagged_passes_check,false alarm
+9,19373,sample,False,True,closed,"wrong, called closed"
+9,44360,sample,False,True,closed,false alarm
+9,48276,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+9,19379,sample,False,False,repaired,fixed
+9,8679,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+9,21504,sample,False,True,closed,"wrong, called closed"
+9,8605,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+9,8121,sample,False,False,flagged_passes_check,false alarm
+9,8602,sample,False,False,flagged_passes_check,false alarm
+9,17416,sample,False,True,closed,"wrong, called closed"
+9,48284,sample,False,False,flagged_passes_check,false alarm
+9,15481,sample,False,True,closed,"wrong, called closed"
+9,8054,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+9,67702,sample,False,False,flagged_passes_check,false alarm
+9,28162,sample,False,True,closed,false alarm
+9,24350,sample,False,True,closed,"wrong, called closed"
+9,8076,sample,False,False,flagged_not_repaired,false alarm
+9,28160,sample,False,True,closed,"wrong, called closed"
+10,61053,truth,True,True,closed,"wrong, called closed"
+10,67940,truth,True,False,flagged_passes_check,false alarm
+10,70136,truth,True,True,closed,"wrong, called closed"
+10,70282,truth,True,False,repaired,fixed
+10,43156,final,True,False,flagged_passes_check,false alarm
+10,43165,final,True,False,flagged_not_repaired,"wrong, not repaired"
+10,28428,final,True,True,closed,false alarm
+10,24907,final,True,True,closed,false alarm
+10,59142,final,True,True,closed,"wrong, called closed"
+10,43152,final,True,False,flagged_not_repaired,"wrong, not repaired"
+10,61335,final,True,False,flagged_passes_check,false alarm
+10,59144,final,True,True,closed,false alarm
+10,38921,final,True,True,closed,"wrong, called closed"
+10,70127,final,True,True,closed,false alarm
+10,61602,final,True,True,closed,false alarm
+10,61600,final,True,True,closed,false alarm
+10,57425,final,True,True,closed,"wrong, called closed"
+10,8667,final,True,False,flagged_not_repaired,"wrong, not repaired"
+10,57432,final,True,True,closed,false alarm
+10,8666,final,True,True,closed,"wrong, called closed"
+10,68549,final,True,False,flagged_passes_check,false alarm
+10,61607,final,True,True,closed,"wrong, called closed"
+10,40929,final,True,True,closed,false alarm
+10,24998,final,True,True,closed,false alarm
+10,61620,final,True,True,closed,false alarm
+10,8218,final,True,False,flagged_passes_check,false alarm
+10,61946,final,True,False,repaired,false alarm
+10,61794,final,True,False,repaired,false alarm
+10,57452,final,True,False,repaired,fixed
+10,42660,final,True,True,closed,false alarm
+10,61606,final,True,True,closed,false alarm
+10,8002,sample,False,False,flagged_passes_check,false alarm
+10,43079,sample,False,False,repaired,"wrong, repaired but still wrong"
+10,25027,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+10,70174,sample,False,False,flagged_passes_check,false alarm
+10,7605,sample,False,True,closed,"wrong, called closed"
+10,68477,sample,False,False,repaired,fixed
+10,59514,sample,False,False,flagged_passes_check,false alarm
+10,37895,sample,False,False,flagged_passes_check,false alarm
+10,61579,sample,False,True,closed,"wrong, called closed"
+10,8643,sample,False,False,repaired,"wrong, repaired but still wrong"
+10,57117,sample,False,False,flagged_passes_check,false alarm
+10,43087,sample,False,False,repaired,false alarm
+10,24930,sample,False,True,closed,false alarm
+10,28435,sample,False,True,closed,false alarm
+10,57363,sample,False,True,closed,"wrong, called closed"
+10,28424,sample,False,True,closed,false alarm
+10,57348,sample,False,True,closed,false alarm
+10,34250,sample,False,True,closed,false alarm
+10,38937,sample,False,False,flagged_passes_check,false alarm
+10,7616,sample,False,True,closed,"wrong, called closed"
+10,41586,sample,False,True,closed,"wrong, called closed"
+10,61274,sample,False,False,repaired,fixed
+10,24915,sample,False,True,closed,false alarm
+10,7635,sample,False,False,flagged_passes_check,false alarm
+10,8790,sample,False,False,flagged_passes_check,false alarm
+10,43042,sample,False,True,closed,"wrong, called closed"
+10,39122,sample,False,False,flagged_passes_check,false alarm
+10,69601,sample,False,True,closed,"wrong, called closed"
+10,38927,sample,False,True,closed,"wrong, called closed"
+10,40913,sample,False,False,flagged_passes_check,"wrong, passes the check"
+10,42786,sample,False,False,flagged_passes_check,false alarm
+10,24926,sample,False,True,closed,"wrong, called closed"
+11,59165,truth,True,False,repaired,fixed
+11,59543,truth,True,False,repaired,fixed
+11,67793,truth,True,True,closed,"wrong, called closed"
+11,70136,truth,True,False,repaired,fixed
+11,59561,final,True,False,flagged_passes_check,false alarm
+11,27882,final,True,True,closed,"wrong, called closed"
+11,31866,final,True,False,repaired,fixed
+11,59532,final,True,False,repaired,fixed
+11,3093,final,True,False,flagged_passes_check,false alarm
+11,58214,final,True,False,repaired,fixed
+11,61790,final,True,False,flagged_passes_check,false alarm
+11,2827,final,True,False,flagged_passes_check,false alarm
+11,2831,final,True,False,flagged_not_repaired,"wrong, not repaired"
+11,60843,final,True,False,repaired,fixed
+11,9905,final,True,False,repaired,fixed
+11,14134,final,True,False,repaired,fixed
+11,59557,final,True,False,repaired,fixed
+11,58204,final,True,False,repaired,fixed
+11,67787,final,True,True,closed,"wrong, called closed"
+11,3092,final,True,False,flagged_not_repaired,"wrong, not repaired"
+11,14151,final,True,False,flagged_passes_check,false alarm
+11,3104,final,True,False,repaired,fixed
+11,43573,final,True,False,repaired,fixed
+11,3570,final,True,False,repaired,fixed
+11,2844,final,True,False,flagged_passes_check,false alarm
+11,3091,final,True,False,flagged_not_repaired,"wrong, not repaired"
+11,23364,final,True,False,flagged_not_repaired,"wrong, not repaired"
+11,2834,final,True,False,flagged_passes_check,false alarm
+11,23359,final,True,False,repaired,fixed
+11,33933,final,True,False,repaired,fixed
+12,62186,truth,True,False,flagged_passes_check,false alarm
+12,20404,final,True,False,repaired,fixed
+12,47954,final,True,False,repaired,fixed
+12,8867,final,True,False,repaired,false alarm
+12,16079,final,True,False,repaired,fixed
+12,14328,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,12920,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,12934,final,True,False,repaired,fixed
+12,47946,final,True,True,closed,false alarm
+12,13648,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,14062,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,13632,final,True,True,closed,"wrong, called closed"
+12,15596,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,10825,final,True,False,flagged_passes_check,false alarm
+12,15593,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,13660,final,True,False,repaired,fixed
+12,56664,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,21860,final,True,False,flagged_passes_check,false alarm
+12,15592,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,20376,final,True,True,closed,"wrong, called closed"
+12,13654,final,True,False,repaired,fixed
+12,14041,final,True,False,flagged_not_repaired,"wrong, not repaired"
+12,14044,final,True,False,repaired,fixed
+12,56660,final,True,False,repaired,fixed
+12,10993,final,True,False,repaired,fixed
+12,10810,final,True,False,flagged_passes_check,false alarm
+12,62202,final,True,False,repaired,fixed
+13,66622,truth,True,False,flagged_passes_check,false alarm
+13,67940,truth,True,False,flagged_passes_check,false alarm
+13,21550,final,True,False,flagged_passes_check,false alarm
+13,50467,final,True,False,repaired,fixed
+13,55097,final,True,False,repaired,fixed
+13,50421,final,True,False,flagged_not_repaired,"wrong, not repaired"
+13,21564,final,True,False,repaired,fixed
+13,50680,final,True,False,repaired,fixed
+13,44194,final,True,False,flagged_not_repaired,"wrong, not repaired"
+13,21551,final,True,False,repaired,fixed
+13,41260,final,True,False,repaired,fixed
+13,29354,final,True,False,repaired,fixed
+13,50671,final,True,False,repaired,fixed
+13,22523,final,True,False,repaired,fixed
+13,21563,final,True,False,flagged_not_repaired,"wrong, not repaired"
+13,50658,final,True,False,repaired,fixed
+13,50444,final,True,True,closed,"wrong, called closed"
+13,50461,final,True,False,flagged_passes_check,false alarm
+13,50442,final,True,True,closed,"wrong, called closed"
+13,50445,final,True,False,flagged_passes_check,false alarm
+13,36669,final,True,False,flagged_passes_check,false alarm
+13,69984,final,True,False,flagged_passes_check,false alarm
+13,4267,final,True,False,repaired,fixed
+13,21565,final,True,True,closed,"wrong, called closed"
+13,44188,final,True,False,repaired,fixed
+14,64865,truth,True,True,closed,"wrong, called closed"
+14,7277,final,True,False,repaired,fixed
+14,58974,final,True,False,repaired,fixed
+14,43339,final,True,False,repaired,fixed
+14,21848,final,True,True,closed,"wrong, called closed"
+14,43363,final,True,False,flagged_not_repaired,"wrong, not repaired"
+14,22246,final,True,False,repaired,fixed
+14,43365,final,True,False,repaired,fixed
+14,1932,final,True,False,repaired,fixed
+14,55958,final,True,False,flagged_passes_check,false alarm
+14,43359,final,True,False,repaired,fixed
+14,53824,final,True,False,flagged_passes_check,false alarm
+14,22238,final,True,False,repaired,"wrong, repaired but still wrong"
+14,27162,final,True,False,repaired,fixed
+14,22504,final,True,False,repaired,false alarm
+14,55629,final,True,False,flagged_passes_check,false alarm
+14,62925,final,True,False,flagged_passes_check,false alarm
+14,53851,final,True,True,closed,"wrong, called closed"
+14,37768,final,True,False,flagged_passes_check,false alarm
+14,13844,final,True,False,repaired,fixed
+14,51762,final,True,False,flagged_passes_check,false alarm
+14,22515,final,True,True,closed,"wrong, called closed"
+14,43362,final,True,False,repaired,fixed
+15,26830,blind,True,False,repaired,fixed
+15,36917,blind,True,True,closed,"wrong, called closed"
+15,1476,blind,True,False,flagged_passes_check,false alarm
+15,45009,blind,True,False,flagged_passes_check,false alarm
+15,36746,blind,True,False,repaired,fixed
+15,35447,blind,True,False,flagged_not_repaired,false alarm
+15,36915,blind,True,True,closed,"wrong, called closed"
+15,56221,blind,True,False,repaired,fixed
+15,17550,blind,True,False,flagged_passes_check,false alarm
+15,47005,blind,True,False,repaired,fixed
+15,1708,blind,True,False,repaired,false alarm
+15,11026,blind,True,False,flagged_passes_check,false alarm
+15,41047,blind,True,False,repaired,fixed
+15,51116,supplement,True,False,flagged_not_repaired,"wrong, not repaired"
+15,33764,supplement,True,False,flagged_passes_check,false alarm
+15,35831,supplement,True,False,repaired,fixed
+15,33965,supplement,True,False,flagged_passes_check,false alarm
+15,35624,supplement,True,False,flagged_not_repaired,"wrong, not repaired"
+15,11269,sample,False,True,closed,"wrong, called closed"
+15,40467,sample,False,False,flagged_passes_check,false alarm
+15,36177,sample,False,False,repaired,fixed
+15,1145,sample,False,False,flagged_passes_check,false alarm
+15,48799,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+15,36736,sample,False,True,closed,"wrong, called closed"
+15,28349,sample,False,False,flagged_passes_check,false alarm
+15,36947,sample,False,True,closed,"wrong, called closed"
+15,35878,sample,False,True,closed,"wrong, called closed"
+15,43543,sample,False,False,repaired,fixed
+15,45028,sample,False,True,closed,"wrong, called closed"
+15,42775,sample,False,True,closed,false alarm
+15,5281,sample,False,False,flagged_passes_check,false alarm
+15,45489,sample,False,False,repaired,false alarm
+15,35702,sample,False,False,flagged_passes_check,false alarm
+15,36456,sample,False,False,repaired,fixed
+15,11261,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+15,36521,sample,False,True,closed,"wrong, called closed"
+15,45450,sample,False,True,closed,"wrong, called closed"
+15,44641,sample,False,False,flagged_passes_check,false alarm
+15,45494,sample,False,False,repaired,fixed
+15,10411,sample,False,True,closed,"wrong, called closed"
+15,59278,sample,False,True,closed,"wrong, called closed"
+15,9979,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+15,42660,sample,False,False,flagged_passes_check,false alarm
+15,6968,sample,False,False,flagged_passes_check,false alarm
+15,36623,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+15,45527,sample,False,False,repaired,false alarm
+15,35546,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+15,10384,sample,False,True,closed,"wrong, called closed"
+15,35894,sample,False,False,repaired,fixed
+15,10406,sample,False,True,closed,"wrong, called closed"
+15,50265,sample,False,False,repaired,fixed
+15,10538,turn2,False,False,flagged_passes_check,false alarm
+15,36930,turn2,False,True,closed,"wrong, called closed"
+15,10534,turn2,False,False,repaired,fixed
+15,35394,turn2,False,False,repaired,fixed
+15,14266,turn2,False,True,closed,"wrong, called closed"
+15,35574,turn2,False,False,repaired,fixed
+15,45482,turn2,False,True,closed,false alarm
+15,45447,turn2,False,True,closed,false alarm
+15,11355,turn2,False,False,repaired,fixed
+15,56231,turn2,False,True,closed,"wrong, called closed"
+15,45452,turn2,False,True,closed,false alarm
+15,36948,turn2,False,True,closed,"wrong, called closed"
+15,45490,turn2,False,False,repaired,fixed
+15,51128,turn2,False,False,repaired,fixed
+15,45488,turn2,False,False,flagged_not_repaired,false alarm
+15,46997,turn2,False,True,closed,"wrong, called closed"
+15,35441,turn2,False,False,flagged_passes_check,false alarm
+16,66476,truth,True,False,flagged_passes_check,false alarm
+16,67501,truth,True,False,flagged_passes_check,false alarm
+16,45691,final,True,False,flagged_passes_check,false alarm
+16,67377,final,True,False,flagged_passes_check,false alarm
+16,30612,final,True,False,flagged_passes_check,false alarm
+16,57790,final,True,False,flagged_passes_check,false alarm
+16,19652,final,True,False,flagged_passes_check,false alarm
+16,45658,final,True,False,flagged_passes_check,false alarm
+16,57796,final,True,False,flagged_passes_check,false alarm
+16,57804,final,True,False,flagged_passes_check,false alarm
+16,67374,final,True,False,flagged_passes_check,false alarm
+16,30608,final,True,False,flagged_passes_check,false alarm
+16,67489,final,True,False,flagged_passes_check,false alarm
+16,45679,final,True,False,flagged_passes_check,false alarm
+16,19674,final,True,False,flagged_passes_check,false alarm
+16,66457,final,True,False,flagged_passes_check,false alarm
+16,57807,final,True,False,flagged_passes_check,false alarm
+16,45675,final,True,False,flagged_passes_check,false alarm
+16,66491,final,True,False,flagged_passes_check,false alarm
+16,19645,final,True,False,flagged_passes_check,false alarm
+16,66461,final,True,False,flagged_passes_check,false alarm
+16,60069,final,True,False,flagged_passes_check,false alarm
+17,1421,final,True,False,flagged_passes_check,false alarm
+17,2034,final,True,True,closed,"wrong, called closed"
+17,2985,final,True,False,flagged_passes_check,false alarm
+17,38511,final,True,False,flagged_passes_check,false alarm
+17,3242,final,True,True,closed,"wrong, called closed"
+17,5741,final,True,False,flagged_passes_check,false alarm
+17,23222,final,True,False,repaired,fixed
+17,3523,final,True,False,flagged_passes_check,false alarm
+17,3672,final,True,True,closed,"wrong, called closed"
+17,63103,final,True,False,flagged_passes_check,false alarm
+17,3265,final,True,False,flagged_passes_check,false alarm
+17,4109,final,True,False,flagged_passes_check,false alarm
+17,3282,final,True,False,flagged_passes_check,false alarm
+17,3706,final,True,False,repaired,fixed
+17,2014,final,True,False,repaired,fixed
+17,3687,final,True,False,flagged_passes_check,false alarm
+17,3667,final,True,True,closed,false alarm
+17,3688,final,True,False,flagged_passes_check,false alarm
+17,3264,final,True,False,repaired,fixed
+17,3681,final,True,False,repaired,false alarm
+17,3267,final,True,False,flagged_passes_check,false alarm
+17,2439,final,True,False,flagged_passes_check,false alarm
+17,1997,final,True,False,repaired,false alarm
+17,2015,final,True,False,flagged_passes_check,false alarm
+17,3272,final,True,False,repaired,fixed
+17,2008,final,True,False,repaired,false alarm
+17,2453,final,True,False,flagged_passes_check,false alarm
+17,3702,final,True,False,flagged_passes_check,false alarm
+17,2260,sample,False,True,closed,"wrong, called closed"
+17,2158,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+17,3015,sample,False,True,closed,"wrong, called closed"
+17,29522,sample,False,True,closed,"wrong, called closed"
+17,3677,sample,False,False,flagged_not_repaired,false alarm
+17,2451,sample,False,False,repaired,fixed
+17,3435,sample,False,True,closed,"wrong, called closed"
+17,2173,sample,False,False,flagged_passes_check,false alarm
+17,2968,sample,False,True,closed,"wrong, called closed"
+17,2038,sample,False,False,flagged_passes_check,false alarm
+17,2082,sample,False,False,flagged_passes_check,false alarm
+17,3640,sample,False,False,repaired,false alarm
+17,4047,sample,False,False,flagged_passes_check,false alarm
+17,2174,sample,False,False,flagged_passes_check,false alarm
+17,2032,sample,False,True,closed,"wrong, called closed"
+17,3457,sample,False,False,flagged_not_repaired,false alarm
+17,3455,sample,False,False,flagged_not_repaired,"wrong, not repaired"
+17,1293,sample,False,False,flagged_passes_check,false alarm
+17,4093,sample,False,False,flagged_passes_check,false alarm
+17,3001,sample,False,False,flagged_passes_check,false alarm
+17,4130,sample,False,False,flagged_passes_check,false alarm
+18,8785,final,True,False,flagged_passes_check,false alarm
+18,61033,final,True,False,flagged_passes_check,false alarm
+18,13454,final,True,False,repaired,fixed
+18,68502,final,True,False,repaired,false alarm
+18,6185,final,True,False,flagged_not_repaired,"wrong, not repaired"
+18,65330,final,True,False,flagged_passes_check,false alarm
+18,6189,final,True,False,flagged_not_repaired,"wrong, not repaired"
+18,6727,final,True,True,closed,"wrong, called closed"
+18,14882,final,True,False,repaired,fixed
+18,7624,final,True,False,flagged_passes_check,false alarm
+18,13276,final,True,False,repaired,fixed
+18,9875,final,True,False,flagged_not_repaired,"wrong, not repaired"
+18,13262,final,True,True,closed,"wrong, called closed"
+18,6182,final,True,False,repaired,fixed
+18,7670,final,True,False,repaired,fixed
+18,13267,final,True,False,repaired,fixed
+18,7628,final,True,False,repaired,fixed
+18,6903,final,True,True,closed,"wrong, called closed"
+18,7890,final,True,True,closed,"wrong, called closed"
+18,9575,final,True,False,repaired,fixed
+18,7654,final,True,False,repaired,fixed
+18,6207,final,True,False,repaired,fixed
+18,6045,final,True,False,flagged_passes_check,false alarm

@@ -1,0 +1,115 @@
+video,current,tier,tier_name
+0,4,4,current (second peak)
+1,16,16,current (second peak)
+2,13,13,current (second peak)
+3,9,9,current (second peak)
+4,11,11,current (second peak)
+5,13,13,current (second peak)
+6,4,4,current (second peak)
+7,5,5,current (second peak)
+8,6,6,current (second peak)
+9,8,8,current (second peak)
+10,10,10,current (second peak)
+11,7,7,current (second peak)
+12,11,11,current (second peak)
+13,6,6,current (second peak)
+14,6,6,current (second peak)
+15,4,4,current (second peak)
+16,0,0,current (second peak)
+17,3,3,current (second peak)
+18,7,7,current (second peak)
+0,4,4,+ third peak
+1,16,14,+ third peak
+2,13,8,+ third peak
+3,9,8,+ third peak
+4,11,10,+ third peak
+5,13,10,+ third peak
+6,4,2,+ third peak
+7,5,5,+ third peak
+8,6,5,+ third peak
+9,8,8,+ third peak
+10,10,8,+ third peak
+11,7,6,+ third peak
+12,11,7,+ third peak
+13,6,4,+ third peak
+14,6,6,+ third peak
+15,4,4,+ third peak
+16,0,0,+ third peak
+17,3,3,+ third peak
+18,7,6,+ third peak
+0,4,4,+ changed-copy median
+1,16,13,+ changed-copy median
+2,13,11,+ changed-copy median
+3,9,8,+ changed-copy median
+4,11,10,+ changed-copy median
+5,13,9,+ changed-copy median
+6,4,2,+ changed-copy median
+7,5,5,+ changed-copy median
+8,6,4,+ changed-copy median
+9,8,7,+ changed-copy median
+10,10,10,+ changed-copy median
+11,7,7,+ changed-copy median
+12,11,9,+ changed-copy median
+13,6,6,+ changed-copy median
+14,6,6,+ changed-copy median
+15,4,3,+ changed-copy median
+16,0,0,+ changed-copy median
+17,3,3,+ changed-copy median
+18,7,6,+ changed-copy median
+0,4,3,+ shape inference
+1,16,8,+ shape inference
+2,13,7,+ shape inference
+3,9,6,+ shape inference
+4,11,10,+ shape inference
+5,13,1,+ shape inference
+6,4,2,+ shape inference
+7,5,2,+ shape inference
+8,6,4,+ shape inference
+9,8,7,+ shape inference
+10,10,7,+ shape inference
+11,7,3,+ shape inference
+12,11,6,+ shape inference
+13,6,3,+ shape inference
+14,6,6,+ shape inference
+15,4,3,+ shape inference
+16,0,0,+ shape inference
+17,3,3,+ shape inference
+18,7,6,+ shape inference
+0,4,4,image-based (third peak + median)
+1,16,12,image-based (third peak + median)
+2,13,8,image-based (third peak + median)
+3,9,7,image-based (third peak + median)
+4,11,10,image-based (third peak + median)
+5,13,8,image-based (third peak + median)
+6,4,2,image-based (third peak + median)
+7,5,5,image-based (third peak + median)
+8,6,4,image-based (third peak + median)
+9,8,7,image-based (third peak + median)
+10,10,8,image-based (third peak + median)
+11,7,6,image-based (third peak + median)
+12,11,7,image-based (third peak + median)
+13,6,4,image-based (third peak + median)
+14,6,6,image-based (third peak + median)
+15,4,3,image-based (third peak + median)
+16,0,0,image-based (third peak + median)
+17,3,3,image-based (third peak + median)
+18,7,4,image-based (third peak + median)
+0,4,3,all (shape as fallback)
+1,16,8,all (shape as fallback)
+2,13,7,all (shape as fallback)
+3,9,6,all (shape as fallback)
+4,11,10,all (shape as fallback)
+5,13,1,all (shape as fallback)
+6,4,2,all (shape as fallback)
+7,5,2,all (shape as fallback)
+8,6,4,all (shape as fallback)
+9,8,7,all (shape as fallback)
+10,10,7,all (shape as fallback)
+11,7,3,all (shape as fallback)
+12,11,6,all (shape as fallback)
+13,6,3,all (shape as fallback)
+14,6,6,all (shape as fallback)
+15,4,3,all (shape as fallback)
+16,0,0,all (shape as fallback)
+17,3,3,all (shape as fallback)
+18,7,4,all (shape as fallback)

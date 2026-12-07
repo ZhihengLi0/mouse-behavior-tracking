@@ -1,0 +1,7 @@
+layer,video,meaning,frames,never_trained,train_A,train_C,near_human_label,share_pct,quota,models,eye_width_px,seed
+S4,17,flagged at all four stages,609,297,44,65,139,0.849,20,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129
+S23,17,flagged at two or three stages,424,223,52,81,69,0.591,14,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129
+S1,17,flagged at one stage,1352,584,38,337,71,1.884,16,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129
+D,17,"never flagged, two models more than 0.07 eye width apart",38,26,0,0,3,0.053,8,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129
+E,17,"never flagged, predictions stable",69325,14540,1827,1822,1038,96.623,12,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129
+all,17,,71748,15670,1961,2305,1320,100.0,70,teacher round1_formal round2_formal round3_formal round0_noal round1_noal round2_noal round3_noal,461.2,20261129

@@ -1,0 +1,7 @@
+model,allocation,videos,median_se_formula_pp,median_sim_sd_pp,median_bias_pp,n_z < 0.25,n_0.25 to 0.5,n_0.5 to 1 (just below flagging),n_1 to 1.5 (just flagged),n_1.5 to 3,n_z > 3
+round1_formal,Neyman,19,0.519,0.513,-0.0,23.587,35.022,6.65,0.63,1.054,3.761
+round1_formal,plain random,19,0.645,0.547,-0.0,33.411,30.838,5.158,0.281,0.144,0.391
+round1_formal,present (58 flagged + 12 not flagged),19,1.175,1.185,0.005,5.785,5.346,0.888,23.013,9.038,27.516
+teacher,Neyman,19,0.591,0.589,-0.002,20.372,29.08,5.591,1.612,2.697,7.882
+teacher,plain random,19,0.856,0.878,-0.007,31.973,29.086,5.747,0.522,0.303,1.078
+teacher,present (58 flagged + 12 not flagged),19,1.192,1.149,-0.003,5.653,5.281,1.043,16.715,12.789,26.48
