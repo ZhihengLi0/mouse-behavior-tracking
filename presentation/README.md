@@ -43,6 +43,7 @@ No model is trained or run by these scripts. `make_demo_clip.py` draws predictio
 - The video clip on slide 3 (`figures/demo_clip.mp4`) stays on this computer: `*.mp4` is ignored by git.
   The two `.pptx` files contain the clip, so they are also kept out of git. Without the clip,
   `build_pptx.py` puts a still frame on slide 3. The PDFs are made from a copy of the deck with the still frame.
+- The PDFs are not in git either (`*.pdf` is ignored in this repository). `make_pdf.sh` makes them again.
 - A number is never typed into a slide by hand. To change one, change the result table or `make_figures.py`,
   then rebuild. `check_talk.py` fails if a slide or the English script has a number that is not in `stats.json`
   or on its short list of settings.
