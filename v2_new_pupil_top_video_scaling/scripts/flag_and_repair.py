@@ -285,6 +285,8 @@ def main():
     ap.add_argument("--peaks-csv", default=None, help="heatmap peaks (+ stats) of that prediction, one row per frame (default: results/heatmap_signals)")
     ap.add_argument("--dev-npy", default=None, help="one-step fitting deviations in px of that prediction, shape (frames, 8) (default: the sweep's cache)")
     ap.add_argument("--pca-own", action="store_true", help="PCA finder: residuals of that prediction against the video's labeled-pose PCA, threshold = multiple x its own median score")
+    # control without active learning (2026-11-28); default unchanged (the plateau step)
+    ap.add_argument("--pca-step", type=int, default=None, help="--pca-own only: fit the labeled-pose PCA on the video's batches 1..N instead of the batches up to the plateau step")
     # audit of the smallest-subset repair (2026-11-07); defaults unchanged
     ap.add_argument("--order", choices=["type", "deviation"], default="type", help="--replace smallest: subset search order, outline points first (default) or the largest deviation first; folder suffix _devorder")
     ap.add_argument("--tiebreak", choices=["none", "margin", "margin-all"], default="none", help="--replace smallest: among the passing subsets of the smallest size take the first (default) or the one farthest inside the label ranges (margin; folder suffix _margin); margin-all: the one farthest inside among the passing subsets of any size (suffix _marginall)")
@@ -292,6 +294,7 @@ def main():
     ap.add_argument("--closed", choices=["opening", "confidence"], default="opening", help="closed-eye rule: eyelid opening below half the video's median (default) or mean pupil confidence below the line of results/flag_and_repair/closed_frames/closed_line_chosen.csv (calibrated on judged frames, 2026-11-08); folder suffix _confclosed")
     a = ap.parse_args()
     assert a.replace == "smallest" or (a.order == "type" and a.tiebreak == "none"), "--order / --tiebreak are only defined with --replace smallest"
+    assert a.pca_step is None or (a.pca_own and a.pca_step >= 1), "--pca-step is only defined with --pca-own"
     audit = a.order != "type" or a.tiebreak != "none" or a.lovo_range or a.closed != "opening"
     assert a.replace == "whole" or a.points == "all", "--replace smallest is only defined with --points all"
     assert a.finder == "fit" or a.accept != "fit", "the acceptance test 'fit' is only defined for the fitting finder"
@@ -326,8 +329,11 @@ def main():
         if a.pca_own:
             import unreliable_frames_sweep as U
             from pca_threshold import residuals
-            step = max(1, int(rr.labels_at_plateau) // 20)
-            res_px, _ = residuals(U.labeled_poses(rr.unit, step), U.pose_matrix(d))
+            step = a.pca_step if a.pca_step is not None else max(1, int(rr.labels_at_plateau) // 20)
+            poses = U.labeled_poses(rr.unit, step)
+            if a.pca_step is not None:
+                print(f"PCA finder fitted on the labels of batches 1..{step}: {len(poses)} complete poses (--pca-step)")
+            res_px, _ = residuals(poses, U.pose_matrix(d))
             pca_res = res_px / float(z["eye_width_px"])
             pca_rel = np.sqrt(np.mean(pca_res ** 2, axis=1))
             thr_pca = float(z["multiple"]) * float(np.nanmedian(pca_rel))

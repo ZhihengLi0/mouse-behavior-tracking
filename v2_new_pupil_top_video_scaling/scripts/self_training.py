@@ -93,7 +93,7 @@ MIN_POINTS = 6
 PIPE = ["--finder", "either", "--accept", "labelregion", "--points", "all", "--replace", "smallest"]
 FINAL = "video{v:02d}_either_labelregion_all_smallest"
 VARIANT = {30: 1, 100: 2}
-SOURCES = ("pipeline", "repaired", "both", "reopened", "formal")
+SOURCES = ("pipeline", "repaired", "both", "reopened", "formal", "noal")
 FORMAL_BASE = 6000                                    # the final loop (experiment 5b, 2026-11-08): shuffle 6000 + 10 * video + round
 PIPE_FORMAL = PIPE + ["--order", "deviation", "--tiebreak", "margin-all", "--closed", "confidence"]   # settled by the audit: subset rule D, confidence closed-eye rule
 REOPENED_BASE = 8000                                  # experiment 4 (audit 2026-11-08): shuffle 8000 + 10 * video + 1, the reopened-frames student
@@ -104,6 +104,20 @@ GRID_LATE_BASE = 9000                                # experiment 1 rounds >= 3 
 REPAIRED_VARIANT = 5                                  # shuffle 4000 + 10 * video + 5: the repaired-frames student
 HOLDOUT_BLOCKS, HELD_OUT = 20, (4, 9, 14, 19)         # repaired source: the time line in 20 equal blocks, these never trained on
 LINE = float(pd.read_csv(RES / "error_tier" / "tier.csv").iloc[0].line_eye_widths)
+# Control without active learning (source "noal", 2026-11-28): the final loop (PIPE_FORMAL) started from the step-1 model
+# of a video (its first 20 labels + the earlier videos' labels) instead of the plateau model. Turn 1 goes through
+# student_repair() with that model as the previous one, so its own fitting deviations, its own PCA residuals (PCA
+# fitted on the 20 labels, --pca-step 1) and its own heatmap second peaks are computed; no cache of the plateau model
+# is read. Acceptance ranges from the other 18 videos (--lovo-range). Own results root (results/self_training_noal,
+# local_data/self_training_noal; switched on by SELF_TRAINING_ROOT=noal and refused for every other source), own
+# shuffles 6500 + 10 * video + round, models round{r}_noal, starting model round0_noal. Existing sources unchanged.
+NOAL_BASE = 6500
+PIPE_NOAL = PIPE_FORMAL + ["--lovo-range", "--pca-step", "1"]
+VARIANT_ROOT = os.environ.get("SELF_TRAINING_ROOT", "")
+if VARIANT_ROOT:
+    assert VARIANT_ROOT == "noal", f"unknown SELF_TRAINING_ROOT {VARIANT_ROOT!r}"
+    OUT = RES / "self_training_noal"
+    LOCAL = ROOT / "local_data" / "self_training_noal"
 
 
 def unit_of(v):
@@ -122,7 +136,27 @@ def teacher_shuffle(v):
     return int(re.search(r"shuffle(\d+)_", Path(teacher_h5(v)).name).group(1))
 
 
+def start_step(v, source="pipeline"):
+    """The active-learning step whose model starts the loop: the plateau step, or step 1 for source noal."""
+    return 1 if source == "noal" else step_of(v)
+
+
+def start_h5(v, source="pipeline"):
+    """Whole-video prediction of the starting model (source noal: the step-1 model's, exactly one file expected)."""
+    if source != "noal":
+        return teacher_h5(v)
+    f = sorted(glob.glob(str(HERE / unit_of(v) / "training-data" / "predictions_step01" / "*snapshot*120*.h5")))
+    assert len(f) == 1, f"video {v}: expected one step-1 prediction, found {f}"
+    return f[0]
+
+
+def start_shuffle(v, source="pipeline"):
+    return int(re.search(r"shuffle(\d+)_", Path(start_h5(v, source)).name).group(1))
+
+
 def student_shuffle(v, every, rnd, source="pipeline"):
+    if source == "noal":                                      # round 0 = the starting (step-1) model itself
+        return start_shuffle(v, source) if rnd == 0 else NOAL_BASE + 10 * v + rnd
     if source == "both":
         return BOTH_BASE + 10 * v + rnd
     if source == "repaired":
@@ -141,16 +175,16 @@ def student_shuffle(v, every, rnd, source="pipeline"):
 def model_name(every=None, rnd=None, teacher=False, source="pipeline"):
     if teacher:
         return "teacher"
-    return f"round{rnd}_{source}" if source in ("repaired", "both", "reopened", "formal") else f"round{rnd}_every{every}"
+    return f"round{rnd}_{source}" if source in ("repaired", "both", "reopened", "formal", "noal") else f"round{rnd}_every{every}"
 
 
 def pseudo_unit(v, every, rnd=1, source="pipeline"):
-    tag = {"repaired": "pseudorep", "both": "pseudoboth", "reopened": "pseudoreopen", "formal": "pseudoformal"}.get(source, f"pseudo{every}")
+    tag = {"repaired": "pseudorep", "both": "pseudoboth", "reopened": "pseudoreopen", "formal": "pseudoformal", "noal": "pseudonoal"}.get(source, f"pseudo{every}")
     return f"{unit_of(v)}_{tag}" + (f"r{rnd}" if rnd > 1 else "")
 
 
 def pseudo_dirname(every, rnd=1, source="pipeline"):
-    base = {"repaired": "pseudo_repaired", "both": "pseudo_both", "reopened": "pseudo_reopened", "formal": "pseudo_formal"}.get(source, f"pseudo_every{every}")
+    base = {"repaired": "pseudo_repaired", "both": "pseudo_both", "reopened": "pseudo_reopened", "formal": "pseudo_formal", "noal": "pseudo_noal"}.get(source, f"pseudo_every{every}")
     return base + (f"_round{rnd}" if rnd > 1 else "")
 
 
@@ -419,12 +453,17 @@ def student_repair(v, rnd, source="both", extra=(), sub="repair"):
     computed on the flagged frames, and the final pipeline's repair and acceptance run on them (flag_and_repair.py
     with the override arguments; output videoNN/round{rnd-1}_both/repair/). Returns what pseudo()'s round-1 branch
     returns: C (coords after repair with statuses), d, lik, dev, res, Wm, thr, thr_pca, truth, source name."""
-    unit, step = unit_of(v), step_of(v)
-    formal = source == "formal"
-    pipe = (PIPE_FORMAL if formal else PIPE) + list(extra)   # extra, sub: experiment 4c round 2 runs the repair twice on one prediction (opening rule into repair/, + --closed confidence into repair_confclosed/); defaults = the behaviour before
+    unit, step = unit_of(v), start_step(v, source)
+    formal = source in ("formal", "noal")                    # noal = the final version from the step-1 model (2026-11-28)
+    pipe = (PIPE_NOAL if source == "noal" else PIPE_FORMAL if formal else PIPE) + list(extra)   # extra, sub: experiment 4c round 2 runs the repair twice on one prediction (opening rule into repair/, + --closed confidence into repair_confclosed/); defaults = the behaviour before
     prev = model_name(None, rnd - 1, source=source)
     pdir = OUT / f"video{v:02d}" / prev
-    h5 = sorted((LOCAL / f"video{v:02d}" / prev / "predictions").glob("*.h5"))[-1]
+    if source == "noal":                                     # round 1: the starting model's own prediction; later rounds: exactly one prediction of the previous round
+        cand = [Path(start_h5(v, source))] if rnd == 1 else sorted((LOCAL / f"video{v:02d}" / prev / "predictions").glob("*.h5"))
+        assert len(cand) == 1, f"video {v}: expected one prediction of {prev}, found {cand}"
+        h5 = cand[0]
+    else:
+        h5 = sorted((LOCAL / f"video{v:02d}" / prev / "predictions").glob("*.h5"))[-1]
     d = pt.load(str(h5))
     rr, dt, P, H, truth, fwd, sig = load(v)
     # eye width: the final version judges the flags with the prediction's OWN eye width, exactly as flag_and_repair.py
@@ -500,9 +539,9 @@ def pseudo(v, every, rnd=1, source="pipeline"):
         every = 30                                            # the count cap and the file names refer to the every-30 student
     if source == "reopened":
         every = 30                                            # round 1: the teacher; round >= 2 (user 2026-11-12): the round rnd-1 reopened student
-    if source in ("both", "formal"):
+    if source in ("both", "formal", "noal"):
         every = 30
-    if rnd > 1 and source in ("both", "formal", "repaired"):
+    if (rnd > 1 and source in ("both", "formal", "repaired")) or source == "noal":   # noal: turn 1 too, from the starting model's own prediction, peaks and finders
         C, d, lik, dev, res, Wm, thr, thr_pca, truth, source_name = student_repair(v, rnd, source)
         n = len(C)
     elif rnd > 1 and source == "reopened":                  # experiment 4c round >= 2: the same prediction repaired under both closed-eye rules
@@ -544,7 +583,7 @@ def pseudo(v, every, rnd=1, source="pipeline"):
     near = np.zeros(n, bool)
     for f in tf:
         near[max(0, f - GUARD):f + GUARD + 1] = True
-    if source in ("both", "formal"):
+    if source in ("both", "formal", "noal"):
         F, S = both_candidates(v, C, lik, dev, res, thr, thr_pca, near, n, every, source_name, rnd)
         S["eye_width_px"] = Wm
         F.round(3).to_csv(out / "pseudo_frames.csv", index=False)
@@ -637,9 +676,10 @@ def write_pseudo_set(v, every, rnd, source, K, S, out, loc, unit):
 
 
 # ------------------------------------------------------------------------------------------------------------ training
-def teacher_training_set(v):
-    """(prior units as [(unit, last_batch)], own labels, N train, N val) of the teacher shuffle, from its documentation."""
-    sh = teacher_shuffle(v)
+def teacher_training_set(v, source="pipeline"):
+    """(prior units as [(unit, last_batch)], own labels, N train, N val) of the teacher shuffle, from its documentation.
+    source noal: of the step-1 shuffle (the starting model of the control without active learning)."""
+    sh = start_shuffle(v, source) if source == "noal" else teacher_shuffle(v)
     f = glob.glob(str(PROJECT / "training-datasets" / "iteration-0" / "*" / f"Documentation_data-*shuffle{sh}.pickle"))[0]
     doc = pickle.load(open(f, "rb"))
     data, tr, te = doc[0], doc[1], doc[2]
@@ -661,7 +701,7 @@ def teacher_training_set(v):
         else:
             assert c % 20 == 0
             prior.append((u[0], c // 20))
-    assert own == 20 * step_of(v), (own, step_of(v))
+    assert own == 20 * start_step(v, source), (own, start_step(v, source))
     return sh, prior, own, len(tr), len(te)
 
 
@@ -673,8 +713,9 @@ def train(v, every, rnd, epochs_override=None, shuffle_override=None, tag="", so
     assert (loc / f"CollectedData_{SCORER}.h5").exists(), "run pseudo first"
     mdir = PROJECT / "dlc-models-pytorch" / "iteration-0" / f"{TASK}{DATE}-trainset*shuffle{shuffle}"
     assert not glob.glob(str(mdir)), f"shuffle {shuffle} exists already"
-    tsh, prior, own, Nt, Nv = teacher_training_set(v)
+    tsh, prior, own, Nt, Nv = teacher_training_set(v, source)
     log(f"video {v}: teacher shuffle {tsh}: {Nt} train ({own} of this video, prior {dict(prior)}), {Nv} val")
+    assert source != "noal" or epochs_override, "source noal: pass --epochs (the epochs of the plateau-based loop on this video)"
     if source in ("both", "formal") and epochs_override is None:   # the loop: the every-30 student's epochs, so the human frames are seen as often as there
         epochs_override = int(pd.read_csv(OUT / f"video{v:02d}" / model_name(30, 1) / "train_info.csv").iloc[0].epochs)
         log(f"video {v}: loop epochs = {epochs_override} (the every-30 student's)")
@@ -695,7 +736,7 @@ def train(v, every, rnd, epochs_override=None, shuffle_override=None, tag="", so
     train_names = {}
     for u, last in prior:
         train_names[u], _ = stage(u, last, with_val=False)
-    train_names[unit], val_names = stage(unit, step_of(v), with_val=True)
+    train_names[unit], val_names = stage(unit, start_step(v, source), with_val=True)
     dest = PROJECT / "labeled-data" / pu
     if dest.exists():
         shutil.rmtree(dest)
@@ -825,7 +866,8 @@ def independent_detectors(d, dt, Wm):
 
 
 def evaluate(v, every=None, rnd=None, teacher=False, tag="", save_flags=False, h5_override=None, name_override=None, source="pipeline"):
-    unit, step = unit_of(v), step_of(v)
+    unit, step = unit_of(v), start_step(v, source)           # source noal: the PCA finder of that loop (fitted on the 20 labels); errors keep the plateau model's eye width, as every other model of the video
+    assert not (source == "noal" and teacher), "source noal: evaluate the starting model with --h5 and --model-name round0_noal"
     name = name_override or (model_name(every, rnd, teacher, source) + (f"_{tag}" if tag else ""))
     out = mkdir(OUT / f"video{v:02d}" / name)
     rr, dt, P, H, truth, fwd, sig = load(v)
@@ -1023,6 +1065,11 @@ def main():
                     help="pseudo/train/evaluate: 'pipeline' (every N-th passed frame, default), 'repaired' (the repaired frames only) or 'both' (the loop: grid + all repaired frames; --every ignored); reopened = experiment 4: the frames the confidence closed-eye rule turns from closed into repaired (shuffle 8000 + 10 x video + 1)")
     ap.add_argument("--dry-run", action="store_true", help="train: print the schedule and stop before staging anything")
     a = ap.parse_args()
+    # source noal and its own results root go together (2026-11-28): nothing else may write into that root, and noal
+    # may not write into the root of the plateau-based runs. predict takes its folder from --out and has no source.
+    if a.cmd in ("pseudo", "train", "evaluate"):
+        assert (a.source == "noal") == (VARIANT_ROOT == "noal"), f"source {a.source} with SELF_TRAINING_ROOT={VARIANT_ROOT!r}: noal needs SELF_TRAINING_ROOT=noal and no other source runs there"
+    assert a.cmd not in ("compare", "loop-status") or (not VARIANT_ROOT and a.source != "noal"), "compare / loop-status are not defined for the noal root"
     if a.cmd == "pseudo":
         pseudo(a.video, a.every, a.round, a.source)
     elif a.cmd == "train":

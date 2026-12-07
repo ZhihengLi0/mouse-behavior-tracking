@@ -62,7 +62,11 @@ ap.add_argument("--force", action="store_true")
 ap.add_argument("--unit", required=True, help="video folder inside new_pupil_top/, e.g. first5minvedio")
 ap.add_argument("--n-test", type=int, default=50)
 ap.add_argument("--n-val", type=int, default=20)
+# the active-learning line of another backbone (2026-11-28; default unchanged): its batches >= 2 are written to
+# training-data/<label-root>/ and kept apart from the ResNet-50 batches; batch01 (chosen without a model) is shared
+ap.add_argument("--label-root", default="labels", help="folder under training-data/ for this line's batches >= 2 (default labels)")
 a = ap.parse_args()
+assert a.label_root == "labels" or (a.stage == "batch" and a.batch_no >= 2), "--label-root is only for batches >= 2"
 
 if not a.video:
     sys.exit("pass --video")
@@ -83,7 +87,8 @@ if pool_hi < int(60 * fps):
     sys.exit("video too short for the 80/10/10 rule with 60 s floors")
 
 name = {"test": f"test{a.n_test}", "val": f"val{a.n_val}", "val_extra": "val30_extra"}.get(a.stage, f"batch{a.batch_no:02d}")
-out = LABELS / name
+OUT_ROOT = UNIT / a.unit / "training-data" / a.label_root
+out = OUT_ROOT / name
 if out.exists() and any(out.glob("img*.png")):
     if not a.force:
         sys.exit(f"{out} already populated; refusing to overwrite (use --force to wipe and redo)")
@@ -93,7 +98,8 @@ out.mkdir(parents=True, exist_ok=True)
 
 def labeled_elsewhere():
     done = set()
-    for d in LABELS.glob("batch*"):
+    dirs = LABELS.glob("batch*") if a.label_root == "labels" else [LABELS / "batch01"] + sorted(OUT_ROOT.glob("batch*"))
+    for d in dirs:
         if d != out:
             done |= {int(p.stem.replace("img", "")) for p in d.glob("img*.png")}
     return done

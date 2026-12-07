@@ -38,6 +38,7 @@ TASK, DATE, SCORER = "EyePupilEllipse", "Sep20", "Zhiheng"
 EPOCHS, BATCH, SAVE_EVERY = 120, 2, 10
 MILESTONES = [96, 114]            # the earlier [80, 95] of 100 epochs, scaled to 120 (same share of training at each learning rate)
 BPS = ["pupil_top", "pupil_bottom", "pupil_left", "pupil_right", "eyelid_top", "eyelid_bottom", "eye_nasal_corner", "eye_temporal_corner"]
+CURVE_NAME = "scale_curve.csv"    # --net-type other than resnet_50 writes scale_curve_<net type>.csv (2026-11-28), so the ResNet-50 curve file is never touched by it
 
 
 def log(msg):
@@ -74,10 +75,13 @@ def human_table(folder):
     return pd.read_hdf(f[0])
 
 
-def stage(unit, last_batch, with_val, keep=None):
+def stage(unit, last_batch, with_val, keep=None, label_root="labels"):
     """Copy PNGs + the human labels of one unit into the DLC project, exactly as saved. Returns (train names, val names).
-    keep: optional set of training-frame names (fewer-labels study); val20 is always kept whole."""
+    keep: optional set of training-frame names (fewer-labels study); val20 is always kept whole.
+    label_root (2026-11-28, default unchanged): the active learning of another backbone keeps its batches >= 2 in
+    training-data/<label_root>/; batch01 and val20 are chosen without a model and stay in training-data/labels/."""
     lab = HERE / unit / "training-data" / "labels"
+    alt = HERE / unit / "training-data" / label_root
     dest = PROJECT / "labeled-data" / unit
     if dest.exists():
         shutil.rmtree(dest)
@@ -85,13 +89,14 @@ def stage(unit, last_batch, with_val, keep=None):
     parts, train, val = [], [], []
     sets = [f"batch{b:02d}" for b in range(1, last_batch + 1)] + (["val20"] if with_val else [])
     for s in sets:
-        t = human_table(lab / s)
+        src = alt if (label_root != "labels" and s.startswith("batch") and s != "batch01") else lab
+        t = human_table(src / s)
         if keep is not None and s != "val20":
             t = t[[(i[-1] if isinstance(i, tuple) else Path(str(i)).name) in keep for i in t.index]]
         names = [i[-1] if isinstance(i, tuple) else Path(str(i)).name for i in t.index]
         t.index = pd.MultiIndex.from_tuples([("labeled-data", unit, n) for n in names])
         for n in names:
-            shutil.copy2(lab / s / n, dest / n)
+            shutil.copy2(src / s / n, dest / n)
         (val if s == "val20" else train).extend(names)
         parts.append(t)
     df = pd.concat(parts)
@@ -144,7 +149,7 @@ def evaluate(unit, shuffle, tsi, label, n_new, snapshot_index, rule, seed):
            "snapshot_rule": f"{rule} ({h5.stem.split('snapshot_')[-1]})"}
     for b in BPS:
         row[f"median_{b}_px"] = round(float(e[f"{b}_error_px"].median()), 2)
-    curve = HERE / unit / "results" / "scale_curve.csv"
+    curve = HERE / unit / "results" / CURVE_NAME
     cur = pd.read_csv(curve) if curve.exists() else pd.DataFrame()
     cur = cur[cur["label"] != label] if len(cur) else cur
     pd.concat([cur, pd.DataFrame([row])], ignore_index=True).to_csv(curve, index=False)
@@ -154,7 +159,7 @@ def evaluate(unit, shuffle, tsi, label, n_new, snapshot_index, rule, seed):
 
 
 def main():
-    global EPOCHS, MILESTONES
+    global EPOCHS, MILESTONES, CURVE_NAME
     ap = argparse.ArgumentParser()
     ap.add_argument("--unit", required=True)
     ap.add_argument("--step", type=int, required=True)
@@ -166,7 +171,15 @@ def main():
     ap.add_argument("--epochs", type=int, default=EPOCHS, help="side trials only; the frozen recipe is the default")
     ap.add_argument("--no-eval", action="store_true", help="train only: epoch-count trials are judged on VALIDATION, never on the test set")
     ap.add_argument("--subset", default=None, help="fewer-labels study: file of this video's training-frame names to keep (use with --tag)")
+    # the same recipe with another backbone (2026-11-28); defaults = the frozen recipe. The learning rate is DeepLabCut's
+    # default for that backbone (not patched here, as for resnet_50); use with --tag, an own shuffle range and --label-root
+    ap.add_argument("--net-type", default="resnet_50", help="DeepLabCut net type (default resnet_50)")
+    ap.add_argument("--label-root", default="labels", help="folder under training-data/ holding this line's batches >= 2 (default labels)")
     a = ap.parse_args()
+    if a.net_type != "resnet_50":
+        assert a.tag, "--net-type other than resnet_50 needs --tag (its evaluation folders and curve rows must not replace the ResNet-50 ones)"
+        CURVE_NAME = f"scale_curve_{a.net_type}.csv"
+    assert a.label_root == "labels" or a.net_type != "resnet_50", "--label-root is for the active-learning line of another backbone"
     import deeplabcut
 
     if a.epochs != EPOCHS:
@@ -177,7 +190,7 @@ def main():
     for u, last in prior:
         train_names[u], _ = stage(u, last, with_val=False)
     keep = set(Path(a.subset).read_text().split()) if a.subset else None
-    train_names[a.unit], val_names = stage(a.unit, a.step, with_val=True, keep=keep)
+    train_names[a.unit], val_names = stage(a.unit, a.step, with_val=True, keep=keep, label_root=a.label_root)
     if keep is not None:
         assert len(train_names[a.unit]) == len(keep), "subset names not all found in the labeled batches"
     # labeled-data folders of videos that are not part of THIS run would be merged in by DeepLabCut as well;
@@ -211,9 +224,11 @@ def main():
         log(f"{a.unit} step {a.step}: {len(train_idx)} train ({n_new} from this video, prior {dict(prior)}) / {len(val_idx)} val, "
             f"fraction {fraction}, tsi {tsi}, shuffle {a.shuffle}, seed {a.seed}")
         deeplabcut.create_training_dataset(str(CONFIG), Shuffles=[a.shuffle], trainIndices=[train_idx], testIndices=[val_idx],
-                                           net_type="resnet_50", userfeedback=False, engine=deeplabcut.Engine.PYTORCH)
+                                           net_type=a.net_type, userfeedback=False, engine=deeplabcut.Engine.PYTORCH)
         pc = mdir / "pytorch_config.yaml"
         c = yaml.safe_load(pc.read_text())
+        if a.net_type != "resnet_50":
+            log(f"net type {a.net_type}: backbone {c['model']['backbone']}, optimizer {c['runner']['optimizer']}, scheduler {c['runner']['scheduler']}")
         c["train_settings"].update(batch_size=BATCH, epochs=EPOCHS, seed=a.seed)
         c["runner"]["scheduler"]["params"]["milestones"] = MILESTONES
         c["runner"]["snapshots"].update(save_epochs=SAVE_EVERY, max_snapshots=14)
