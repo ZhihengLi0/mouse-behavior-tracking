@@ -1,0 +1,458 @@
+{
+ "data": {
+  "videos": 19,
+  "mice": 3,
+  "frames_total": 1309478,
+  "frames_per_long_video": 71748,
+  "frames_video0": 18014,
+  "videos_per_mouse": {
+   "Pluto": 10,
+   "Terra": 8,
+   "mouse A": 1
+  },
+  "eye_width_px_min": 391.6,
+  "eye_width_px_max": 493.2,
+  "fps": 60,
+  "minutes_long_video": 19.9
+ },
+ "labels": {
+  "per_video": [
+   60,
+   20,
+   20,
+   20,
+   40,
+   20,
+   20,
+   0,
+   20,
+   80,
+   40,
+   40,
+   0,
+   20,
+   60,
+   40,
+   40,
+   40,
+   40
+  ],
+  "sum": 620,
+  "median": 40.0,
+  "max": 80,
+  "videos_le_40": 16,
+  "videos_le_20": 9,
+  "videos_0": 2,
+  "plateau_px_min": 3.4,
+  "plateau_px_max": 25.34,
+  "plateau_px_median": 9.43,
+  "pluto_first": {
+   "video": 1,
+   "labels": 20,
+   "zero_px": 208.23,
+   "plateau_px": 10.37
+  },
+  "terra_first": {
+   "video": 11,
+   "labels": 40,
+   "zero_px": 25.96,
+   "plateau_px": 8.86
+  }
+ },
+ "transfer": {
+  "last_model_shuffle": 1914,
+  "last_model_labels": 860,
+  "px_min": 3.5,
+  "px_max": 21.12,
+  "px_median": 9.74,
+  "videos_within_20pct_of_own_plateau": 18
+ },
+ "wrong": {
+  "line": 0.14,
+  "truth_frames": 1330,
+  "wrong_frames": 23,
+  "last_below_pct": 12.7,
+  "first_above_pct": 15.3,
+  "line_px_median": 61.3,
+  "line_px_min": 54.8,
+  "line_px_max": 69.0,
+  "videos_with_wrong": 7
+ },
+ "finders": {
+  "fit": {
+   "wrong_found": 23,
+   "wrong_total": 23,
+   "good_flagged": 28,
+   "flagged_pct": 3.8
+  },
+  "pca": {
+   "wrong_found": 23,
+   "wrong_total": 23,
+   "good_flagged": 14,
+   "flagged_pct": 2.4
+  },
+  "either": {
+   "wrong_found": 23,
+   "wrong_total": 23,
+   "good_flagged": 40,
+   "flagged_pct": 4.2
+  },
+  "good_total": 1307,
+  "frames": 1309478
+ },
+ "repair": {
+  "wrong_before": 23,
+  "repaired_to_good": 15,
+  "still_flagged": 4,
+  "called_closed": 4,
+  "wrong_after": 8,
+  "good_made_worse": 1,
+  "good_pushed_over_line": 0,
+  "whole_video_repaired_pct": 1.1,
+  "whole_video_still_flagged_pct": 0.5,
+  "eye_shown": 174,
+  "eye_right": 149,
+  "eye_closer": 19,
+  "eye_not_better": 4,
+  "still_flagged_shown": 184,
+  "still_flagged_really_wrong": 101
+ },
+ "loop": {
+  "turn1": {
+   "frames": 629,
+   "wrong_before": 266,
+   "wrong_after": 88,
+   "videos_better": 18,
+   "videos_worse": 0,
+   "videos_same": 1,
+   "sign_p": 0.0,
+   "verdict": "reduces wrong frames"
+  },
+  "turn2": {
+   "frames": 601,
+   "wrong_before": 98,
+   "wrong_after": 91,
+   "videos_better": 8,
+   "videos_worse": 5,
+   "videos_same": 6,
+   "sign_p": 0.5811,
+   "verdict": "no effect seen"
+  },
+  "turn3": {
+   "frames": 199,
+   "wrong_before": 64,
+   "wrong_after": 53,
+   "videos_better": 5,
+   "videos_worse": 2,
+   "videos_same": 2,
+   "sign_p": 0.4531,
+   "verdict": "no effect seen"
+  },
+  "truth": [
+   23,
+   8,
+   8,
+   7
+  ],
+  "seed_band": 14.5,
+  "flagged_mean_pct": [
+   4.1,
+   1.5,
+   1.3,
+   1.1
+  ],
+  "truth_median_error_pct": [
+   2.2,
+   2.21,
+   2.26,
+   2.33
+  ],
+  "turn3_videos_labeled": 9,
+  "cost": {
+   "model_frames_turn1_median": 1933,
+   "model_frames_later_median": 1860,
+   "train_min_median": 101,
+   "predict_min_median": 88,
+   "hours_per_video_turn": 3.2
+  },
+  "check_frames_per_video": [
+   28,
+   34
+  ]
+ },
+ "training_sets": {
+  "blind_frames": 136,
+  "start": 48,
+  "ordinary_only": 17,
+  "repaired_only": 15,
+  "both": 14,
+  "ordinary_only_turn2": 13,
+  "repaired_only_turn2": 14,
+  "both_turn2": 16
+ },
+ "whole_video": {
+  "videos": [
+   9,
+   10,
+   15,
+   17
+  ],
+  "by_video": {
+   "9": {
+    "round0_noal": {
+     "pct": 3.27,
+     "lo": 2.08,
+     "hi": 8.24,
+     "frames": 138,
+     "median_error_pct": 2.76
+    },
+    "round3_noal": {
+     "pct": 0.7,
+     "lo": 0.32,
+     "hi": 5.77,
+     "frames": 138,
+     "median_error_pct": 2.61
+    },
+    "teacher": {
+     "pct": 0.92,
+     "lo": 0.51,
+     "hi": 6.0,
+     "frames": 138,
+     "median_error_pct": 2.17
+    },
+    "round3_formal": {
+     "pct": 0.73,
+     "lo": 0.35,
+     "hi": 5.79,
+     "frames": 138,
+     "median_error_pct": 2.57
+    }
+   },
+   "10": {
+    "round0_noal": {
+     "pct": 1.41,
+     "lo": 0.96,
+     "hi": 6.43,
+     "frames": 139,
+     "median_error_pct": 3.02
+    },
+    "round3_noal": {
+     "pct": 0.91,
+     "lo": 0.51,
+     "hi": 5.89,
+     "frames": 139,
+     "median_error_pct": 2.93
+    },
+    "teacher": {
+     "pct": 3.16,
+     "lo": 1.52,
+     "hi": 9.08,
+     "frames": 139,
+     "median_error_pct": 2.64
+    },
+    "round3_formal": {
+     "pct": 2.55,
+     "lo": 1.07,
+     "hi": 8.42,
+     "frames": 139,
+     "median_error_pct": 2.98
+    }
+   },
+   "15": {
+    "round0_noal": {
+     "pct": 2.71,
+     "lo": 1.61,
+     "hi": 7.53,
+     "frames": 139,
+     "median_error_pct": 2.78
+    },
+    "round3_noal": {
+     "pct": 1.12,
+     "lo": 0.71,
+     "hi": 5.84,
+     "frames": 139,
+     "median_error_pct": 3.13
+    },
+    "teacher": {
+     "pct": 3.21,
+     "lo": 1.94,
+     "hi": 8.1,
+     "frames": 139,
+     "median_error_pct": 2.42
+    },
+    "round3_formal": {
+     "pct": 0.98,
+     "lo": 0.58,
+     "hi": 5.75,
+     "frames": 139,
+     "median_error_pct": 2.56
+    }
+   },
+   "17": {
+    "round0_noal": {
+     "pct": 0.95,
+     "lo": 0.56,
+     "hi": 5.39,
+     "frames": 140,
+     "median_error_pct": 1.08
+    },
+    "round3_noal": {
+     "pct": 0.21,
+     "lo": 0.07,
+     "hi": 4.7,
+     "frames": 140,
+     "median_error_pct": 1.3
+    },
+    "teacher": {
+     "pct": 0.47,
+     "lo": 0.27,
+     "hi": 4.99,
+     "frames": 140,
+     "median_error_pct": 1.03
+    },
+    "round3_formal": {
+     "pct": 0.32,
+     "lo": 0.15,
+     "hi": 4.81,
+     "frames": 140,
+     "median_error_pct": 1.25
+    }
+   }
+  },
+  "labeled_frames_per_video": [
+   138,
+   139,
+   139,
+   140
+  ],
+  "direct_min": 0.21,
+  "direct_max": 1.12,
+  "plateau_min": 0.47,
+  "plateau_max": 3.21,
+  "plateau_loop_min": 0.32,
+  "plateau_loop_max": 2.55,
+  "direct_hi_max": 5.89,
+  "direct_hi_min": 4.7,
+  "median_error_gap_min": 0.27,
+  "median_error_gap_max": 0.71,
+  "direct_not_worse_than_plateau": 4,
+  "stable_checked": 304,
+  "stable_wrong_plateau_loop": 1
+ },
+ "layers_example": {
+  "video": 15,
+  "layers": [
+   {
+    "key": "S4",
+    "name": "flagged 4 times of 4",
+    "share_pct": 1.66,
+    "checked": 19,
+    "wrong_plateau": 17,
+    "wrong_loop": 11
+   },
+   {
+    "key": "S23",
+    "name": "flagged 2 or 3 times",
+    "share_pct": 1.97,
+    "checked": 14,
+    "wrong_plateau": 3,
+    "wrong_loop": 0
+   },
+   {
+    "key": "S1",
+    "name": "flagged once",
+    "share_pct": 7.89,
+    "checked": 18,
+    "wrong_plateau": 3,
+    "wrong_loop": 0
+   },
+   {
+    "key": "D",
+    "name": "never flagged, two models disagree",
+    "share_pct": 1.53,
+    "checked": 8,
+    "wrong_plateau": 0,
+    "wrong_loop": 0
+   },
+   {
+    "key": "E",
+    "name": "never flagged, stable",
+    "share_pct": 86.96,
+    "checked": 80,
+    "wrong_plateau": 0,
+    "wrong_loop": 0
+   }
+  ],
+  "checked_total": 139,
+  "flagged_layers_share_pct": 11.5,
+  "plateau_pct": 3.21,
+  "plateau_hi": 8.1,
+  "loop_pct": 0.98,
+  "loop_hi": 5.75
+ },
+ "area": {
+  "frames": 940,
+  "four_pct": 5.4,
+  "no_top_pct": 8.4,
+  "four_med5_pct": 5.2,
+  "four_med31_pct": 5.3
+ },
+ "blink": {
+  "Pluto": {
+   "threshold_px": 147.5,
+   "accuracy_pct": 94,
+   "judged_frames": 151,
+   "model_vs_label_px": 1.9
+  },
+  "Terra": {
+   "threshold_px": 150.5,
+   "accuracy_pct": 89,
+   "judged_frames": 126,
+   "model_vs_label_px": 2.2
+  }
+ },
+ "candidate_pool": {
+  "frames": 1959,
+  "wrong_plateau": 289,
+  "wrong_second_peak": 143,
+  "wrong_image_based": 108,
+  "wrong_all": 85,
+  "videos_fewer_wrong": 16,
+  "videos_more_wrong": 0,
+  "good_pushed_over_line": 0
+ },
+ "two_networks": [
+  {
+   "video": 17,
+   "labeled_frames": 171,
+   "wrong_resnet50": 27,
+   "wrong_hrnet_w32": 8,
+   "wrong_both": 7,
+   "expected_if_independent": 1.3
+  },
+  {
+   "video": 15,
+   "labeled_frames": 197,
+   "wrong_resnet50": 36,
+   "wrong_hrnet_w32": 22,
+   "wrong_both": 17,
+   "expected_if_independent": 4.0
+  }
+ ],
+ "traces": {
+  "video": 16,
+  "mouse": "Terra",
+  "frames": 71748,
+  "area_median_px2": 36356,
+  "opening_median_px": 213.6,
+  "below_threshold_pct": 0.2,
+  "zoom_seconds": [
+   428.2,
+   458.2
+  ],
+  "clip_seconds": [
+   439.2,
+   447.2
+  ]
+ }
+}
