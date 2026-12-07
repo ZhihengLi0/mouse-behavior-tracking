@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>可用方法总结</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+  :root { --ink:#1b1d21; --soft:#565c66; --line:#c9ced6; --head:#eef1f5; --accent:#27527a; --same:#1f6b4a; --diff:#8a3b1e; --warn:#8a6100; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; background:#fff; color:var(--ink); font-family:"PingFang SC","Heiti SC","STHeiti","Songti SC",sans-serif; font-size:10.2pt; line-height:1.62; }
+  h1 { font-size:21pt; line-height:1.25; margin:0 0 4pt; letter-spacing:.01em; }
+  h2 { font-size:14.5pt; margin:0 0 8pt; padding-bottom:4pt; border-bottom:1.6pt solid var(--accent); color:var(--accent); break-after:avoid; }
+  h3 { font-size:11.6pt; margin:14pt 0 4pt; break-after:avoid; }
+  h4 { font-size:10.2pt; margin:9pt 0 2pt; color:var(--accent); break-after:avoid; }
+  p { margin:0 0 6pt; }
+  ul, ol { margin:0 0 6pt; padding-left:17pt; }
+  li { margin:1.5pt 0; }
+  section { break-before:page; }
+  section.first { break-before:auto; }
+  .sub { color:var(--soft); font-size:9.6pt; }
+  .lead { font-size:10.8pt; }
+  table { border-collapse:collapse; width:100%; margin:5pt 0 9pt; font-size:8.9pt; line-height:1.45; }
+  th, td { border:.6pt solid var(--line); padding:3.2pt 4.6pt; vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:600; }
+  tr { break-inside:avoid; }
+  thead { display:table-header-group; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  tr.ours td { background:#f3f7fb; font-weight:500; }
+  .card { break-inside:avoid; border:.7pt solid var(--line); border-left:3pt solid var(--accent); padding:7pt 10pt 5pt; margin:0 0 10pt; }
+  .card h3 { margin-top:0; }
+  .paper { break-before:page; }
+  .paper:first-of-type { break-before:auto; }
+  .meta { color:var(--soft); font-size:9.2pt; margin-bottom:5pt; }
+  .tag { display:inline-block; font-size:8.2pt; border:.6pt solid var(--line); border-radius:2pt; padding:0 4pt; margin-right:3pt; color:var(--soft); white-space:nowrap; }
+  .tag.f { color:var(--same); border-color:var(--same); }
+  .tag.p { color:var(--warn); border-color:var(--warn); }
+  .tag.a { color:var(--diff); border-color:var(--diff); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:9pt; margin:5pt 0 8pt; }
+  .box { border:.6pt solid var(--line); padding:5pt 8pt 3pt; break-inside:avoid; }
+  .box.same { border-top:2pt solid var(--same); }
+  .box.diff { border-top:2pt solid var(--diff); }
+  .box h4 { margin-top:0; }
+  .box.same h4 { color:var(--same); }
+  .box.diff h4 { color:var(--diff); }
+  .note { border-left:2.4pt solid var(--warn); background:#fbf7ec; padding:5pt 9pt; margin:6pt 0 9pt; break-inside:avoid; font-size:9.6pt; }
+  .key { border:.8pt solid var(--accent); background:#f3f7fb; padding:7pt 11pt 3pt; margin:6pt 0 10pt; break-inside:avoid; }
+  .small { font-size:8.8pt; color:var(--soft); }
+  a { color:var(--accent); text-decoration:none; word-break:break-all; }
+  code { font-family:"SF Mono",Menlo,monospace; font-size:8.8pt; }
+  figure { margin:6pt 0 10pt; break-inside:avoid; }
+  figcaption { font-size:8.9pt; color:var(--soft); margin-top:3pt; }
+  .toc td { border:none; padding:1.5pt 4pt; font-size:9.8pt; }
+  .toc td:first-child { width:22pt; color:var(--soft); }
+</style>
+</head>
+<body>
+<section class="first">
+<h1>可用方法总结</h1>
+<p class="sub">从已读的约 100 篇论文里，找能用来降低误差、节省人工的方法，以及没人做过、值得做实验的新方法<br>2026-11-29　本地文件，不提交、不推 GitHub。配套文件：<code>related_work_comparison_2026-11-29.pdf</code></p>
+
+<div class="key">
+<p><b>先说我们自己的数据告诉我们什么</b></p>
+<ul>
+<li><b>找错帧已经不是瓶颈。</b>1,330 帧真值帧里，fitting 把 23 个错帧全部找了出来，好帧只误标 28 帧。第一圈之后，8 个错帧全部在被标出的 29 帧里，没标出的 1,301 帧一个错的都没有。</li>
+<li><b>剩下的错集中在"反复被标出、修不好"的帧。</b>15 个视频的分层检验帧里，第一圈后还剩 73 个错帧，其中 44 个落在"第一、二圈都被标出"的 70 帧里；没被标出的 60 帧，0 个错。</li>
+<li>所以最有用的方向是：<b>(1) 给这些修不好的帧换一种修法；(2) 人工只花在这些帧上；(3) 让第二圈真正学到东西。</b>再造一个找错帧的检测器，收益不大（我们 10 月已经试过两个，都没超过 fitting）。</li>
+</ul>
+</div>
+
+<div class="key">
+<p><b>最值得先做的 5 件事（不用你标注、机器时间短、不违反"不做时间平滑"）</b></p>
+<ol>
+<li><b>修复时多给几个候选，一起挑</b>：现在每个可疑点只试热图第二峰。改成取前 3 个峰，用从标注帧学到的眼睛形状（姿态 PCA）一起挑最合理的一组。依据：DeepFly3D 用 10 个峰 + 骨架模型修掉剩余错误的 59 %（多相机）。只在被标出的帧上算，每个视频几分钟到一小时，用已有检验帧打分。</li>
+<li><b>第二峰也修不好时，用其余点按形状插值补回</b>：SURABHI（奶牛）用这种办法修点再训练，认对的牛多了 22 %。针对"成团的错帧修不了"。几小时，不训练。</li>
+<li><b>打开 DeepLabCut 自带的遮挡增强</b>（配置里 <code>covering</code>，现在是空的；水平翻转也没开）：训练时随机挖掉小块图像，模拟眼睑、毛发遮挡。Lightning Pose 3D 用类似的遮挡训练提高了整体准确度（多相机模型，单相机没有直接数字）。改一行配置，每个视频训一个模型约 4 小时。</li>
+<li><b>测试时增强，逐帧取中位数</b>：同一帧做小角度旋转、缩放、改亮度后各预测一次，取中位数；几次预测对不上的点也是一个新的可疑信号。不涉及时间。只在被标出的帧上做，每个视频几分钟。</li>
+<li><b>"只放未标出的帧、不修复"的对照</b>：不是新方法，但决定修复到底值不值得继续改进（SURABHI：只加本来就对的帧反而变差）。每个视频约 4 小时。</li>
+</ol>
+</div>
+
+<div class="key">
+<p><b>没找到人做过、可以做成实验的新方法（第 7 节有完整设计）</b></p>
+<ol>
+<li><b>循环引导的定向标注</b>：跑完一圈修复后，人只标仍被标出、修不好的帧，和同样帧数的主动学习比。把"多标帧"和"不标帧"结合起来，正好接上对照实验。</li>
+<li><b>交叉训练的第二圈</b>：视频前后两半各训一个模型，互相给对方那一半出训练帧，检验"第二圈没效果是因为模型在学自己的错"。</li>
+<li><b>单相机的"多峰 + 眼睛形状"联合挑选</b>（上面第 1 件事）：DeepFly3D 的思路搬到单相机二维，用眼睛的形状模型代替三维几何。</li>
+<li><b>不同骨干网络（ResNet-50 + HRNet-W32）的分歧</b>：看两种网络是否错在不同的帧；如果是，分歧可以当新信号，中位数可以当修复候选。</li>
+</ol>
+</div>
+</section>
+<section>
+<h2>1　我们已经做过、试过的（避免重复）</h2>
+<p class="sub">数字来自结果文件和 10 月、11 月的记录。误差单位是眼宽；一帧所有已标注点的误差的均方根 ÷ 眼宽 &gt; 0.14 算错帧。</p>
+<table>
+<thead><tr><th style="width:18%">方向</th><th style="width:44%">做了什么、结果</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>找错帧</td><td>fitting（8 个点轨迹拟合的最大偏差）在 1,330 帧真值帧上找出全部 23 个错帧，误标 28 帧好帧。另外训练过两个学习型检测器（梯度提升树、裁剪图上的 ResNet-18 小网络），都没超过 fitting，和它组合最多多 0.02 AUC。热图熵和 fitting 合用只多 0.03 AUC，置信区间跨 0。</td><td>找错帧接近上限，再造检测器收益很小。</td></tr>
+<tr><td>修复</td><td>把超线的点换到同一张热图的第二峰，用人工标注范围两步验收。真值帧 23 个错帧里修好 12 个，7 个仍标出。逐帧人工核对：174 帧修复帧里 149 帧（87 %）修对；仍标出的 184 帧里 101 帧（59 %）真错，69 帧是误报。</td><td>修复本身大多是对的；问题是修不到的那部分。</td></tr>
+<tr><td>修不了的类型</td><td>视频 8：模型的瞳孔落在暗核上，标注在外圈，第二峰也不对。PCA 多找出来的成团错帧修不了。替换顺序是贪心的（先轮廓点后瞳孔点），9.8 % 的修复帧没换偏差最大的那个点。</td><td>需要别的候选来源，或者人工。</td></tr>
+<tr><td>删除、插值</td><td>线性插值短段内的可疑帧：18 帧变好、12 帧变差，像抛硬币，而且有时间上的代价。</td><td>不采用。</td></tr>
+<tr><td>时间平滑</td><td>瞳孔面积的 31 帧中值滤波被 Kaiwen 否决（影响和脑信号对齐）。</td><td>任何方法不能平滑；最多只改被标出的帧。</td></tr>
+<tr><td>多个模型</td><td>两个随机种子的模型错在同样的帧；在 108 帧上取平均：29 帧错，两个单独模型分别错 25、26 帧。</td><td>同一种网络换种子没用；不同网络还没试。</td></tr>
+<tr><td>训练帧来源</td><td>早期较弱模型的错帧放进训练会带来不同的错误模式，有害。</td><td>自动训练帧要来自足够好的模型。</td></tr>
+<tr><td>修复循环</td><td>19 个视频，第一圈检验帧错帧 266 → 88（629 帧），第二圈没看到效果。15 个视频的分层检验帧：第一圈后 73 个错帧里 44 个在"第一、二圈都标出"的 70 帧里，24 个在"只被第一圈标出"的帧里，没被标出的 60 帧 0 个错。</td><td>剩下的错帧集中、可定位。</td></tr>
+<tr><td>主动学习</td><td>第一批按图像聚类挑 20 帧，之后按跳变 + 聚类每步 20 帧，到平台各视频用 0 到 80 帧。视频 7、12 用前面视频的模型就够，0 帧。</td><td>没和随机或纯聚类选帧比过。</td></tr>
+<tr><td>训练配置</td><td>DeepLabCut 3.0.1，ResNet-50；增强：旋转 30°、缩放 0.5 到 1.25、运动模糊、高斯噪声。<b>遮挡（covering）和水平翻转没开</b>。</td><td>有现成、没用上的选项。</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>2　降低误差：训练阶段（让模型本身少犯错）</h2>
+<p class="sub">每条写：依据哪篇、证据有多强、放到我们这里要注意什么、代价。阅读程度标在论文名后。</p>
+
+<h3>2.1　换骨干网络、换预训练</h3>
+<ul>
+<li><b>依据</b>：Horse-10（Mathis 等，WACV 2021，全文）：ImageNet 上越好的骨干，在没见过的个体上越稳，误差对 ImageNet 准确率的斜率在新个体上是旧个体的约 3 倍（−0.93 % 对 −0.33 %）；预训练在新个体上比从头训练好 2 倍以上，但新旧个体之间仍差约 3 倍。Aharon 2025（全文）：在标注少时，ImageNet 上用 DINO 预训练的 ViT-S/16 比 ResNet-50 好。</li>
+<li><b>我们</b>：HRNet-W32 第 1 步已在队列（9 月选模型时排第二）。每个视频的"新个体"就是新的一天、新的状态，Horse-10 说明骨干的选择对这种跨视频的情况影响更大。</li>
+<li><b>代价</b>：每个视频每步训练约 4 小时；HRNet 需要你重新标第 2 批起的帧。ViT 骨干在 DeepLabCut 3.0.1 里要另外确认支持情况。</li>
+</ul>
+
+<h3>2.2　模拟遮挡的数据增强</h3>
+<ul>
+<li><b>依据</b>：Aharon 2025 / Lightning Pose 3D（全文 / 部分）训练时随机遮掉 10 % 到 50 % 的图块，作者说这比遮掉整个视角更稳定、结果更好。证据来自多相机模型，单相机的效果没有直接数字。</li>
+<li><b>我们</b>：DeepLabCut 3.0.1 自带 <code>covering</code> 选项（随机挖掉最多 10 个、边长 1 % 到 5 % 的小块，概率 0.5），我们的配置里没开。我们的错帧大多是眼睑、毛发、反光挡住瞳孔边缘，正是这种情况。</li>
+<li><b>代价</b>：改一行配置，每个视频重训一个模型约 4 小时，不用标注。可以先在 2 到 3 个视频上比较。</li>
+<li><b>注意</b>：水平翻转也没开。眼睛翻转后内外眼角、瞳孔左右要对调，必须先在配置里定义成对的点，否则会教错。</li>
+</ul>
+
+<h3>2.3　风格迁移增强</h3>
+<ul>
+<li><b>依据</b>：Hussein 等（CV4Animals 2025，全文）：把训练图换成其它图的"风格"加进训练，猫脸关键点 NME 9.144 → 7.638，失败率 21 → 11。只有一个数据集、一次运行。</li>
+<li><b>我们</b>：我们的视频之间亮度、对比度、红外反光不同，可能有用；但代价比遮挡增强高（要先生成图），优先级排后。</li>
+</ul>
+
+<h3>2.4　不加标注的训练损失</h3>
+<ul>
+<li><b>依据</b>：Lightning Pose（全文）在训练时对没标注的视频加约束。镜面小鼠数据、75 帧标注时，新个体上的误差 DeepLabCut 14.6 像素，加约束 10.0，再加时间上下文 8.8；但 631 帧标注时差别不明显。Deep Graph Pose（全文）也是类似思路。</li>
+<li><b>我们</b>：姿态 PCA 损失只看单帧的形状，不涉及时间，可以用；时间差损失会让模型偏向平滑，和规则冲突，不用。我们每个视频已有 20 到 80 帧标注 + 前面视频的几百帧，处在"帮助不大"的那一端。</li>
+<li><b>代价</b>：要换训练框架（Lightning Pose），工作量大。优先级低。</li>
+</ul>
+
+<h3>2.5　每个点单独的输出分支</h3>
+<ul>
+<li><b>依据</b>：ScarceNet（全文）：每个关键点一个独立分支，防止一个点的错标注通过共享特征拖累其它点。去掉这一项，5 种标注量下 mAP 降 0.008 到 0.013（表 5）。</li>
+<li><b>我们</b>：修复循环里加进训练的帧难免有错点，这个结构理论上能减小影响。但要改网络结构，收益小，排后。</li>
+</ul>
+</section>
+<section>
+<h2>3　降低误差：预测阶段（不重新训练，逐帧处理）</h2>
+<p class="sub">这些方法只改被标出的帧，不涉及时间，符合规则；大多只需要几分钟到几小时的计算，用已有的检验帧和真值帧就能打分。</p>
+
+<h3>3.1　修复时多给几个候选，用眼睛形状一起挑</h3>
+<ul>
+<li><b>依据</b>：DeepFly3D（我读全文）每张热图取 10 个局部峰，用骨架模型（相连两点的距离分布 + 多视角投影误差）一起挑一组，修掉剩余错误的 59 %（98.2 % → 99.2 %）。Zhou 2020（全文）在 16 个局部峰里重新打分，PoseTrack 上 74.8 → 76.7 mAP。都说明正确位置常常就在热图的其它峰里。</li>
+<li><b>我们</b>：现在每个可疑点只试第二峰，按固定顺序贪心地试。可以改成：每个可疑点取前 3 个峰，所有组合里挑姿态 PCA 误差最小、又能通过验收的一组。形状模型从已有标注帧学（我们已有姿态 PCA）。这是 DeepFly3D 思路的单相机二维版本，没找到人做过（见第 7 节）。</li>
+<li><b>代价</b>：只在被标出的帧上算热图峰（视频 15 的 4,799 帧用了 8 分钟），组合挑选几分钟。不用标注。</li>
+</ul>
+
+<h3>3.2　第二峰修不好时，用形状插值补点</h3>
+<ul>
+<li><b>依据</b>：SURABHI（全文）删掉最可疑的点，用其余点按形状模型插值补回，再用规则验收；把这些修过的帧加进训练，认对的牛多 22 %，而只加没修的帧反而让模型变差。Lightning Pose 的镜面鱼数据用多视角概率 PCA 补人工标注里被挡的点，多出 30 % 可用的训练点。</li>
+<li><b>我们</b>：可用姿态 PCA 由其余 7 个点推出被挡的那个点。适合"热图上根本没有正确峰"的情况（例如瞳孔边缘被眼睑完全挡住）。要注意：插值出来的点是"合理的"，不一定是"真的"，所以只适合放进训练集，不适合当最终的测量值，除非另有验收。</li>
+<li><b>代价</b>：几小时，不训练，不用标注。</li>
+</ul>
+
+<h3>3.3　测试时增强，逐帧取中位数</h3>
+<ul>
+<li><b>依据</b>：Liu 2021（全文，手和物体）对每帧做 8 种增强、取平均再当训练帧；ScarceNet 用"旋转缩放前后预测是否一致"判断能不能用；Denoise-and-Select（全文）对多个增强版本的热图取逐像素最大值。</li>
+<li><b>我们</b>：对被标出的帧做小角度旋转、缩放、亮度变化，各预测一次，取中位数作为一个修复候选；几次预测之间的分歧作为可疑程度。不涉及时间。</li>
+<li><b>代价</b>：只对被标出的帧做，每个视频几分钟到半小时。不用标注。</li>
+</ul>
+
+<h3>3.4　多个模型的结果聚合</h3>
+<ul>
+<li><b>依据</b>：Lightning Pose（全文）5 个模型对坐标取中位数，2 个模型就有提高；Aharon 2025（全文）3 个模型的中位数比任何一个单独模型好。但两篇都只换随机种子或数据划分；Lightning Pose 3D 自己指出所有模型一起错时救不了。</li>
+<li><b>我们</b>：两个种子已试过没用。不同骨干（ResNet-50 + HRNet-W32）还没试，HRNet 的模型跑完后就能比，见第 7 节。</li>
+<li><b>代价</b>：HRNet 已在队列；比较本身几分钟。</li>
+</ul>
+
+<h3>3.5　独立的第二来源核对瞳孔</h3>
+<ul>
+<li><b>依据</b>：瞳孔分割工具在人工轮廓上验证得不错：Lara-Dona 2021（全文）在 20 只没见过的小鼠的 636 帧上 IoU 0.93；MEYE（全文）Dice 84 %。SAM 2 零样本分割人眼瞳孔（全文）IoU 88 % 到 93 %，不用训练。Huang 2022（全文）把 DeepLabCut 和分割结果融合（他们用了卡尔曼滤波，我们不能照搬）。</li>
+<li><b>我们</b>：分割出来的瞳孔轮廓可以当一个和关键点模型无关的"裁判"：修复后的瞳孔点如果离轮廓很远就不收。要先试分割在我们红外、带毛发的图上行不行。</li>
+<li><b>代价</b>：SAM 2 不用训练，但每帧要给提示（可以用当前预测的瞳孔点当提示）；先在几十帧检验帧上试。</li>
+</ul>
+
+<h3>3.6　在候选里按时间连贯挑（Viterbi、DIPLOMAT）</h3>
+<ul>
+<li><b>依据</b>：Anipose 的 Viterbi 滤波（部分）在果蝇和人的数据上显著减小误差；DIPLOMAT（全文）把多只小鼠的身份互换从每个视频 60.3 次降到 7.3 次。</li>
+<li><b>我们</b>：它们只在已有候选里选，不产生平均出来的新坐标，但选的依据是"前后帧不该跳太远"，用了时间信息。<b>是否违反"不做时间平滑"要先问 Kaiwen</b>。即使不用作方法，也可以当对照。</li>
+</ul>
+
+<h2 style="margin-top:16pt">4　找错帧：还有哪些不用标注的信号</h2>
+<p>我们的 fitting 已经在真值帧上找全了错帧，所以下面这些主要用于<b>区分"标出了但其实没错"的误报</b>（仍标出的帧里约 4 成是误报），而不是多找错帧。</p>
+<table>
+<thead><tr><th style="width:24%">信号</th><th style="width:32%">依据</th><th style="width:16%">我们试过没有</th><th>放到我们这里</th></tr></thead>
+<tbody>
+<tr><td>多个模型之间的分歧</td><td>Aharon 2025（全文）转述 Lightning Pose：多个模型的方差比单个模型的置信度更能反映不确定度</td><td>同种网络两个种子：错在同样的帧</td><td>不同骨干的分歧值得试（第 7 节）</td></tr>
+<tr><td>增强前后的分歧</td><td>ScarceNet、Denoise-and-Select（全文）</td><td>没有</td><td>便宜，可和 3.3 一起做</td></tr>
+<tr><td>热图次峰和主峰的比、多峰熵</td><td>Liu 和 Ferrari 2017（全文）；Feng 2023 发现用来选帧不比随机好</td><td>热图熵 +0.03 AUC</td><td>已基本试过，收益小</td></tr>
+<tr><td>姿态 PCA 误差</td><td>Lightning Pose（全文）：姿态 PCA 误差和像素误差相关 0.91</td><td>在用</td><td>—</td></tr>
+<tr><td>学出来的"骨架是否异常"</td><td>SA2Net（只看到摘要）</td><td>类似的学习型检测器没超过 fitting</td><td>不建议</td></tr>
+<tr><td>瞳孔是否接近圆形（轴比）</td><td>IBL 视频白皮书（全文）用"圆形违规"找坏帧，再人工标注</td><td>瞳孔形状已在验收里</td><td>可当误报过滤的一个条件</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>5　修复循环本身怎么改</h2>
+
+<h3>5.1　交叉训练：不让模型给自己出训练帧</h3>
+<ul>
+<li><b>依据</b>：PLACL（ICLR 2022，全文）把没标注的数据分两半，各用"没见过这一半"的模型出标注。去掉交叉训练，LSPET 上 70.76 → 67.13 PCK，而且第一轮之后几乎不再提高（表 3、4.5 节）。用 5 % 标注 + 交叉训练，接近 100 % 标注的结果（LSPET 70.76 对 72.12）。Arazo 2020（全文）：用自己的预测训练会强化自己的错误。</li>
+<li><b>我们</b>：我们"第二圈没效果"和 PLACL 去掉交叉训练后的表现一样。可以把每个视频分成前后两半（或按时间块交错分），两个模型互相给对方那一半出训练帧。真值帧和检验帧的位置不变。</li>
+<li><b>代价</b>：每圈每个视频多训一个模型（约 4 小时）。不用标注。设计见第 7 节。</li>
+</ul>
+
+<h3>5.2　同一帧的自动标注只用一次</h3>
+<ul>
+<li><b>依据</b>：Feng 2023（全文）发现同一帧反复用自动标注会越来越差，规定每帧只用一次。STLD（全文）：把所有自动标注都用上的简单做法，两轮后标注噪声又上升。</li>
+<li><b>我们</b>：现在每圈都按每 30 帧取一帧，第二圈很可能用到和第一圈相同的帧。可以改成第二圈换一批帧（例如错开 15 帧）。代价极小。</li>
+</ul>
+
+<h3>5.3　训练集里放什么：只放修过的、还是全放</h3>
+<ul>
+<li><b>依据</b>：SURABHI（全文）：只加"本来就对"的帧让认对的牛从 1,865 降到 570；只加修过的难帧升到 2,279。Pavlakos 2017（全文）：只用自己最高点再训练，三维误差 56.89 → 55.13 毫米，几乎没变；用几何修正过的 70 % 最可信标注降到 47.83。Liu 2021（全文）：去掉任何一类过滤，结果都比不加自动标注还差。</li>
+<li><b>我们</b>：我们的训练集大部分是本来就对的帧。需要比较三种：全放（现在）、只放未标出的帧（不修复）、只放修过的帧 + 少量未标出的帧。前两种就是"不修复"对照。</li>
+</ul>
+
+<h3>5.4　圈数</h3>
+<p>已定最多两圈。文献一致：Charles 2016、PLACL、Chen 2022、Noisy Student（87.6 → 88.1 → 88.4 %）都是第一轮收益最大。多圈只在有外部信息（多相机）时持续有效，例如 MBW 三轮 33.3 → 28.3 → 23.1 毫米。</p>
+
+<h2 style="margin-top:16pt">6　节省人工</h2>
+
+<h3>6.1　选哪些帧给人标</h3>
+<ul>
+<li><b>依据</b>：标注很少时，随机和 k-means 选帧很强。Mittal 2019、Siméoni 2020、Bengar 2021（都全文，图像分类）：随机选帧 + 利用不标注的数据，常常不输各种主动学习规则。Taketsugu 2024（全文，单视频人体姿态）：5 % 标注时 k-means 比他们的方法好，只看不确定度的规则比随机还差。人体姿态主动学习各规则之间通常只差 1 到 2 个点（Learning Loss、VL4Pose、MATAL，全文）。动物工具（DeepLabCut、LEAP、SLEAP、DeepPoseKit）都没检验过自己的选帧规则比随机好。</li>
+<li><b>我们</b>：我们用的跳变 + k-means 可能不比纯 k-means 或随机好，没比过。</li>
+</ul>
+
+<h3>6.2　人只标"修不好"的帧</h3>
+<ul>
+<li><b>依据</b>：DeepFly3D（全文）自动修正后，仍对不上的帧才交给人改（约 6,000 张）。IBL 视频白皮书（全文）自动找坏帧（低置信度、跳变、瞳孔不圆）再人工标注，瞳孔网络三次迭代 924 → 2,030 → 4,018 帧，测试误差约 6 → 4 → 2 像素（只有柱状图）。Facemap（全文）：模型预测后人改再微调，10 帧就从 3.76 降到 2.43 像素。</li>
+<li><b>我们</b>：修复循环已经把剩余错帧集中到"反复被标出"的少数帧里（第 1 节）。人只标这些帧，比按跳变从全视频里挑更准。这是第 7 节第一个新方法的出发点。</li>
+</ul>
+
+<h3>6.3　少标、快标的工具</h3>
+<ul>
+<li><b>预标注 + 人改</b>：已在做（每批先由模型预标，再人工核对）。Facemap、LEAP 都用这种方式。</li>
+<li><b>点跟踪器传标注</b>：Pan 2025（CV4Animals 口头报告，全文）用通用点跟踪器把每 10 帧一帧的人工标注传到其它帧，60 帧的视频标 6 帧，81.6 % 的点误差在 4 像素内；但用模型预测代替人工标注时几乎没提高。可以用来加快检验帧的标注（标一帧，传到附近几帧再人工确认）。</li>
+<li><b>跨视频的通用模型</b>：视频 7、12 用前一个视频的模型就够，0 帧标注。SuperAnimal、Facemap 都是"先有通用模型，新数据少量微调"。用 19 个视频的全部标注训一个通用眼睛模型，新视频可能只需几帧。</li>
+<li><b>剩余错帧的估计</b>：按"被标出 / 没被标出"分层随机抽帧，约 470 帧就能给出整段视频剩余错帧比例的无偏估计（11-28 方案）。</li>
+</ul>
+</section>
+<section>
+<h2>7　没找到人做过、可以做实验的新方法</h2>
+<p class="sub">"没找到"指在这次和 11-28 的检索里没找到，不等于确定没人做过。每个方法都写了：要验证什么、最接近的论文和差别、做法、怎么打分（判定规则先定好）、代价。打分尽量用已有的人工标注（70 帧真值帧 / 视频、各圈盲标检验帧），不需要新标注的排前面。</p>
+
+<div class="card">
+<h3>新方法 1　修复候选池：多个热图峰 + 测试时增强 + 形状插值，用眼睛形状一起挑</h3>
+<p><b>要验证什么</b>：现在"只换第二峰、按固定顺序贪心试"修不到的帧，换一个更大的候选池能不能修好，同时不把好帧弄坏。</p>
+<p><b>最接近的</b>：DeepFly3D 取 10 个峰、用三维骨架挑（必须多相机）；VL4Pose 在热图局部峰里挑姿态（只有示意图）；Zhou 2020、DIPLOMAT 在候选里挑（用时间）；SURABHI 用形状插值补点（不用热图）。没见过单相机、逐帧、把这几种候选合在一起、用二维眼睛形状来挑，再回训练的。</p>
+<p><b>做法</b>：</p>
+<ol>
+<li>对每个被标出的帧、每个可疑点，候选 = 前 3 个热图峰 + 测试时增强（小旋转、缩放、亮度）预测的中位数 + 用其余点按姿态 PCA 插值的位置 + 原位置。</li>
+<li>可疑点最多取 3 个，组合最多几十种；挑姿态 PCA 误差最小、且通过现有两步验收的一组。都不通过就保持原样、继续标出。</li>
+<li>记录每个被采用的候选来自哪一类，看哪类有用。</li>
+</ol>
+<p><b>怎么打分（不用训练、不用新标注）</b>：在已有人工标注的帧上直接比修复后的位置：第一圈检验帧（629 帧）和真值帧。先定规则：新方法修好的错帧比现在多、且弄坏的好帧不比现在多，同一批帧上用 McNemar 检验，逐视频看方向。通过了再在 2 到 3 个视频上重跑第一圈，看训练后的效果。</p>
+<p><b>代价</b>：被标出的帧上算热图峰和增强预测，每个视频十几分钟到一小时；19 个视频约一天。不用标注。</p>
+</div>
+
+<div class="card">
+<h3>新方法 2　循环引导的定向标注（把"多标帧"和"不标帧"结合）</h3>
+<p><b>要验证什么</b>：先跑一圈修复，再让人只标"修复之后仍被标出"的帧，每一帧人工标注的收益是否比按跳变规则挑帧（现在的主动学习）更大。</p>
+<p><b>最接近的</b>：DeepFly3D 自动修正后剩下的交给人，但没有和其它选帧方式比；IBL 自动找坏帧再人工标，没有修复这一步、也没比较；Feng 2023 主动学习 + 自训练（人体、多相机，按多视角一致性选帧）。没见过"用修复循环的结果来决定人标哪些帧"，并和标准主动学习比同样帧数的。</p>
+<p><b>做法</b>（用对照实验的视频，起点都是 20 帧模型）：</p>
+<ol>
+<li>A 组：主动学习第 2 步（跳变 + 聚类，多标 20 帧，共 40 帧）：<b>现成的模型</b>，不用重跑。</li>
+<li>B 组：对照组第一圈（0 帧新标注）：正在跑。</li>
+<li>C 组（新）：对照组第一圈之后仍被标出的帧里，用聚类挑 20 帧给你标，加上第一圈修好的帧一起训练（共 40 帧人工标注）。</li>
+</ol>
+<p><b>怎么打分</b>：三组都在同一批真值帧和检验帧上数错帧。先定规则：C 组错帧少于 A 组、且逐视频多数方向一致，记为"定向标注更省人工"。</p>
+<p><b>代价</b>：每个视频你标 20 帧（5 个视频 100 帧），每个视频训练一次约 4 小时。</p>
+<p><b>意义</b>：如果成立，结论是"先自动修一圈，再把人工只花在修不好的帧上"，正好回答老师"最少人工"的问题，也是一篇文章最实用的结论。</p>
+</div>
+
+<div class="card">
+<h3>新方法 3　交叉训练的第二圈</h3>
+<p><b>要验证什么</b>：第二圈没效果，是不是因为模型在用自己的预测训练自己（学到并固化了自己的错）。</p>
+<p><b>最接近的</b>：PLACL（静态图片，人体和动物；交叉训练是它提高的主要来源之一）。没见过用在单个视频的修复循环里。</p>
+<p><b>做法</b>：</p>
+<ol>
+<li>把视频按时间分成交错的块（例如每 5 分钟一块，奇数块为 A、偶数块为 B），保证两半状态相近；真值帧、检验帧和两侧各 60 帧的保护区不变。</li>
+<li>第一圈各训两个模型：M<sub>A</sub> 只用 A 块的自动训练帧，M<sub>B</sub> 只用 B 块的。</li>
+<li>第二圈：B 块的训练帧由 M<sub>A</sub> 预测并修复，A 块的由 M<sub>B</sub> 出；再用全部帧训第二圈模型。</li>
+<li>对比：现在的第二圈（已有结果）。</li>
+</ol>
+<p><b>怎么打分</b>：第二圈检验帧（601 帧，已有）和真值帧。先定规则：交叉训练的第二圈错帧比普通第二圈少，且在第一圈到第二圈的种子噪声带之外。</p>
+<p><b>代价</b>：每个视频多训 2 到 3 个模型（约 8 到 12 小时）；先做 3 到 4 个第二圈有错帧可减的视频，约 2 天。不用标注。</p>
+</div>
+
+<div class="card">
+<h3>新方法 4　不同骨干网络是否错在不同的帧</h3>
+<p><b>要验证什么</b>：两个随机种子错在同样的帧（已试）；ResNet-50 和 HRNet-W32 结构不同，是否会错在不同的帧。如果是，两者的分歧可以当新的可疑信号，中位数可以当修复候选（并入新方法 1 的候选池）。</p>
+<p><b>最接近的</b>：Lightning Pose、Aharon 的集成都只换种子或数据划分；一般机器学习里换结构比换种子更能分散错误（Gontijo-Lopes 2022）。动物姿态里没找到混用骨干的。</p>
+<p><b>做法</b>：HRNet 第 1 步（视频 17、15）跑完后，和同样 20 帧标注的 ResNet 模型比：两者错帧的重合程度；逐帧取两者中位数后的错帧数；分歧作为找错信号和 fitting 比。</p>
+<p><b>代价</b>：HRNet 已在队列，分析几分钟。不用标注。之后若要做到平台，需要你标 HRNet 第 2 批起的帧。</p>
+</div>
+
+<div class="note">建议顺序：新方法 1（不训练，一天内能看到修复准确度）→ 新方法 4（队列跑完 HRNet 第 1 步就能分析）→ 新方法 3（约 2 天）→ 新方法 2（需要你标帧，等对照实验第一圈出结果后做）。和上一份 PDF 里的"不修复"对照一起，可以组成文章的方法部分。</div>
+</section>
+<style>
+  @page wide { size: A4 landscape; margin: 11mm 11mm 12mm 11mm; }
+  section.wide { page: wide; }
+  table.big { font-size: 7.8pt; line-height: 1.38; }
+  table.big th, table.big td { padding: 2.4pt 3.6pt; }
+  table.big td:first-child { font-weight: 600; }
+</style>
+<section>
+<h2>8　不建议的</h2>
+<ul>
+<li><b>时间平滑当主流程</b>（集成卡尔曼平滑、中值滤波、卡尔曼滤波、插值）：违反"不做时间平滑"。keypoint-MoSeq（部分）也指出先滤波会抹掉真实的行为切换；Lightning Pose 的瞳孔比较前对曲线做了 31 帧平滑。只能当标明的对照。</li>
+<li><b>继续加圈</b>：文献和我们的结果都说第一圈之后收益很小，而且有越训越偏的风险（Feng 2023、STLD、Arazo）。</li>
+<li><b>只靠置信度删帧</b>：所有瞳孔工具的做法（IBL、Pupil-DLC 等）。我们已经比它们多走了一步（修复），而且删帧会在时间上留缺口。</li>
+<li><b>再训练一个找错帧的检测器</b>：我们已试过两个，都没超过 fitting；而 fitting 已在真值帧上找全了错帧。</li>
+<li><b>用另一个模型的预测代替人工标注当起点</b>：Pan 2025 用模型预测代替人工标注时几乎没有提高；SuperAnimal 一类通用模型没有眼睛关键点。</li>
+</ul>
+</section>
+
+<section class="wide">
+<h2>9　总表</h2>
+<p class="sub">证据强弱：强 = 多篇、有对照的数字；中 = 一篇有数字或多篇定性；弱 = 只有间接或示意。机器时间按本机每训练一个模型约 4 小时估计。"新"表示没找到人做过（第 7 节）。</p>
+<table class="big">
+<thead><tr>
+<th style="width:15%">方法</th><th style="width:15%">依据</th><th style="width:5%">证据</th><th style="width:15%">预期作用</th><th style="width:11%">机器时间</th><th style="width:7%">要你标</th><th style="width:9%">规则（不平滑）</th><th style="width:11%">我们试过没有</th><th style="width:7%">建议</th>
+</tr></thead>
+<tbody>
+<tr><td>多峰 + 增强 + 插值的修复候选池，用眼睛形状一起挑（新）</td><td>DeepFly3D、Zhou 2020、SURABHI、Liu 2021</td><td>中</td><td>修好现在修不了的错帧</td><td>约 1 天（19 个视频，不训练）</td><td>0</td><td>符合</td><td>只试过第二峰</td><td>先做</td></tr>
+<tr><td>"只放未标出帧、不修复"的对照</td><td>SURABHI、Pavlakos 2017、Liu 2021</td><td>强</td><td>说明修复值不值得</td><td>约 2 天（10 个视频）</td><td>0</td><td>符合</td><td>没有</td><td>先做</td></tr>
+<tr><td>打开遮挡增强（covering）</td><td>Aharon 2025 / Lightning Pose 3D</td><td>弱到中（多相机）</td><td>被挡的瞳孔边缘更准</td><td>2 到 3 个视频约半天</td><td>0</td><td>符合</td><td>没有（配置里是空的）</td><td>先做</td></tr>
+<tr><td>测试时增强取中位数 + 分歧</td><td>Liu 2021、ScarceNet、Denoise-and-Select</td><td>中</td><td>修复候选 + 区分误报</td><td>每个视频几分钟到半小时</td><td>0</td><td>符合</td><td>没有</td><td>先做（并入候选池）</td></tr>
+<tr><td>不同骨干的分歧和中位数（新）</td><td>Lightning Pose、Aharon、Gontijo-Lopes</td><td>弱</td><td>新的可疑信号、修复候选</td><td>已在队列</td><td>0（做到平台要标）</td><td>符合</td><td>只试过同种网络换种子</td><td>HRNet 跑完就做</td></tr>
+<tr><td>交叉训练的第二圈（新）</td><td>PLACL、Arazo</td><td>中（图片）</td><td>让第二圈有效果</td><td>约 2 天（3 到 4 个视频）</td><td>0</td><td>符合</td><td>没有</td><td>第二批</td></tr>
+<tr><td>每帧自动标注只用一次</td><td>Feng 2023、STLD</td><td>中</td><td>减少第二圈的偏差</td><td>和第二圈一起</td><td>0</td><td>符合</td><td>没有</td><td>第二批（改动小）</td></tr>
+<tr><td>循环引导的定向标注（新）</td><td>DeepFly3D、IBL 白皮书、Feng 2023</td><td>中</td><td>同样人工，错帧更少</td><td>每个视频约 4 小时</td><td>每个视频 20 帧</td><td>符合</td><td>没有</td><td>对照实验第一圈后</td></tr>
+<tr><td>换骨干 / 更好的预训练</td><td>Horse-10、Aharon 2025</td><td>强</td><td>新视频上更稳</td><td>每个视频每步约 4 小时</td><td>HRNet 第 2 批起要标</td><td>符合</td><td>HRNet 在队列</td><td>进行中</td></tr>
+<tr><td>瞳孔分割当独立核对（SAM 2 等）</td><td>Lara-Dona 2021、MEYE、SAM 2 瞳孔</td><td>中（人眼、其它小鼠数据）</td><td>否决错误的瞳孔修复</td><td>先试几十帧</td><td>0</td><td>符合</td><td>没有</td><td>小试</td></tr>
+<tr><td>随机或纯 k-means 选帧的对照</td><td>Mittal、Siméoni、Bengar、Taketsugu</td><td>强（图像）</td><td>检验主动学习组够不够强</td><td>每个视频约 4 小时</td><td>每个视频 20 帧</td><td>符合</td><td>没有</td><td>可选</td></tr>
+<tr><td>跨视频的通用眼睛模型</td><td>SuperAnimal、Facemap；我们的视频 7、12</td><td>中</td><td>新视频少标</td><td>一次约半天到一天</td><td>0（用已有标注）</td><td>符合</td><td>部分（带入前面视频的标注）</td><td>可选</td></tr>
+<tr><td>点跟踪器传标注（加快检验帧标注）</td><td>Pan 2025</td><td>中</td><td>标注更快</td><td>每个视频几分钟</td><td>人工确认</td><td>不影响结果</td><td>没有</td><td>可选</td></tr>
+<tr><td>风格迁移增强</td><td>Hussein 2025</td><td>弱（一个数据集）</td><td>跨视频更稳</td><td>较多</td><td>0</td><td>符合</td><td>没有</td><td>暂缓</td></tr>
+<tr><td>姿态 PCA 训练损失（Lightning Pose）</td><td>Lightning Pose、Deep Graph Pose</td><td>中（只在标注很少时）</td><td>标注少时更准</td><td>要换框架</td><td>0</td><td>PCA 符合，时间损失不符合</td><td>没有</td><td>暂缓</td></tr>
+<tr><td>每个点独立输出分支</td><td>ScarceNet</td><td>弱（约 0.01 mAP）</td><td>减少错点互相影响</td><td>要改网络</td><td>0</td><td>符合</td><td>没有</td><td>暂缓</td></tr>
+<tr><td>Viterbi / DIPLOMAT 在候选里选</td><td>Anipose、DIPLOMAT</td><td>中</td><td>修复对照或方法</td><td>几小时</td><td>0</td><td>要问 Kaiwen（用了时间）</td><td>没有</td><td>先问</td></tr>
+<tr><td>剩余错帧分层抽样估计</td><td>11-28 方案</td><td>—</td><td>给出无偏的剩余错帧比例</td><td>0</td><td>约 470 帧</td><td>不影响结果</td><td>方案已写</td><td>等你定</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>附录　引用的论文和阅读程度</h2>
+<p class="sub">全文 = 正文和方法从头读完；部分 = 只读了相关章节；摘要 = 只读到摘要，本文不用它的数字。"我"= 我自己读，其余为阅读助手读、我抽查。详细卡片在 <code>tools/relwork_1129/cards/</code>，完整的对比在 <code>related_work_comparison_2026-11-29.pdf</code>。</p>
+<table>
+<thead><tr><th style="width:36%">论文</th><th style="width:12%">读到</th><th>本文用到它的地方</th></tr></thead>
+<tbody>
+<tr><td>DeepFly3D，Günel 等，eLife 2019</td><td>全文（我）</td><td>多峰候选 + 骨架挑选；人只改剩下的帧</td></tr>
+<tr><td>Aharon 等，arXiv 2510.09903，2025；Lightning Pose 3D，bioRxiv 2026</td><td>全文（我）/ 部分（我）</td><td>遮挡训练；集成中位数；低方差帧再训练</td></tr>
+<tr><td>Lightning Pose，Biderman 等，Nature Methods 2024</td><td>全文</td><td>不加标注的训练损失；找错信号；瞳孔集成平滑</td></tr>
+<tr><td>Charles 等，CVPR 2016</td><td>全文（我）</td><td>单视频自训练，收益逐轮变小</td></tr>
+<tr><td>SuperAnimal，Ye 等，Nature Communications 2024</td><td>部分（我）</td><td>只过滤不修复的单视频自适应；通用模型</td></tr>
+<tr><td>ScarceNet，Li 和 Lee，CVPR 2023</td><td>全文（我）</td><td>增强前后一致才重标；每点独立分支</td></tr>
+<tr><td>Anipose，Karashchuk 等，Cell Reports 2021</td><td>部分（我）</td><td>Viterbi 在候选里选</td></tr>
+<tr><td>SURABHI，Ramesh 和 Reibman，Sensors 2024</td><td>全文（数字我核过）</td><td>形状插值补点；只放修过的帧；只加简单帧反而变差</td></tr>
+<tr><td>Pavlakos 等，CVPR 2017</td><td>全文（数字我核过）</td><td>只用自己最高点再训练几乎没用</td></tr>
+<tr><td>Zhou、Ren、Hua，ECCV 2020</td><td>全文（数字我核过）</td><td>在 16 个局部峰里重新打分</td></tr>
+<tr><td>DIPLOMAT，Robinson 等，bioRxiv 2025</td><td>全文（数字我核过）</td><td>概率图上的 Viterbi + 骨架项</td></tr>
+<tr><td>Liu 等，CVPR 2021（手和物体）</td><td>全文</td><td>8 种增强取平均；去掉过滤反而更差</td></tr>
+<tr><td>Denoise-and-Select，Yu 等，WACV 2024</td><td>全文</td><td>增强版本的热图合并</td></tr>
+<tr><td>PLACL，Wang 等，ICLR 2022</td><td>全文</td><td>交叉训练</td></tr>
+<tr><td>Feng 等，WACV 2023</td><td>全文</td><td>主动学习 + 自训练；每帧只用一次</td></tr>
+<tr><td>STLD，Jin 等，IEEE TIP 2024</td><td>全文</td><td>全部使用自动标注时噪声两轮后回升</td></tr>
+<tr><td>MBW，Dabhi 等，NeurIPS 2022</td><td>全文</td><td>多相机时多轮仍有效</td></tr>
+<tr><td>Noisy Student，Xie 等，CVPR 2020；Arazo 等 2020</td><td>部分；全文</td><td>后几轮收益小；确认偏差</td></tr>
+<tr><td>Horse-10，Mathis 等，WACV 2021</td><td>全文</td><td>骨干和预训练对新个体的影响</td></tr>
+<tr><td>Hussein 等，CV4Animals 2025</td><td>全文</td><td>风格迁移增强</td></tr>
+<tr><td>Pan 等，CV4Animals 2025</td><td>全文</td><td>点跟踪器传标注</td></tr>
+<tr><td>Deep Graph Pose，Wu 等，NeurIPS 2020</td><td>全文</td><td>半监督训练损失</td></tr>
+<tr><td>keypoint-MoSeq，Weinreb 等，Nature Methods 2024</td><td>部分</td><td>滤波会抹掉真实变化</td></tr>
+<tr><td>Mittal 2019、Siméoni 2020、Bengar 2021</td><td>全文</td><td>少量标注时随机 + 不标注数据很强</td></tr>
+<tr><td>Taketsugu 和 Ukita，WACV 2024</td><td>全文</td><td>k-means 选帧强于不确定度</td></tr>
+<tr><td>Liu 和 Ferrari 2017；Learning Loss 2019；VL4Pose 2022；MATAL 2022</td><td>全文</td><td>人体姿态主动学习规则之间差别小</td></tr>
+<tr><td>DeepLabCut（Nath 等 2019 预印本）、LEAP、SLEAP、DeepPoseKit</td><td>全文</td><td>选帧规则从未和随机比过；预标注 + 人改</td></tr>
+<tr><td>IBL 视频白皮书 2022</td><td>全文</td><td>自动找坏帧 + 人工标注的迭代</td></tr>
+<tr><td>Facemap，Syeda 等，Nature Neuroscience 2024</td><td>全文</td><td>人改预测后微调，10 帧见效</td></tr>
+<tr><td>MEYE 2021；Lara-Dona 2021；Huang 2022；SAM 2 瞳孔分割 2024</td><td>全文</td><td>瞳孔分割当独立核对</td></tr>
+<tr><td>Gontijo-Lopes 等，ICLR 2022</td><td>全文（11-28）</td><td>不同结构比不同种子更能分散错误</td></tr>
+<tr><td>SA2Net，Han 等，IEEE TCSVT 2025</td><td>只看到搜索摘要</td><td>学出来的骨架异常判断（不用它的数字）</td></tr>
+</tbody>
+</table>
+</section>
+</body>
+</html>
