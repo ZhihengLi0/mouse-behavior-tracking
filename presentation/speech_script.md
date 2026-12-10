@@ -1,14 +1,14 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1130 秒（18.8 分钟，2114 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 950 秒（15.8 分钟，1776 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1150 秒（19.2 分钟，2139 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 955 秒（15.9 分钟，1778 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1130 s (2114 words). 15-minute version: skip the 3 slides marked ★, about 950 s (1776 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1150 s (2139 words). 15-minute version: skip the 3 slides marked ★, about 955 s (1778 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
 记号：**加粗** = 指着屏幕说的句子；*灰色斜体* = 只给自己看的提示；★ = 15 分钟版跳过。
 
-时间（秒）：1 Title 35，2 What the lab needs 55，3 Data and the eight points 55，4 The pipeline 85，5 Labels needed per new video 80，6 ★One model for all videos 45，7 What counts as a wrong frame 75，8 Finding wrong frames without labels 75，9 Repair: second heat-map peak, checked by shape 85，10 Retrain on the video's own frames 50，11 Result on all 19 videos 60，12 ★Which frames carry the gain, and more turns 65，13 How many frames are still wrong 80，14 Do we need active learning? 75，15 What you get: pupil area, eye opening, position 70，16 ★Related work 70，17 Summary, and what is still open 70；合计约 1130 秒（不含 ★：950 秒）。
+时间（秒）：1 Title 35，2 What the lab needs 50，3 Data and the eight points 55，4 The pipeline 75，5 Labels needed per new video 80，6 ★One model for all videos 60，7 What counts as a wrong frame 75，8 Finding wrong frames without labels 80，9 Repair: second heat-map peak, checked by shape 85，10 Retrain on the video's own frames 50，11 Result on all 19 videos 65，12 ★Which frames carry the gain, and more turns 65，13 How many frames are still wrong 80，14 Do we need active learning? 85，15 What you get: pupil area, eye opening, position 70，16 ★Related work 70，17 Summary, and what is still open 70；合计约 1150 秒（不含 ★：955 秒）。
 
 ---
 
@@ -23,13 +23,13 @@
 
 ---
 
-## Slide 2: What the lab needs（约 55 秒）
+## Slide 2: What the lab needs（约 50 秒）
 
 *只说一件事：每一帧都要对，所以不做平滑；留下两个问题。*
 
-**中文**：先让大家有一个共同的了解，我从目标讲起。组里用一台红外相机拍头部固定的小鼠的眼睛。**这是一帧原始图像。**我们想从这些视频里得到每一帧的三样东西：瞳孔大小、眨眼、眼睛的位置。之后这些信号要和脑信号逐帧对比。所以每一帧自己都要对，我们也不做时间平滑。这样就剩下两个问题。第一，人要标多少帧？第二，模型跑完之后，哪些帧可以信？
+**中文**：我从目标讲起。组里用一台红外相机拍头部固定的小鼠的眼睛。**这是一帧原始图像。**我们想从这些视频里得到每一帧的三样东西：瞳孔大小、眨眼、眼睛的位置。之后这些信号要和脑信号逐帧对比。所以每一帧自己都要对，我们也不做时间平滑。这样就剩下两个问题。第一，人要标多少帧？第二，模型跑完之后，哪些帧可以信？
 
-**English**: To get everyone on the same page, I start with the goal. The lab records the eye of a head-fixed mouse with an infrared camera. **This is one raw frame.** From these videos we want three things for every frame: the pupil size, the blinks, and the eye position. Later these signals are compared with brain signals, frame by frame. So each frame has to be right on its own, and we do not smooth over time. This leaves two questions. First, how many frames does a person have to label? Second, after the model runs, which frames can we trust?
+**English**: I start with the goal. The lab records the eye of a head-fixed mouse with an infrared camera. **This is one raw frame.** From these videos we want three things for every frame: the pupil size, the blinks, and the eye position. Later these signals are compared with brain signals, frame by frame. So each frame has to be right on its own, and we do not smooth over time. This leaves two questions. First, how many frames does a person have to label? Second, after the model runs, which frames can we trust?
 
 
 ---
@@ -45,35 +45,35 @@
 
 ---
 
-## Slide 4: The pipeline（约 85 秒）
+## Slide 4: The pipeline（约 75 秒）
 
 *两个循环：上面是主动学习（人标），下面是修复再训练（不加标注）；每圈之后人工抽查。*
 
-**中文**：这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。**上面这个小循环是主动学习**：电脑挑出下一批 20 帧，人来标，再训练，直到误差不再下降。大多数视频到 20 到 40 帧就停。第三步，找出不该信的帧，只用模型的预测。第四步，在这些帧里，用模型自己的热图把错的点修好，只有眼睛的形状合理才接受。第五步，再训练一次，这次把这个视频里模型自己预测的帧也放进去。**这就是循环的一圈。**每一圈之后，我们人工再标一批新的帧，量一量模型是不是真的变好了。下面一步一步讲。
+**中文**：这一页是整个流程。**第一步是唯一由人做的一步**：在新视频上标 20 帧。第二步，训练一个 DeepLabCut 模型，预测每一帧。**上面这个小循环是主动学习**：电脑挑出下一批 20 帧，人来标，再训练，直到误差不再下降。第三步，找出不该信的帧。第四步，在这些帧里，用模型自己的热图把错的点修好。第五步，再训练一次，这次把这个视频里模型自己预测的帧也放进去。**这就是循环的一圈。**每一圈之后，我们人工再标一批新的帧，量一量模型是不是真的变好了。下面一步一步讲。
 
-**English**: This is the whole pipeline. **Step one is the only step done by a person**: we label 20 frames of the new video. Step two: we train a DeepLabCut model and predict every frame. **The small loop on top is active learning.** The computer picks the next 20 frames, a person labels them, and we train again, until the error stops improving. Most videos stop at 20 to 40 labels. Step three: we find the frames we should not trust, using only the predictions. Step four: in those frames we repair the wrong points with the model's own heat map, and we accept a repair only if the eye shape looks right. Step five: we train again, and now we add frames of this video that the model predicted itself. **That is one turn of the loop.** After each turn we label a new sample by hand, to measure whether the model really got better. Now the steps one by one.
+**English**: This is the whole pipeline. **Step one is the only step done by a person**: we label 20 frames of the new video. Step two: we train a DeepLabCut model and predict every frame. **The small loop on top is active learning.** The computer picks the next 20 frames, a person labels them, and we train again, until the error stops improving. Step three: we find the frames we should not trust. Step four: in those frames we repair the wrong points with the model's own heat map. Step five: we train again, and now we add frames of this video that the model predicted itself. **That is one turn of the loop.** After each turn we label a new sample by hand, to measure whether the model really got better. Now the steps one by one.
 
 
 ---
 
 ## Slide 5: Labels needed per new video（约 80 秒）
 
-*只说一件事：19 个视频里 16 个，40 帧以内就到平台。*
+*只说一件事：19 个视频里 16 个，40 帧以内就到平台。图：一块一个视频，彩色线是这个视频自己的下降。*
 
-**中文**：第一点，一个新视频要标多少帧？新视频先标 20 帧，训练，在 50 张测试帧上量误差。然后再标 20 帧，直到误差不再下降就停。这个点我们叫平台点。这就是上一页的主动学习循环。**左图每根柱子是一个视频，高度是到平台点时的标注数，颜色是小鼠。**19 个视频里有 16 个只需要 40 帧或更少。**右图是误差，单位是像素，对数坐标。空心圈是这个视频还没有自己的标注时，实心点是平台点。**看视频 1，它是一只新小鼠的第一个视频。没有标注时误差是 208 像素，标了 20 帧之后是 10 像素。
+**中文**：第一点，一个新视频要标多少帧？我们每次标 20 帧，等这个视频测试帧上的误差不再下降就停。这个点我们叫平台点。**这张图是全部 19 个视频。每一块是一个视频，按训练的顺序。在一块里面，横轴是这个视频自己的标注数，从 0 重新开始。纵轴是它测试帧上的误差，单位是像素，对数坐标。****彩色的线是这一块的视频。空心圈是它还没有自己的标注的时候。**看视频 1，它是一只新小鼠的第一个视频。没有标注时误差是 208 像素，标了 20 帧之后是 10 像素。19 个视频里有 16 个，标到 40 帧或更少就停了。灰色的线是其他视频。
 
-**English**: First, how many labels does a new video need? For a new video we label 20 frames, train, and measure the error on 50 test frames. Then we label 20 more, and we stop when the error stops improving. We call that point the plateau. This is the active learning loop from the last slide. **On the left, each bar is one video. The height is the number of labels at the plateau, and the colour is the mouse.** 16 of the 19 videos need 40 labels or fewer. **On the right is the error in pixels, on a log scale. The open circle is before the video has its own labels, and the filled dot is at the plateau.** Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10.
+**English**: First, how many labels does a new video need? We label 20 frames at a time, and we stop when the error on the video's test frames stops improving. We call that point the plateau. **This figure shows all 19 videos. Each block is one video, in the order we trained them. Inside a block, x is the number of labels of that video, starting again at zero. And y is the error on its test frames, in pixels, on a log scale.** **The coloured line is the video of that block. The open circle is before it has any label of its own.** Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10. 16 of the 19 videos stop with 40 labels or fewer. The grey lines are the other videos.
 
 
 ---
 
-## Slide 6: ★ One model for all videos（约 45 秒）
+## Slide 6: ★ One model for all videos（约 60 秒）
 
-*（15 分钟版跳过）只说一件事：新视频不伤旧视频。*
+*（15 分钟版跳过）只说一件事：同一张图，每个视频一种颜色画到最后，线是平的，新视频不伤旧视频。*
 
-**中文**：每个视频都要单独一个模型吗？不用。每个新视频都是和前面所有视频的标注一起训练的，所以最后一个模型见过全部 19 个视频。这里我用最后这个模型去测每个视频的测试帧。**空心圈是每个视频自己在平台点的模型，实心点是最后这个模型。**几乎每个视频上两者都很接近。所以加入新视频不会让旧视频变差，一个模型可以用于所有视频。
+**中文**：每个视频都要单独一个模型吗？不用。每个新视频都是和前面所有视频的标注一起训练的。**这是同一张图。现在每个视频在自己那一块之后，一直保持一种颜色。粗线是它的测试误差，用后面每一个模型去量。**如果新视频会伤到旧视频，这些线就会往上走。但它们是平的，一直到最右边。最右边的数字是最后一个模型的误差，它见过全部 19 个视频：3.5 到 21.1 像素。所以加入新视频不会让旧视频变差，一个模型可以用于所有视频。
 
-**English**: Do we need one model per video? No. Each new video is trained together with the labels of all earlier videos. So the last model has seen all 19 videos. Here I test this last model on the test frames of every video. **The open circles are each video's own model at its plateau. The filled dots are the last model.** The two are close on almost every video. So adding new videos does not hurt the old ones, and one model can serve all the videos.
+**English**: Do we need one model per video? No. Each new video is trained together with the labels of all earlier videos. **This is the same figure. Now each video keeps one colour after its own block. The bold line is its test error, measured with every later model.** If new videos hurt the old ones, these lines would go up. But they stay flat, all the way to the right end. The numbers at the right end are the last model, which has seen all 19 videos: 3.5 to 21.1 pixels. So adding new videos does not make the old ones worse, and one model can serve all the videos.
 
 
 ---
@@ -89,13 +89,13 @@
 
 ---
 
-## Slide 8: Finding wrong frames without labels（约 75 秒）
+## Slide 8: Finding wrong frames without labels（约 80 秒）
 
-*只说一件事：两种信号并列，都找出全部 23 帧，只标出约 4% 的帧。*
+*只说一件事：两种信号并列，都找出全部 23 帧，只标出约 4% 的帧。图：每个视频两根柱，蓝 fitting，红 PCA。*
 
-**中文**：第二点，没有标注，怎么找出错帧？我们并列用两种信号。第一种叫 fitting。它用一个时间序列模型，根据前面的帧预测每个点应该在哪里。如果一个点离这个预测很远，这一帧就被标出。所以 fitting 看的是时间上的跳变。第二种是对眼睛形状做 PCA，形状是从这个视频的标注帧学来的。如果 8 个点不符合这个形状，这一帧就被标出。**左图：两种信号都找出了全部 23 张错帧。中图：它们误标的对帧，1,307 张里分别是 28 张和 14 张。右图：整段视频里被标出的帧的比例**，两种合起来是 4.2%。所以已知的错帧我们都能抓到，而且只需要看大约 4% 的视频。
+**中文**：第二点，没有标注，怎么找出错帧？我们并列用两种信号。第一种叫 fitting。它用一个时间序列模型，根据前面的帧预测每个点的位置。如果一个点离这个预测很远，这一帧就被标出。第二种是对眼睛形状做 PCA，形状是从这个视频的标注帧学来的。如果 8 个点不符合这个形状，这一帧就被标出。**每一对柱子是一个视频。蓝色是 fitting 标出的帧占这个视频的比例，红色是 PCA。**视频 1 最高，它是那只新小鼠。在真值帧上，两种信号都找出了全部 23 张错帧。把所有视频合起来，fitting 标出 3.8% 的帧，PCA 标出 2.4%，两种合起来是 4.2%。所以已知的错帧我们都能抓到，而且只需要看大约 4% 的视频。
 
-**English**: Second, how do we find wrong frames without labels? We use two signals, side by side. The first we call fitting. A time-series model predicts where each point should be, from the frames before. If a point is far from that prediction, the frame is flagged. So fitting sees jumps in time. The second is a PCA of the eye shape, learned from the labeled frames of this video. If the eight points do not fit that shape, the frame is flagged. **On the left: both signals find all 23 wrong frames. In the middle: the right frames they flag by mistake, 28 and 14 of 1,307. On the right: the share of all frames that get flagged**, 4.2 percent for the two together. So we catch every known wrong frame, and we only need to look at about 4 percent of the video.
+**English**: Second, how do we find wrong frames without labels? We use two signals, side by side. The first we call fitting. A time-series model predicts each point from the frames before. If a point is far from that prediction, the frame is flagged. The second is a PCA of the eye shape, learned from the labeled frames of this video. If the eight points do not fit that shape, the frame is flagged. **Each pair of bars is one video. Blue is the share of its frames that fitting flags, and red is the PCA.** Video 1, the new mouse, is the highest. On the truth frames, both signals find all 23 wrong frames. Over all videos, fitting flags 3.8 percent of the frames, the PCA 2.4, and the two together 4.2 percent. So we catch every known wrong frame, and we look at only about 4 percent of the video.
 
 
 ---
@@ -122,13 +122,13 @@
 
 ---
 
-## Slide 11: Result on all 19 videos（约 60 秒）
+## Slide 11: Result on all 19 videos（约 65 秒）
 
 *主结果：266 → 88，18 个视频变好；真值帧 23 → 8。*
 
-**中文**：现在是主要结果，全部 19 个视频。为了检验这个循环，我们人工新标了一批帧，每个视频大约 30 帧，一共 629 帧。这些帧主要是从被标出的帧里抽的，所以数字看起来偏高。标的人只看图像，看不到模型的点。**灰色是平台点的模型，也就是循环之前。粉色是循环一圈之后。**错帧从 266 降到 88。19 个视频里 18 个错帧变少了，没有一个变多。在 1,330 张真值帧上，错帧从 23 降到 8。所以循环一圈就去掉了大约三分之二的错帧，而且没有多标一帧。
+**中文**：现在是主要结果，全部 19 个视频。为了检验这个循环，我们人工新标了一批帧，每个视频大约 30 帧，一共 629 帧。这些帧主要是从被标出的帧里抽的，所以数字看起来偏高。标的人只看图像，看不到模型的点。**每一对柱子是一个视频。灰色是起点的模型，也就是平台点的模型，循环之前。粉色是循环一圈之后。**错帧从 266 降到 88。19 个视频里 18 个错帧变少了，没有一个变多。在 1,330 张真值帧上，错帧从 23 降到 8。所以循环一圈就去掉了大约三分之二的错帧，而且没有多标一帧。
 
-**English**: Now the main result, on all 19 videos. To check the loop, we labeled new frames by hand, about 30 per video, 629 in total. We drew them mostly from flagged frames, so the counts look high. The labeler saw only the image, not the model's points. **Grey is the plateau model, before the loop. Pink is after one turn.** The wrong frames fall from 266 to 88. 18 of the 19 videos have fewer wrong frames, and none has more. On our 1,330 truth frames, the wrong frames go from 23 to 8. So one turn of the loop removes about two thirds of the wrong frames, with no extra labeling.
+**English**: Now the main result, on all 19 videos. To check the loop, we labeled new frames by hand, about 30 per video, 629 in total. We drew them mostly from flagged frames, so the counts look high. The labeler saw only the image, not the model's points. **Each pair of bars is one video. Grey is the starting model: the plateau model, before the loop. Pink is after one turn.** The wrong frames fall from 266 to 88. 18 of the 19 videos have fewer wrong frames, and none has more. On our 1,330 truth frames, the wrong frames go from 23 to 8. So one turn of the loop removes about two thirds of the wrong frames, with no extra labeling.
 
 
 ---
@@ -148,31 +148,31 @@
 
 *只说一件事：按层抽样估整段；视频 15：3.2% → 1.0%；上限还有约 6%。*
 
-**中文**：那么整段视频里还有多少帧是错的？这里用视频 15 做例子，讲我们怎么估。每一帧按它在各圈里被标出的次数，分到五层之一。**左图是每一层有多大：87% 的帧从来没被 fitting 或 PCA 标出，而且很稳定。****右图：从每一层取一些帧，人工标注。灰色是平台点的模型，粉色是循环之后。**在稳定的那一层，80 帧里 0 帧错。在每次都被标出的那一层，循环之前 19 帧里 17 帧错，之后是 11 帧。按每一层的大小加权，循环之前整段视频有 3.2% 的帧是错的，之后是 1.0%。要提醒一点：稳定的那一层只查了 80 帧，所以上限仍然有大约 6%。
+**中文**：那么整段视频里还有多少帧是错的？这是我们对视频 15 的估计。每一帧按它在各圈里被标出的次数，分到五层之一。**左图是每一层有多大：87% 的帧从来没被 fitting 或 PCA 标出，而且很稳定。****右图：从每一层取一些帧，人工标注。灰色是平台点的模型，粉色是循环之后。**在稳定的那一层，80 帧里 0 帧错。在每次都被标出的那一层，循环之前 19 帧里 17 帧错，之后是 11 帧。按每一层的大小加权，循环之前整段视频有 3.2% 的帧是错的，之后是 1.0%。要提醒一点：稳定的那一层只查了 80 帧，所以上限仍然有大约 6%。
 
-**English**: So how many frames of a whole video are still wrong? Here is our estimate, with video 15 as the example. Every frame goes into one of five layers, by how often it was flagged across the turns. **On the left is the size of each layer: 87 percent of the video is never flagged by fitting or PCA, and stable.** **On the right, we take frames from each layer and label them by hand. Grey is the plateau model, pink is after the loop.** In the stable layer, 0 of 80 frames are wrong. In the layer that is flagged every time, 17 of 19 are wrong before the loop, and 11 after. Weighted by the size of the layers, that is 3.2 percent of the whole video before the loop, and 1.0 percent after. One caution: we checked only 80 stable frames, so the upper limit is still about 6 percent.
+**English**: So how many frames of a whole video are still wrong? Here is our estimate for video 15. Every frame goes into one of five layers, by how often it was flagged across the turns. **On the left is the size of each layer: 87 percent of the video is never flagged by fitting or PCA, and stable.** **On the right, we take frames from each layer and label them by hand. Grey is the plateau model, pink is after the loop.** In the stable layer, 0 of 80 frames are wrong. In the layer that is flagged every time, 17 of 19 are wrong before the loop, and 11 after. Weighted by the size of the layers, that is 3.2 percent of the whole video before the loop, and 1.0 percent after. One caution: we checked only 80 stable frames, so the upper limit is still about 6 percent.
 
 
 ---
 
-## Slide 14: Do we need active learning?（约 75 秒）
+## Slide 14: Do we need active learning?（约 85 秒）
 
-*只说一件事：20 帧直接进循环，整段错帧 0.2% 到 1.1%，不比平台点差；只有 4 个视频，不下判断。*
+*只说一件事：20 帧直接进循环，整段错帧 0.2% 到 1.1%，不比平台点差；只有 4 个视频，不下判断。图：每个视频左边一组是直接循环，右边一组是平台点加循环。*
 
-**中文**：有了这个估计，就可以问一个新问题：真的需要一直标到平台点吗？这里我们标到 20 帧就停，直接开始循环。目前做了四个视频。**深灰是 20 帧的模型，棕色是它循环之后。黑色是平台点的模型，用了这个视频的 40 到 80 帧标注，粉色是它循环之后。**棕色的柱子在 0.2% 到 1.1% 之间。四个视频上它都不比黑色高。细线是 95% 区间，它们大部分是重叠的。有一点稍差：中位误差高了眼宽的 0.3 到 0.7 个百分点。所以我们现在不下判断。但 20 帧加上循环可能就够了。
+**中文**：有了这个估计，就可以问一个新问题：真的需要一直标到平台点吗？这里我们标到 20 帧就停，直接开始循环，目前做了四个视频。**每个视频左边一组是直接循环这条路。深灰是 20 帧的模型，粉、紫、棕是循环的第 1、2、3 圈。右边一组从黑色的平台点模型开始，它用了 40 到 80 帧标注。斜线的柱子是它之后的循环。**棕色实心的柱子，也就是 20 帧加三圈循环，在 0.2% 到 1.1% 之间，四个视频上都不比黑色高。细线是 95% 区间，它们大部分是重叠的。有一点稍差：中位误差高了眼宽的 0.3 到 0.7 个百分点。所以我们现在不下判断。但 20 帧加上循环可能就够了。
 
-**English**: This estimate lets us ask a new question: do we need to label up to the plateau at all? Here we stop at 20 labels and start the loop directly. So far this is done on four videos. **Dark grey is the model with 20 labels, and brown is the same model after the loop. Black is the plateau model, with 40 to 80 labels of the video, and pink is the plateau model after the loop.** The brown bars are between 0.2 and 1.1 percent. On all four videos they are not higher than the black bars. The thin lines are the 95 percent intervals, and they overlap widely. One thing is slightly worse: the median error is 0.3 to 0.7 points of the eye width higher. So we do not judge this yet. But 20 labels and the loop may be enough.
+**English**: This estimate lets us ask a new question: do we need to label up to the plateau at all? Here we stop at 20 labels and start the loop directly, on four videos so far. **In each video, the left group is this direct route. Dark grey is the model with 20 labels. Pink, purple and brown are turns one, two and three of the loop. The right group starts from the plateau model in black, with 40 to 80 labels. The hatched bars are the loop after it.** The solid brown bars, 20 labels and three turns, are between 0.2 and 1.1 percent, and on all four videos they are not higher than the black bars. The thin lines are the 95 percent intervals, and they overlap widely. One thing is slightly worse: the median error is 0.3 to 0.7 points of the eye width higher. So we do not judge this yet. But 20 labels and the loop may be enough.
 
 
 ---
 
 ## Slide 15: What you get: pupil area, eye opening, position（约 70 秒）
 
-*只说一件事：逐帧的原始曲线，不平滑、不删帧；面积误差 5.4%。*
+*只说一件事：逐帧的原始曲线，不平滑、不删帧；面积误差 5.4%。图：视频 16 整段，四行。*
 
-**中文**：最后，你们能拿到什么？这是一个 20 分钟视频的曲线。每个点是一帧，没有平滑，也没有删帧。**最上面是瞳孔面积**，由四个瞳孔点的椭圆算出，在测试帧上中位误差是 5.4%。**中间是眼睛睁开的高度**，就是两个眼睑点之间的距离。虚线是这只小鼠的阈值，低于它就算眼睛没有睁开。这个判断和标注者一致的比例，Pluto 是 94%，Terra 是 89%。**最下面是瞳孔的水平位置。右边把其中 30 秒放大**，里面有开头视频里的那次眨眼。仍然被标出的帧会带一个标记，怎么处理由你们决定。
+**中文**：最后，你们能拿到什么？这是视频 16 整段的曲线，就是开头那段视频所在的视频，一共 20 分钟。每个点是一帧，没有平滑，也没有删帧。**第一行是瞳孔面积**，由四个瞳孔点的椭圆算出，在测试帧上中位误差是 5.4%。**第二行是眼睛睁开的高度**，就是两个眼睑点之间的距离。往下的尖刺是眨眼。低于每只小鼠各自的阈值，就算眼睛没有睁开。这个判断和标注者一致的比例，Pluto 是 94%，Terra 是 89%。**最后两行是置信度和瞳孔的位置。**仍然被标出的帧会带一个标记，怎么处理由你们决定。
 
-**English**: Finally, what do you get? These are the traces of one 20-minute video. Every point is one frame, with no smoothing and no frame removed. **On top is the pupil area**, from the ellipse through the four pupil points. Its median error on our test frames is 5.4 percent. **In the middle is the eye opening**, the distance between the two eyelid points. The dashed line is the threshold for this mouse: below it, the eye is not open. This agrees with the labeler on 94 percent of the judged frames for Pluto, and 89 for Terra. **At the bottom is the horizontal pupil position. The right side zooms into 30 seconds**, with the blink from the clip. Frames that are still flagged keep a flag, so you decide how to treat them.
+**English**: Finally, what do you get? These are the traces of video 16, the video of the clip, all 20 minutes. Every point is one frame, with no smoothing and no frame removed. **The first row is the pupil area**, from the ellipse through the four pupil points. Its median error on our test frames is 5.4 percent. **The second row is the eye opening**, the distance between the two eyelid points. The sharp dips are blinks. Below one threshold per mouse, the eye counts as not open. This agrees with the labeler on 94 percent of the judged frames for Pluto, and 89 for Terra. **The last two rows are the confidence and the pupil position.** Frames that are still flagged keep a flag, so you decide how to treat them.
 
 
 ---
@@ -213,9 +213,9 @@ English: Why ResNet-50: lowest test error of the five on the first video, and fa
 中文：每只小鼠一帧上的 8 个点。
 English: The eight points on one frame of each mouse.
 
-**21. Backup: error against labels, every video**
-中文：全部视频的平台曲线。
-English: All plateau curves.
+**21. Backup: labels per video and error at the plateau**
+中文：和正片同样的数字，每个视频一根柱。
+English: The same numbers as the main slide, one bar per video.
 
 **22. Backup: a first batch of 5 or 10 labels**
 中文：第一批少标一些。
@@ -229,51 +229,59 @@ English: Per-point error.
 中文：所有错的真值帧。
 English: Every wrong truth frame.
 
-**25. Backup: other signals for finding wrong frames**
+**25. Backup: the two signals on the truth frames**
+中文：两种信号在真值帧和全部帧上。
+English: Both signals on the truth frames and on all frames.
+
+**26. Backup: other signals for finding wrong frames**
 中文：为什么选 fitting 和 PCA。
 English: Why fitting and PCA.
 
-**26. Backup: acceptance checks compared**
+**27. Backup: acceptance checks compared**
 中文：形状验收是怎么选的。
 English: How the shape check was chosen.
 
-**27. Backup: repairs checked by eye**
+**28. Backup: repairs checked by eye**
 中文：整段视频上的人眼核对。
 English: Check by eye on the whole videos.
 
-**28. Backup: more repair examples**
+**29. Backup: more repair examples**
 中文：例子。
 English: Examples.
 
-**29. Backup: three turns of the loop, all 19 videos**
+**30. Backup: three turns of the loop, all 19 videos**
 中文：第一圈减少错帧；第二圈没看到效果；第三圈还不能判断。
 English: Turn 1 reduces wrong frames; turn 2: no effect seen; turn 3: not judged yet.
 
-**30. Backup: which frames go into training, two turns**
+**31. Backup: which frames go into training, two turns**
 中文：只放修好的帧就有效；三个版本接近。
 English: Repaired frames alone are effective; the three versions are close.
 
-**31. Backup: whole-video estimate, every model**
-中文：四个视频的所有模型。
-English: All models of the four videos.
+**32. Backup: 20 labels and the loop against the plateau, four models**
+中文：比较所涉及的四个模型。
+English: The four models that the comparison is about.
 
-**32. Backup: moving the 14% line**
+**33. Backup: moving the 14% line**
 中文：对这条线位置的敏感性。
 English: Sensitivity to the line.
 
-**33. Backup: next step, more candidate positions**
+**34. Backup: next step, more candidate positions**
 中文：只改了修复这一步；没有训练，没有新标注。还没有在整段视频上跑。
 English: Only the repair step changes; no training and no new labels. Not yet run on whole videos.
 
-**34. Backup: a second network on the same labels**
+**35. Backup: a second network on the same labels**
 中文：两种网络错的帧有重叠，所以不是独立的。
 English: Two networks fail on overlapping frames, so they are not independent.
 
-**35. Backup: pupil area on every video**
+**36. Backup: 30 seconds of the traces**
+中文：逐帧看一次眨眼，没有平滑。
+English: A blink frame by frame, no smoothing.
+
+**37. Backup: pupil area on every video**
 中文：不同算法、不同视频的面积误差。
 English: Area error by rule and by video.
 
-**36. Backup: eye opening and the threshold per mouse**
+**38. Backup: eye opening and the threshold per mouse**
 中文：每只小鼠的眨眼阈值。
 English: Blink threshold per mouse.
 

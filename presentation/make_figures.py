@@ -4,7 +4,8 @@
     /Users/lizhiheng/miniforge3/envs/DEEPLABCUT/bin/python make_figures.py
 
 Reads the result tables of ../v2_new_pupil_top_video_scaling/results and the page figures of ../report/assets,
-writes figures/ (crops of page figures and a few charts redrawn with slide-size text) and stats.json.
+writes figures/ (page figures copied unchanged, crops of page figures, and a few diagrams and charts drawn for the
+talk where the page has no single figure) and stats.json.
 Every number shown on a slide or said in the script is in stats.json; nothing is typed into the deck.
 No model is run and no existing file is changed.
 """
@@ -106,13 +107,6 @@ if len(last) == len(pl):
                       "px_min": float(last.median_frame_rmse_px.min()), "px_max": float(last.median_frame_rmse_px.max()),
                       "px_median": float(last.median_frame_rmse_px.median()),
                       "videos_within_20pct_of_own_plateau": int((last.median_frame_rmse_px.values <= 1.2 * pl.plateau_median_px.values).sum())}
-    fig, ax = plt.subplots(figsize=(12.6, 4.5))
-    ax.scatter(x, pl.plateau_median_px, s=90, facecolors="none", edgecolors=GRAY, linewidths=2, label="the model at this video's own plateau")
-    ax.scatter(x, last.median_frame_rmse_px, s=70, color=NAVY, label="the last model, trained on the labels of all 19 videos")
-    ax.set_xticks(x); ax.set_xticklabels([str(i) for i in x])
-    ax.set_xlabel("video (test frames of this video)"); ax.set_ylabel("median error, px"); ax.set_ylim(0, 30)
-    ax.legend(frameon=False, fontsize=15, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, columnspacing=1.5)
-    save(fig, "one_model_all_videos.png")
 else:
     print("transfer figure skipped: last model has %d rows" % len(last))
 
@@ -124,18 +118,6 @@ st["wrong"] = {"line": float(tier.line_eye_widths), "truth_frames": int(tier.tru
                "line_px_median": float(tier.line_px_median), "line_px_min": float(tier.line_px_min), "line_px_max": float(tier.line_px_max),
                "videos_with_wrong": int(len(str(tier.wrong_per_video).split()))}
 assert int((te.error_rel > tier.line_eye_widths).sum()) == st["wrong"]["wrong_frames"]
-fig, ax = plt.subplots(figsize=(12.6, 4.6))
-bins = np.logspace(np.log10(0.003), np.log10(1.3), 46)
-good, bad = te.error_rel[te.error_rel <= tier.line_eye_widths], te.error_rel[te.error_rel > tier.line_eye_widths]
-ax.hist(good, bins=bins, color="#9DB6D3", label="%d frames below the line" % len(good))
-ax.hist(bad, bins=bins, color=RED, label="%d frames above the line (wrong frames)" % len(bad))
-ax.axvline(tier.line_eye_widths, color=DARK, ls="--", lw=2)
-ax.text(tier.line_eye_widths * 1.08, ax.get_ylim()[1] * 0.55, "line: 14 %% of the eye width\n(about %d px)" % round(tier.line_px_median), fontsize=15, color=DARK)
-ax.set_xscale("log"); ax.set_xticks([0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0])
-ax.set_xticklabels(["0.5 %", "1 %", "2 %", "5 %", "10 %", "20 %", "50 %", "100 %"])
-ax.set_xlabel("error of a frame, in units of the eye width (log scale)"); ax.set_ylabel("truth frames")
-ax.legend(frameon=False, fontsize=15, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, columnspacing=1.5)
-save(fig, "error_line.png")
 
 fd = pd.read_csv(R("flag_and_repair", "all_videos", "finders.csv")).set_index("finder")
 st["finders"] = {k: {"wrong_found": int(fd.wrong_flagged[k]), "wrong_total": int(fd.wrong_before[k]), "good_flagged": int(fd.good_flagged[k]),
@@ -196,17 +178,6 @@ pv = fl[(fl.comparison == "start -> turn 1") & (fl.video.astype(str) != "all")].
 pv["v"] = pv.video.astype(int); pv = pv.sort_values("v")
 assert int(pv.wrong_a.sum()) == st["loop"]["turn1"]["wrong_before"] and int(pv.wrong_b.sum()) == st["loop"]["turn1"]["wrong_after"]
 st["loop"]["check_frames_per_video"] = [int(pv.frames.min()), int(pv.frames.max())]
-fig, ax = plt.subplots(figsize=(12.8, 4.6))
-xx = np.arange(len(pv)); w = 0.38
-ax.bar(xx - w / 2, pv.wrong_a, w, color="#6E6E6E", label="plateau model")
-ax.bar(xx + w / 2, pv.wrong_b, w, color=ROSE, label="after one turn of the loop")
-for i, (a_, b_) in enumerate(zip(pv.wrong_a, pv.wrong_b)):
-    ax.text(i - w / 2, a_ + 0.3, str(int(a_)), ha="center", fontsize=12, color=DARK)
-    ax.text(i + w / 2, b_ + 0.3, str(int(b_)), ha="center", fontsize=12, color=DARK)
-ax.set_xticks(xx); ax.set_xticklabels(pv.v.astype(str))
-ax.set_xlabel("video (%d to %d hand-labeled check frames each)" % tuple(st["loop"]["check_frames_per_video"])); ax.set_ylabel("wrong frames"); ax.set_ylim(0, 27)
-ax.legend(frameon=False, fontsize=15, loc="upper right", ncol=2)
-save(fig, "loop_turn1.png")
 
 # which frames go into training: experiments on videos 1, 6, 8, 15 (34 blind frames each)
 r2 = pd.read_csv(R("self_training", "round2_analysis", "summary.csv"))
@@ -441,14 +412,18 @@ ax[2, 1].set_xlabel("time (s): %d s of the left panels enlarged" % round(z1 - z0
 fig.align_ylabels(ax[:, 0]); fig.tight_layout(h_pad=0.5, w_pad=1.5)
 save(fig, "traces.png")
 
-# backup figures, copied as they are on the page
-for src in ["fig_model_selection.jpg", "all_view_fewer.jpg", "all_view_main.jpg", "fig_kp_conf_error.jpg",
-            "fig_acceptance_by_finder.png", "fig_noal_vs_al_by_layers.png", "fig_remaining_wrong_line_curve.png",
-            "fig_eye_area.jpg", "fig_blink_dist.jpg", "fig_spotcheck_review.png", "fig_finders_all_signals.png"]:
-    p = os.path.join(ASSETS, src)
-    if os.path.exists(p):
-        shutil.copy(p, os.path.join(FIG, "backup_" + src))
-    else:
-        print("missing asset:", src)
+# figures of the page, copied unchanged: page_* for the main slides, backup_* for the backup slides
+PAGE_MAIN = ["all_view_main.jpg", "all_view_backtest.jpg", "fig_error_line.png", "fig_finders_share.png",
+             "fig_loop_final_check_turn1.png", "fig_noal_vs_al_by_layers.png", "eyets_video16.jpg"]
+PAGE_BACKUP = ["fig_model_selection.jpg", "all_view_fewer.jpg", "fig_kp_conf_error.jpg", "fig_acceptance_by_finder.png",
+               "fig_remaining_wrong_line_curve.png", "fig_eye_area.jpg", "fig_blink_dist.jpg", "fig_spotcheck_review.png",
+               "fig_finders_all_signals.png"]
+for prefix, names_ in (("page_", PAGE_MAIN), ("backup_", PAGE_BACKUP)):
+    for src in names_:
+        p = os.path.join(ASSETS, src)
+        if os.path.exists(p):
+            shutil.copy(p, os.path.join(FIG, prefix + src))
+        else:
+            raise SystemExit("missing page figure: " + src)
 json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_ascii=False)
 print("done")

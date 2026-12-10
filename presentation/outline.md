@@ -26,25 +26,23 @@ figure: `figures/pipeline.png`
 - After each turn, a new hand-labeled sample measures what changed.
 
 ### 5. Labels needed per new video
-figure: `figures/labels_to_plateau.png`
-- 20 labels at a time, picked by the computer (active learning). Stop when the test error stops improving.
-- 16 of 19 videos reach the plateau with 40 labels or fewer.
-- New mouse (video 1): 208 px with no labels, 10 px after 20 labels.
+figure: `figures/page_all_view_main.jpg`
+- Each block is one video: 20 labels at a time, picked by the computer, until the test error stops improving.
+- 16 of 19 videos stop with 40 labels or fewer.
 
 ### 6. STAR One model for all videos
-figure: `figures/one_model_all_videos.png`
-- Each new video is trained together with the labels of the earlier videos.
-- The last model: 3.5 to 21.1 px on the 19 test sets, within 20% of the video's own plateau on 18 videos.
-- New videos do not make the old ones worse.
+figure: `figures/page_all_view_backtest.jpg`
+- The same figure: each video keeps one colour after its own block and is tested with every later model.
+- The lines stay flat. Last model: 3.5 to 21.1 px on the 19 test sets, within 20% of the video's own plateau on 18 videos.
 
 ### 7. What counts as a wrong frame
-figure: `figures/error_line.png`
+figure: `figures/page_fig_error_line.png`
 - Frame error: RMS error of the labeled points, divided by the eye width.
 - Wrong frame: error above 14% of the eye width (about 61 px).
 - 23 of 1,330 hand-labeled frames are wrong. No frame lies between 12.7% and 15.3%.
 
 ### 8. Finding wrong frames without labels
-figure: `figures/finders.png`
+figure: `figures/page_fig_finders_share.png`
 - Fitting: a point is far from where its own track predicts it (a jump in time).
 - PCA: the eight points do not fit the eye shapes of the labeled frames.
 - Both find all 23 wrong frames. Together they flag 4.2% of all frames (fitting + PCA).
@@ -62,7 +60,7 @@ figure: `figures/loop_training_set.png`
 - One turn: about 3 hours of computer time per video.
 
 ### 11. Result on all 19 videos
-figure: `figures/loop_turn1.png`
+figure: `figures/page_fig_loop_final_check_turn1.png`
 - 629 check frames labeled by hand, drawn mostly from flagged frames: wrong frames 266 → 88.
 - 18 of 19 videos have fewer wrong frames, none has more.
 - On the 1,330 truth frames: 23 wrong before, 8 after.
@@ -80,13 +78,13 @@ figure: `figures/wrong_share_layers.png`
 - Only 80 frames of the stable layer are checked, so the 95% upper limit is still 5.8%.
 
 ### 14. Do we need active learning?
-figure: `figures/whole_video.png`
-- Four videos so far: the loop is started from the 20-label model, with no further labeling.
+figure: `figures/page_fig_noal_vs_al_by_layers.png`
+- In each video: left group = 20 labels, then the loop directly; right group = plateau model, then the loop.
 - Wrong frames in the whole video: 0.2 to 1.1% (20 labels + loop), 0.5 to 3.2% (plateau), 0.3 to 2.5% (plateau + loop).
 - Median error 0.3 to 0.7 points of the eye width above the plateau. Intervals overlap: not judged yet.
 
 ### 15. What you get: pupil area, eye opening, position
-figure: `figures/traces.png`
+figure: `figures/page_eyets_video16.jpg`
 - Pupil area from the four pupil points: median error 5.4% on 940 test frames.
 - Eye opening, one threshold per mouse: agrees with the labeler on 94% (Pluto) and 89% (Terra) of judged frames.
 - Raw traces: every frame, no smoothing, no frame removed. Frames still flagged keep a flag.
@@ -117,9 +115,10 @@ figure: `figures/keypoints.jpg`
 - Blue: eyelid top and bottom (ET, EB), the midpoints of the lid margins; nasal and temporal corner (NC, TC).
 - Where the eyelid hides the pupil top, the labeler estimates it from the ellipse. A point that cannot be judged is left blank.
 
-### 21. Backup: error against labels, every video
-figure: `figures/backup_all_view_main.jpg`
-- Each block is one video in training order; most videos come close to their plateau in the step from 0 to 20 labels.
+### 21. Backup: labels per video and error at the plateau
+figure: `figures/labels_to_plateau.png`
+- Left: labels of each video at its plateau; 16 of 19 videos need 40 or fewer. Colour = mouse.
+- Right: error on the video's test frames before it has its own labels (open circle) and at the plateau (filled dot).
 
 ### 22. Backup: a first batch of 5 or 10 labels
 figure: `figures/backup_all_view_fewer.jpg`
@@ -136,52 +135,63 @@ figure: `figures/wrong_frames_sheet.jpg`
 - In every frame a point has jumped to another structure.
 - They are in 7 of the 19 videos.
 
-### 25. Backup: other signals for finding wrong frames
+### 25. Backup: the two signals on the truth frames
+figure: `figures/finders.png`
+- Left: wrong truth frames found, all 23 by each signal. Middle: right truth frames flagged by mistake, 28 (fitting) and 14 (PCA) of 1,307.
+- Right: share of all 1.3 million frames flagged: 3.8% (fitting), 2.4% (PCA), 4.2% (fitting + PCA).
+
+### 26. Backup: other signals for finding wrong frames
 figure: `figures/backup_fig_finders_all_signals.png`
 - Share of right frames each signal flags when its threshold just finds all 23 wrong frames; further left is better.
 - The PCA and fitting are among the signals that flag the fewest right frames; low confidence and jump flag many more.
 
-### 26. Backup: acceptance checks compared
+### 27. Backup: acceptance checks compared
 figure: `figures/backup_fig_acceptance_by_finder.png`
 - Seven ways to accept a repair, on the frames each finder flags (pupil points only). We use the first: the range of the human labels.
 
-### 27. Backup: repairs checked by eye
+### 28. Backup: repairs checked by eye
 figure: `figures/backup_fig_spotcheck_review.png`
 - Repaired frames: 149 of 174 right, 19 closer but not right, 4 not better.
 - Frames that stay flagged: 101 of 184 are really wrong.
 
-### 28. Backup: more repair examples
+### 29. Backup: more repair examples
 figure: `figures/repair_examples_more.jpg`
 - Top: repaired wrong frames (red = model, blue = accepted second peak, green = human label).
 - Bottom: wrong frames that stay flagged.
 
-### 29. Backup: three turns of the loop, all 19 videos
+### 30. Backup: three turns of the loop, all 19 videos
 
-### 30. Backup: which frames go into training, two turns
+### 31. Backup: which frames go into training, two turns
 
-### 31. Backup: whole-video estimate, every model
-figure: `figures/backup_fig_noal_vs_al_by_layers.png`
-- Nine models per video: no label of the video, 20 labels, the direct loop (turns 1 to 3), the plateau, and the loop after the plateau (turns 1 to 3).
+### 32. Backup: 20 labels and the loop against the plateau, four models
+figure: `figures/whole_video.png`
+- The main slide with four of its nine models: 20 labels, 20 labels + loop (3 turns), plateau, plateau + loop.
+- Videos 9, 10, 15, 17; 138 to 140 hand-labeled frames per video; lines: 95% intervals.
 
-### 32. Backup: moving the 14% line
+### 33. Backup: moving the 14% line
 figure: `figures/backup_fig_remaining_wrong_line_curve.png`
 - Share of frames above the line when the line is moved from 5% to 30% of the eye width.
 - Right panel: among the truth frames that are not flagged, almost none is above the line wherever it is put between 13% and 30%.
 
-### 33. Backup: next step, more candidate positions
+### 34. Backup: next step, more candidate positions
 - 1,959 labeled frames (truth + check frames). 16 videos have fewer wrong frames, 0 have more; 0 right frames pushed over the line.
 - The last row is inferred from shape, not measured in the image; whether to use it is not decided.
 
-### 34. Backup: a second network on the same labels
+### 35. Backup: a second network on the same labels
 - Two videos so far. The frames where both networks are wrong are several times more than chance.
 - So the hard frames are hard for both networks; a second network may still help to find them.
 
-### 35. Backup: pupil area on every video
+### 36. Backup: 30 seconds of the traces
+figure: `figures/traces.png`
+- Left: pupil area, eye opening and horizontal pupil position of video 16, every frame. Right: 30 seconds enlarged, with the 8 s of the clip shaded.
+- Dashed line: the threshold of this mouse; below it the eye is not open.
+
+### 37. Backup: pupil area on every video
 figure: `figures/backup_fig_eye_area.jpg`
 - Four-point area: median error 5.4% on 940 test frames; 8.4% without the top point.
 - With a median filter over time the error is 5.2% (5 frames) and 5.3% (31 frames): smoothing changes the area error little.
 
-### 36. Backup: eye opening and the threshold per mouse
+### 38. Backup: eye opening and the threshold per mouse
 figure: `figures/backup_fig_blink_dist.jpg`
 - Not open = eyelid distance below the threshold: Pluto 147.5 px, Terra 150.5 px.
 - Agreement with the labeler: 94% of 151 judged frames (Pluto), 89% of 126 (Terra). Model and label eyelid distance differ by 1.9 and 2.2 px (median).
