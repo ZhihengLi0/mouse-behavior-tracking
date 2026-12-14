@@ -6,18 +6,18 @@ All paths are under `v2_new_pupil_top_video_scaling/results/`.
 | stats.json | Used on slide | Source table |
 |---|---|---|
 | `data` (videos, mice, frames, eye width) | 3, backup settings | `error_tier/eye_width.csv` |
-| `labels` (labels at the plateau, error before and at the plateau) | 5, 14, 17 | `labels_to_plateau.csv` |
-| `transfer` (last model on every test set) | 6 | `cross_video_matrix.csv`, `labels_to_plateau.csv` |
-| `wrong` (line, truth frames, wrong frames, gap) | 7, 8 | `error_tier/tier.csv`, `error_tier/truth_errors.csv` |
-| `finders` (found, right frames flagged, flagged share) | 8, 17 | `flag_and_repair/all_videos/finders.csv` |
-| `repair` (repaired, checked by eye) | 9, backup | `flag_and_repair/all_videos/full_repair.csv` (run "smallest"), `flag_and_repair/spotcheck_review/spotcheck_review_result.csv` |
-| `loop` (check frames, truth frames, verdicts, cost) | 10, 11, 12, 17, backup | `self_training/final_loop_summary.csv`, `self_training/final_loop_cost.csv` |
+| `labels` (labels at the plateau, error before and at the plateau) | 6, 16, 19 | `labels_to_plateau.csv` |
+| `transfer` (last model on every test set) | 7 | `cross_video_matrix.csv`, `labels_to_plateau.csv` |
+| `wrong` (line, truth frames, wrong frames, gap) | 8, 9 | `error_tier/tier.csv`, `error_tier/truth_errors.csv` |
+| `finders` (found, right frames flagged, flagged share) | 9, 19 | `flag_and_repair/all_videos/finders.csv` |
+| `repair` (repaired, checked by eye) | 10, backup | `flag_and_repair/all_videos/full_repair.csv` (run "smallest"), `flag_and_repair/spotcheck_review/spotcheck_review_result.csv` |
+| `loop` (check frames, truth frames, verdicts, cost; median error on the truth frames per turn) | 11, 13, 14, 19, backup | `self_training/final_loop_summary.csv`, `self_training/final_loop_cost.csv` |
 | `training_sets` (which frames go into training) | 12, backup | `self_training/round2_analysis/summary.csv` |
-| `layers_example`, `whole_video` (whole-video share of wrong frames) | 13, 14, 17 | `remaining_wrong/by_layers.csv`, `self_training_noal/noal_vs_al_summary.csv` |
-| `area` | 15, backup | `blink_and_area/blink_area_area_methods_all_videos.csv` |
-| `blink` | 15, backup | `blink_eyelid_distance/results/every_mouse/px/threshold_per_mouse.csv`, `eyelid_distance_label_vs_model_summary.csv` |
-| `traces` | 3, 15 | whole-video prediction of video 16 (plateau model), `16_20251010_Terra_spont_1/training-data/predictions_step02/` |
-| `candidate_pool` | 17, backup | `candidate_pool/pool_summary.csv` |
+| `layers_example`, `whole_video` (whole-video share of wrong frames) | 15, 16, 19 | `remaining_wrong/by_layers.csv`, `self_training_noal/noal_vs_al_summary.csv` |
+| `area` | 17, backup | `blink_and_area/blink_area_area_methods_all_videos.csv` |
+| `blink` | 17, backup | `blink_eyelid_distance/results/every_mouse/px/threshold_per_mouse.csv`, `eyelid_distance_label_vs_model_summary.csv` |
+| `traces` | 3, 17 | whole-video prediction of video 16 (plateau model), `16_20251010_Terra_spont_1/training-data/predictions_step02/` |
+| `candidate_pool` | 19, backup | `candidate_pool/pool_summary.csv` |
 | `two_networks` | backup | `arch_disagreement/summary.csv` |
 
 The facts about other papers on the related-work slide (7 cameras, about 6,000 frames corrected by hand, about 100 papers surveyed)

@@ -15,158 +15,178 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .li { margin-left: 10pt; }
 .intro { font-size: 9.5pt; line-height: 1.35; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script: Mouse eye tracking with few labels per video</h1>
-<p class='intro'>20-minute version: 17 slides, about 1150 s (2139 words). 15-minute version: skip the 3 slides marked ★, about 955 s (1778 words). Bold = said while pointing at the screen.</p>
-<section class='card'><h2>Slide 1: Title (about 35 s)</h2>
-<div class='en'><p>Hi everyone, I&#x27;m Zhiheng, an undergraduate at the University of Minnesota. I work with Kaiwen on tracking the mouse eye in the lab&#x27;s videos. Today I&#x27;ll show our pipeline and the results, in four points. First, how many labels a new video needs. Second, how we find wrong frames. Third, how we repair them. And last, what you get in the end.</p>
+<p class='intro'>20-minute version: 19 slides, about 1195 s (2233 words). 15-minute version: skip the 5 slides marked ★, about 955 s (1788 words). Bold = said while pointing at the screen.</p>
+<section class='card'><h2>Slide 1: Title (about 40 s)</h2>
+<div class='en'><p>Hi everyone, I&#x27;m Zhiheng, an undergraduate at the University of Minnesota. I work with Kaiwen on tracking the mouse eye in the lab&#x27;s videos. The title says what we built: eye tracking with few labels per video, and a pipeline that finds and repairs its own wrong frames. I&#x27;ll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what you get in the end.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 2: What the lab needs (about 50 s)</h2>
 <div class='en'><p>I start with the goal. The lab records the eye of a head-fixed mouse with an infrared camera. <b>This is one raw frame.</b> From these videos we want three things for every frame: the pupil size, the blinks, and the eye position. Later these signals are compared with brain signals, frame by frame. So each frame has to be right on its own, and we do not smooth over time. This leaves two questions. First, how many frames does a person have to label? Second, after the model runs, which frames can we trust?</p>
 </div>
 </section>
-<section class='card'><h2>Slide 3: Data and the eight points (about 55 s)</h2>
-<div class='en'><p>Here is the data: 19 videos from 3 mice. Most videos are 20 minutes long at 60 frames per second, so 1.3 million frames in total. We track eight points. <b>The four red points are on the pupil edge: top, bottom, left and right.</b> We treat the pupil as an ellipse, so they give its size. <b>The four blue points give the eye opening: the middle of the upper and lower eyelid, and the two corners.</b> The clip on the left is the raw output of the model, at half speed, with no smoothing. You can see the pupil change size, and one blink.</p>
+<section class='card'><h2>Slide 3: Data and the eight points (about 60 s)</h2>
+<div class='en'><p>Here is the data: 19 videos from 3 mice. Most videos are 20 minutes long at 60 frames per second, so 1.3 million frames in total. We track eight points, shown on the right. <b>The four red points are on the pupil edge: top, bottom, left and right.</b> We treat the pupil as an ellipse, so they give its size. <b>The four blue points give the eye opening: the middle of the upper and lower eyelid, and the two corners.</b> The clip on the left is the raw output of the model, at half speed, with no smoothing. You can see the pupil change size, and one blink.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 4: The pipeline (about 75 s)</h2>
-<div class='en'><p>This is the whole pipeline. <b>Step one is the only step done by a person</b>: we label 20 frames of the new video. Step two: we train a DeepLabCut model and predict every frame. <b>The small loop on top is active learning.</b> The computer picks the next 20 frames, a person labels them, and we train again, until the error stops improving. Step three: we find the frames we should not trust. Step four: in those frames we repair the wrong points with the model&#x27;s own heat map. Step five: we train again, and now we add frames of this video that the model predicted itself. <b>That is one turn of the loop.</b> After each turn we label a new sample by hand, to measure whether the model really got better. Now the steps one by one.</p>
+<section class='card'><h2>Slide 4: ★ How each point is defined (about 50 s)</h2>
+<div class='en'><p>What exactly do we label? <b>On the left, the pupil.</b> It is an ellipse, and the four points are the ends of its two axes. Where the lid hides the pupil, we still mark the top of the full ellipse. <b>On the right, the corners.</b> We follow the two lid margins until they cross: that is the corner, on the outer side of the shadow. The eyelid points are the midpoints of the two margins. The distance between the corners is the eye width, our unit for all errors and thresholds.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 5: Labels needed per new video (about 80 s)</h2>
-<div class='en'><p>First, how many labels does a new video need? We label 20 frames at a time, and we stop when the error on the video&#x27;s test frames stops improving. We call that point the plateau. <b>This figure shows all 19 videos. Each block is one video, in the order we trained them. Inside a block, x is the number of labels of that video, starting again at zero. And y is the error on its test frames, in pixels, on a log scale.</b> <b>The coloured line is the video of that block. The open circle is before it has any label of its own.</b> Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10. 16 of the 19 videos stop with 40 labels or fewer. The grey lines are the other videos.</p>
+<section class='card'><h2>Slide 5: The pipeline (about 80 s)</h2>
+<div class='en'><p>This is the whole pipeline, in two parts. <b>The orange part comes first: active learning.</b> Box one: a person labels 20 frames of the new video. Box two: we train a DeepLabCut model and predict every frame. Then a jump rule and clustering pick 20 more frames, and we go around, until the error stops improving. <b>Only then the blue part starts. It needs no new labels.</b> Box three: we find the frames we should not trust. Box four: we repair the wrong points with the model&#x27;s own heat map. Box five: we train again, adding two kinds of frames: those box three did not flag, and those box four repaired. <b>That is one turn of the loop.</b> The arrow back is dashed: we ran three turns, and one was enough. At the bottom is the human check: after each turn we label a new sample by hand.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 6: ★ One model for all videos (about 60 s)</h2>
-<div class='en'><p>Do we need one model per video? No. Each new video is trained together with the labels of all earlier videos. <b>This is the same figure. Now each video keeps one colour after its own block. The bold line is its test error, measured with every later model.</b> If new videos hurt the old ones, these lines would go up. But they stay flat, all the way to the right end. The numbers at the right end are the last model, which has seen all 19 videos: 3.5 to 21.1 pixels. So adding new videos does not make the old ones worse, and one model can serve all the videos.</p>
+<section class='card'><h2>Slide 6: Labels needed per new video (about 75 s)</h2>
+<div class='en'><p>First, how many labels does a new video need? We label 20 frames at a time, and we stop when the error on the video&#x27;s test frames stops improving. We call that point the plateau. <b>This figure shows all 19 videos. Each block is one video. Inside a block, x is the number of labels of that video, starting again at zero. And y is the error on its test frames, in pixels, on a log scale.</b> <b>The coloured line is the video of that block, and the grey lines are the other videos. The open circle is before it has any label of its own.</b> Look at video 1, the first video of a new mouse. With no labels the error is 208 pixels. With 20 labels it is 10. 16 of the 19 videos stop with 40 labels or fewer.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 7: What counts as a wrong frame (about 75 s)</h2>
-<div class='en'><p>Before we find wrong frames, we must define them. Each video has 70 hand-labeled frames that the model never trained on, 1,330 in total. For each frame we take the error over its labeled points and divide it by the eye width. <b>This histogram shows these errors on a log scale.</b> Most frames are around 2 percent of the eye width. Then there is a gap, and a few frames far to the right. We put the line at 14 percent, about 61 pixels. 23 frames are above it. <b>Below are three of them: green is the human label, red is the model.</b> In each one, a point has jumped to a different structure, for example from the pupil edge to the fur. So a wrong frame is not a small error. It is a point in the wrong place.</p>
+<section class='card'><h2>Slide 7: ★ One model for all videos (about 50 s)</h2>
+<div class='en'><p>Do we need one model per video? No. Each new video is trained together with the labels of all earlier videos. <b>This is the same figure. Now each video keeps one colour after its own block. The bold line is its test error, measured with every later model.</b> If new videos hurt the old ones, these lines would go up. But they stay flat. At the right end is the last model: 3.5 to 21.1 pixels. On 18 videos that is within 20 percent of the video&#x27;s own plateau. So one model can serve all the videos.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 8: Finding wrong frames without labels (about 80 s)</h2>
-<div class='en'><p>Second, how do we find wrong frames without labels? We use two signals, side by side. The first we call fitting. A time-series model predicts each point from the frames before. If a point is far from that prediction, the frame is flagged. The second is a PCA of the eye shape, learned from the labeled frames of this video. If the eight points do not fit that shape, the frame is flagged. <b>Each pair of bars is one video. Blue is the share of its frames that fitting flags, and red is the PCA.</b> Video 1, the new mouse, is the highest. On the truth frames, both signals find all 23 wrong frames. Over all videos, fitting flags 3.8 percent of the frames, the PCA 2.4, and the two together 4.2 percent. So we catch every known wrong frame, and we look at only about 4 percent of the video.</p>
+<section class='card'><h2>Slide 8: What counts as a wrong frame (about 70 s)</h2>
+<div class='en'><p>Before we find wrong frames, we must define them. Each video has 70 hand-labeled frames that the model never trained on, 1,330 in total. For each frame we take the error over its labeled points and divide it by the eye width. <b>This histogram shows these errors on a log scale.</b> Most frames are around 2 percent of the eye width. We put the line at 14 percent, about 61 pixels. 23 frames are above it, and no frame is close to the line. <b>Below are three of them: green is the human label, red is the model.</b> In each one, a point has jumped to a different structure, for example from the pupil edge to the fur. So a wrong frame is not a small error. It is a point in the wrong place.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 9: Repair: second heat-map peak, checked by shape (about 85 s)</h2>
-<div class='en'><p>Third, the repair. For every point the model gives a heat map: a score for every place in the image. Normally we take the highest peak. <b>This is one wrong frame. In the first panel, the red circles are the model&#x27;s points, and one pupil point is missing from the eye. The second panel is its heat map: the highest peak is in the top right corner, far from the eye. But there is a second peak, the blue circle, and it sits on the pupil edge.</b> So we move the point to the second peak. <b>The last panel is the result.</b> Then we check: is the eye shape inside the range of the human labels? If yes, we accept the repair. If not, we change nothing, and the frame stays flagged. We never delete a frame. Of the 23 wrong frames, 15 are repaired. Checked by eye on the whole videos, 149 of 174 repairs are right.</p>
+<section class='card'><h2>Slide 9: Finding wrong frames without labels (about 75 s)</h2>
+<div class='en'><p>Second, how do we find wrong frames without labels? We use two signals, side by side. The first we call fitting. A time-series model predicts each point from the frames before. If a point is far from that prediction, the frame is flagged. The second is a PCA of the eye shape, learned from the labeled frames of this video. If the eight points do not fit that shape, the frame is flagged. <b>Each pair of bars is one video. Blue is the share of its frames that fitting flags, and red is the PCA.</b> Over all videos, fitting flags 3.8 percent of the frames, the PCA 2.4, and the two together 4.2 percent. On the truth frames, both signals find all 23 wrong frames. So we catch every known wrong frame, and we look at only about 4 percent of the video.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 10: Retrain on the video&#x27;s own frames (about 50 s)</h2>
-<div class='en'><p>Fourth, we close the loop. After the repair we trust the model&#x27;s points on two kinds of frames. <b>The blue path: frames that were never flagged. We take every thirtieth. The brown path: flagged frames that were repaired and passed the shape check.</b> Frames that are still flagged, or judged closed, are left out. This gives about 1,900 frames of the same video. We add them to the human labels and train again with the same settings. Nobody labels anything here. One turn costs about 3 hours of computer time per video.</p>
+<section class='card'><h2>Slide 10: Repair: second heat-map peak, checked by shape (about 80 s)</h2>
+<div class='en'><p>Third, the repair. For every point the model gives a heat map: a score for every place in the image. Normally we take the highest peak. <b>This is one wrong frame. In panel one, the red circles are the model&#x27;s points, and one pupil point is far from the eye. Panel two is the heat map of that point: the highest peak is in the top right corner. But there is a second peak, the blue circle. Panel three enlarges it: it sits on the pupil edge. In panel four we have moved the point there.</b> Then we check the shape: is the eye inside the range of the human labels? If yes, we accept the repair. If not, we change nothing, and the frame stays flagged. Of the 23 wrong frames, 15 are repaired. Checked by eye on the whole videos, 149 of 174 repairs are right. And no frame is deleted.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 11: Result on all 19 videos (about 65 s)</h2>
-<div class='en'><p>Now the main result, on all 19 videos. To check the loop, we labeled new frames by hand, about 30 per video, 629 in total. We drew them mostly from flagged frames, so the counts look high. The labeler saw only the image, not the model&#x27;s points. <b>Each pair of bars is one video. Grey is the starting model: the plateau model, before the loop. Pink is after one turn.</b> The wrong frames fall from 266 to 88. 18 of the 19 videos have fewer wrong frames, and none has more. On our 1,330 truth frames, the wrong frames go from 23 to 8. So one turn of the loop removes about two thirds of the wrong frames, with no extra labeling.</p>
+<section class='card'><h2>Slide 11: Retrain on the video&#x27;s own frames (about 50 s)</h2>
+<div class='en'><p>Now we close the loop. After the repair we trust the model&#x27;s points on two kinds of frames. <b>The blue path: frames that were never flagged. We take every thirtieth. The brown path: flagged frames that were repaired and passed the shape check.</b> Frames that are still flagged, or judged closed, are left out. This gives about 1,900 frames of the same video. We add them to the human labels and train again with the same settings. Nobody labels anything here. One turn costs about 3 hours of computer time per video.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 12: ★ Which frames carry the gain, and more turns (about 65 s)</h2>
-<div class='en'><p>Two more questions about the loop. First, which frames help? On four videos we trained three versions. <b>With only the repaired frames in training, the wrong frames fall from 48 to 15. With only the frames that were never flagged, 17. With both, 14.</b> So the repaired frames alone are effective, and the three versions are close. We do not rank them. Second, do more turns help? On all 19 videos, the second turn changes the wrong check frames from 98 to 91. That is inside the spread we get from a different random seed. So for the second turn we see no effect. The third turn is not judged yet, because only 9 videos are labeled.</p>
+<section class='card'><h2>Slide 12: ★ Which frames carry the gain (about 35 s)</h2>
+<div class='en'><p>Which frames help? On four videos we trained three versions and counted wrong frames on 136 hand-labeled frames. <b>With only the repaired frames in training, the wrong frames fall from 48 to 15. With only the frames that were never flagged, 17. With both, 14.</b> Both kinds are effective, so we do not need to rank them. We put both into the training set.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 13: How many frames are still wrong (about 80 s)</h2>
-<div class='en'><p>So how many frames of a whole video are still wrong? Here is our estimate for video 15. Every frame goes into one of five layers, by how often it was flagged across the turns. <b>On the left is the size of each layer: 87 percent of the video is never flagged by fitting or PCA, and stable.</b> <b>On the right, we take frames from each layer and label them by hand. Grey is the plateau model, pink is after the loop.</b> In the stable layer, 0 of 80 frames are wrong. In the layer that is flagged every time, 17 of 19 are wrong before the loop, and 11 after. Weighted by the size of the layers, that is 3.2 percent of the whole video before the loop, and 1.0 percent after. One caution: we checked only 80 stable frames, so the upper limit is still about 6 percent.</p>
+<section class='card'><h2>Slide 13: Result on all 19 videos (about 60 s)</h2>
+<div class='en'><p>Now the main result, on all 19 videos. To check the loop, we labeled new frames by hand, about 30 per video, 629 in total. We drew them mostly from flagged frames, so the counts look high. <b>Each pair of bars is one video. Grey is the starting model: the plateau model, before the loop. Pink is after one turn.</b> The wrong frames fall from 266 to 88. 18 of the 19 videos have fewer wrong frames, and none has more. On our 1,330 truth frames, the wrong frames go from 23 to 8. So one turn of the loop removes about two thirds of the wrong frames, with no extra labeling.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 14: Do we need active learning? (about 85 s)</h2>
-<div class='en'><p>This estimate lets us ask a new question: do we need to label up to the plateau at all? Here we stop at 20 labels and start the loop directly, on four videos so far. <b>In each video, the left group is this direct route. Dark grey is the model with 20 labels. Pink, purple and brown are turns one, two and three of the loop. The right group starts from the plateau model in black, with 40 to 80 labels. The hatched bars are the loop after it.</b> The solid brown bars, 20 labels and three turns, are between 0.2 and 1.1 percent, and on all four videos they are not higher than the black bars. The thin lines are the 95 percent intervals, and they overlap widely. One thing is slightly worse: the median error is 0.3 to 0.7 points of the eye width higher. So we do not judge this yet. But 20 labels and the loop may be enough.</p>
+<section class='card'><h2>Slide 14: ★ Do more turns help? (about 50 s)</h2>
+<div class='en'><p>Do more turns help? On all 19 videos, the second turn changes the wrong check frames from 98 to 91. Seven frames is inside the random-seed noise, about 14 frames. So we saw no effect. And there is a cost. <b>The figure shows the median error on the truth frames, for four videos. Look at the hatched bars: pink, purple and brown are turns one, two and three.</b> The error creeps up with every turn. On 16 of 19 videos it is higher after three turns than after one. So we use one turn.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 15: What you get: pupil area, eye opening, position (about 70 s)</h2>
-<div class='en'><p>Finally, what do you get? These are the traces of video 16, the video of the clip, all 20 minutes. Every point is one frame, with no smoothing and no frame removed. <b>The first row is the pupil area</b>, from the ellipse through the four pupil points. Its median error on our test frames is 5.4 percent. <b>The second row is the eye opening</b>, the distance between the two eyelid points. The sharp dips are blinks. Below one threshold per mouse, the eye counts as not open. This agrees with the labeler on 94 percent of the judged frames for Pluto, and 89 for Terra. <b>The last two rows are the confidence and the pupil position.</b> Frames that are still flagged keep a flag, so you decide how to treat them.</p>
+<section class='card'><h2>Slide 15: How many frames are still wrong (about 80 s)</h2>
+<div class='en'><p>So how many frames of a whole video are still wrong? Here is our estimate for video 15. Every frame goes into one of five layers, by how often it was flagged across the turns. <b>On the left is the size of each layer: 87 percent of the video is never flagged by fitting or PCA, and stable.</b> <b>On the right, we take frames from each layer and label them by hand. Grey is the plateau model, pink is after one turn.</b> In the stable layer, 0 of 80 frames are wrong. In the layer that is flagged every time, 17 of 19 are wrong before the loop, and 10 after. Weighted by the size of the layers, that is 3.2 percent of the whole video before the loop, and 1.2 percent after. One caution: we checked only 80 stable frames, so the upper limit is still about 6 percent.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 16: ★ Related work (about 70 s)</h2>
-<div class='en'><p>How does this relate to earlier work? Every part of the pipeline exists somewhere. DeepLabCut already has rules to pick suspicious frames. DeepFly3D takes several heat-map peaks and retrains on corrected frames. But it needs seven cameras and a 3D skeleton to choose the peak, and people still corrected about six thousand frames by hand. Recent work from the Lightning Pose group retrains on confident frames, but it uses several cameras and smoothing over time. Pupil tools usually delete, interpolate or smooth bad frames. Our case is different in three ways: one camera, no smoothing over time, and no person in the repair step. And we measure every turn with new hand labels. We did not find identical work. But I want to be clear: this is a new combination, not a new idea.</p>
+<section class='card'><h2>Slide 16: Do we need active learning? (about 85 s)</h2>
+<div class='en'><p>A new question: do we need to label up to the plateau at all? Here we stop at 20 labels and start the loop directly, on four videos so far. <b>In each video, the left group is this direct route. Dark grey is the 20-label model. Pink, purple and brown are turns one, two and three. The right group starts from the plateau model in black, with 40 to 80 labels. The hatched bars are the loop after it.</b> Turns two and three are shown for reference. They stay inside the intervals of turn one: again, no need for more turns. The solid pink bars, 20 labels and one turn, are between 0.3 and 1.3 percent, never higher than the black bars. The 95 percent intervals overlap widely. One thing is slightly worse: the median error is 0.1 to 0.5 points higher on all four videos. So the points are slightly less accurate. But 20 labels and the loop may be enough.</p>
 </div>
 </section>
-<section class='card'><h2>Slide 17: Summary, and what is still open (about 70 s)</h2>
-<div class='en'><p>To sum up. A new video needs 20 to 40 labels. Two signals, fitting and the PCA, find all the known wrong frames and flag about 4 percent of a video. The repair uses the model&#x27;s own heat map, and one turn of retraining cuts the wrong check frames from 266 to 88, with no new labels. On the four videos we checked, 0.2 to 2.5 percent of the frames are still wrong after the loop. Three things are still open. Closed-eye frames are not repaired. A second turn does not help yet. And the test without active learning has only four videos. Next, we will try more candidate positions in the repair, and run the control on more videos. Thank you. I&#x27;m happy to take questions.</p>
+<section class='card'><h2>Slide 17: What you get: pupil area, eye opening, position (about 75 s)</h2>
+<div class='en'><p>Finally, what do you get? These are the traces of video 16, all 20 minutes. They come from the model after one turn of the loop. <b>The first row is the pupil area</b>, from the ellipse through the four pupil points. Its median error on our test frames is 5.1 percent. <b>The second row is the eye opening</b>, the distance between the two eyelid points. The sharp dips are blinks. Below one threshold per mouse, the eye counts as not open. This agrees with the labeler on 94 percent of the judged frames for Pluto, and 90 for Terra. <b>The last two rows are the confidence and the pupil position.</b> All of this is raw: every frame, no smoothing, no frame removed. Frames that are still flagged keep a flag, so you decide how to treat them.</p>
+</div>
+</section>
+<section class='card'><h2>Slide 18: ★ Related work (about 55 s)</h2>
+<div class='en'><p>Every part of the pipeline exists somewhere. DeepLabCut has rules to pick suspicious frames, but a person relabels them. DeepFly3D takes several heat-map peaks and retrains on corrected frames. But it needs seven cameras, and people still corrected about six thousand frames by hand. The Lightning Pose group retrains on confident frames, but with several cameras and smoothing over time. Pupil tools delete or smooth the bad frames. Ours is the last row: one camera, no smoothing, and no person in the repair step. We did not find identical work. It is a new combination, not a new idea.</p>
+</div>
+</section>
+<section class='card'><h2>Slide 19: Summary, and what is still open (about 75 s)</h2>
+<div class='en'><p>To sum up. A new video needs 20 to 40 labels. Two signals, fitting and the PCA, find all the known wrong frames and flag about 4 percent of a video. The repair uses the model&#x27;s own heat map, and one turn of retraining cuts the wrong check frames from 266 to 88, with no new labels. One turn is enough: more turns gave no further gain. On the four videos we checked, 0.3 to 2.9 percent of the frames are still wrong after one turn. Two things are still open. Closed-eye frames are not repaired. And without active learning the points are slightly less accurate, with only four videos so far. Next, we will try more candidate positions in the repair, and run the control on more videos. Thank you. I&#x27;m happy to take questions.</p>
 </div>
 </section>
 <section class='card'><h2>Backup slides (only if asked)</h2>
 </section>
-<section class='card'><p><b>18. Backup: model and settings</b></p>
+<section class='card'><p><b>20. Backup: model and settings</b></p>
 <div class='en'><p>Settings of every model in the talk.</p>
 </div>
 </section>
-<section class='card'><p><b>19. Backup: backbone</b></p>
+<section class='card'><p><b>21. Backup: backbone</b></p>
 <div class='en'><p>Why ResNet-50: lowest test error of the five on the first video, and fast.</p>
 </div>
 </section>
-<section class='card'><p><b>20. Backup: the eight points on each mouse</b></p>
+<section class='card'><p><b>22. Backup: the eight points on each mouse</b></p>
 <div class='en'><p>The eight points on one frame of each mouse.</p>
 </div>
 </section>
-<section class='card'><p><b>21. Backup: labels per video and error at the plateau</b></p>
+<section class='card'><p><b>23. Backup: labels per video and error at the plateau</b></p>
 <div class='en'><p>The same numbers as the main slide, one bar per video.</p>
 </div>
 </section>
-<section class='card'><p><b>22. Backup: a first batch of 5 or 10 labels</b></p>
+<section class='card'><p><b>24. Backup: a first batch of 5 or 10 labels</b></p>
 <div class='en'><p>Fewer labels in the first batch.</p>
 </div>
 </section>
-<section class='card'><p><b>23. Backup: error and confidence of each point</b></p>
+<section class='card'><p><b>25. Backup: error and confidence of each point</b></p>
 <div class='en'><p>Per-point error.</p>
 </div>
 </section>
-<section class='card'><p><b>24. Backup: all 23 wrong truth frames</b></p>
+<section class='card'><p><b>26. Backup: all 23 wrong truth frames</b></p>
 <div class='en'><p>Every wrong truth frame.</p>
 </div>
 </section>
-<section class='card'><p><b>25. Backup: the two signals on the truth frames</b></p>
+<section class='card'><p><b>27. Backup: the two signals on the truth frames</b></p>
 <div class='en'><p>Both signals on the truth frames and on all frames.</p>
 </div>
 </section>
-<section class='card'><p><b>26. Backup: other signals for finding wrong frames</b></p>
+<section class='card'><p><b>28. Backup: other signals for finding wrong frames</b></p>
 <div class='en'><p>Why fitting and PCA.</p>
 </div>
 </section>
-<section class='card'><p><b>27. Backup: acceptance checks compared</b></p>
+<section class='card'><p><b>29. Backup: acceptance checks compared</b></p>
 <div class='en'><p>How the shape check was chosen.</p>
 </div>
 </section>
-<section class='card'><p><b>28. Backup: repairs checked by eye</b></p>
+<section class='card'><p><b>30. Backup: repairs checked by eye</b></p>
 <div class='en'><p>Check by eye on the whole videos.</p>
 </div>
 </section>
-<section class='card'><p><b>29. Backup: more repair examples</b></p>
+<section class='card'><p><b>31. Backup: more repair examples</b></p>
 <div class='en'><p>Examples.</p>
 </div>
 </section>
-<section class='card'><p><b>30. Backup: three turns of the loop, all 19 videos</b></p>
+<section class='card'><p><b>32. Backup: three turns of the loop, all 19 videos</b></p>
 <div class='en'><p>Turn 1 reduces wrong frames; turn 2: no effect seen; turn 3: not judged yet.</p>
 </div>
 </section>
-<section class='card'><p><b>31. Backup: which frames go into training, two turns</b></p>
+<section class='card'><p><b>33. Backup: the hand-labeled frames, three sets</b></p>
+<div class='en'><p>Three sets of hand-labeled frames. None of them is ever trained on.</p>
+</div>
+</section>
+<section class='card'><p><b>34. Backup: how the check frames were drawn</b></p>
+<div class='en'><p>One draw per video after turn 2, in five layers by which models flag the frame.</p>
+</div>
+</section>
+<section class='card'><p><b>35. Backup: how the whole-video sample was drawn</b></p>
+<div class='en'><p>One random sample per video after all three turns, labeled once and reused for every model.</p>
+</div>
+</section>
+<section class='card'><p><b>36. Backup: which frames go into training, two turns</b></p>
 <div class='en'><p>Repaired frames alone are effective; the three versions are close.</p>
 </div>
 </section>
-<section class='card'><p><b>32. Backup: 20 labels and the loop against the plateau, four models</b></p>
+<section class='card'><p><b>37. Backup: 20 labels and the loop against the plateau, four models</b></p>
 <div class='en'><p>The four models that the comparison is about.</p>
 </div>
 </section>
-<section class='card'><p><b>33. Backup: moving the 14% line</b></p>
+<section class='card'><p><b>38. Backup: moving the 14% line</b></p>
 <div class='en'><p>Sensitivity to the line.</p>
 </div>
 </section>
-<section class='card'><p><b>34. Backup: next step, more candidate positions</b></p>
+<section class='card'><p><b>39. Backup: next step, more candidate positions</b></p>
 <div class='en'><p>Only the repair step changes; no training and no new labels. Not yet run on whole videos.</p>
 </div>
 </section>
-<section class='card'><p><b>35. Backup: a second network on the same labels</b></p>
+<section class='card'><p><b>40. Backup: a second network on the same labels</b></p>
 <div class='en'><p>Two networks fail on overlapping frames, so they are not independent.</p>
 </div>
 </section>
-<section class='card'><p><b>36. Backup: 30 seconds of the traces</b></p>
+<section class='card'><p><b>41. Backup: 30 seconds of the traces</b></p>
 <div class='en'><p>A blink frame by frame, no smoothing.</p>
 </div>
 </section>
-<section class='card'><p><b>37. Backup: pupil area on every video</b></p>
+<section class='card'><p><b>42. Backup: pupil area on every video</b></p>
 <div class='en'><p>Area error by rule and by video.</p>
 </div>
 </section>
-<section class='card'><p><b>38. Backup: eye opening and the threshold per mouse</b></p>
+<section class='card'><p><b>43. Backup: eye opening and the threshold per mouse</b></p>
 <div class='en'><p>Blink threshold per mouse.</p>
 </div>
 </section>
@@ -217,7 +237,7 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 </div>
 </section>
 <section class='card'><p><b>Q12. What if the eyelid covers the top of the pupil?</b></p>
-<div class='en'><p>The labeler estimates the top point from the ellipse. The top point is the least accurate of the eight. But the area from four points has an error of 5.4 percent, against 8.4 percent without the top point, so four points are still better.</p>
+<div class='en'><p>The labeler estimates the top point from the ellipse. The top point is the least accurate of the eight. But the area from four points has an error of 5.1 percent, against 8.6 percent without the top point, so four points are still better.</p>
 </div>
 </section>
 <section class='card'><p><b>Q13. Why not use the model&#x27;s confidence to find wrong frames?</b></p>

@@ -163,10 +163,23 @@ def cmp_(name):
 st["loop"] = {"turn1": cmp_("start -> turn 1"), "turn2": cmp_("turn 1 -> turn 2"), "turn3": cmp_("turn 2 -> turn 3"),
               "truth": [int(al.loc["start -> turn 1 (truth frames)"].wrong_a), int(al.loc["start -> turn 1 (truth frames)"].wrong_b),
                         int(al.loc["turn 1 -> turn 2 (truth frames)"].wrong_b), int(al.loc["turn 2 -> turn 3 (truth frames)"].wrong_b)],
-              "seed_band": float(al.loc["start -> turn 1"].seed_band)}
+              "seed_band": float(al.loc["start -> turn 1"].seed_band),
+              # turn 2: the change in wrong check frames and the band a different random seed alone gives on those frames
+              "seed_band_turn2": float(al.loc["turn 1 -> turn 2"].seed_band),
+              "turn2_fewer_wrong": int(al.loc["turn 1 -> turn 2"].wrong_a - al.loc["turn 1 -> turn 2"].wrong_b)}
 tf = al.loc[["start -> turn 1 (truth frames)", "turn 1 -> turn 2 (truth frames)", "turn 2 -> turn 3 (truth frames)"]]
 st["loop"]["flagged_mean_pct"] = [round(float(tf.flagged_a.iloc[0]), 1)] + [round(float(v), 1) for v in tf.flagged_b]      # fitting + PCA, mean of the 19 videos
 st["loop"]["truth_median_error_pct"] = [round(float(tf.median_a.iloc[0]), 2)] + [round(float(v), 2) for v in tf.median_b]
+# per video: is the median error on the truth frames higher after turn 3 than after turn 1? Read with the project's own
+# function (scripts/final_loop_summary.truth_table: one row per video and turn from each model's eval.csv), no new formula.
+import sys
+
+sys.path.insert(0, os.path.join(ROOT, "v2_new_pupil_top_video_scaling", "scripts"))
+import final_loop_summary  # noqa: E402
+
+tm = final_loop_summary.truth_table().pivot(index="video", columns="turn", values="median_pct")
+st["loop"]["median_error_turn3_vs_turn1"] = {"videos": int(len(tm)), "higher": int((tm[3] > tm[1]).sum()), "lower": int((tm[3] < tm[1]).sum()),
+                                             "same": int((tm[3] == tm[1]).sum())}
 st["loop"]["turn3_videos_labeled"] = int(al.loc["turn 2 -> turn 3"].videos_better + al.loc["turn 2 -> turn 3"].videos_worse + al.loc["turn 2 -> turn 3"].videos_same)
 cost = pd.read_csv(R("self_training", "final_loop_cost.csv"))
 c1 = cost[(cost.turn == 1) & (cost.video != 0)]
@@ -178,6 +191,21 @@ pv = fl[(fl.comparison == "start -> turn 1") & (fl.video.astype(str) != "all")].
 pv["v"] = pv.video.astype(int); pv = pv.sort_values("v")
 assert int(pv.wrong_a.sum()) == st["loop"]["turn1"]["wrong_before"] and int(pv.wrong_b.sum()) == st["loop"]["turn1"]["wrong_after"]
 st["loop"]["check_frames_per_video"] = [int(pv.frames.min()), int(pv.frames.max())]
+# same numbers as the page figure fig_loop_final_check_turn1.png (wrong check frames per video, starting model and turn 1),
+# drawn at slide size so that the bars and their numbers can be read from the back of the room
+fig, ax = plt.subplots(figsize=(13.0, 4.9))
+xv = np.arange(len(pv))
+ax.bar(xv - 0.2, pv.wrong_a, 0.4, color="#6E6E6E", label="starting model (plateau)")
+ax.bar(xv + 0.2, pv.wrong_b, 0.4, color=ROSE, label="after one turn")
+for i, (a_, b_) in enumerate(zip(pv.wrong_a.astype(int), pv.wrong_b.astype(int))):
+    ax.text(i - 0.2, a_ + 0.35, str(a_), ha="center", fontsize=14, color=DARK)
+    ax.text(i + 0.2, b_ + 0.35, str(b_), ha="center", fontsize=14, color=DARK)
+ax.set_xticks(xv); ax.set_xticklabels([str(v) for v in pv.v], fontsize=16)
+ax.set_xlabel("video", fontsize=17); ax.set_ylabel("wrong check frames", fontsize=17)
+ax.set_xlim(-0.6, len(pv) - 0.4); ax.set_ylim(0, float(pv.wrong_a.max()) + 3.5)
+ax.grid(axis="y", color="#E4E4E4", lw=0.8); ax.set_axisbelow(True)
+ax.legend(frameon=False, fontsize=16, loc="upper right", ncol=2, bbox_to_anchor=(1.0, 1.1))
+save(fig, "check_turn1.png")
 
 # which frames go into training: experiments on videos 1, 6, 8, 15 (34 blind frames each)
 r2 = pd.read_csv(R("self_training", "round2_analysis", "summary.csv"))
@@ -207,8 +235,11 @@ save(fig, "training_sets.png")
 bl = pd.read_csv(R("remaining_wrong", "by_layers.csv"))
 nv = pd.read_csv(R("self_training_noal", "noal_vs_al_summary.csv"))
 VID = [9, 10, 15, 17]
-MODELS = [("round0_noal", "20-label model", "#6E6E6E"), ("round3_noal", "20 labels + loop (3 turns)", BROWN),
-          ("teacher", "plateau model (active learning)", "#222222"), ("round3_formal", "plateau + loop (3 turns)", ROSE)]
+# the talk concludes "we use one turn" (slide "Do more turns help?"), so every whole-video number it reports is the model after
+# turn 1; the page figures on the slides still show all three turns
+DIRECT, LOOPED = "round1_noal", "round1_formal"
+MODELS = [("round0_noal", "20-label model", "#6E6E6E"), (DIRECT, "20 labels + one turn of the loop", BROWN),
+          ("teacher", "plateau model (active learning)", "#222222"), (LOOPED, "plateau + one turn of the loop", ROSE)]
 wv = {}
 for v in VID:
     wv[str(v)] = {}
@@ -218,14 +249,14 @@ for v in VID:
         wv[str(v)][m] = {"pct": round(float(r.layers_corrected_pct), 2), "lo": round(float(r.layers_corrected_lo), 2),
                          "hi": round(float(r.layers_corrected_hi), 2), "frames": int(r.sample_frames + r.truth_frames_added),
                          "median_error_pct": float(e.truth_median_error_pct.iloc[0]) if len(e) else None}
-direct = [wv[str(v)]["round3_noal"]["pct"] for v in VID]
+direct = [wv[str(v)][DIRECT]["pct"] for v in VID]
 plateau = [wv[str(v)]["teacher"]["pct"] for v in VID]
-both = [wv[str(v)]["round3_formal"]["pct"] for v in VID]
-dmed = [round(wv[str(v)]["round3_noal"]["median_error_pct"] - wv[str(v)]["teacher"]["median_error_pct"], 2) for v in VID]
-st["whole_video"] = {"videos": VID, "by_video": wv, "labeled_frames_per_video": [min(x["frames"] for x in wv[str(v)].values()) for v in VID],
+both = [wv[str(v)][LOOPED]["pct"] for v in VID]
+dmed = [round(wv[str(v)][DIRECT]["median_error_pct"] - wv[str(v)]["teacher"]["median_error_pct"], 2) for v in VID]
+st["whole_video"] = {"videos": VID, "loop_turn": 1, "by_video": wv, "labeled_frames_per_video": [min(x["frames"] for x in wv[str(v)].values()) for v in VID],
                      "direct_min": min(direct), "direct_max": max(direct), "plateau_min": min(plateau), "plateau_max": max(plateau),
                      "plateau_loop_min": min(both), "plateau_loop_max": max(both),
-                     "direct_hi_max": max(wv[str(v)]["round3_noal"]["hi"] for v in VID), "direct_hi_min": min(wv[str(v)]["round3_noal"]["hi"] for v in VID),
+                     "direct_hi_max": max(wv[str(v)][DIRECT]["hi"] for v in VID), "direct_hi_min": min(wv[str(v)][DIRECT]["hi"] for v in VID),
                      "median_error_gap_min": min(dmed), "median_error_gap_max": max(dmed),
                      "direct_not_worse_than_plateau": int(sum(d <= p for d, p in zip(direct, plateau)))}
 fig, ax = plt.subplots(figsize=(12.8, 4.7))
@@ -259,14 +290,14 @@ def layer_counts(v, m):
 
 
 EXV = 15
-la, lb = layer_counts(EXV, "teacher"), layer_counts(EXV, "round3_formal")
+la, lb = layer_counts(EXV, "teacher"), layer_counts(EXV, LOOPED)
 st["layers_example"] = {"video": EXV, "layers": [{"key": k, "name": n.replace("\n", " "), "share_pct": la[k][2], "checked": la[k][1],
                                                   "wrong_plateau": la[k][0], "wrong_loop": lb[k][0]} for k, n in LAYERS],
                         "checked_total": int(sum(la[k][1] for k, _ in LAYERS)),
                         "flagged_layers_share_pct": round(sum(la[k][2] for k, _ in LAYERS[:3]), 1),
                         "plateau_pct": wv[str(EXV)]["teacher"]["pct"], "plateau_hi": wv[str(EXV)]["teacher"]["hi"],
-                        "loop_pct": wv[str(EXV)]["round3_formal"]["pct"], "loop_hi": wv[str(EXV)]["round3_formal"]["hi"]}
-stab = [layer_counts(v, "round3_formal")["E"] for v in VID]
+                        "loop_pct": wv[str(EXV)][LOOPED]["pct"], "loop_hi": wv[str(EXV)][LOOPED]["hi"]}
+stab = [layer_counts(v, LOOPED)["E"] for v in VID]
 st["whole_video"]["stable_checked"] = int(sum(x[1] for x in stab)); st["whole_video"]["stable_wrong_plateau_loop"] = int(sum(x[0] for x in stab))
 fig, ax = plt.subplots(1, 2, figsize=(12.8, 4.5), gridspec_kw={"width_ratios": [1, 1.25]}, sharey=True)
 yy = np.arange(len(LAYERS))[::-1]
@@ -277,7 +308,7 @@ for y_, v in zip(yy, sh):
 ax[0].set_yticks(yy); ax[0].set_yticklabels([n for _, n in LAYERS], fontsize=15)
 ax[0].set_xlim(0, 108); ax[0].set_xlabel("share of the video, %"); ax[0].set_title("how much of video %d is in the layer" % EXV, fontsize=16, color=DARK)
 hb = 0.3
-for j, (cnt, c, lab_) in enumerate(((la, "#6E6E6E", "plateau model"), (lb, ROSE, "plateau + loop"))):
+for j, (cnt, c, lab_) in enumerate(((la, "#6E6E6E", "plateau model"), (lb, ROSE, "after one turn of the loop"))):
     pc = [100.0 * cnt[k][0] / cnt[k][1] for k, _ in LAYERS]
     ax[1].barh(yy + (0.5 - j) * hb, pc, color=c, height=hb * 0.92, label=lab_)
     for y_, k, v in zip(yy, [k for k, _ in LAYERS], pc):
@@ -288,13 +319,46 @@ ax[1].legend(frameon=False, fontsize=14, loc="lower right")
 fig.tight_layout(w_pad=1.5)
 save(fig, "wrong_share_layers.png")
 
+# ───────────────────────────────────────────────────────────── how the hand-labeled frames were drawn (backup slides)
+# the constants are read from the project's own scripts (text only, nothing is imported or run)
+import ast  # noqa: E402
+import re  # noqa: E402
+
+
+def const(script, name):
+    src = open(os.path.join(ROOT, "v2_new_pupil_top_video_scaling", "scripts", script)).read()
+    return ast.literal_eval(re.search(r"^%s = (.+?)(?:\s+#.*)?$" % re.escape(name), src, re.M).group(1))
+
+
+cq, t2q, wq = const("final_check_set.py", "QUOTA"), const("blind_turn2_set.py", "QUOTA"), const("wrong_share.py", "QUOTA")
+e_full, full_frames, e_min = const("wrong_share.py", "E_FULL, FULL_FRAMES, E_MIN")
+wq["E"] = e_full
+assert full_frames == st["data"]["frames_per_long_video"] and sum(cq.values()) == st["loop"]["check_frames_per_video"][1]
+fl2 = fl[(fl.comparison == "turn 1 -> turn 2") & (fl.video.astype(str).isin(["1", "6", "8", "15"]))]
+fl3 = fl[(fl.comparison == "turn 2 -> turn 3") & (fl.video.astype(str) != "all")]
+ws = bl[(bl.model == LOOPED) & bl.video.isin(VID)]
+st["sampling"] = {
+    "truth": {"test_frames": 50, "validation_frames": 20, "test_part_pct": 10, "validation_part_pct": 10, "guard_seconds": 2},      # README of the project, section "Split, model-free"
+    "check": {"quota": cq, "per_video": int(sum(cq.values())), "videos": int(st["data"]["videos"] - 4), "min_distance_to_training_frames": 31,
+              "window_around_truth_or_reserved": 30, "kept_out_of_training_each_side": 60, "reserved_centres_per_long_video": 60,
+              "left_out_around_human_labels": int(const("wrong_share.py", "HUMAN_BAND"))},
+    "four_videos": {"videos": [1, 6, 8, 15], "blind_per_video": 34, "turn2_quota": t2q, "turn2_quota_total": int(sum(t2q.values())),
+                    "turn2_frames_min": int(fl2.frames.min()), "turn2_frames_max": int(fl2.frames.max()), "turn2_frames": int(fl2.frames.sum())},
+    "turn3": {"videos_labeled": int(len(fl3)), "frames": int(fl3.frames.sum())},
+    "whole_video": {"quota": wq, "quota_total": int(sum(wq.values())), "stages": 4, "apart_eye_width": float(const("wrong_share.py", "MOVE")),
+                    "sampled_min": int(ws.sample_frames.min()), "sampled_max": int(ws.sample_frames.max()), "truth_added": int(ws.truth_frames_added.max()),
+                    "labeled_min": int((ws.sample_frames + ws.truth_frames_added).min()), "labeled_max": int((ws.sample_frames + ws.truth_frames_added).max()),
+                    "videos_labeled": VID, "videos_drawn_not_labeled": [16, 18], "interval_pct": 95}}
+
 # ───────────────────────────────────────────────────────────── outputs: area, blinks
-ar = pd.read_csv(R("blink_and_area", "blink_area_area_methods_all_videos.csv"))
+# the outputs are those of the model after one turn of the loop: the same scripts as the page, run with --model loop1
+# (results/outputs_after_loop/; the plateau-model versions stay in results/blink_and_area/ and results/blink_eyelid_distance/)
+ar = pd.read_csv(R("outputs_after_loop", "blink_and_area", "blink_area_area_methods_all_videos.csv"))
 ar = ar[ar.video.astype(str) == "all"].set_index("rule")
 st["area"] = {"frames": int(ar.n["four"]), "four_pct": round(float(ar.median_abs_err_pct["four"]), 1), "no_top_pct": round(float(ar.median_abs_err_pct["no_top"]), 1),
               "four_med5_pct": round(float(ar.median_abs_err_pct["four_med5"]), 1), "four_med31_pct": round(float(ar.median_abs_err_pct["four_med31"]), 1)}
-bk = pd.read_csv(R("blink_eyelid_distance", "results", "every_mouse", "px", "threshold_per_mouse.csv")).set_index("mouse")
-bm = pd.read_csv(R("blink_eyelid_distance", "results", "every_mouse", "px", "eyelid_distance_label_vs_model_summary.csv")).set_index("mouse")
+bk = pd.read_csv(R("outputs_after_loop", "blink_eyelid_distance_px", "threshold_per_mouse.csv")).set_index("mouse")
+bm = pd.read_csv(R("outputs_after_loop", "blink_eyelid_distance_px", "eyelid_distance_label_vs_model_summary.csv")).set_index("mouse")
 st["blink"] = {m: {"threshold_px": float(bk.threshold_px[m]), "accuracy_pct": round(float(bk.accuracy_at_threshold_pct[m])), "judged_frames": int(bk.trusted_judged_frames[m]),
                    "model_vs_label_px": float(bm.median_absdiff_px[m])} for m in ("Pluto", "Terra")}
 
@@ -326,21 +390,37 @@ def arrow(p, q, color=NAVY, rad=0.0, ls="-"):
     ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=22, lw=2.2, color=color, connectionstyle="arc3,rad=%s" % rad, linestyle=ls))
 
 
-Y, H, Wb = 2.75, 1.25, 2.2
-xs = [0.1, 2.75, 5.4, 8.05, 10.7]
+def band(x0, x1, y0, y1, fc, ec, head, sub=None):
+    """One part of the pipeline: a light background with its name on top."""
+    ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0.0,rounding_size=0.18", fc=fc, ec=ec, lw=1.2, linestyle=(0, (1, 2)), zorder=0))
+    ax.text(x0 + 0.18, y1 - 0.16, head, ha="left", va="top", fontsize=15.5, color=ec, fontweight="bold")
+    if sub:
+        ax.text(x0 + 0.18, y1 - 0.56, sub, ha="left", va="top", fontsize=13.5, color=ec, style="italic")
+
+
+# Two parts, one after the other: active learning until the error stops improving (orange), then find, repair and
+# retrain (blue). The arrow that closes the second part is dashed: a second turn was run and showed no effect.
+Y, H, Wb = 2.3, 1.25, 1.95
+xs = [0.22, 2.72, 6.2, 8.55, 10.9]
+ws = [2.12, 2.12, Wb, Wb, Wb]
+TOP = 5.62
+band(0.08, 4.97, Y - 0.3, TOP, "#FBF3E8", BROWN, "First: active learning")
+band(6.03, 12.98, 0.72, TOP, "#F1F4FA", NAVY, "Then: find, repair, retrain", "no new labels")
 txt = ["1  A person labels\n20 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames\nnot to trust\n(fitting + PCA)",
-       "4  Repair with\nthe heat map,\ncheck the shape", "5  Retrain on\nthe video's\nown frames"]
-for x0, t in zip(xs, txt):
-    box(x0, Y, Wb, H, t, fs=14)
-for a_, b_ in zip(xs[:-1], xs[1:]):
+       "4  Repair with\nthe heat map,\ncheck the shape", "5  Retrain on\nthe video's own\nframes, predict"]
+for i, (x0, w_, t) in enumerate(zip(xs, ws, txt)):
+    box(x0, Y, w_, H, t, fs=14, fc="#FFFFFF", ec=BROWN if i < 2 else NAVY)
+arrow((xs[0] + ws[0] + 0.03, Y + H / 2), (xs[1] - 0.03, Y + H / 2), color=BROWN)
+arrow((xs[1] + ws[1] + 0.05, Y + H / 2), (xs[2] - 0.05, Y + H / 2), color=DARK)
+for a_, b_ in zip(xs[2:-1], xs[3:]):
     arrow((a_ + Wb + 0.03, Y + H / 2), (b_ - 0.03, Y + H / 2))
-arrow((xs[4] + Wb / 2, Y - 0.05), (xs[1] + Wb / 2, Y - 0.05), rad=-0.32)
-ax.text((xs[4] + xs[1] + Wb) / 2, 1.05, "one turn of the loop, no new labels", ha="center", fontsize=15, color=NAVY, style="italic")
-box(3.3, 0.08, 6.6, 0.62, "Human check: a labeled sample after each turn", fc="#FBF3E8", ec=BROWN, fs=15)
-arrow((xs[1] + Wb / 2, Y + H + 0.05), (xs[0] + Wb / 2, Y + H + 0.05), color=BROWN, rad=0.45)
-ax.text(xs[0] + 0.05, Y + H + 0.85, "active learning: the computer picks 20 more frames\nto label, until the error stops improving",
-        ha="left", va="bottom", fontsize=14, color=BROWN, style="italic")
-ax.text((xs[2] + xs[4] + Wb) / 2, Y + H + 0.28, "automatic, frame by frame, no smoothing over time", ha="center", fontsize=14, color=GRAY)
+ax.text((xs[1] + ws[1] + xs[2]) / 2, Y + H / 2 + 0.16, "when the\nerror stops\nimproving", ha="center", va="bottom", fontsize=11.5, color=DARK, style="italic", linespacing=0.95)
+arrow((xs[1] + ws[1] / 2, Y + H + 0.05), (xs[0] + ws[0] / 2, Y + H + 0.05), color=BROWN, rad=0.5)
+ax.text((xs[0] + xs[1] + ws[1]) / 2, Y + H + 0.8, "a jump rule and clustering\npick 20 more frames to label", ha="center", va="bottom", fontsize=13.5, color=BROWN, style="italic", linespacing=0.95)
+arrow((xs[4] + Wb / 2, Y - 0.05), (xs[2] + Wb / 2, Y - 0.05), rad=-0.34, ls=(0, (5, 3)))
+ax.text((xs[2] + xs[4] + Wb) / 2, 1.2, "one turn of the loop", ha="center", va="center", fontsize=15, color=NAVY, style="italic")
+ax.text((xs[2] + xs[4] + Wb) / 2, 0.92, "dashed: we ran three turns; one was enough", ha="center", va="center", fontsize=13, color=GRAY, style="italic")
+box(6.55, 0.08, 5.9, 0.5, "Human check: a labeled sample after each turn", fc="#FBF3E8", ec=BROWN, fs=14)
 save(fig, "pipeline.png")
 
 # loop schematic: what goes into training
@@ -368,17 +448,142 @@ def crop(src, dst, box_=None, max_w=None):
 
 
 crop("kp_all_keypoints.jpg", "keypoints.jpg", (0, 0.10, 1, 0.94))
-crop("kp_all_keypoints.jpg", "keypoints_one.jpg", (0.668, 0.20, 1, 0.83))
+crop("kp_all_keypoints.jpg", "keypoints_one.jpg", (0.0, 0.143, 0.332, 0.899))      # first panel (mouse A), the frame of the corner construction below
 crop("fig_heatmap_examples.jpg", "repair_example.jpg", (0, 0.331 * 86 / 518, 1, 0.331), max_w=2400)      # the four panels without the page titles
 crop("fig_error_sheet_above.jpg", "wrong_examples.jpg", (0.4, 0.417, 1, 0.603))
+im = np.asarray(Image.open(os.path.join(FIG, "repair_example.jpg")).convert("L"))
+cols = (im < 245).mean(axis=0) > 0.05                    # columns that hold a panel (the gaps between panels are white)
+edges = np.flatnonzero(np.diff(np.r_[0, cols.astype(int), 0]))
+runs = [(a_, b_) for a_, b_ in zip(edges[::2], edges[1::2]) if b_ - a_ > 100]
+assert len(runs) == 4, runs
+for k, (a_, b_) in enumerate(runs, 1):
+    rows = np.flatnonzero((im[:, a_:b_] < 245).mean(axis=1) > 0.05)
+    Image.open(os.path.join(FIG, "repair_example.jpg")).crop((int(a_), int(rows[0]), int(b_), int(rows[-1]) + 1)).save(os.path.join(FIG, "repair_panel_%d.jpg" % k), quality=95)
+    print("wrote figures/repair_panel_%d.jpg" % k, (int(b_ - a_), int(rows[-1] + 1 - rows[0])))
 crop("fig_repair_examples.jpg", "repair_examples_more.jpg")
 crop("fig_error_sheet_above.jpg", "wrong_frames_sheet.jpg")
 
+# how each point is defined: the pupil construction on one frame of Pluto, the corner construction on one frame of
+# mouse A. Same frames, labels and traced lines as the page figures kp_construction_pupil.jpg and
+# kp_construction_corners.jpg (keypoint_definitions/scripts/make_figures.py), redrawn at slide size with short notes.
+import glob
+
+import cv2
+from matplotlib.patches import Ellipse
+from scipy.interpolate import CubicSpline
+
+KR, KC, KY = "#ff4d4d", "#35c9f0", "#ffd84d"
+KSHORT = {"pupil_top": "PT", "pupil_bottom": "PB", "pupil_left": "PL", "pupil_right": "PR", "eyelid_top": "ET",
+          "eyelid_bottom": "EB", "eye_nasal_corner": "NC", "eye_temporal_corner": "TC"}
+KLAB = os.path.join(ROOT, "v2_new_pupil_top_video_scaling", "%s", "training-data", "labels", "%s")
+
+
+def kp_load(d):
+    df = pd.read_hdf(glob.glob(os.path.join(d, "CollectedData_*.h5"))[0])
+    df.index = [i[-1] if isinstance(i, tuple) else os.path.basename(i) for i in df.index]
+    df.columns = pd.MultiIndex.from_tuples([(c[-2], c[-1]) for c in df.columns])
+    return df
+
+
+def kp_bright(path):
+    """Display version of a frame, as on the page: percentile stretch, gamma 0.6 and local contrast (CLAHE)."""
+    img = cv2.imread(path, 0)
+    lo, hi = np.percentile(img, (1, 99.5))
+    g = (np.clip((img.astype(float) - lo) / (hi - lo), 0, 1) ** 0.6 * 255).astype(np.uint8)
+    return cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8)).apply(g)
+
+
+def kxy(row, bp):
+    return np.array([row[(bp, "x")], row[(bp, "y")]], float)
+
+
+def kbez(n_, m_, t_, s0=0.0, s1=1.0):
+    s_ = np.linspace(s0, s1, 60)[:, None]
+    return (((1 - s_) ** 2) * n_ + 2 * s_ * (1 - s_) * (2 * m_ - (n_ + t_) / 2) + s_ ** 2 * t_).T
+
+
+def ksmooth(points, n_=200):
+    pts = np.array(points, float)
+    s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    return CubicSpline(s_, pts)(np.linspace(0, s_[-1], n_)).T
+
+
+def knote(ax_, text, at, to, color, fs=14):
+    ax_.annotate(text, at, to, color=color, fontsize=fs, weight="bold", ha="center", va="center", annotation_clip=False,
+                 bbox=dict(fc="black", ec="none", alpha=0.7, pad=4), arrowprops=dict(arrowstyle="-", color=color, lw=1.4))
+
+
+def kdot(ax_, p, color, name_, off, ms=11):
+    ax_.plot(*p, "o", mfc=color, mec="white", ms=ms, mew=1.3)
+    ax_.annotate(name_, p, xytext=off, textcoords="offset points", color=color, fontsize=14, weight="bold")
+
+
+dP, nameP = KLAB % ("1_20251031_Pluto_spont_1", "batch01"), "img020855.png"
+dC, nameC = KLAB % ("0_first5minvedio", "test50"), "img015001.png"
+dC_alt = os.path.join(ROOT, "local_data", "backups", "newstd_labels_cornerV1_20260920_1818", "first5minvedio", "training-data", "labels", "test50")
+Bp, Cc, Ca = kp_load(dP).loc[nameP], kp_load(dC).loc[nameC], kp_load(dC_alt).loc[nameC]
+xs_ = np.array([Bp[(b, "x")] for b in KSHORT]); ys_ = np.array([Bp[(b, "y")] for b in KSHORT])
+boxP = (np.nanmin(xs_) - 45, np.nanmax(xs_) + 45, np.nanmin(ys_) - 105, np.nanmax(ys_) + 40)
+kn, kt, ket, keb = (kxy(Cc, b) for b in ("eye_nasal_corner", "eye_temporal_corner", "eyelid_top", "eyelid_bottom"))
+boxC = (kn[0] - 70, kt[0] + 70, ket[1] - 95, keb[1] + 55)
+asp = [(b[1] - b[0]) / (b[3] - b[2]) for b in (boxP, boxC)]
+fig, ax = plt.subplots(1, 2, figsize=(5.0 * sum(asp) + 0.4, 5.6), gridspec_kw={"width_ratios": asp, "wspace": 0.04})
+for a_, path, bx in ((ax[0], os.path.join(dP, nameP), boxP), (ax[1], os.path.join(dC, nameC), boxC)):
+    a_.imshow(kp_bright(path), cmap="gray", vmin=0, vmax=255)
+    a_.set_xlim(bx[0], bx[1]); a_.set_ylim(bx[3], bx[2]); a_.set_xticks([]); a_.set_yticks([])
+    for sp in a_.spines.values():
+        sp.set_visible(True)
+# left: the pupil is an ellipse, the four points are the ends of its two axes
+a_ = ax[0]
+kpt, kpb, kpl, kpr = (kxy(Bp, b) for b in ("pupil_top", "pupil_bottom", "pupil_left", "pupil_right"))
+a_.add_patch(Ellipse((kpl + kpr) / 2, np.linalg.norm(kpr - kpl), np.linalg.norm(kpb - kpt), angle=np.degrees(np.arctan2(*(kpr - kpl)[::-1])), fill=False, ec=KR, lw=2.2))
+a_.plot(*np.c_[kpl, kpr], "--", color=KR, lw=1.8); a_.plot(*np.c_[kpt, kpb], "--", color=KR, lw=1.8)
+nP, tP = kxy(Bp, "eye_nasal_corner"), kxy(Bp, "eye_temporal_corner")
+for lid in ("eyelid_top", "eyelid_bottom"):       # guide through corner, lid midpoint, corner: solid in the middle, dashed towards the corners
+    m_ = kxy(Bp, lid)
+    a_.plot(*kbez(nP, m_, tP, 0.22, 0.78), "-", color=KC, lw=1.8)
+    a_.plot(*kbez(nP, m_, tP, 0, 0.22), "--", color=KC, lw=1.8); a_.plot(*kbez(nP, m_, tP, 0.78, 1), "--", color=KC, lw=1.8)
+for b, off in (("pupil_top", (10, -4)), ("pupil_bottom", (8, -16)), ("pupil_left", (-34, -6)), ("pupil_right", (9, -6))):
+    kdot(a_, kxy(Bp, b), KR, KSHORT[b], off)
+knote(a_, "pupil top = the top of the full ellipse,\nalso where the upper lid hides it", kpt, kpt + (0, -62), KR)
+a_.set_title("Pupil: the ends of the two axes of an ellipse", fontsize=18, color=NAVY, weight="bold", pad=10)
+# right: a corner is where the two eyelid margins cross. Lines traced by eye on this frame, as on the page figure.
+a_ = ax[1]
+UPPER = [(420, 350), (480, 339), (550, 332), tuple(ket), (700, 336), (765, 358), (812, 398)]
+UPPER_L = [tuple(kn + (-14, 9)), tuple(kn), (385, 359), (420, 350)]
+UPPER_R = [(812, 398), (840, 430), tuple(kt), tuple(kt + (5, 16))]
+LOWER = [(410, 482), (440, 540), (480, 581), (540, 611), tuple(keb), (700, 620), (775, 603)]
+LOWER_L = [tuple(kn + (-7, -22)), tuple(kn), (383, 428), (410, 482)]
+LOWER_R = [(775, 603), (838, 572), (874, 524), (870, 484), tuple(kt)]
+kan, kat = kxy(Ca, "eye_nasal_corner"), kxy(Ca, "eye_temporal_corner")      # the placement that is not used: inner border of the shadow / of the reflections
+ALT_N = [(440, 351), (418, 372), tuple(kan), (418, 452), (441, 500), (468, 542), (504, 577), (550, 601), (600, 619)]
+ALT_T = [(765, 358), (794, 400), tuple(kat), (801, 492), (786, 530), (768, 560), (742, 582), (700, 599), (650, 613)]
+SHADOW = np.vstack([ksmooth(UPPER_L[1:]).T, ksmooth(ALT_N).T, ksmooth([(600, 621), tuple(keb)]).T, ksmooth(LOWER[:5]).T[::-1], ksmooth(LOWER_L[1:]).T[::-1]])
+a_.add_patch(plt.Polygon(SHADOW, closed=True, fc=KY, ec="none", alpha=0.16, hatch="////"))
+for solid in (UPPER, LOWER):
+    a_.plot(*ksmooth(solid), "-", color=KR, lw=2.6)
+for dashed in (UPPER_L, UPPER_R, LOWER_L, LOWER_R):
+    a_.plot(*ksmooth(dashed), "--", color=KR, lw=2.4)
+for alt in (ALT_N, ALT_T):
+    a_.plot(*ksmooth(alt), ":", color=KY, lw=2.8)
+for c_ in (kn, kt):
+    a_.add_patch(plt.Circle(c_, 14, fill=False, ec=KR, lw=2.6))
+a_.plot(*kan, "x", color=KY, ms=14, mew=3); a_.plot(*kat, "x", color=KY, ms=14, mew=3)
+for b, off in (("eye_nasal_corner", (-34, -26)), ("eye_temporal_corner", (10, -24)), ("eyelid_top", (7, 8)), ("eyelid_bottom", (7, -20))):
+    kdot(a_, kxy(Cc, b), KC, KSHORT[b], off)
+knote(a_, "corner = where the two\nlid margins cross", kn, (kn[0] + 105, ket[1] - 50), KC)
+knote(a_, "not used: inner border\nof the shadow", kan, kan + (128, 62), KY)
+knote(a_, "shadow", (392, 440), (352, 560), KY)
+a_.set_title("Corners: where the two eyelid margins cross", fontsize=18, color=NAVY, weight="bold", pad=10)
+save(fig, "point_definitions.png")
+
 # what the lab gets: per-frame traces of one video, drawn from the whole-video prediction that is on disk
 # (same definitions as the page: four-point area = pi/4 * width * height; eye opening = y(eyelid bottom) - y(eyelid top))
-UNIT, SHUF = "16_20251010_Terra_spont_1", 1712
-h5 = os.path.join(ROOT, "v2_new_pupil_top_video_scaling", UNIT, "training-data", "predictions_step02",
-                  "%sDLC_Resnet50_EyePupilEllipseSep20shuffle%d_snapshot_120.h5" % (UNIT, SHUF))
+# model after one turn of the loop on video 16 (raw network output of every frame), as in results/outputs_after_loop/
+import glob as _glob
+h5 = sorted(_glob.glob(os.path.join(ROOT, "local_data", "self_training", "video16", "round1_formal", "predictions", "*.h5")))
+assert len(h5) == 1, h5
+h5 = h5[0]
 d = pd.read_hdf(h5); d.columns = d.columns.droplevel(0)
 area = np.pi / 4 * (d["pupil_right"]["x"] - d["pupil_left"]["x"]).abs().to_numpy() * (d["pupil_bottom"]["y"] - d["pupil_top"]["y"]).abs().to_numpy()
 opening = (d["eyelid_bottom"]["y"] - d["eyelid_top"]["y"]).to_numpy()
@@ -388,7 +593,7 @@ clipf = os.path.join(FIG, "demo_clip.json")
 c0, c1 = (json.load(open(clipf))["start"] / 60.0, json.load(open(clipf))["end"] / 60.0) if os.path.exists(clipf) else (439.2, 447.2)
 z0, z1 = c0 - 11, c1 + 11
 thr = st["blink"]["Terra"]["threshold_px"]
-st["traces"] = {"video": 16, "mouse": "Terra", "frames": int(len(d)), "area_median_px2": int(round(float(np.median(area)))),
+st["traces"] = {"video": 16, "mouse": "Terra", "model": "after one turn of the loop", "frames": int(len(d)), "area_median_px2": int(round(float(np.median(area)))),
                 "opening_median_px": round(float(np.median(opening)), 1), "below_threshold_pct": round(float((opening < thr).mean() * 100), 1),
                 "zoom_seconds": [round(z0, 1), round(z1, 1)], "clip_seconds": [round(c0, 1), round(c1, 1)]}
 json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_ascii=False)
@@ -414,7 +619,7 @@ save(fig, "traces.png")
 
 # figures of the page, copied unchanged: page_* for the main slides, backup_* for the backup slides
 PAGE_MAIN = ["all_view_main.jpg", "all_view_backtest.jpg", "fig_error_line.png", "fig_finders_share.png",
-             "fig_loop_final_check_turn1.png", "fig_noal_vs_al_by_layers.png", "eyets_video16.jpg"]
+             "fig_loop_final_check_turn1.png", "fig_noal_vs_al_by_layers.png", "fig_noal_vs_al_median.png", "eyets_video16.jpg"]
 PAGE_BACKUP = ["fig_model_selection.jpg", "all_view_fewer.jpg", "fig_kp_conf_error.jpg", "fig_acceptance_by_finder.png",
                "fig_remaining_wrong_line_curve.png", "fig_eye_area.jpg", "fig_blink_dist.jpg", "fig_spotcheck_review.png",
                "fig_finders_all_signals.png"]
