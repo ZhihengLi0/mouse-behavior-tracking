@@ -41,9 +41,9 @@ No model is trained or run by these scripts. `make_demo_clip.py` draws predictio
 ## Notes
 
 - Main slides 6, 7, 8, 9, 14, 16 and 17 show figures of the project page as they are. Labels in slide-size text around or on them (mouse names, 10 px and 100 px, one note, row names) are PowerPoint text boxes; the figure files are not changed. Slides 4, 5, 11, 12, 13 and 15 use figures drawn for the talk, because the page has no single figure for them or because the page figure cannot be read at slide size. Slide 13 (`check_turn1.png`) has the same numbers as the page figure `fig_loop_final_check_turn1.png`, drawn with large text. Slide 10 shows the four panels of the page figure two by two (`repair_panel_1..4.jpg`, cut from `repair_example.jpg`). Slide 4 (how each point is defined) is drawn from the same frames, labels and traced lines as the page figures `kp_construction_pupil.jpg` and `kp_construction_corners.jpg`, at slide size and with short notes.
-- The video clip on slide 3 (`figures/demo_clip.mp4`) stays on this computer: `*.mp4` is ignored by git.
-  The two `.pptx` files contain the clip, so they are also kept out of git. Without the clip,
-  `build_pptx.py` puts a still frame on slide 3. The PDFs are made from a copy of the deck with the still frame.
+- The video clip on slide 3 (`figures/demo_clip.mp4`) is not in git as a separate file: `*.mp4` is ignored.
+  The two `.pptx` files in git contain the clip. Without the clip, `build_pptx.py` puts a still frame on
+  slide 3. The PDFs are made from a copy of the deck with the still frame.
 - The four PDFs (two decks, two scripts) are in git. `*.pdf` is ignored in this repository, so a new copy
   has to be added with `git add -f`. `make_pdf.sh` makes them again.
 - A number is never typed into a slide by hand. To change one, change the result table or `make_figures.py`,
