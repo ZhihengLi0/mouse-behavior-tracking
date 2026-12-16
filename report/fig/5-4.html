@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 5-4</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style></head>
+<body><iframe id="p" src="../index_en.html" title="Figure 5-4"></iframe>
+<script>
+// opens the project page at Figure 5-4; the address has no "#", which some slide programs do not pass on
+var f = document.getElementById("p"), tag = "Figure 5-4:", moved = false;
+function go() {
+  var d = f.contentDocument, t = d && d.querySelectorAll("figcaption .tag");
+  if (moved || !t) return;
+  for (var i = 0; i < t.length; i++) if (t[i].textContent.trim() === tag && t[i].getClientRects().length) {
+    var g = t[i].closest("figure") || t[i];
+    f.contentWindow.scrollTo({top: g.getBoundingClientRect().top + f.contentWindow.pageYOffset - 12, behavior: "instant"});
+    return;
+  }
+}
+f.addEventListener("load", function () {
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (e) { f.contentWindow.addEventListener(e, function () { moved = true; }); });
+  f.contentWindow.focus();
+  go(); [200, 600, 1200, 2500].forEach(function (ms) { setTimeout(go, ms); });   // again while pictures above still load
+});
+</script></body></html>
