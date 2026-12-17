@@ -126,7 +126,9 @@
    "videos_worse": 0,
    "videos_same": 1,
    "sign_p": 0.0,
-   "verdict": "reduces wrong frames"
+   "verdict": "reduces wrong frames",
+   "wrong_to_right": 191,
+   "right_to_wrong": 13
   },
   "turn2": {
    "frames": 601,
@@ -136,7 +138,9 @@
    "videos_worse": 5,
    "videos_same": 6,
    "sign_p": 0.5811,
-   "verdict": "no effect seen"
+   "verdict": "no effect seen",
+   "wrong_to_right": 36,
+   "right_to_wrong": 29
   },
   "turn3": {
    "frames": 199,
@@ -146,7 +150,9 @@
    "videos_worse": 2,
    "videos_same": 2,
    "sign_p": 0.4531,
-   "verdict": "no effect seen"
+   "verdict": "no effect seen",
+   "wrong_to_right": 24,
+   "right_to_wrong": 13
   },
   "truth": [
    23,
@@ -540,5 +546,21 @@
    439.2,
    447.2
   ]
+ },
+ "disagree": {
+  "pca_only": {
+   "judged": 51,
+   "wrong": 33,
+   "fine": 13,
+   "cannot_tell": 5,
+   "est_wrong_all_videos": 2600
+  },
+  "fit_only": {
+   "judged": 66,
+   "wrong": 3,
+   "fine": 56,
+   "cannot_tell": 7,
+   "est_wrong_all_videos": 1400
+  }
  }
 }

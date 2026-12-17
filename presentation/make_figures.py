@@ -125,6 +125,10 @@ st["finders"] = {k: {"wrong_found": int(fd.wrong_flagged[k]), "wrong_total": int
 st["finders"]["good_total"] = int(fd.truth_frames["fit"] - fd.wrong_before["fit"])
 st["finders"]["frames"] = int(fd.frames["fit"])
 assert st["finders"]["frames"] == st["data"]["frames_total"]
+dg = pd.read_csv(R("finder_comparison", "disagreement_review", "result.csv")).set_index("group")
+st["disagree"] = {k: {"judged": int(dg.judged[g]), "wrong": int(dg.wrong[g]), "fine": int(dg.fine[g]), "cannot_tell": int(dg.cannot_tell[g]),
+                      "est_wrong_all_videos": int(round(dg.est_wrong_frames_all_videos[g], -2))}
+                  for k, g in (("pca_only", "flagged by the PCA only"), ("fit_only", "flagged by fitting only"))}
 fig, ax = plt.subplots(1, 3, figsize=(13.0, 4.3))
 names, keys, cc = ["fitting", "PCA", "either"], ["fit", "pca", "either"], [BLUE, ROSE, NAVY]
 for a, col, ttl, top in ((ax[0], "wrong_found", "wrong truth frames found\n(of %d)" % st["finders"]["fit"]["wrong_total"], 27),
@@ -156,6 +160,7 @@ al = fl[fl.video.astype(str) == "all"].set_index("comparison")
 def cmp_(name):
     r = al.loc[name]
     return {"frames": int(r.frames), "wrong_before": int(r.wrong_a), "wrong_after": int(r.wrong_b),
+            "wrong_to_right": int(r.a_wrong_b_right), "right_to_wrong": int(r.a_right_b_wrong),
             "videos_better": int(r.videos_better), "videos_worse": int(r.videos_worse), "videos_same": int(r.videos_same),
             "sign_p": float(r.sign_p), "verdict": str(r.verdict)}
 
@@ -622,7 +627,7 @@ PAGE_MAIN = ["all_view_main.jpg", "all_view_backtest.jpg", "fig_error_line.png",
              "fig_loop_final_check_turn1.png", "fig_noal_vs_al_by_layers.png", "fig_noal_vs_al_median.png", "eyets_video16.jpg"]
 PAGE_BACKUP = ["fig_model_selection.jpg", "all_view_fewer.jpg", "fig_kp_conf_error.jpg", "fig_acceptance_by_finder.png",
                "fig_remaining_wrong_line_curve.png", "fig_eye_area.jpg", "fig_blink_dist.jpg", "fig_spotcheck_review.png",
-               "fig_finders_all_signals.png"]
+               "fig_finders_all_signals.png", "fig_finder_disagreement.png", "fig_pca_vs_labels.png"]
 for prefix, names_ in (("page_", PAGE_MAIN), ("backup_", PAGE_BACKUP)):
     for src in names_:
         p = os.path.join(ASSETS, src)
