@@ -755,13 +755,13 @@ lines(s, [
 # ═════════════════════════════════════════════════════════════════ 17 summary
 s = new(Z("Summary, open questions and next steps", "总结、未解决的问题和下一步"),
         cue="总结分两大块：主动学习、自动修复，再一句模型输出。然后两个问题，三个下一步。最后说 Thank you。",
-        order="左栏：① Active learning：标注 20 到 40 帧 ② Automatic repair：找帧（全部找到），修复加一圈（266 → 88），整段视频还有 0.3% 到 2.9% ③ Output：四条曲线，逐帧；文献一句：每一步都有人用过，没找到这样的组合。右栏上面 Open questions：④ 闭眼的帧没修 ⑤ 怎么用最少的标注，准确估计整段视频还有多少错帧。右栏下面 Next steps：⑥ 修复这一步多试几个候选位置，想法来自 DeepFly3D ⑦ 换几种骨干网络一起投票 ⑧ 人只标修完还被标出的帧。最后说 Thank you。",
+        order="左栏：① Active learning：标注 20 到 40 帧 ② Automatic repair：找帧（全部找到），修复加一圈（266 → 88），整段视频还有 0.3% 到 2.9% ③ Output：四条曲线，逐帧；文献一句：每一步都有人用过，没找到这样的组合。右栏上面 Open questions：④ 闭眼的帧没修 ⑤ 怎么用最少的标注，准确估计整段视频还有多少错帧。右栏下面 Next steps：⑥ 修复这一步多试几个候选位置，受 DeepFly3D 启发（读文章时看到他们取好几个峰）⑦ 换几种骨干网络一起投票 ⑧ 人只标修完还被标出的帧。最后说 Thank you。",
         zh="总结一下。第一部分是主动学习：一个新视频需要 20 到 40 帧标注。"
            "第二部分是自动修复。fitting 和 PCA 能找出全部已知的错帧。修复再加一圈训练，检验帧里的错帧从 %d 降到 %d，没有新的标注。在我们查过的四个视频上，一圈之后还有 %.1f%% 到 %.1f%% 的帧是错的。"
            "最后，每一帧都能得到瞳孔面积、睁眼高度、置信度和瞳孔位置。"
            "我们也查了大约 100 篇论文。每一步在这个领域里都有人用过，但是没有找到这样的组合。"
            "还有两个没解决的问题。第一，闭眼的帧没有修。第二，怎么用很少的标注，准确地估计整段视频里还有多少错帧？用哪一种指标最好？"
-           "下一步有三个想法。第一个在修复这一步：现在只试热图的第二峰，之后每个点会试几个候选位置。这个想法来自 DeepFly3D，初步测试里剩下的错帧更少。"
+           "下一步有三个想法。第一个在修复这一步：现在只试热图的第二峰。这个想法是受一篇文章 DeepFly3D 的启发。我读的时候看到，他们从每张热图里取好几个峰，而不是一个。所以我想，我们也可以给每个点试几个候选位置。初步测试里，剩下的错帧更少。"
            "第二个，训练几种不同的骨干网络，让它们投票，也就是 ensemble。第三个，人只标修复之后仍然被标出的帧。谢谢大家，欢迎提问。"
            % (t1["wrong_before"], t1["wrong_after"], after_lo, after_hi),
         en="To sum up, the first part is active learning. A new video needs 20 to 40 labels. "
@@ -772,8 +772,9 @@ s = new(Z("Summary, open questions and next steps", "总结、未解决的问题
            "We also looked at about 100 papers. Each step has been used in this field before, but we did not find this combination. "
            "We still have two open questions. First, the frames with a closed eye are not repaired. "
            "Second, how can we estimate the wrong frames in a whole video accurately, with only a few labels? And which measure is the best for this? "
-           "For the next steps, we have three ideas. The first one is in the repair step. Now we only try the second peak of the heat map. Next, we will try several candidate positions for each point. "
-           "This idea comes from a paper, DeepFly3D, and in our first test, fewer wrong frames are left. "
+           "For the next steps, we have three ideas. The first one is in the repair step. Now we only try the second peak of the heat map. This one is inspired by a paper, DeepFly3D. "
+           "When I read it, I saw that they take several peaks from each heat map, not only one. So I thought, we can also try several candidate positions for each point. "
+           "In our first test, fewer wrong frames are left. "
            "The second one is to train different backbones and let them vote. This is called an ensemble. "
            "The third one is that a person only labels the frames that are still flagged after the repair. "
            "Thank you. I'm happy to take questions."
@@ -815,7 +816,7 @@ lines(s, [Z("Closed-eye frames are not repaired.", "闭眼的帧没有修。"),
       R0, T + Inches(0.5), RW, Inches(1.4), size=16, gap=5)
 column(s, Z("Next steps", "下一步"), R0, T + Inches(2.05), RW)
 lines(s, [Z("In the repair step: from the second peak only to several candidate positions, inspired by DeepFly3D. First test: wrong frames after repair %d → %d." % (CP["wrong_second_peak"], CP["wrong_image_based"]),
-            "修复这一步：从只试第二峰，到试多个候选位置，想法来自 DeepFly3D。初步测试：修复后的错帧 %d → %d。" % (CP["wrong_second_peak"], CP["wrong_image_based"])),
+            "修复这一步：从只试第二峰，到试多个候选位置，受 DeepFly3D 启发。初步测试：修复后的错帧 %d → %d。" % (CP["wrong_second_peak"], CP["wrong_image_based"])),
           Z("Train different backbones and let them vote (an ensemble).", "训练几种不同的骨干网络，让它们投票（ensemble）。"),
           Z("Human labels only for the frames still flagged after the repair.", "人只标修复之后仍被标出的帧。")],
       R0, T + Inches(2.55), RW, Inches(2.6), size=16, gap=5)
