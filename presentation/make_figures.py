@@ -47,6 +47,10 @@ def save(fig, name):
 
 
 st = {}
+_old = os.path.join(HERE, "stats.json")
+for _k in ("blink_ratio", "whole_video_range"):      # written by make_blink_ratio.py and make_whole_video_range.py
+    if os.path.exists(_old) and _k in json.load(open(_old)):
+        st[_k] = json.load(open(_old))[_k]
 
 # ───────────────────────────────────────────────────────────── data and labels per video
 ew = pd.read_csv(R("error_tier", "eye_width.csv"))

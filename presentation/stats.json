@@ -562,5 +562,55 @@
    "cannot_tell": 7,
    "est_wrong_all_videos": 1400
   }
+ },
+ "blink_ratio": {
+  "ratio_pct": 35,
+  "judged_all": 327,
+  "frames": 307,
+  "not_open": 146,
+  "right": 279,
+  "accuracy_pct": 91,
+  "step1": {
+   "frames": 226,
+   "not_open": 102,
+   "right": 205,
+   "accuracy_pct": 91
+  },
+  "step2": {
+   "frames": 81,
+   "not_open": 44,
+   "right": 74,
+   "accuracy_pct": 91
+  },
+  "Pluto": {
+   "frames": 161,
+   "not_open": 79,
+   "right": 148,
+   "accuracy_pct": 92
+  },
+  "Terra": {
+   "frames": 134,
+   "not_open": 67,
+   "right": 119,
+   "accuracy_pct": 89
+  },
+  "mouse A": {
+   "frames": 12,
+   "not_open": 0,
+   "right": 12,
+   "accuracy_pct": 100
+  }
+ },
+ "whole_video_range": {
+  "lowest_video": "17",
+  "lowest_pct": 0.27,
+  "highest_video": "10",
+  "highest_pct": 2.87,
+  "hi_min": 4.74,
+  "hi_max": 8.72,
+  "stable_wrong": 1,
+  "stable_checked": 73,
+  "stable_share_pct": 93.88,
+  "stable_points": 1.3
  }
 }
