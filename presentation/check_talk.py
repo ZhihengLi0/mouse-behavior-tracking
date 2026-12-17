@@ -88,6 +88,7 @@ OTHER = {
     "talk logistics in the script header: 15 and 20 minute versions, 112 words per minute": [15, 112],
     "from the page text, not from a table of this folder: 5 backbones, 5 or 10 first labels, median filters of 5 and 31 frames, 13% to 30% (range of the line figure), 5% to 30%": [5, 31, 13],
     "the clip: 8 s at half speed": [8, 0.5],
+    "backup slide on the pupil area, spoken example: a point 5 px off makes the height 10 px off": [5, 10],
     "figure numbers of the project page on the web buttons (9-31, 9-34, 9-37); PCA threshold = 3.9 times the video's median": [31, 34, 37, 3.9],
 }
 for why, vals in OTHER.items():

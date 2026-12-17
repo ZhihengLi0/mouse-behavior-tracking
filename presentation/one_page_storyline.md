@@ -1,10 +1,10 @@
 # One-page storyline / 一页纸
 
-脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 24.9 分钟，15 分钟版约 19.8 分钟。
+脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 26.5 分钟，15 分钟版约 21.8 分钟。
 
 | # | Slide | First sentence | Last sentence | 这一页只说 |
 |---|---|---|---|---|
-| 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. | And fourth, what you get in the end. | 开场：我是谁，和谁做，标题两行，讲四步。 |
+| 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. | And fourth, we use the model output to analyze the pupil and the blinks. | 开场：我是谁，和谁做，标题两行，讲四步。 |
 | 2 | What the lab needs | I'll start with the goal. | And second, after the model runs, which frames can we trust? | 只说一件事：每一帧都要对，所以不做平滑；留下两个问题。 |
 | 3 | Data and the eight points | First, the data. | You can see the pupil change size, and one blink. | 数据规模 + 8 个点是什么；最后放视频。 |
 | 4 | The pipeline | This is the whole pipeline. | After each turn, we label a new sample by hand to check the result. | 两段：先橙色（主动学习，到误差不再下降），再蓝色（找错、修复、再训练，不加标注）；虚线 = 跑了三圈，多跑没有更多改进，一圈就够；每圈之后人工抽查。 |
@@ -17,11 +17,10 @@
 | 11 ★ | Which frames carry the gain | So which kind of frames really helps? | That's why we put both of them into the training set. | （15 分钟版跳过）只放修好的帧就有效（48 → 15）；两种帧都有效，不用排名，两种都放。 |
 | 12 | Result on all 19 videos | This slide shows the result after one turn of the automatic repair, on all 19 videos. | The truth frames show the same thing, from 23 to 8. | 主结果：266 → 88，18 个视频变好；真值帧 23 → 8。 |
 | 13 | How many frames are still wrong | So far, we want to know how many frames are still wrong in the whole video. | The upper limit is about 6 percent. | 只说一件事：按层抽样估整段；视频 15：3.2% → 1.2%；上限还有约 6%。 |
-| 14 | Do more turns help? (1) Wrong frames | Do more turns help? | So we need the repair, and one turn is enough. | 只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频右边一组是主动学习再循环，左边一组是 20 帧直接循环。 |
-| 15 ★ | Do more turns help? (2) Normal frames | Second, the normal frames. | So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames. | （15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。 |
-| 16 | What you get: pupil area, eye opening, position | Finally, what do you get? | Frames that are still flagged keep a flag, so you decide how to treat them. | 只说一件事：逐帧的原始曲线，来自循环一圈之后的模型；面积误差 5.1%。图：视频 16 整段，四行。 |
-| 17 ★ | Related work | Every part of the pipeline exists somewhere. | It is a new combination, not a new idea. | （15 分钟版跳过）每个零件都有人做过；没找到一样的组合；是新组合，不是新想法。 |
-| 18 | Summary, and what is still open | To sum up. | Thank you. I'm happy to take questions. | 四句总结 + 两个没解决 + 下一步。最后说 Thank you。 |
+| 14 | Do more turns help? (1) Wrong frames | From the last slide, we know that in video 15, about 1.2 percent of the frames are still wrong after one turn. | So one turn is enough. | 只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频右边一组是主动学习再循环，左边一组是 20 帧直接循环。 |
+| 15 ★ | Do more turns help? (2) Normal frames | Now let's look at the second part, the normal frames. | So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames. | （15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。 |
+| 16 | Analyzing the model output, frame by frame | Now we have a pretty good model, so we can use its output to analyze the eye. | The frames that are still flagged keep a flag, so you can decide to keep them or leave them out. | 只说一件事：用循环一圈之后的模型输出，逐帧分析四个量；眨眼的时候四条曲线一起变。图：视频 16 整段，四行。 |
+| 17 | Summary, open questions and next steps | To sum up, the first part is active learning. | Thank you. I'm happy to take questions. | 总结分两大块：主动学习、自动修复，再一句模型输出。然后两个问题，三个下一步。最后说 Thank you。 |
 
 ## Numbers to know by heart / 要背的 12 组数字
 
