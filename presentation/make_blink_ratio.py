@@ -56,20 +56,27 @@ print(json.dumps(out))
 
 plt.rcParams.update({"font.family": "Arial", "font.size": 15, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 200})
 BLUE, BROWN = "#4e79a7", "#a9672b"
-fig, ax = plt.subplots(1, 2, figsize=(13, 4.7), sharex=True, constrained_layout=True)
-bins = np.arange(0, 76, 2.5)
+rng = np.random.default_rng(0)                                            # height inside a row is only there to keep the dots apart
+fig, ax = plt.subplots(1, 2, figsize=(13, 4.7), sharex=True, sharey=True, constrained_layout=True)
 for k, (g, head) in enumerate(((one, "Step 1: choose the line\n%d frames, videos 0 to %d" % (len(one), LAST_STEP1)),
                               (two, "Step 2: test the same line on new frames\n%d frames, videos %d to 18" % (len(two), LAST_STEP1 + 1)))):
-    ax[k].hist([g.share[g.no], g.share[~g.no]], bins=bins, stacked=True, color=[BROWN, BLUE], edgecolor="white", linewidth=1,
-               label=["judged not open (%d)" % g.no.sum(), "judged open (%d)" % (~g.no).sum()])
-    top = ax[k].get_ylim()[1] * 1.12
-    ax[k].set_ylim(0, top)
+    for y, sel, c in ((1, ~g.no, BLUE), (0, g.no, BROWN)):
+        yy = y + rng.uniform(-0.27, 0.27, int(sel.sum()))
+        wrong = ~g.ok[sel]
+        ax[k].scatter(g.share[sel], yy, s=46, color=c, alpha=0.75, edgecolor="none")
+        drawn = ax[k].collections[-1].get_offsets()                       # every judged frame really is one visible dot
+        assert len(drawn) == sel.sum() and np.isfinite(drawn).all() and ((drawn[:, 0] > 0) & (drawn[:, 0] < 75)).all()
+        print("panel %d, %s: %d dots drawn, %d different positions" % (k + 1, "open" if y else "not open", len(drawn), len(np.unique(drawn.round(6), axis=0))))
+        ax[k].text(1, y + 0.33, "%d dots" % sel.sum(), ha="left", va="center", fontsize=15, color=c, fontweight="bold")
+        ax[k].scatter(g.share[sel][wrong], yy[wrong.to_numpy()], s=46, facecolor="none", edgecolor="#111111", linewidth=1.5)
     ax[k].axvline(100 * RATIO, color="#222222", ls="--", lw=2)
-    ax[k].text(100 * RATIO - 1, top * 0.97, "%d%%" % (100 * RATIO), ha="right", va="top", fontsize=16, fontweight="bold")
+    ax[k].text(100 * RATIO + 1, 1.62, "%d%%" % (100 * RATIO), ha="left", va="top", fontsize=17, fontweight="bold")
+    ax[k].text(74, 0.5, "right on %d of %d = %.0f%%\nblack ring = wrong side" % (g.ok.sum(), len(g), 100 * g.ok.mean()), ha="right", va="center", fontsize=14)
     ax[k].set_title(head, fontsize=16)
     ax[k].set_xlabel("eye opening, % of the eye width")
-    ax[k].legend(frameon=False, loc="upper right", fontsize=13, title="right on %d of %d = %.0f%%" % (g.ok.sum(), len(g), 100 * g.ok.mean()), title_fontsize=15)
-    ax[k].set_xlim(0, 75)
-ax[0].set_ylabel("frames judged by eye")
+    ax[k].set_xlim(0, 75); ax[k].set_ylim(-0.5, 1.65)
+ax[0].set_yticks([0, 1]); ax[0].set_yticklabels(["I judged:\nnot open", "I judged:\nopen"], fontsize=16)
+for lab, c in zip(ax[0].get_yticklabels(), (BROWN, BLUE)):
+    lab.set_color(c)
 assert J.share.between(0, 75).all(), J.share.describe()
 fig.savefig(os.path.join(HERE, "figures", "backup_fig_open_threshold.png"))

@@ -104,10 +104,9 @@ figure: `figures/page_eyets_video16.jpg`
 - Pupil area, eye opening, confidence, position.
 - About 100 papers: each step has been used before, but we did not find this combination.
 - Closed-eye frames are not repaired.
-- How to estimate the wrong frames of a whole video accurately, with few labels? Which measure is best?
-- In the repair step: from the second peak only to several candidate positions, inspired by DeepFly3D. First test: wrong frames after repair 143 → 108.
+- How to estimate the wrong frames of a whole video accurately, with few labels? Now one or two wrong frames can change the result a lot.
+- In the repair step: not only the second peak, but several candidate positions (third peak, eye shape), inspired by DeepFly3D. First test, without the eye shape: wrong frames after repair 143 → 108.
 - Train different backbones and let them vote (an ensemble).
-- Human labels only for the frames still flagged after the repair.
 
 ## Backup
 
@@ -226,7 +225,7 @@ figure: `figures/backup_fig_eye_area.jpg`
 
 ### 43. Backup: how the open / not open threshold was chosen
 figure: `figures/backup_fig_open_threshold.png`
-- Step 1: I judged frames by eye, seeing only the image. The two groups separate, and the line at 35% of the eye width splits them well.
+- One dot is one frame. Step 1: I judged frames by eye, seeing only the image. The line at 35% of the eye width splits the two groups well.
 - Step 2: I judged new frames of other videos. The same line is right on 91% of them.
 - Both steps together: right on 92% for Pluto, 89% for Terra. Most mistakes are close to the line.
 

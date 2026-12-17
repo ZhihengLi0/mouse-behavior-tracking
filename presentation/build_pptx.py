@@ -261,15 +261,13 @@ turn1_cut = int(round(100.0 * (t1["wrong_before"] - t1["wrong_after"]) / t1["wro
 
 # ═════════════════════════════════════════════════════════════════ 1 title
 s = new(None, cue="开场：我是谁，和谁做，标题两行，讲四步。",
-        order="① 下半屏：名字、学校、和 Kaiwen 合作 ② 标题第一行：每个视频只标少量帧 ③ 标题第二行：自己找出并修复错帧 ④ 报四步：标多少、怎么找、怎么修、用输出来分析。",
+        order="① 名字、学校、和 Kaiwen 合作 ② 标题：只标少量帧，自己找出并修复错帧 ③ 报四步：标多少、怎么找、怎么修、得到什么。",
         zh="大家好，我是李志恒，明尼苏达大学的本科生，和 Kaiwen 一起做小鼠眼睛 8 个关键点的追踪。"
-           "我们做了一套流程：每个视频人只标很少的帧，流程自动找出并修复自己的错帧。主要的目标是降低误差，让输出可靠。"
-           "我分四步讲。第一，一个新视频要标多少帧。第二，怎么找出错的帧。第三，怎么修。第四，用模型的输出来分析瞳孔和眨眼。",
+           "我们做了一套流程：每个视频人只标很少的帧，流程自己找出并修复错帧。"
+           "我分四步讲：一个新视频要标多少帧，怎么找出错帧，怎么修，最后从模型的输出里能得到什么。",
         en="Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. I work with Kaiwen on tracking eight key points of the mouse eye. "
-           "We built a pipeline. A person labels only a few frames per video, "
-           "and the pipeline finds and repairs its own wrong frames automatically. Our main goal is to lower the error, and make the output reliable. "
-           "I'll go in four steps. First, how many labels a new video needs. Second, how we find wrong frames. "
-           "Third, how we repair them. And fourth, we use the model output to analyze the pupil and the blinks.")
+           "We built a pipeline. A person labels only a few frames per video, and the pipeline finds and repairs its own wrong frames. "
+           "I'll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output.")
 tb = textbox(s, Inches(0.9), Inches(2.2), Inches(11.5), Inches(2.0))
 run(tb.text_frame.paragraphs[0], Z("Mouse eye tracking with few labels per video", "每个视频只标少量帧的小鼠眼睛追踪"), 36, NAVY, bold=True)
 run(tb.text_frame.add_paragraph(), Z("a pipeline that finds and repairs its own wrong frames", "一套自己找出并修复错帧的流程"), 20, GRAY)
@@ -280,15 +278,14 @@ run(tb.text_frame.add_paragraph(), Z("December 2026", "2026 年 12 月"), 14, GR
 
 # ═════════════════════════════════════════════════════════════════ 2 what the lab needs
 s = new(Z("What the lab needs", "组里需要什么"), fig="raw_frame.jpg", cue="只说一件事：每一帧都要对，所以不做平滑；留下两个问题。",
-        order="① 左图：一帧原始图像（头部固定，红外相机）② 右边第 1 条：每一帧要三样东西 ③ 第 2 条：和脑信号逐帧对比，所以不平滑 ④ 问题一 ⑤ 问题二。",
-        zh="我从目标讲起。组里用红外相机拍小鼠的眼睛，头是固定的。**左边是一帧原始图像。**"
+        order="① 左图：一帧原始图像（头部固定，红外相机）② 每一帧要三样东西 ③ 和脑信号逐帧对比，所以不平滑 ④ 两个问题。",
+        zh="组里用红外相机拍小鼠的眼睛，头是固定的。**左边是一帧原始图像。**"
            "每一帧我们要三样东西：瞳孔大小、眨眼、眼睛的位置。之后它们要和脑信号逐帧对比，所以不做时间平滑。"
-           "这样就有两个问题。第一，人要标多少帧？第二，模型跑完之后，哪些帧可以信？",
-        en="I'll start with the goal. The lab uses an infrared camera to capture the mouse eye, with the head fixed. "
-           "**On the left, this is one raw frame.** What we want from each frame is three things: pupil size, blinks, and eye position. "
+           "这样就有两个问题。人要标多少帧？模型跑完之后，哪些帧可以信？",
+        en="The lab uses an infrared camera to capture the mouse eye, with the head fixed. **On the left, this is one raw frame.** "
+           "We want three things from each frame: pupil size, blinks, and eye position. "
            "Later they will be compared with brain signals, frame by frame, so we do not smooth over time. "
-           "And this leaves us two questions. First, how many frames does a person need to label? "
-           "And second, after the model runs, which frames can we trust?")
+           "This leaves us two questions. How many frames does a person need to label? And after the model runs, which frames can we trust?")
 fig_left(s, "raw_frame.jpg", 7.2, 4.75, [
     Z("Wanted for every frame: pupil size, blinks, eye position.", "每一帧都要：瞳孔大小、眨眼、眼睛位置。"),
     Z("They are compared with brain signals frame by frame, so we do not smooth over time.",
@@ -300,23 +297,22 @@ fig_left(s, "raw_frame.jpg", 7.2, 4.75, [
 
 # ═════════════════════════════════════════════════════════════════ 3 data and the eight points
 s = new(Z("Data and the eight points", "数据和 8 个点"), fig="keypoints_one.jpg", cue="数据规模 + 8 个点是什么；最后放视频。",
-        order="① 下面第 1 条：数据规模 ② 右图和第 2 条：红色四个瞳孔点，瞳孔当成椭圆 ③ 第 3 条：蓝色四个点 ④ 第 4 条：每个点都有明确的定义，所有视频一样（细节在备用页）；两个眼角的距离 = 眼宽，是误差和阈值的单位 ⑤ 最后点左边的视频：原始输出，半速，瞳孔在变，一次眨眼。",
-        zh="先看数据。到现在我们有 %d 只小鼠，%d 个视频，一共 %s 万帧。大部分视频长 %d 分钟，每秒 %d 帧。"
+        order="① 数据规模 ② 右图：瞳孔当成椭圆，红色四个点 ③ 蓝色四个点 ④ 定义所有视频一样 ⑤ 眼宽 = 两个眼角的距离，是单位 ⑥ 最后点左边的视频：半速，瞳孔在变，一次眨眼。",
+        zh="我们有 %d 只小鼠，%d 个视频，一共 %s 万帧。"
            "**右边这张图是我们怎么标的，一共 8 个点。**我们把瞳孔当成一个椭圆，就是这个红圈。**四个红点是它的上、下、左、右**，它们给出瞳孔大小。"
            "**四个蓝点是上眼睑、下眼睑和两个眼角**，它们给出眼睛睁开的程度。"
-           "每个点我们都写了明确的定义，所有视频都用同一套。比如眼角，是两条眼睑边缘相交的地方，取阴影和反光的外侧。细节在备用页里。"
-           "两个眼角之间的距离就是眼宽。它很稳定，所以大部分误差和阈值用它做单位，这样同一套方法可以用到其他视频和小鼠上。"
-           "**左边是模型的原始输出**，半速播放，没有做平滑。可以看到瞳孔大小在变，还有一次眨眼。"
-           % (D["mice"], D["videos"], frames_wan, minutes, D["fps"]),
-        en="First, the data. So far we have %d mice and %d videos, %s million frames in total. Most videos are %d minutes, at %d frames per second. "
+           "每个点我们都写了明确的定义，所有视频都用同一套。"
+           "两个眼角之间的距离就是眼宽。它很稳定，所以用它做单位，同一套方法可以用到其他视频和小鼠上。"
+           "**左边是模型的原始输出**，半速播放。可以看到瞳孔大小在变，还有一次眨眼。"
+           % (D["mice"], D["videos"], frames_wan),
+        en="We have %d mice and %d videos, %s million frames in total. "
            "**On the right is how we label them, with eight points.** We treat the pupil as an ellipse, the red circle here. "
            "**The four red points are its top, bottom, left and right.** They give the pupil size. "
            "**The four blue points are the eyelid top, the eyelid bottom, and the two corners.** They give the eye opening. "
-           "We wrote a clear definition for every point, and we use the same one for all the videos. "
-           "For example, a corner is where the two eyelid margins cross, on the outer side of the shadow and the reflections. The details are in the backup slides. "
-           "The distance between the two corners is the eye width. It is quite stable, so we use it as the unit for most errors and thresholds, and the same method can carry over to other videos and mice. "
-           "**On the left is the raw output of the model**, at half speed, with no smoothing. You can see the pupil change size, and one blink."
-           % (D["mice"], D["videos"], frames_m, minutes, D["fps"]))
+           "Every point has a clear definition, the same one for all the videos. "
+           "The distance between the two corners is the eye width. It is quite stable, so we use it as the unit, and the same method can carry over to other videos and mice. "
+           "**On the left is the raw output of the model**, at half speed. You can see the pupil change size, and one blink."
+           % (D["mice"], D["videos"], frames_m))
 MW, MH = Inches(5.45), Inches(5.45 * 576 / 888)
 clip, poster = os.path.join(FIG, "demo_clip.mp4"), os.path.join(FIG, "demo_frame.jpg")
 if os.path.exists(clip) and not STILL:
@@ -344,23 +340,19 @@ lines(s, [Z("%d mice, %d videos, %s million frames; about %d minutes per video a
 # ═════════════════════════════════════════════════════════════════ 4 pipeline
 s = new(Z("The pipeline", "整个流程"), fig="pipeline.png",
         cue="两段：先橙色（主动学习，到误差不再下降），再蓝色（找错、修复、再训练，不加标注）；虚线 = 跑了三圈，多跑没有更多改进，一圈就够；每圈之后人工抽查。",
-        order="跟着图上的数字走。① 橙色：框 1 标 20 帧，框 2 训练并预测每一帧，上面的箭头是 jump 规则加聚类再挑 20 帧，一直到误差不再下降 ② 蓝色（不加标注）：框 3 找，框 4 修，框 5 再训练（放进两种帧：框 3 没标出的、框 4 修好的），这是一圈 ③ 虚线：跑了三圈，一圈就够 ④ 最下面的框：每圈之后人工抽查。",
+        order="跟着图上的数字走。① 橙色：框 1 标 20 帧，框 2 训练并预测，jump 规则加聚类再挑 20 帧，一直到误差不再下降 ② 蓝色（不加标注）：框 3 找，框 4 修，框 5 再训练，这是一圈。（虚线：多跑几圈没有更多改进，有人问再说）",
         zh="这是整个流程，分橙色和蓝色两段。**橙色是主动学习。**一开始，人在新视频上标 20 帧，训练模型，预测每一帧。"
-           "每个视频还有 70 帧真值帧，人工标注，从不进训练，用来量误差。"
-           "然后用 DeepLabCut 的 jump 规则标出点突然跳变的可疑帧，聚类后再挑 20 帧标注，加进训练集再训练。一直重复到误差不再下降。"
-           "**这之后才进入蓝色：自动修复，不需要新的标注。**框 3 用 fitting 和 PCA 找出不该信的帧。框 4 用模型自己的热图和形状检查，把错的点修好。"
-           "框 5 把从没被标出的帧和修好的帧放进训练集，再训练一次，得到新模型。**这就是一圈。**"
-           "箭头是虚线，因为我们也跑了第二、第三圈，没有看到更多改进，一圈就够。每圈之后，我们人工标一批新的帧来检查结果。",
+           "然后用 DeepLabCut 的 jump 规则标出点突然跳变的可疑帧，聚类后挑 20 帧标注，再训练。一直重复到误差不再下降。"
+           ""
+           "**这之后才进入蓝色：自动修复，不需要新的标注。**框 3 用 fitting 和 PCA 找出错帧。框 4 用模型自己的热图和形状检查，把它们修好。"
+           "框 5 把从没被标出的帧和修好的帧放进训练集，再训练一次。**这就是一圈。**",
         en="This is the whole pipeline. It has two stages, orange and blue. **The orange stage is active learning.** "
            "At the beginning, a person labels 20 frames of a new video. We train the model and predict every frame. "
-           "Each video also has 70 truth frames. They are labeled by hand and never used for training, so we can measure the error on them. "
-           "Then the jump rule in DeepLabCut flags suspicious frames, where a point suddenly jumps. We cluster them, pick 20, label them, "
-           "and train again. We repeat this until the error stops improving. "
-           "**Only then we enter the blue stage: automatic repair, with no new labels.** Box three finds the frames we should not trust, with fitting and PCA. "
-           "Box four repairs the wrong points, with the model's own heat map and a shape check. "
-           "Box five puts the frames that were never flagged and the repaired frames into the training set, and we train again. **That is one turn of the loop.** "
-           "The arrow is dashed, because we also ran a second and a third turn and saw no further gain. So one turn is enough. "
-           "After each turn, we label a new sample by hand to check the result.")
+           "Then the jump rule in DeepLabCut flags suspicious frames, where a point suddenly jumps. We cluster them, pick 20, label them, and train again. We repeat this until the error stops improving. "
+           ""
+           "**Only then we enter the blue stage: automatic repair, with no new labels.** Box three finds the wrong frames, with fitting and PCA. "
+           "Box four repairs them, with the model's own heat map and a shape check. "
+           "Box five puts the frames that were never flagged and the repaired frames into the training set, and we train again. **That is one turn of the loop.**")
 fig_top(s, "pipeline.png", 4.35, [
     Z("First, in orange: active learning. A person labels 20 frames at a time, until the error stops improving.",
       "先是橙色：主动学习。人每次标 20 帧，直到误差不再下降。"),
@@ -377,18 +369,18 @@ MICE = [(0.027, 0.085, Z("mouse A", "小鼠 A")), (0.088, 0.568, "Pluto"), (0.57
 PX_TICKS = [(0.358, "100 px"), (0.677, "10 px")]                                                          # where the two labeled ticks are
 s = new(Z("Labels needed per new video", "每个新视频要标多少帧"), fig="page_all_view_main.jpg",
         cue="只说一件事：%d 个视频里 %d 个，40 帧以内就到平台。图：一块一个视频，彩色线是这个视频自己的下降。" % (D["videos"], LB["videos_le_40"]),
-        order="① 标题的问题和第 1 条：每次标 20 帧，误差不再下降就停，这个点叫平台点 ② 图：一块一个视频，横轴是标注数，纵轴是误差 ③ 彩色线、灰线、空心圈 ④ 图上的字：视频 1，208 → 10 px ⑤ 第 2 条：19 个里 16 个，40 帧以内。",
-        zh="第一个问题，一个新视频要标多少帧？看这张图。**一块是一个视频。黑线把图分成三只小鼠：A、Pluto 和 Terra。**"
-           "横轴是这个视频的标注数，纵轴是它测试帧上的误差，对数坐标。"
+        order="① 标题的问题 ② 图：一块一个视频，三只小鼠，横轴是标注数，纵轴是误差 ③ 彩色线、空心圈 ④ 视频 1，208 → 10 px ⑤ 平台点；19 个里 16 个，40 帧以内。",
+        zh="第一个问题，一个新视频要标多少帧？**一块是一个视频。黑线把图分成三只小鼠：A、Pluto 和 Terra。**"
+           "横轴是标注数，纵轴是测试帧上的误差。"
            "**彩色的线是这一块的视频。空心圈是起点，这时模型还没有这个视频的标注。**"
-           "比如看视频 1。一开始误差是 %d 像素，标了 %d 帧之后降到 %d 像素。"
+           "比如看视频 1。误差从 %d 像素开始，标了 %d 帧之后降到 %d 像素。"
            "大多数视频的误差在前 20 帧就降下来，然后变平。变平的地方我们叫平台点。%d 个视频里有 %d 个，40 帧或更少就到平台点。"
            % (round(PF["zero_px"]), PF["labels"], round(PF["plateau_px"]), D["videos"], LB["videos_le_40"]),
-        en="First question: how many labels does a new video need? Let's look at this graph. "
+        en="First question: how many labels does a new video need? "
            "**One block is one video. The black lines divide the graph into three mice: mouse A, Pluto and Terra.** "
-           "The x-axis is the number of labels of that video. The y-axis is the error on its test frames, on a log scale. "
+           "The x-axis is the number of labels, and the y-axis is the error on the test frames. "
            "**The coloured line is the video of that block. The open circle is the start, when the model has no labels from this video yet.** "
-           "For example, look at video 1. At the beginning the error is %d pixels. After we label %d frames, it goes down to %d. "
+           "For example, look at video 1. The error starts at %d pixels. After we label %d frames, it goes down to %d. "
            "In most videos the error goes down with the first 20 labels, and then it stays flat. We call that point the plateau. "
            "%d of the %d videos reach it with 40 labels or fewer."
            % (round(PF["zero_px"]), PF["labels"], round(PF["plateau_px"]), LB["videos_le_40"], D["videos"]))
@@ -404,24 +396,20 @@ fig_wide(s, "page_all_view_main.jpg", [
 # ═════════════════════════════════════════════════════════════════ 6 STAR one model for all videos
 s = new(Z("Do new videos hurt the earlier ones?", "加入新视频，会让旧视频变差吗？"), fig="talk_backtest_connected.png", star=True,
         cue="（15 分钟版跳过）只说一件事：同一张图，每个视频一种颜色画到最后，线是平的，新视频不伤旧视频。",
-        order="① 标题的问题，先说答案：不会 ② 和上一页是同一张图，颜色不同：一块一个视频，纵轴是测试帧误差 ③ 一条线 = 在同一个视频上测，变的是模型；加入它的标注之后才有颜色 ④ 指着视频 13 的黄线：之前是灰的，加了标注误差降下来，之后基本是平的 ⑤ 第 2 条：19 个里有 18 个和自己平台点相差不到 20% ⑥ 最下面那条线的两个箭头：视频 3，3.4 和 3.5 px，只差 3% ⑦ 结论：一个模型用于所有视频。",
-        zh="下一个问题也很重要：加入新视频的标注，会让模型在旧视频上变差吗？答案是不会。"
-           "**这和上一页是同一张图，只是颜色不同。一块还是一个视频，纵轴还是测试帧上的误差。**"
-           "一条线，是在同一个视频上的测试。所以沿着这条线，测试帧不变，变的只有模型。加入这个视频的标注之后，线才有颜色。"
-           "**拿视频 13 举例，这条黄线。在它自己的那一块之前，它是灰色的：我们已经在它上面测试，但模型还没见过它的标注。加入标注之后，误差降下来，然后基本一直是平的。**"
+        order="① 标题的问题，先说答案：不会 ② 同一张图，颜色不同；一条线 = 在同一个视频上测，变的是模型 ③ 指着视频 13 的黄线：之前是灰的，加了标注误差降下来，之后基本是平的 ④ 19 个里有 18 个和自己平台点相差不到 20% ⑤ 一个模型用于所有视频。（最下面视频 3 的两个箭头有人问再说）",
+        zh="下一个问题：加入新视频的标注，会让模型在旧视频上变差吗？答案是不会。"
+           "**这是同一张图，只是颜色不同。**一条线，是在同一个视频上的测试。所以沿着这条线，变的只有模型。"
+           "**拿视频 13 举例，这条黄线。在它自己的那一块之前，它是灰色的，因为模型还没见过它的标注。加入标注之后，误差降下来，然后基本一直是平的。**"
            "我们也拿最后一个模型，和每个视频自己的平台点比较。%d 个视频里有 %d 个，相差不到 20%%。"
-           "**比如最下面这条线，视频 3。它自己的平台点是 %.1f 像素，最后一个模型是 %.1f 像素，只差 3%%，远小于 20%%。**"
            "所以一个模型就可以用于所有视频。"
-           % (D["videos"], TR["videos_within_20pct_of_own_plateau"], LB["plateau_px_min"], TR["px_min"]),
-        en="The next question is also very important. When we add labels from new videos, does the model get worse on the earlier ones? The answer is no. "
-           "**This is the same graph as the last one, but with different colours. Each block is still one video, and the y-axis is still the error on the test frames.** "
-           "One line is the test on one video. So along the line, the test frames stay the same. The only change is the model. "
-           "The line gets its colour only after the labels from that video are added. "
-           "**Take video 13 as an example, the yellow line here. Before its own block, it is grey. We already test on it, but the model has never seen its labels. "
+           % (D["videos"], TR["videos_within_20pct_of_own_plateau"]),
+        en="The next question: when we add labels from new videos, does the model get worse on the earlier ones? The answer is no. "
+           "**This is the same graph, but with different colours.** One line is the test on one video. So along the line, the only change is the model. "
+           "**Take video 13 as an example, the yellow line here. Before its own block, it is grey, because the model has never seen its labels. "
            "Then we add its labels, the error goes down, and after that it stays mostly flat.** "
            "We also compared the last model with each video's own plateau. For %d of the %d videos, the difference is within 20 percent. "
-           "**For example, the lowest line is video 3. Its own plateau is %.1f pixels, and the last model is %.1f. That is only 3 percent, far below 20.** "
-           "So one model can work for all the videos." % (TR["videos_within_20pct_of_own_plateau"], D["videos"], LB["plateau_px_min"], TR["px_min"]))
+           "So one model can work for all the videos."
+           % (TR["videos_within_20pct_of_own_plateau"], D["videos"]))
 fig_wide(s, "talk_backtest_connected.png", [
     Z("Block = the video being added. Line = the video being tested: grey before its labels are added, colour after.",
       "一块 = 正在加入的视频。一条线 = 用来测试的视频：加入它的标注之前是灰色，之后是彩色。"),
@@ -435,27 +423,22 @@ fig_wide(s, "talk_backtest_connected.png", [
 # ═════════════════════════════════════════════════════════════════ 7 what counts as a wrong frame
 s = new(Z("What counts as a wrong frame", "什么算错帧"), fig="page_fig_error_line.png",
         cue="只说一件事：错帧不是小误差，是点跳到了别的地方；线在眼宽的 %d%%。" % line_pct,
-        order="① 过渡：主动学习讲完，进入第二阶段，自动修复；要修错帧，先要定义什么是错帧 ② 思路：找一条线，把小误差和真的错分开 ③ 直方图：横轴是误差（除以眼宽，对数坐标），纵轴是帧数，共 1,330 帧真值帧 ④ 蓝色一大群在 2% 左右，右边红色 23 帧 ⑤ 中间有空档，线画在 14%，约 61 px ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。",
-        zh="到现在为止，主动学习讲完了。接下来进入第二阶段，自动修复。这一段的主要目标，是修好错帧。所以先要定义：什么算错帧？"
-           "我的想法是找一条线，把小误差和真的错分开。小误差就是噪声范围内的误差，连人眼都很难说准确的位置在哪里。"
-           "**所以我画了这张直方图，用的是全部 %s 帧真值帧。横轴是一帧的误差，除以眼宽，对数坐标。纵轴是有多少帧。**"
-           "大部分帧在 2%% 左右，形状像一个钟形。**但是最右边有一块红色的，这些帧的误差非常大，一共 %d 帧。**"
-           "两群中间有一个空档，一帧都没有。所以我把线画在这里，眼宽的 %d%%，大约 %d 像素。"
-           "这个空档是有意义的。**看下面三张图：绿色是人工标注，红色是模型的输出。**点跳到了别的结构上，比如从瞳孔边缘跳到了毛上。"
-           "所以这不是小误差，是真的错了。"
-           % (n0(WR["truth_frames"]), WR["wrong_frames"], line_pct, round(WR["line_px_median"])),
-        en="So far, we have finished active learning. Now we move on to the second stage, the automatic repair. "
-           "The main goal here is to repair the wrong frames. So first, we need to define what a wrong frame is. "
+        order="① 进入第二阶段，先定义什么是错帧 ② 思路：找一条线，把小误差和真的错分开 ③ 直方图：横轴是误差（除以眼宽），纵轴是帧数 ④ 大部分在 2% 左右，右边红色 23 帧 ⑤ 中间有空档，线画在 14% ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。",
+        zh="接下来进入第二阶段，自动修复。先要定义：什么算错帧？"
+           "我的想法是找一条线，把小误差和真的错分开。"
+           "**所以我画了这张直方图，用的是全部 %s 帧真值帧，它们是人工标注的，从不进训练。横轴是一帧的误差，除以眼宽。纵轴是有多少帧。**"
+           "大部分帧在 2%% 左右。**但是最右边有一块红色的，%d 帧，误差非常大。**"
+           "两群中间有一个空档，一帧都没有。所以我把线画在这里，眼宽的 %d%%。"
+           "**看下面三张图：绿色是人工标注，红色是模型的输出。**点跳到了别的结构上，比如从瞳孔边缘跳到了毛上。所以这不是小误差，是真的错了。"
+           % (n0(WR["truth_frames"]), WR["wrong_frames"], line_pct),
+        en="Now we move on to the second stage, the automatic repair. First, we need to define what a wrong frame is. "
            "My idea is to find a line that separates small errors from real mistakes. "
-           "A small error is within the noise: even the human eye cannot tell the exact position. "
-           "**So I drew this histogram, with all %s truth frames. The x-axis is the error of a frame, divided by the eye width, on a log scale. "
-           "The y-axis is the number of frames.** Most frames are around 2 percent, and the shape is like a bell. "
-           "**But on the very right, there is a red part. These frames have a very large error, and there are %d of them.** "
-           "Between the two groups there is a gap, with no frames at all. So I put the line here, at %d percent of the eye width, about %d pixels. "
-           "And this gap has a meaning. **Look at the three pictures below. Green is the human label, and red is the model output.** "
-           "The point has jumped to a different structure, for example from the pupil edge to the fur. "
-           "So it is not a small error. It is really wrong."
-           % (n0(WR["truth_frames"]), WR["wrong_frames"], line_pct, round(WR["line_px_median"])))
+           "**So I drew this histogram, with all %s truth frames. They are labeled by hand, and never used for training. The x-axis is the error of a frame, divided by the eye width. The y-axis is the number of frames.** "
+           "Most frames are around 2 percent. **But on the very right, there is a red part, %d frames with a very large error.** "
+           "Between the two groups there is a gap, with no frames at all. So I put the line here, at %d percent of the eye width. "
+           "**Look at the three pictures below. Green is the human label, and red is the model output.** "
+           "The point has jumped to a different structure, for example from the pupil edge to the fur. So it is not a small error. It is really wrong."
+           % (n0(WR["truth_frames"]), WR["wrong_frames"], line_pct))
 FW = Inches(8.35)
 pic(s, "page_fig_error_line.png", L, T, FW, Inches(3.55), align="left")
 x, y, pw, ph = pic(s, "wrong_examples.jpg", L, Inches(4.85), Inches(7.6), Inches(1.85), align="left")
@@ -474,23 +457,20 @@ lines(s, [Z("Frame error: RMS error of the labeled points, divided by the eye wi
 # ═════════════════════════════════════════════════════════════════ 8 finding wrong frames
 s = new(Z("Finding wrong frames without labels", "不用标注找出错帧"), fig="page_fig_finders_share.png",
         cue="只说一件事：两种信号并列，都找出全部 %d 帧，只标出约 4%% 的帧。图：每个视频两根柱，蓝 fitting，红 PCA。" % WR["wrong_frames"],
-        order="① 标题：14% 那条线要有人工标注才能量，视频的其他帧没有标注 ② 第 1 条：fitting，离前面几帧的预测太远，时间上的跳变 ③ 第 2 条：PCA，不像正常的眼睛形状 ④ 图：横轴是视频编号（下面一行小字是 PCA 用的标注帧数，不是错帧数），纵轴是被标出的比例，蓝是 fitting，红是 PCA ⑤ 第 3 条：两种都找出全部 23 帧，合起来标出 4.2%。",
-        zh="错帧已经定义好了。有人工标注，就能准确知道一帧是不是错的。但视频里大部分帧没有标注，所以我们需要一个能自动标出错帧的方法。"
-           "我的方法是两种一起用：fitting 和 PCA。只要其中一种标出了，这一帧就算标出。"
-           "fitting 是 DeepLabCut 里本来就有的，我做了改进，也调了阈值，让它适合我们对错帧的定义。它的原理很简单：根据前面几帧预测每个点的位置，如果模型的输出离预测很远，就标出这一帧。"
-           "PCA 是我自己做的。它从人工标注的帧里学到正常的眼睛形状，如果 8 个点不符合这个形状，就标出这一帧。"
-           "**这张图是每个视频有多少帧被标出。横轴是视频，纵轴是被标出的比例。蓝色是 fitting，红色是 PCA。**"
-           "真值帧里有 %d 张错帧，两种方法各自都全部找到了。两种合起来，只标出全部帧的 %.1f%%。"
+        order="① 大部分帧没有标注，要自动标出 ② 两种一起用，一种标出就算 ③ fitting：DeepLabCut 已有，离前面几帧的预测太远 ④ PCA：自己加的，不像正常的眼睛形状 ⑤ 图：每个视频被标出的比例，蓝是 fitting，红是 PCA ⑥ 两种都找出全部 23 帧，合起来只标出 4.2%。",
+        zh="但是视频里大部分的帧没有人工标注，所以需要一个办法，自动把错帧标出来。"
+           "我把两种方法一起用：fitting 和 PCA。只要有一种标出这一帧，它就算被标出。"
+           "**fitting 是 DeepLabCut 里已有的，我把阈值设成和错帧的定义一致。**它用前面几帧预测每个点的位置，模型的输出离预测太远，就标出这一帧。"
+           "**PCA 是我自己加的。**它从人工标注里学正常的眼睛形状，8 个点不符合这个形状，就标出这一帧。"
+           "**这张图是每个视频有多少帧被标出。蓝色是 fitting，红色是 PCA。**"
+           "真值帧里的 %d 张错帧，每一种方法都全部找到了。两种合起来，只标出全部帧的 %.1f%%。"
            % (WR["wrong_frames"], FD["either"]["flagged_pct"]),
-        en="Now we have defined what a wrong frame is. If we have a human label, we know exactly whether a frame is wrong. "
-           "But most frames in a video have no label, so we need a way to flag the wrong frames automatically. "
+        en="But most frames in a video have no human label, so we need a way to flag the wrong frames automatically. "
            "I use two methods together: fitting and PCA. If one of them flags a frame, the frame is flagged. "
-           "Fitting is already in DeepLabCut. I improved it, and set the threshold to match our definition of a wrong frame. The idea is simple: "
-           "it predicts each point from the past few frames, and if the model output is far away from this prediction, we flag the frame. "
-           "The PCA is my own part. It learns the normal eye shape from the human labels, and if the eight points do not fit this shape, we flag the frame. "
-           "**This graph shows how much of each video is flagged. The x-axis is the video, and the y-axis is the percentage of frames that are flagged. "
-           "Blue is fitting, and red is PCA.** "
-           "In our truth frames, there are %d wrong frames, and each method finds all of them. Together, fitting and PCA flag only %.1f percent of all the frames."
+           "**Fitting is already in DeepLabCut, and I set the threshold to match our definition of a wrong frame.** It predicts each point from the past few frames, and if the model output is far away from this prediction, we flag the frame. "
+           "**The PCA is my own part.** It learns the normal eye shape from the human labels, and if the eight points do not fit this shape, we flag the frame. "
+           "**This graph shows how much of each video is flagged. Blue is fitting, and red is PCA.** "
+           "Each method finds all %d wrong frames in our truth frames. Together, fitting and PCA flag only %.1f percent of all the frames."
            % (WR["wrong_frames"], FD["either"]["flagged_pct"]))
 fig_top(s, "page_fig_finders_share.png", 4.3, [
     Z("Fitting: a point is far from where its own track predicts it (a jump in time).", "fitting：一个点离它自己轨迹预测的位置很远（时间上的跳变）。"),
@@ -505,25 +485,20 @@ fig_top(s, "page_fig_finders_share.png", 4.3, [
 # ═════════════════════════════════════════════════════════════════ 9 repair
 s = new(Z("Repair: second heat-map peak, checked by shape", "修复：换到热图的第二个峰，用形状验收"), fig="repair_example.jpg",
         cue="只说一件事：正确位置常常在第二个峰；形状合理才替换。",
-        order="① 右边第 1 条：每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；热图上最高峰（红圈）在右上角，第二个峰（蓝圈）在眼睛里；放大看，它在瞳孔边缘上；把点移过去 ③ 第 2 条：先过形状检查才替换，几个都通过就选余量最大的 ④ 第 3 条：23 帧修好 15 帧；人眼核对 174 次里 149 次对。",
-        zh="标出可疑的帧之后，我们要修复它们。思路是这样的。对每个点，模型给的是一张热图，表示这个点在每个位置的可能性。平时我们取最高的峰。"
-           "但是点错了的时候，正确的位置常常就在第二个峰。"
-           "**看这个例子。第 1 格，红圈是模型的点，瞳孔左点不见了。看第 2 格，它落到了离眼睛很远的地方，在右上角。"
-           "蓝圈是热图的第二个峰。第 3 格是放大图，第二个峰正好在瞳孔边缘上。第 4 格，我们把点移到了那里。**"
-           "替换之前要先过形状检查：眼睛的形状必须在人工标注的范围里。如果有几个候选都通过，就选余量最大的那个。"
-           "真值帧里有 %d 张错帧，我们修好了 %d 张。我还用人眼核对了整段视频里的 %d 次修复，%d 次是对的。"
-           % (RP["wrong_before"], RP["repaired_to_good"], RP["eye_shown"], RP["eye_right"]),
-        en="After we flag the suspicious frames, we want to repair them. Here is the idea. For each point, the model gives a heat map. "
-           "It shows how likely the point is at each position. Normally we take the highest peak. "
-           "But when the point is wrong, the right position is often at the second peak. "
-           "**Let's look at this example. In picture one, the red circles are the model's points, and the pupil left point is missing. "
-           "In picture two, we can see it landed far away from the eye, up here in the corner. The blue circle is the second peak of the heat map. "
+        order="① 每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；它在右上角，第二个峰（蓝圈）；放大看，在瞳孔边缘上；把点移过去 ③ 先过形状检查才替换 ④ 人眼核对 174 次里 149 次对。（真值帧 23 修好 15 在页面上，不用念）",
+        zh="现在来修复。每个点，模型都给出一张热图，表示这个点在每个位置的可能性有多大。平时我们取最高的峰。"
+           "但是点错了的时候，正确的位置常常在第二个峰。看这个例子。"
+           "**第一张图里，瞳孔左点不见了。第二张图里可以看到，它落在离眼睛很远的地方，在右上角。蓝圈是热图的第二个峰。第三张是放大图，第二个峰正好在瞳孔边缘上。所以第四张图里，我们把点移过去。**"
+           "替换之前，要先通过形状检查：眼睛的形状要在人工标注的范围里。"
+           "我用眼睛核对了 %d 次修复，其中 %d 次是对的。"
+           % (RP["eye_shown"], RP["eye_right"]),
+        en="Now the repair. For each point, the model gives a heat map. It shows how likely the point is at each position. Normally we take the highest peak. "
+           "But when the point is wrong, the right position is often at the second peak. Let's look at this example. "
+           "**In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The blue circle is the second peak of the heat map. "
            "Picture three is enlarged, and the second peak is right on the pupil edge. So in picture four, we move the point there.** "
            "Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. "
-           "If several candidates pass, we take the one with the largest margin. "
-           "On the truth frames, there are %d wrong frames, and we repaired %d of them. "
-           "I also checked %d repairs by eye, from the whole videos, and %d of them are right."
-           % (RP["wrong_before"], RP["repaired_to_good"], RP["eye_shown"], RP["eye_right"]))
+           "I checked %d repairs by eye, and %d of them are right."
+           % (RP["eye_shown"], RP["eye_right"]))
 PH_, COL_ = Inches(2.5), Inches(3.85)                      # four panels, two by two: each panel larger than in one row of four
 for k, lab_ in enumerate([Z("1  Before: the model's eight points", "1  修复前：模型的 8 个点"),
                           Z("2  Heat map of the thrown point:\nhighest peak (red), second peak (blue)", "2  被甩走的点的热图：\n最高峰（红），第二个峰（蓝）"),
@@ -551,19 +526,17 @@ caption(s, Z("One wrong frame of video 10: the pupil-left point.", "视频 10 �
 # ═════════════════════════════════════════════════════════════════ 10 retrain
 s = new(Z("Retrain on the video's own frames", "用这个视频自己的帧再训练"), fig="loop_training_set.png",
         cue="只说一件事：两种帧进训练集（没被标出的每 30 帧取 1、修好的），不加人工标注。",
-        order="① 先说有三类帧：蓝色从来没被标出；棕色修好并通过形状检查；中间灰字是还被标出的和闭眼的 ② 第三类不放 ③ 蓝色每 30 帧取 1（相邻的帧很像，也不想冲淡人工标注）④ 棕色放进去 ⑤ 右边：人工标注加上约 1,900 帧（两类合计），再训练，不用新标注，一圈约 3 小时。",
-        zh="修复之后，我们有三类帧。**蓝色是从来没被标出的帧。棕色是修好、并且通过形状检查的帧。**"
-           "第三类是很小的一部分：仍然被标出，或者眼睛闭上了。这一类我们不放。"
-           "蓝色的帧，我们每 30 帧取 1 帧，因为相邻的帧很像，放太多会冲淡人工标注。棕色的帧，修好了，我们就放进去。"
-           "**所以训练集就是人工标注，加上每个视频大约 %s 张模型的帧。**然后我们再训练一次。"
-           "不需要新的人工标注，一圈大约 %d 小时的机器时间。" % (n0(model_frames), hours),
-        en="After the repair, we have three kinds of frames. **The blue one is the frames that have never been flagged. "
-           "The orange one is the frames that have been repaired, and passed the shape check.** "
-           "The third one is a small part: the frames that are still flagged, or the eye is closed. We just leave them out. "
-           "For the blue ones, we take every 30th frame, because nearby frames look almost the same, and too many of them would dilute the human labels. "
-           "For the orange ones, we trust the repair, so we put them in. "
-           "**So now the training set has the human labels, and about %s model frames per video.** Then we train again. "
-           "There are no new human labels, and one turn takes about %d hours of computer time." % (n0(model_frames), hours))
+        order="① 三类帧：蓝色从来没被标出；橙色修好并通过形状检查；第三类还被标出或者闭眼，不放 ② 蓝色每 30 帧取 1（相邻的帧很像，也不想冲淡人工标注），橙色也放 ③ 人工标注加上约 1,900 帧，再训练，不用新标注。",
+        zh="修复之后，有三类帧。**蓝色的从来没有被标出。橙色的修好了，也通过了形状检查。**"
+           "第三类是很小的一部分：仍然被标出，或者眼睛是闭着的。这些我们不放。"
+           "蓝色的每 30 帧取 1 帧，因为相邻的帧几乎一样，放太多会冲淡人工标注。橙色的也放进去。"
+           "所以训练集里有人工标注，加上每个视频大约 %s 张模型的帧。然后再训练一次，没有新的人工标注。"
+           % n0(model_frames),
+        en="After the repair, we have three kinds of frames. **The blue ones have never been flagged. The orange ones have been repaired, and passed the shape check.** "
+           "The third kind is a small part: still flagged, or the eye is closed. We just leave them out. "
+           "For the blue ones, we take every 30th frame, because nearby frames look almost the same, and too many of them would dilute the human labels. And we also put in the orange ones. "
+           "So now the training set has the human labels, and about %s model frames per video. Then we train again, with no new human labels."
+           % n0(model_frames))
 fig_top(s, "loop_training_set.png", 3.45, [
     Z("Into training: every 30th frame that was never flagged, and the repaired frames that pass the shape check.",
       "进训练集的帧：没被标出的帧每 30 帧取 1，加上通过形状验收的修好的帧。"),
@@ -574,18 +547,14 @@ fig_top(s, "loop_training_set.png", 3.45, [
 # ═════════════════════════════════════════════════════════════════ 11 STAR which frames carry the gain
 s = new(Z("Which frames carry the gain", "哪种帧起作用"), fig="training_sets.png", star=True,
         cue="（15 分钟版跳过）只放修好的帧就有效（%d → %d）；两种帧都有效，不用排名，两种都放。" % (TS["start"], TS["repaired_only"]),
-        order="① 说明：这个实验是在定流程之前做的，问题是哪种帧起作用 ② 4 个视频，136 帧人工标注，数错帧 ③ 灰柱：主动学习之后的模型，48 帧错 ④ 棕柱：只放修好的帧，15 ⑤ 蓝柱：只放没被标出的，17 ⑥ 粉柱：两种都放，14 ⑦ 结论：差不多，都有效，所以两种都放。",
-        zh="那到底是哪种帧起作用？在定下前一页的流程之前，我先做了这个实验。在四个视频上，我用不同的帧再训练模型，"
-           "然后在 %d 张人工标注的帧上数错帧。**灰色的柱子是起点，主动学习之后的模型，有 %d 张错帧。"
-           "棕色是只放修好的帧，降到 %d。蓝色是只放没被标出的帧，%d。粉色是两种都放，%d。**"
-           "三个结果差不多，所以两种帧都有效。这就是我们把两种都放进训练集的原因。"
+        order="① 问题：哪种帧起作用；4 个视频，136 帧人工标注，数错帧 ② 灰柱：主动学习之后的模型，48 ③ 只放修好的，15；只放没被标出的，17；两种都放，14 ④ 差不多，都有效，所以两种都放。（这个实验是在定流程之前做的，有人问再说）",
+        zh="那么到底是哪一种帧起作用？在四个视频上，我用不同的帧重新训练模型，然后在 %d 张人工标注的帧上数错帧。"
+           "**灰柱是主动学习之后的模型，有 %d 张错帧。**只放修好的帧，降到 %d。只放从没被标出的帧，是 %d。两种都放，是 %d。"
+           "这三个差不多，所以两种帧都有效，我们两种都用。"
            % (TS["blind_frames"], TS["start"], TS["repaired_only"], TS["ordinary_only"], TS["both"]),
-        en="So which kind of frames really helps? I did this experiment before I decided on the process on the last slide. "
-           "On four videos, I retrained the model with different frames, and then counted the wrong frames on %d hand-labeled frames. "
-           "**The gray bar is the start, the model after active learning. It has %d wrong frames. "
-           "If we put only the repaired frames into the training set, it goes down to %d. "
-           "If we put only the frames that were never flagged, it is %d. And with both, it is %d.** "
-           "These three are about the same, so both kinds are effective. That's why we put both of them into the training set."
+        en="So which kind of frames really helps? On four videos, I retrained the model with different frames, and counted the wrong frames on %d hand-labeled frames. "
+           "**The gray bar is the model after active learning. It has %d wrong frames.** With only the repaired frames, it goes down to %d. With only the frames that were never flagged, it is %d. And with both, it is %d. "
+           "These three are about the same, so both kinds are effective. That's why we use both of them."
            % (TS["blind_frames"], TS["start"], TS["repaired_only"], TS["ordinary_only"], TS["both"]))
 fig_left(s, "training_sets.png", 8.3, 4.3, [
     Z("Four videos, %d blind frames. Repaired frames alone in training are effective: %d → %d wrong." % (TS["blind_frames"], TS["start"], TS["repaired_only"]),
@@ -598,20 +567,17 @@ fig_left(s, "training_sets.png", 8.3, 4.3, [
 # ═════════════════════════════════════════════════════════════════ 12 result on all videos
 s = new(Z("Result on all %d videos" % D["videos"], "全部 %d 个视频上的结果" % D["videos"]), fig="check_turn1.png",
         cue="主结果：%d → %d，%d 个视频变好；真值帧 %d → %d。" % (t1["wrong_before"], t1["wrong_after"], t1["videos_better"], LP["truth"][0], LP["truth"][1]),
-        order="① 标题：整个流程在全部 19 个视频上的结果 ② 第 1 条：另外人工标了 629 帧来检查，主要从被标出的帧里抽，所以数字偏高 ③ 图：横轴是视频，纵轴是错帧数；灰色是主动学习之后、循环之前，粉色是一圈之后 ④ 266 → 88，没有一个视频变差（视频 16 是 0 和 0）⑤ 第 3 条：真值帧 23 → 8。",
-        zh="这一页是自动修复一圈之后，在全部 %d 个视频上的结果。为了检查它，我又人工标了 %d 帧新的帧。这些帧主要是从被标出的帧里抽的，所以数字看起来偏高。"
-           "**横轴是视频，纵轴是错帧的数量。灰色是起点，主动学习之后的模型。粉色是一圈之后。**"
-           "可以看到，几乎每个视频的错帧都变少了，没有一个视频的错帧比之前多。"
-           "加起来，错帧从 %d 降到 %d，去掉了大约三分之二，而且没有给模型加任何新的标注。真值帧上也一样，从 %d 降到 %d。"
-           % (D["videos"], t1["frames"], t1["wrong_before"], t1["wrong_after"], LP["truth"][0], LP["truth"][1]),
-        en="This slide shows the result after one turn of the automatic repair, on all %d videos. To check it, I labeled %d new frames by hand. "
+        order="① 一圈之后，全部 19 个视频 ② 另外人工标了 629 帧来检查，主要从被标出的帧里抽，所以数字偏高 ③ 图：灰色是主动学习之后，粉色是一圈之后 ④ 没有一个视频变差，266 → 88，去掉约三分之二。（真值帧 23 → 8 在页面上，不用念）",
+        zh="这是一圈之后的结果，全部 %d 个视频。为了检查，我另外人工标了 %d 帧。大部分是从被标出的帧里抽的，所以数字看起来偏高。"
+           "**灰柱是主动学习之后的模型，粉柱是一圈之后。**可以看到，几乎每个视频的错帧都变少了，没有一个视频的错帧变多。"
+           "一共从 %d 降到 %d。所以一圈去掉了大约三分之二的错帧，没有新的标注。"
+           % (D["videos"], t1["frames"], t1["wrong_before"], t1["wrong_after"]),
+        en="This is the result after one turn, on all %d videos. To check it, I labeled %d new frames by hand. "
            "Most of them were selected from the flagged frames, so the numbers look high. "
-           "**The x-axis is the video, and the y-axis is the number of wrong frames. The gray bar is the starting model, after active learning. "
-           "The pink bar is after one turn.** "
-           "We can see the wrong frames go down in almost every video, and no video has more wrong frames than before. "
-           "In total, they go from %d down to %d. So one turn removes about two thirds of the wrong frames, and the model gets no new labels. "
-           "The truth frames show the same thing, from %d to %d."
-           % (D["videos"], t1["frames"], t1["wrong_before"], t1["wrong_after"], LP["truth"][0], LP["truth"][1]))
+           "**The gray bar is the model after active learning, and the pink bar is after one turn.** "
+           "The wrong frames go down in almost every video, and no video has more wrong frames than before. "
+           "In total, they go from %d down to %d. So one turn removes about two thirds of the wrong frames, with no new labels."
+           % (D["videos"], t1["frames"], t1["wrong_before"], t1["wrong_after"]))
 fig_top(s, "check_turn1.png", 4.5, [
     Z("%d check frames labeled by hand, drawn mostly from flagged frames: wrong frames %d → %d." % (t1["frames"], t1["wrong_before"], t1["wrong_after"]),
       "%d 张人工标注的检验帧，主要从被标出的帧里抽：错帧 %d → %d。" % (t1["frames"], t1["wrong_before"], t1["wrong_after"])),
@@ -625,21 +591,22 @@ fig_top(s, "check_turn1.png", 4.5, [
 # ═════════════════════════════════════════════════════════════════ 13 how many frames are still wrong
 s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="wrong_share_layers.png",
         cue="只说一件事：按层抽样估整段；视频 %d：%.1f%% → %.1f%%；上限还有约 6%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
-        order="① 标题的问题：整段视频还有多少帧是错的 ② 做法：不能每一帧都标，所以分五层 ③ 按每一帧被标出几次来分（为什么是 4 次：放在问答里，有人问再说）④ 视频 15，两张图纵轴一样；左图蓝色是每层占视频多少 ⑤ 右图是抽查的帧里有多少是错的，灰色是循环之前，粉色是一圈之后 ⑥ 按每层大小加权：3.2% → 1.2% ⑦ 一句提醒：这是估计，上限约 6%。",
-        zh="那么整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。所以我的思路是把所有的帧分成五层，看每一帧被标出过几次。"
-           "**这两张图以视频 %d 为例，纵轴是一样的五层。左图是每一层占视频的百分之多少。大部分的帧，%d%%，从来没被标出，在最下面。**"
-           "**右图是抽查的帧里有多少是错的。灰色是平台点的模型，粉色是一圈之后。**错帧大多在最上面一层，也就是每次都被标出的帧。最下面这一层，一帧错的都没找到。所以错的帧，就在我们标出来的那些帧里。"
-           "然后按每一层的大小加权，得到整段视频的比例。一圈之后，错帧从 %.1f%% 降到 %.1f%%。"
-           "要提醒一点：这是抽样估计出来的，所以真实的数字可能更高，上限大约是 %d%%。"
+        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标，所以按被标出几次分五层（为什么是 4 次：有人问再说）③ 左图：每层占视频多少，最下面 87% 从来没被标出 ④ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑤ 错帧在最上面，最下面没有 ⑥ 按大小加权：3.2% → 1.2% ⑦ 这是估计，上限约 6%。",
+        zh="但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。"
+           "所以我的思路是把所有的帧分成五层，看每一帧被标出过几次。"
+           "**这两张图以视频 %d 为例。蓝柱是每一层有多大。大部分的帧，%d%%，从来没被标出，在最下面。**"
+           "**右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**"
+           "错帧大多在最上面一层，也就是每次都被标出的帧。最下面这一层，一帧错的都没找到。所以错的帧，就在我们标出来的那些帧里。"
+           "然后按每一层的大小加权，得到整段视频的一个数字。一圈之后，从 %.1f%% 降到 %.1f%%。"
+           "这是抽样估计出来的，所以真实的数字可能更高，上限大约是 %d%%。"
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])),
-        en="So far, we want to know how many frames are still wrong in the whole video. We cannot label every frame. "
-           "So my idea is to put all the frames into five layers, based on how many times each frame was flagged. "
-           "**These two graphs take video %d as an example, and they share the same y-axis, the five layers. "
-           "The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA. They are at the bottom.** "
-           "**The right graph shows how many of the checked frames are wrong. Gray is the plateau model, and pink is after one turn.** "
+        en="But how many frames are still wrong in the whole video? We cannot label every frame. "
+           "So I put all the frames into five layers, based on how many times each frame was flagged. "
+           "**These two graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
+           "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, and pink is after one turn.** "
            "Most of the wrong frames are in the top layer, the frames that were flagged every time. In the bottom layer, we found no wrong frame. So the wrong frames are the ones we flagged. "
            "Then we weight each layer by its size, and we get one number for the whole video. After one turn, it goes from %.1f percent down to %.1f percent. "
-           "One thing I want to mention is that this is an estimate from a sample, so the real number can be higher. The upper limit is about %d percent."
+           "This is an estimate from a sample, so the real number can be higher, up to about %d percent."
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])))
 fig_top(s, "wrong_share_layers.png", 3.85, [
     Z("Every frame goes into one of five layers; a sample of each layer is labeled by hand (%d frames here)." % LY["checked_total"],
@@ -654,23 +621,17 @@ fig_top(s, "wrong_share_layers.png", 3.85, [
 # ═════════════════════════════════════════════════════════════════ 14 more turns (1): wrong frames
 s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？（1）错帧"), fig="page_fig_noal_vs_al_by_layers.png",
         cue="只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频右边一组是主动学习再循环，左边一组是 20 帧直接循环。",
-        order="① 接上一页：视频 15 一圈之后还有约 1.2% 的错帧，那别的视频呢？② 另一个问题：多跑几圈有没有用？分两面看，错帧和普通帧，先看错帧 ③ 图：四个视频，纵轴是整段视频的错帧比例，和上一页算法一样 ④ 每个视频两组：右边黑色是主动学习之后，斜线是再修复 1、2、3 圈；左边浅灰是没有标注，深灰是 20 帧标注，实心是直接修复 1、2、3 圈 ⑤ 第一圈：两组、四个视频都降 ⑥ 第二、三圈变化很小；全部 19 个视频上第二圈的变化在噪声范围内（约 14 帧）⑦ 结论：一圈就够。",
-        zh="上一页我们看到，视频 %d 在一圈修复之后，还有大约 %.1f%% 的帧是错的。那别的视频呢？还有一个问题：多跑几圈有没有用？"
-           "我们分两面来看，一面是错帧，一面是普通帧。先看错帧。"
-           "**这张图是四个视频，纵轴是整段视频里错帧的比例，算法和上一页一样。**每个视频有两组柱子。"
+        order="① 两个问题：别的视频呢？多跑几圈有没有用？分错帧和普通帧两面看 ② 图：四个视频，纵轴和上一页一样 ③ 右边一组：黑色是主动学习之后，斜线是再修复 1、2、3 圈 ④ 左边一组：深灰是 20 帧标注，实心是直接修复 1、2、3 圈（最左边浅灰是没有标注，不用念）⑤ 第一圈都降，第二、三圈变化很小 ⑥ 一圈就够。（19 个视频的噪声范围在页面上，有人问再说）",
+        zh="那别的视频呢？多跑几圈有没有用？先看错帧。"
+           "**这张图是四个视频，纵轴是整段视频里错帧的比例，和上一页一样。**每个视频有两组柱子。"
            "**右边一组，黑色是主动学习之后的模型，斜线的柱子是再做一圈、两圈、三圈修复。"
-           "左边一组，浅灰色是没有标注的模型，深灰色是只标 20 帧的模型，实心的柱子是不做主动学习，直接开始修复。**"
-           "可以看到，第一圈之后，两组的错帧在四个视频上都变少了。第二圈、第三圈的变化很小。"
-           "在全部 %d 个视频上，第二圈的变化在噪声范围以内。所以一圈就够。"
-           % (LY["video"], LY["loop_pct"], D["videos"]),
-        en="From the last slide, we know that in video %d, about %.1f percent of the frames are still wrong after one turn. So what about the other videos? "
-           "And here is another question: do more turns help? We look at it in two ways: the wrong frames, and the normal frames. First, the wrong frames. "
-           "**This graph shows four videos. The y-axis is the percentage of wrong frames in the whole video, and we calculate it in the same way as on the last slide.** "
+           "左边一组，深灰色是只标 20 帧的模型，实心的柱子是不做主动学习，直接开始修复。**"
+           "第一圈之后，两组的错帧在四个视频上都变少了。第二圈、第三圈的变化很小。所以一圈就够。",
+        en="So what about the other videos? And do more turns help? First, let's look at the wrong frames. "
+           "**This graph shows four videos. The y-axis is the percentage of wrong frames in the whole video, the same as on the last slide.** "
            "Each video has two groups. **On the right, the black bar is the model after active learning, and the hatched bars are after one, two and three turns of the repair. "
-           "On the left, the light gray bar is the model with no labels, and the dark gray bar is the model with 20 labels. The solid bars are when we start the repair directly, without active learning.** "
-           "We can see that after the first turn, the wrong frames go down in all four videos, in both groups. In turn 2 and turn 3, they only change a little. "
-           "On all %d videos, the change in turn 2 is within the noise level. So one turn is enough."
-           % (LY["video"], LY["loop_pct"], D["videos"]))
+           "On the left, the dark gray bar is the model with only 20 labels, and the solid bars are when we start the repair directly, without active learning.** "
+           "After the first turn, the wrong frames go down in all four videos, in both groups. In turn 2 and turn 3, they only change a little. So one turn is enough.")
 fig_top(s, "page_fig_noal_vs_al_by_layers.png", 4.85, [
     Z("Right group: after active learning (black), then the loop (hatched). Left group: 20 labels only (dark grey), then the loop directly (solid).",
       "右边一组：主动学习之后（黑），再循环（斜线）。左边一组：只标 20 帧（深灰），直接循环（实心）。"),
@@ -685,22 +646,16 @@ fig_top(s, "page_fig_noal_vs_al_by_layers.png", 4.85, [
 tme, m31 = LP["truth_median_error_pct"], LP["median_error_turn3_vs_turn1"]
 s = new(Z("Do more turns help? (2) Normal frames", "多跑几圈有没有用？（2）普通帧"), fig="page_fig_noal_vs_al_median.png", star=True,
         cue="（15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。",
-        order="① 第二部分：普通帧，修复会不会让它们变差 ② 图：同样四个视频，纵轴换成真值帧上的中位误差；真值帧是一开始就选好的，绝大部分是普通帧 ③ 柱子和上一页一样：黑色平台点，斜线是之后的修复，深灰 20 帧，实心是直接修复 ④ 深灰和黑色很接近：20 帧就接近平台点，和前面的结果一致 ⑤ 两组都是第一圈变化很小，之后慢慢变高 ⑥ 所以只用一圈 ⑦ 结论：标注让点准，修复去掉错帧。",
-        zh="现在看第二部分，普通帧。修复会不会让它们变差？"
-           "**横轴还是那四个视频，纵轴是真值帧上的中位误差。**真值帧是每个视频一开始就选好的，绝大部分都是普通帧，所以它能代表普通帧的表现。"
-           "柱子和上一页一样。黑色是平台点的模型，斜线的是主动学习之后再修复，实心的是直接修复。"
-           "**先看深灰色和黑色。**深灰色只标了 20 帧，它只比黑色高一点。这和前面的结果一致：20 到 40 帧就够了。"
-           "**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。"
-           "所以多跑几圈会让普通帧稍微变差，这也是我们只用一圈的原因。"
+        order="① 普通帧，修复会不会让它们变差 ② 纵轴换成真值帧上的中位误差，柱子和上一页一样 ③ 深灰和黑色很接近：20 帧就接近平台点 ④ 第一圈变化很小，之后慢慢变高，所以只用一圈 ⑤ 结论：标注让点准，修复去掉错帧。",
+        zh="再看普通帧。修复会不会让它们变差？"
+           "**这里的纵轴是真值帧上的中位误差，真值帧绝大部分都是普通帧。**柱子和上一页一样。"
+           "**先看深灰色和黑色。**只标 20 帧，误差只比黑色高一点。"
+           "**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。这也是我们只用一圈的原因。"
            "所以这两部分是互补的：主动学习让点更准，修复去掉错帧。",
-        en="Now let's look at the second part, the normal frames. Does the repair make them worse? "
-           "**The x-axis is still the same four videos, and the y-axis is the median error on the truth frames.** "
-           "We selected the truth frames at the very beginning, and almost all of them are normal frames. So this error shows how the model does on normal frames. "
-           "The bars are the same as on the last slide. Black is the plateau model, the hatched bars are the repair after active learning, and the solid bars are the repair directly. "
-           "**First, look at the dark gray bar and the black bar.** The dark gray one has only 20 labels, and it is just a little higher than the black one. "
-           "This agrees with what we saw before: 20 to 40 labels are enough. "
-           "**Then look at the turns.** After turn 1, the error changes only a little. After turn 2 and turn 3, it slowly goes up, in both groups. "
-           "So more turns make the normal frames slightly worse. That's also why we use only one turn. "
+        en="Then, the normal frames. Does the repair make them worse? "
+           "**The y-axis here is the median error on the truth frames, and almost all of them are normal frames.** The bars are the same as on the last slide. "
+           "**First, look at the dark gray bar and the black bar.** With only 20 labels, the error is just a little higher than the black one. "
+           "**Then look at the turns.** After turn 1, the error changes only a little. After turn 2 and turn 3, it slowly goes up, in both groups. That's also why we use only one turn. "
            "So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames.")
 fig_top(s, "page_fig_noal_vs_al_median.png", 4.35, [
     Z("Turn 1 does not change the median error; then it rises: %.2f → %.2f → %.2f%% of the eye width after turns 1, 2, 3 (mean of the %d videos; %.2f%% before the loop)."
@@ -717,21 +672,18 @@ fig_top(s, "page_fig_noal_vs_al_median.png", 4.35, [
 # ═════════════════════════════════════════════════════════════════ 16 what you get
 s = new(Z("Analyzing the model output, frame by frame", "用模型的输出逐帧分析"), fig="page_eyets_video16.jpg",
         cue="只说一件事：用循环一圈之后的模型输出，逐帧分析四个量；眨眼的时候四条曲线一起变。图：视频 16 整段，四行。",
-        order="① 用模型的输出来分析：视频 %d 整段，循环一圈之后的模型 ② 第 1 行和第 1 条：瞳孔面积，中位误差 %.1f%% ③ 第 2 行和第 2 条：睁眼高度，阈值是眼宽的 35%%，每只小鼠一样，逐帧判断睁没睁开，和人眼判断比 ④ 第 3、4 行：置信度和位置 ⑤ 指着第 2 行往下的尖刺：这是眨眼，同一时刻另外三行也在变，四条曲线对得上 ⑥ 第 3 条：原始曲线，不平滑，仍被标出的帧带标记。"
-              % (TC["video"], AR["four_pct"]),
-        zh="现在我们有了一个比较好的模型，就可以用它的输出来分析眼睛。这是视频 %d 整段 %d 分钟的四条曲线，对应四个信号：瞳孔面积、睁眼高度、最低置信度、瞳孔位置。"
-           "**瞳孔面积**用四个瞳孔点来算：上、下、左、右。测试帧上的中位误差是 %.1f%%。"
-           "**睁眼高度**是上下两个眼睑点之间的距离。如果它低于眼宽的 %d%%，就算眼睛没有睁开。每只小鼠用的都是同一个数。"
-           "我也用眼睛判断了一些帧，这个阈值判对了 %d%%。"
-           "**看睁眼高度里这些往下的尖刺，这些是眨眼。**在同样的位置，另外三条曲线也在变。所以四条曲线是对得上的。"
-           "我们分析了每一帧，没有平滑。仍然被标出的帧会带一个标记，你们可以决定留着还是不用。"
+        order="① 用模型的输出来分析：四条曲线 = 四个信号 ② 瞳孔面积：四个点算出来，中位误差 5.1% ③ 睁眼高度：低于眼宽的 35% 算没睁开，每只小鼠一样，91% 判对 ④ 指着第 2 行往下的尖刺：眨眼，另外三条也在变，对得上 ⑤ 每一帧，不平滑，仍被标出的帧带标记。",
+        zh="现在可以用模型的输出来分析眼睛。**这是视频 %d 整段 %d 分钟的四个信号：瞳孔面积、睁眼高度、最低置信度、瞳孔位置。**"
+           "瞳孔面积由四个瞳孔点算出来。在测试帧上，中位误差是 %.1f%%。"
+           "睁眼高度是上下眼睑点之间的距离。低于眼宽的 %d%%，就算眼睛没有睁开。每只小鼠用的都是同一个数，在我用眼睛判断过的帧上，%d%% 是对的。"
+           "**看睁眼高度这些往下的尖刺，这就是眨眼。**同一时刻，另外三条曲线也在变。"
+           "我们分析每一帧，不做平滑。仍然被标出的帧带着标记，用不用由你们决定。"
            % (TC["video"], minutes, AR["four_pct"], BR["ratio_pct"], BR["accuracy_pct"]),
-        en="Now we have a pretty good model, so we can use its output to analyze the eye. These are four traces of video %d, all %d minutes. "
-           "They are four signals: the pupil area, the eye opening, the lowest confidence, and the pupil position. "
-           "**The pupil area** is calculated from the four pupil points: top, bottom, left, and right. On the test frames, the median error is %.1f percent. "
-           "**The eye opening** is the distance between the top and the bottom eyelid points. If it is below %d percent of the eye width, we say the eye is not open. We use the same number for every mouse. "
-           "I also judged some frames by eye, and this threshold is right on %d percent of them. "
-           "**Now look at these dips in the eye opening. These are blinks.** At the same points, the other three traces also change. So the four traces line up. "
+        en="Now we can use the model output to analyze the eye. **These are four signals of video %d, all %d minutes: the pupil area, the eye opening, the lowest confidence, and the pupil position.** "
+           "The pupil area is calculated from the four pupil points. On the test frames, the median error is %.1f percent. "
+           "The eye opening is the distance between the top and the bottom eyelid points. If it is below %d percent of the eye width, we say the eye is not open. "
+           "We use the same number for every mouse, and it is right on %d percent of the frames I judged by eye. "
+           "**Now look at these dips in the eye opening. These are blinks.** At the same points, the other three traces also change. "
            "We analyze every frame, with no smoothing. The frames that are still flagged keep a flag, so you can decide to keep them or leave them out."
            % (TC["video"], minutes, AR["four_pct"], BR["ratio_pct"], BR["accuracy_pct"]))
 x, y, pw, ph = pic(s, "page_eyets_video16.jpg", L + Inches(2.3), T, W - Inches(2.3), Inches(4.75), align="left")
@@ -754,31 +706,29 @@ lines(s, [
 
 # ═════════════════════════════════════════════════════════════════ 17 summary
 s = new(Z("Summary, open questions and next steps", "总结、未解决的问题和下一步"),
-        cue="总结分两大块：主动学习、自动修复，再一句模型输出。然后两个问题，三个下一步。最后说 Thank you。",
-        order="左栏：① Active learning：标注 20 到 40 帧 ② Automatic repair：找帧（全部找到），修复加一圈（266 → 88），整段视频还有 0.3% 到 2.9% ③ Output：四条曲线，逐帧；文献一句：每一步都有人用过，没找到这样的组合。右栏上面 Open questions：④ 闭眼的帧没修 ⑤ 怎么用最少的标注，准确估计整段视频还有多少错帧。右栏下面 Next steps：⑥ 修复这一步多试几个候选位置，受 DeepFly3D 启发（读文章时看到他们取好几个峰）⑦ 换几种骨干网络一起投票 ⑧ 人只标修完还被标出的帧。最后说 Thank you。",
-        zh="总结一下。第一部分是主动学习：一个新视频需要 20 到 40 帧标注。"
-           "第二部分是自动修复。fitting 和 PCA 能找出全部已知的错帧。修复再加一圈训练，检验帧里的错帧从 %d 降到 %d，没有新的标注。在我们查过的四个视频上，一圈之后还有 %.1f%% 到 %.1f%% 的帧是错的。"
-           "最后，每一帧都能得到瞳孔面积、睁眼高度、置信度和瞳孔位置。"
-           "我们也查了大约 100 篇论文。每一步在这个领域里都有人用过，但是没有找到这样的组合。"
-           "还有两个没解决的问题。第一，闭眼的帧没有修。第二，怎么用很少的标注，准确地估计整段视频里还有多少错帧？用哪一种指标最好？"
-           "下一步有三个想法。第一个在修复这一步：现在只试热图的第二峰。这个想法是受一篇文章 DeepFly3D 的启发。我读的时候看到，他们从每张热图里取好几个峰，而不是一个。所以我想，我们也可以给每个点试几个候选位置。初步测试里，剩下的错帧更少。"
-           "第二个，训练几种不同的骨干网络，让它们投票，也就是 ensemble。第三个，人只标修复之后仍然被标出的帧。谢谢大家，欢迎提问。"
-           % (t1["wrong_before"], t1["wrong_after"], after_lo, after_hi),
-        en="To sum up, the first part is active learning. A new video needs 20 to 40 labels. "
-           "The second part is the automatic repair. Fitting and the PCA find all the known wrong frames. "
-           "With the repair and one turn of retraining, the wrong check frames go from %d to %d, with no new labels. On the four videos we checked, "
-           "%.1f to %.1f percent of the frames are still wrong after one turn. "
-           "And in the end, we get the pupil area, the eye opening, the confidence and the pupil position, in every frame. "
-           "We also looked at about 100 papers. Each step has been used in this field before, but we did not find this combination. "
-           "We still have two open questions. First, the frames with a closed eye are not repaired. "
-           "Second, how can we estimate the wrong frames in a whole video accurately, with only a few labels? And which measure is the best for this? "
-           "For the next steps, we have three ideas. The first one is in the repair step. Now we only try the second peak of the heat map. This one is inspired by a paper, DeepFly3D. "
-           "When I read it, I saw that they take several peaks from each heat map, not only one. So I thought, we can also try several candidate positions for each point. "
-           "In our first test, fewer wrong frames are left. "
-           "The second one is to train different backbones and let them vote. This is called an ensemble. "
-           "The third one is that a person only labels the frames that are still flagged after the repair. "
+        cue="四点总结，两个问题，两个下一步。最后说 Thank you。",
+        order="左栏四点：① 主动学习：20 到 40 帧 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号 ④ 文献：没找到这样的组合。右栏上面两个问题：⑤ 闭眼的帧没有修 ⑥ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑦ 多个候选位置，受 DeepFly3D 启发，只用同一帧 ⑧ 换几种骨干网络投票，ensemble。最后说 Thank you。",
+        zh="总结一下，一共四点。第一，主动学习。一个新视频只需要标 20 到 40 帧。"
+           "第二，自动修复。在我们查过的四个视频上，一圈之后还有 %.1f%% 到 %.1f%% 的帧是错的。"
+           "第三，模型输出。每一帧都能得到四个信号。"
+           "第四，我也查了大约 100 篇论文。每一步都有人用过，但是没有找到这样的组合。"
+           "还有两个没解决的问题。第一，闭眼的帧没有被修复。"
+           "第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。"
+           "下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。我读的时候看到，他们从每张热图里取好几个峰，而不是一个。"
+           "所以我们也可以不只试第二峰，比如第三峰，或者用眼睛的形状推出来的位置。仍然只用同一帧，不做平滑。"
+           "第二个想法是训练几种不同的骨干网络，让它们投票，这叫 ensemble（集成）。谢谢大家，欢迎提问。"
+           % (after_lo, after_hi),
+        en="To sum up, I have four points. First, active learning. We only need to label 20 to 40 frames for a new video. "
+           "Second, the automatic repair. On the four videos we checked, after one turn, %.1f to %.1f percent of the frames are still wrong. "
+           "Third, the model output. We get four signals in every frame. "
+           "And fourth, I also checked about 100 papers. Each step has been used before, but we did not find this combination. "
+           "We still have two open questions. First, the closed-eye frames are not repaired. "
+           "Second, how can we estimate the wrong frames in a whole video accurately, with only a few labels? Right now, one or two wrong frames can change the result a lot. "
+           "For the next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. When I read it, I saw that they take several peaks from each heat map, not only one. "
+           "So we can also try more than the second peak. For example, the third peak, or a position predicted from the shape of the eye. We still use only the same frame, with no smoothing. "
+           "The second idea is to train different backbones and let them vote. This is called an ensemble. "
            "Thank you. I'm happy to take questions."
-           % (t1["wrong_before"], t1["wrong_after"], after_lo, after_hi))
+           % (after_lo, after_hi))
 
 
 def part(s_, title, items, l, t, w, h, gap=0.36, size=16, color=NAVY):
@@ -812,13 +762,12 @@ part(s, Z("Related work", "相近的工作"),
      L, T + Inches(4.7), CW, Inches(0.8), color=BLUE_)
 column(s, Z("Open questions", "未解决的问题"), R0, T, RW)
 lines(s, [Z("Closed-eye frames are not repaired.", "闭眼的帧没有修。"),
-          Z("How to estimate the wrong frames of a whole video accurately, with few labels? Which measure is best?", "怎么用很少的标注，准确估计整段视频的错帧？用哪种指标最好？")],
+          Z("How to estimate the wrong frames of a whole video accurately, with few labels? Now one or two wrong frames can change the result a lot.", "怎么用很少的标注，准确估计整段视频的错帧？现在一两张错帧就能让结果变很多。")],
       R0, T + Inches(0.5), RW, Inches(1.4), size=16, gap=5)
 column(s, Z("Next steps", "下一步"), R0, T + Inches(2.05), RW)
-lines(s, [Z("In the repair step: from the second peak only to several candidate positions, inspired by DeepFly3D. First test: wrong frames after repair %d → %d." % (CP["wrong_second_peak"], CP["wrong_image_based"]),
-            "修复这一步：从只试第二峰，到试多个候选位置，受 DeepFly3D 启发。初步测试：修复后的错帧 %d → %d。" % (CP["wrong_second_peak"], CP["wrong_image_based"])),
-          Z("Train different backbones and let them vote (an ensemble).", "训练几种不同的骨干网络，让它们投票（ensemble）。"),
-          Z("Human labels only for the frames still flagged after the repair.", "人只标修复之后仍被标出的帧。")],
+lines(s, [Z("In the repair step: not only the second peak, but several candidate positions (third peak, eye shape), inspired by DeepFly3D. First test, without the eye shape: wrong frames after repair %d → %d." % (CP["wrong_second_peak"], CP["wrong_image_based"]),
+            "修复这一步：不只试第二峰，而是多个候选位置（第三峰、眼睛形状），受 DeepFly3D 启发。初步测试（不含眼睛形状）：修复后的错帧 %d → %d。" % (CP["wrong_second_peak"], CP["wrong_image_based"])),
+          Z("Train different backbones and let them vote (an ensemble).", "训练几种不同的骨干网络，让它们投票（ensemble）。")],
       R0, T + Inches(2.55), RW, Inches(2.6), size=16, gap=5)
 N_MAIN = n_slide
 MAIN_EN = [EN_OF.get(x["title"], x["title"]) for x in speech]
@@ -1131,8 +1080,8 @@ backup(AREA, "瞳孔面积：四个点还是三个点", "backup_fig_eye_area.jpg
        h=4.2, note_en="The top point is the hardest point, but we still need it. With three points, we measure half of the height and double it. So if a point is 5 pixels off, the height is 10 pixels off. So four points are better.",
        note_zh="上点是最难标的点，但还是需要它。只用三个点，是量一半的高度再乘 2。所以点偏 5 个像素，高度就差 10 个像素。所以四个点更好。")
 backup("how the open / not open threshold was chosen", "睁没睁开的阈值怎么选的", "backup_fig_open_threshold.png",
-       [Z("Step 1: I judged frames by eye, seeing only the image. The two groups separate, and the line at %d%% of the eye width splits them well." % BR["ratio_pct"],
-          "第 1 步：只看图像，用眼睛判断每一帧睁没睁开。两群能分开，线画在眼宽的 %d%%。" % BR["ratio_pct"]),
+       [Z("One dot is one frame. Step 1: I judged frames by eye, seeing only the image. The line at %d%% of the eye width splits the two groups well." % BR["ratio_pct"],
+          "一个点是一帧。第 1 步：只看图像，用眼睛判断每一帧睁没睁开。两群能分开，线画在眼宽的 %d%%。" % BR["ratio_pct"]),
         Z("Step 2: I judged new frames of other videos. The same line is right on %d%% of them." % BR["step2"]["accuracy_pct"],
           "第 2 步：又判断了别的视频的新帧。同一条线在 %d%% 的帧上是对的。" % BR["step2"]["accuracy_pct"]),
         Z("Both steps together: right on %d%% for Pluto, %d%% for Terra. Most mistakes are close to the line." % (BR["Pluto"]["accuracy_pct"], BR["Terra"]["accuracy_pct"]),
@@ -1159,7 +1108,7 @@ s = backup("related work", "相近的工作", None, [],
            "with several cameras and smoothing over time. Pupil tools delete or smooth the bad frames. "
            "Ours is the last row: one camera, no smoothing, and no person in the "
            "repair step. We did not find identical work. "
-           "It is a new combination, not a new idea.")
+           "It is a new combination, not a new idea. We also did not find a paper that compares active learning with automatic repair on the same videos.")
 rows = [[Z("Work", "工作"), Z("What it does", "做了什么"), Z("Difference from ours", "和我们的不同")],
         ["DeepLabCut", Z("Rules to pick suspicious frames (jump, low confidence, fitting); a person relabels them.", "挑可疑帧的规则（跳变、低置信度、fitting），由人重新标注。"),
          Z("We test the rules frame by frame against hand labels, then repair without a person.", "我们逐帧对照人工标注检验这些规则，然后不用人去修。")],
@@ -1209,28 +1158,38 @@ def page_at(fig):
 
 
 def buttons(s, items, x0=Inches(2.2), y0=Inches(7.2), x1=Inches(12.45)):
-    """items = (text, slide or web address); a new row starts below when the width x0..x1 is used up.
+    """items = (text, slide or web address[, web address]); a new row starts below when the width x0..x1 is used up.
+    With a third entry the button has two halves: the left one jumps to the backup slide inside the file, the small dark
+    one on the right opens the project page at the same figure. If the web does not work, the left half still does.
     The row starts at 2.2 in: the bottom left corner is under the toolbar of the WPS slide show."""
     x, y, BH = x0, y0, Inches(0.25)
-    for text, to in items:
-        wide = sum(1.9 if ord(ch) > 0x2E80 else 1.0 for ch in text)
-        w = Inches(0.24 + 0.078 * wide)
-        if x > x0 and x + w > x1:
-            x, y = x0, y + BH + Inches(0.05)
-        b = s.shapes.add_shape(5, x, y, w, BH)
-        b.fill.solid(); b.fill.fore_color.rgb = HEAD
+    GAP = Inches(0.09)
+
+    def half(shape, text, to, x, w, fill, ink):
+        b = s.shapes.add_shape(shape, x, y, w, BH)
+        b.fill.solid(); b.fill.fore_color.rgb = fill
         b.line.color.rgb = RGBColor(0xB8, 0xC4, 0xD6); b.line.width = Pt(0.75); b.shadow.inherit = False
         tf = b.text_frame
         tf.word_wrap = False
-        tf.margin_left = tf.margin_right = Inches(0.04); tf.margin_top = tf.margin_bottom = 0
+        tf.margin_left = tf.margin_right = Inches(0.03); tf.margin_top = tf.margin_bottom = 0
         tf.paragraphs[0].alignment = PP_ALIGN.CENTER
-        run(tf.paragraphs[0], text, 10, NAVY)
+        run(tf.paragraphs[0], text, 10, ink)
         if isinstance(to, str):
             b.click_action.hyperlink.address = to
         else:
             b.click_action.target_slide = to
-        x += w + Inches(0.1)
-    assert y + BH <= SH, ("too many buttons", [i[0] for i in items])
+
+    for text, to, *web in items:
+        wide = sum(1.9 if ord(ch) > 0x2E80 else 1.0 for ch in text)
+        w = Inches((0.16 if web else 0.24) + 0.078 * wide)
+        w2 = Inches(0.4) if web else 0
+        if x > x0 and x + w + w2 > x1:
+            x, y = x0, y + BH + Inches(0.05)
+        half(1 if web else 5, text, to, x, w, HEAD, NAVY)
+        if web:
+            half(1, Z("web", "网页"), web[0], x + w, w2, NAVY, RGBColor(0xFF, 0xFF, 0xFF))
+        x += w + w2 + GAP
+    assert y + BH <= SH, ("too many buttons", [i_[0] for i_ in items])
 
 
 MAIN = list(prs.slides)[:N_MAIN]
@@ -1257,20 +1216,27 @@ QUESTIONS = {                                   # main slide title (start) -> qu
                              (Z("What if the line moves?", "换一条线呢？"), "moving the %d%% line" % line_pct)], "9-37"),
     "Do more turns help? (1)": ([(Z("Three turns, all videos", "三圈，全部视频"), "three turns of the loop, all %d videos" % D["videos"])], "9-37"),
     "Do more turns help? (2)": ([(Z("20 labels and the loop", "20 帧加循环"), "20 labels and the loop against the plateau, four models")], "9-34"),
-    "Analyzing the model output": ([(Z("How are they calculated?", "怎么算的？"), CALC), (Z("Why four points, not three?", "为什么用四个点？"), AREA),
-                                    (Z("How was the threshold chosen?", "阈值怎么选的？"), "how the open / not open threshold was chosen"), (Z("30 seconds, enlarged", "放大 30 秒"), "30 seconds of the traces")], None),
+    "Analyzing the model output": ([(Z("How are they calculated?", "怎么算的？"), CALC), (Z("Why four points?", "为什么用四个点？"), AREA),
+                                    (Z("Blink threshold", "眨眼阈值"), "how the open / not open threshold was chosen"), (Z("30 seconds", "放大 30 秒"), "30 seconds of the traces")], None),
     "Summary": ([(Z("How did we get %.1f to %.1f%%?" % (after_lo, after_hi), "%.1f%% 到 %.1f%% 怎么来的？" % (after_lo, after_hi)), RANGE),
                  (Z("More candidates", "更多候选位置"), "next step, more candidate positions"), (Z("Related work", "相近的工作"), "related work")], None),
 }
+WEB_FIG = {                                     # backup slide -> the figure of the project page with the same content
+    "backbone": "2-1", "how each point is defined": "4-2", "labels per video and error at the plateau": "5-2", "a first batch of 5 or 10 labels": "6-1",
+    "error and confidence of each point": "8-1", "all %d wrong truth frames" % WR["wrong_frames"]: "9-2a", "moving the %d%% line" % line_pct: "9-38",
+    CHOSE1: "9-3", CHOSE2: "9-6", FEWPCA: "9-4", "acceptance checks compared": "9-8", "repairs checked by eye": "9-11", "more repair examples": "9-10",
+    "which frames go into training, two turns": "9-19", "three turns of the loop, all %d videos" % D["videos"]: "9-29",
+    "how the whole-video sample was drawn": "9-36", "20 labels and the loop against the plateau, four models": "9-37", RANGE: "9-37",
+    "30 seconds of the traces": "12-2"}
+assert set(WEB_FIG) <= set(BACKUPS), set(WEB_FIG) - set(BACKUPS)
 BACK = {}
 for key, (qs, fig_) in QUESTIONS.items():
     n_ = [i for i, k_ in enumerate(MAIN_EN) if k_.startswith(key)]
     assert len(n_) == 1, (key, n_)
-    buttons(MAIN[n_[0]], [(text, BACKUPS[b_]) for text, b_ in qs] + ([(Z("web: Figure %s", "网页：图 %s") % fig_, page_at(fig_))] if fig_ else []),
+    buttons(MAIN[n_[0]], [(text, BACKUPS[b_]) + ((page_at(WEB_FIG[b_]),) if b_ in WEB_FIG else ()) for text, b_ in qs] + ([(Z("web: Figure %s", "网页：图 %s") % fig_, page_at(fig_))] if fig_ else []),
             **(dict(x0=L + Inches(7.95), y0=Inches(6.6)) if key == "Repair" else {}))     # slide 9: the panels fill the bottom left
     for _, b_ in qs:
         BACK.setdefault(b_, []).append(n_[0])
-WEB_FIG = {CHOSE1: "9-3", CHOSE2: "9-6", FEWPCA: "9-4", "acceptance checks compared": "9-8", "repairs checked by eye": "9-11", "a first batch of 5 or 10 labels": "6-1"}
 for b_, slide_ in BACKUPS.items():
     assert b_ in BACK, "no button leads to the backup slide: " + b_
     buttons(slide_, [(Z("back to slide %d", "回到第 %d 页") % (i + 1), MAIN[i]) for i in BACK[b_]]

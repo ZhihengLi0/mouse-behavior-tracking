@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 9-29</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}</style></head>
+<body><iframe id="p" src="../index_en.html" title="Figure 9-29"></iframe>
+<script>
+// opens the project page at Figure 9-29; the address has no "#", which some slide programs do not pass on.
+// It moves as soon as the figure is in the page, without waiting for the pictures, and stays on the figure while the
+// pictures above it still load, until the reader scrolls, clicks or presses a key.
+var f = document.getElementById("p"), tag = "Figure 9-29:", moved = false, seen = null, done = 0, g = null;
+var timer = setInterval(function () {
+  var d = f.contentDocument, w = f.contentWindow;
+  if (!d || !d.body || d.URL === "about:blank") return;
+  if (seen !== d) {
+    seen = d; g = null;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (e) { w.addEventListener(e, function () { moved = true; }, {passive: true}); });
+    w.focus();
+  }
+  if (moved) return clearInterval(timer);
+  if (!g) {
+    var t = d.querySelectorAll("figcaption .tag");
+    for (var i = 0; i < t.length; i++) if (t[i].textContent.trim() === tag && t[i].getClientRects().length) { g = t[i].closest("figure") || t[i]; break; }
+    if (!g) return;
+  }
+  var y = g.getBoundingClientRect().top - 12;
+  if (Math.abs(y) > 2) w.scrollTo({top: w.pageYOffset + y, behavior: "instant"});
+  if (d.readyState === "complete" && ++done > 30) clearInterval(timer);   // 3 s after everything has loaded
+}, 100);
+</script></body></html>
