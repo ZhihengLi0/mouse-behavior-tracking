@@ -111,6 +111,9 @@ if len(last) == len(pl):
                       "px_min": float(last.median_frame_rmse_px.min()), "px_max": float(last.median_frame_rmse_px.max()),
                       "px_median": float(last.median_frame_rmse_px.median()),
                       "videos_within_20pct_of_own_plateau": int((last.median_frame_rmse_px.values <= 1.2 * pl.plateau_median_px.values).sum())}
+    _ex = 4                                         # worked example on the back-test slide: the first video that carries labels only up to its plateau
+    _e0, _e1 = float(pl.plateau_median_px.values[_ex]), float(last.median_frame_rmse_px.values[_ex])
+    st["transfer"].update({"example_video": _ex, "example_plateau_px": _e0, "example_last_px": _e1, "example_pct_above_plateau": int(round(100 * (_e1 / _e0 - 1)))})
 else:
     print("transfer figure skipped: last model has %d rows" % len(last))
 
@@ -262,11 +265,13 @@ direct = [wv[str(v)][DIRECT]["pct"] for v in VID]
 plateau = [wv[str(v)]["teacher"]["pct"] for v in VID]
 both = [wv[str(v)][LOOPED]["pct"] for v in VID]
 dmed = [round(wv[str(v)][DIRECT]["median_error_pct"] - wv[str(v)]["teacher"]["median_error_pct"], 2) for v in VID]
+dmed20 = [round(wv[str(v)]["round0_noal"]["median_error_pct"] - wv[str(v)]["teacher"]["median_error_pct"], 2) for v in VID]     # 20-label model against the plateau model
 st["whole_video"] = {"videos": VID, "loop_turn": 1, "by_video": wv, "labeled_frames_per_video": [min(x["frames"] for x in wv[str(v)].values()) for v in VID],
                      "direct_min": min(direct), "direct_max": max(direct), "plateau_min": min(plateau), "plateau_max": max(plateau),
                      "plateau_loop_min": min(both), "plateau_loop_max": max(both),
                      "direct_hi_max": max(wv[str(v)][DIRECT]["hi"] for v in VID), "direct_hi_min": min(wv[str(v)][DIRECT]["hi"] for v in VID),
                      "median_error_gap_min": min(dmed), "median_error_gap_max": max(dmed),
+                     "median_error_gap20_min": min(dmed20), "median_error_gap20_max": max(dmed20),
                      "direct_not_worse_than_plateau": int(sum(d <= p for d, p in zip(direct, plateau)))}
 fig, ax = plt.subplots(figsize=(12.8, 4.7))
 w = 0.2
@@ -386,8 +391,8 @@ json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_asci
 print("wrote stats.json")
 
 # ───────────────────────────────────────────────────────────── pipeline diagram
-fig, ax = plt.subplots(figsize=(13.0, 5.7))
-ax.set_xlim(0, 13); ax.set_ylim(0, 5.7); ax.axis("off")
+fig, ax = plt.subplots(figsize=(13.8, 5.95))
+ax.set_xlim(0, 13.8); ax.set_ylim(0, 5.95); ax.axis("off")
 
 
 def box(x0, y0, w_, h_, text, fc="#EEF2F8", ec=NAVY, fs=15, bold=False):
@@ -410,26 +415,38 @@ def band(x0, x1, y0, y1, fc, ec, head, sub=None):
 # Two parts, one after the other: active learning until the error stops improving (orange), then find, repair and
 # retrain (blue). The arrow that closes the second part is dashed: a second turn was run and showed no effect.
 Y, H, Wb = 2.3, 1.25, 1.95
-xs = [0.22, 2.72, 6.2, 8.55, 10.9]
-ws = [2.12, 2.12, Wb, Wb, Wb]
-TOP = 5.62
+xs = [0.22, 2.72, 6.2, 8.86, 11.23]
+ws = [2.12, 2.12, 2.3, 2.01, 2.4]
+TOP = 5.87
 band(0.08, 4.97, Y - 0.3, TOP, "#FBF3E8", BROWN, "First: active learning")
-band(6.03, 12.98, 0.72, TOP, "#F1F4FA", NAVY, "Then: find, repair, retrain", "no new labels")
-txt = ["1  A person labels\n20 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames\nnot to trust\n(fitting + PCA)",
-       "4  Repair with\nthe heat map,\ncheck the shape", "5  Retrain on\nthe video's own\nframes, predict"]
+band(6.03, 13.72, 0.72, TOP, "#F1F4FA", NAVY, "Then: find, repair, retrain", "no new labels")
+txt = ["1  A person labels\n20 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames that\nmay need repair\n(fitting + PCA)",
+       "4  Repair based\non the heat map\n→ shape check", "5  Retrain on:\nunflagged + repaired\n→ predict"]
 for i, (x0, w_, t) in enumerate(zip(xs, ws, txt)):
     box(x0, Y, w_, H, t, fs=14, fc="#FFFFFF", ec=BROWN if i < 2 else NAVY)
 arrow((xs[0] + ws[0] + 0.03, Y + H / 2), (xs[1] - 0.03, Y + H / 2), color=BROWN)
 arrow((xs[1] + ws[1] + 0.05, Y + H / 2), (xs[2] - 0.05, Y + H / 2), color=DARK)
-for a_, b_ in zip(xs[2:-1], xs[3:]):
-    arrow((a_ + Wb + 0.03, Y + H / 2), (b_ - 0.03, Y + H / 2))
+for a_, w_, b_ in zip(xs[2:-1], ws[2:-1], xs[3:]):
+    arrow((a_ + w_ + 0.03, Y + H / 2), (b_ - 0.03, Y + H / 2))
 ax.text((xs[1] + ws[1] + xs[2]) / 2, Y + H / 2 + 0.16, "when the\nerror stops\nimproving", ha="center", va="bottom", fontsize=11.5, color=DARK, style="italic", linespacing=0.95)
 arrow((xs[1] + ws[1] / 2, Y + H + 0.05), (xs[0] + ws[0] / 2, Y + H + 0.05), color=BROWN, rad=0.5)
-ax.text((xs[0] + xs[1] + ws[1]) / 2, Y + H + 0.8, "a jump rule and clustering\npick 20 more frames to label", ha="center", va="bottom", fontsize=13.5, color=BROWN, style="italic", linespacing=0.95)
-arrow((xs[4] + Wb / 2, Y - 0.05), (xs[2] + Wb / 2, Y - 0.05), rad=-0.34, ls=(0, (5, 3)))
-ax.text((xs[2] + xs[4] + Wb) / 2, 1.2, "one turn of the loop", ha="center", va="center", fontsize=15, color=NAVY, style="italic")
-ax.text((xs[2] + xs[4] + Wb) / 2, 0.92, "dashed: we ran three turns; one was enough", ha="center", va="center", fontsize=13, color=GRAY, style="italic")
-box(6.55, 0.08, 5.9, 0.5, "Human check: a labeled sample after each turn", fc="#FBF3E8", ec=BROWN, fs=14)
+# The words "jump rule" are in their own colour, and the note in brackets above them (same colour) says what the rule does.
+_xc, _y1, _y2 = (xs[0] + xs[1] + ws[1]) / 2, Y + H + 0.8, Y + H + 1.07
+ax.text(_xc, _y1, "pick 20 more frames to label", ha="center", va="bottom", fontsize=13.5, color=BROWN, style="italic")
+_parts = [("a ", BROWN, "normal"), ("jump rule", PURPLE, "bold"), (" and clustering", BROWN, "normal")]
+_tx = [ax.text(0, _y2, t_.replace(" ", "\u00a0"), ha="left", va="bottom", fontsize=13.5, color=c_, style="italic", fontweight=w_) for t_, c_, w_ in _parts]
+fig.canvas.draw()
+_inv = ax.transData.inverted()
+_wd = [(_inv.transform((t_.get_window_extent().x1, 0))[0] - _inv.transform((t_.get_window_extent().x0, 0))[0]) for t_ in _tx]
+_x = _xc - sum(_wd) / 2
+for t_, w_ in zip(_tx, _wd):
+    t_.set_x(_x); _x += w_
+_xj = _xc - sum(_wd) / 2 + _wd[0] + _wd[1] / 2                      # middle of the words "jump rule"
+ax.text(_xj, _y2 + 0.3, "(flags suspicious frames)", ha="center", va="bottom", fontsize=12, color=PURPLE, style="italic")
+arrow((xs[4] + ws[4] / 2, Y - 0.05), (xs[2] + ws[2] / 2, Y - 0.05), rad=-0.34, ls=(0, (5, 3)))
+ax.text((xs[2] + xs[4] + ws[4]) / 2, 1.2, "one turn of the loop", ha="center", va="center", fontsize=15, color=NAVY, style="italic")
+ax.text((xs[2] + xs[4] + ws[4]) / 2, 0.92, "dashed: we ran three turns; one was enough", ha="center", va="center", fontsize=13, color=GRAY, style="italic")
+box(6.92, 0.08, 5.9, 0.5, "Human check: a labeled sample after each turn", fc="#FBF3E8", ec=BROWN, fs=14)
 save(fig, "pipeline.png")
 
 # loop schematic: what goes into training
@@ -457,6 +474,7 @@ def crop(src, dst, box_=None, max_w=None):
 
 
 crop("kp_all_keypoints.jpg", "keypoints.jpg", (0, 0.10, 1, 0.94))
+crop("fig_noal_vs_al_median.png", "talk_noal_median.png", (74 / 2169, 0, 1, 1))      # without the vertical axis label: the slide writes it horizontally
 crop("kp_all_keypoints.jpg", "keypoints_one.jpg", (0.0, 0.143, 0.332, 0.899))      # first panel (mouse A), the frame of the corner construction below
 crop("fig_heatmap_examples.jpg", "repair_example.jpg", (0, 0.331 * 86 / 518, 1, 0.331), max_w=2400)      # the four panels without the page titles
 crop("fig_error_sheet_above.jpg", "wrong_examples.jpg", (0.4, 0.417, 1, 0.603))
@@ -626,12 +644,20 @@ ax[2, 1].set_xlabel("time (s): %d s of the left panels enlarged" % round(z1 - z0
 fig.align_ylabels(ax[:, 0]); fig.tight_layout(h_pad=0.5, w_pad=1.5)
 save(fig, "traces.png")
 
+# the closed-eye rule of the repair (experiment 4a): tables written by the audit of 2026-11-08, nothing recomputed here
+_cf = lambda f: pd.read_csv(R("flag_and_repair/closed_frames/" + f))
+_ch, _ver = _cf("closed_line_chosen.csv").iloc[0], _cf("closed_review_verdicts.csv").verdict.value_counts()
+st["closed_rule"] = {"judged": int(_ch.judged_frames), "fully_closed": int(_ver["fully closed"]), "half_open": int(_ver["half open, pupil can be labeled"]),
+                     "open_wrong_eyelid": int(_ver["open, eyelid points wrong"]), "confidence_line": float(_ch.pupil_confidence_line),
+                     "confidence_right_pct": int(round(_ch.accuracy_pct)), "closed_caught": int(_ch.closed_caught), "open_called_closed": int(_ch.open_called_closed),
+                     "open_total": int(_ch.open_total), "opening_best_right_pct": int(round(_cf("line_candidates.csv").accuracy_pct.max()))}
+
 # figures of the page, copied unchanged: page_* for the main slides, backup_* for the backup slides
 PAGE_MAIN = ["all_view_main.jpg", "all_view_backtest.jpg", "fig_error_line.png", "fig_finders_share.png",
              "fig_loop_final_check_turn1.png", "fig_noal_vs_al_by_layers.png", "fig_noal_vs_al_median.png", "eyets_video16.jpg"]
 PAGE_BACKUP = ["fig_model_selection.jpg", "all_view_fewer.jpg", "fig_kp_conf_error.jpg", "fig_acceptance_by_finder.png",
                "fig_remaining_wrong_line_curve.png", "fig_eye_area.jpg", "fig_blink_dist.jpg", "fig_spotcheck_review.png",
-               "fig_finders_all_signals.png", "fig_finder_disagreement.png", "fig_pca_vs_labels.png"]
+               "fig_finders_all_signals.png", "fig_finder_disagreement.png", "fig_pca_vs_labels.png", "fig_loop_exp4a.png"]
 for prefix, names_ in (("page_", PAGE_MAIN), ("backup_", PAGE_BACKUP)):
     for src in names_:
         p = os.path.join(ASSETS, src)

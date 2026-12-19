@@ -1,5 +1,5 @@
 import os,sys,re
-root=sys.argv[1]; figs="2-1 4-2 5-2 5-4 6-1 7-1 8-1 9-1 9-2a 9-3 9-4 9-5 9-6 9-7 9-8 9-10 9-11 9-19 9-29 9-31 9-34 9-36 9-37 9-38 12-2".split()
+root=sys.argv[1]; figs="2-1 4-2 5-2 5-4 6-1 7-1 8-1 9-1 9-2a 9-3 9-4 9-5 9-6 9-7 9-8 9-10 9-11 9-19 9-22 9-29 9-31 9-34 9-36 9-37 9-38 12-2".split()
 os.makedirs(root+"/fig",exist_ok=True)
 T='''<!DOCTYPE html>
 <html lang="%(lang)s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
