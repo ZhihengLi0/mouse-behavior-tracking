@@ -722,8 +722,8 @@ lines(s, [
       % (tme[1], tme[2], tme[3], D["videos"], tme[0]),
       "每一圈：第 1 圈之后中位误差基本不变，之后慢慢变大：第 1、2、3 圈之后是眼宽的 %.2f → %.2f → %.2f%%（%d 个视频平均；循环之前 %.2f%%）。"
       % (tme[1], tme[2], tme[3], D["videos"], tme[0])),
-    R("The two parts work together: labels make the points accurate, the repair removes the wrong frames.",
-      "两部分互补：标注让点更准，修复去掉错帧。")], L, y, W, SH - y - Inches(0.1), size=13, gap=5)
+    Z("§The two parts work together: labels make the points accurate, the repair removes the wrong frames.",
+      "§两部分互补：标注让点更准，修复去掉错帧。")], L, y, W, SH - y - Inches(0.1), size=13, gap=5)
 
 # ═════════════════════════════════════════════════════════════════ 16 what you get
 s = new(Z("Analyzing the model output, frame by frame", "用模型的输出逐帧分析"), fig="page_eyets_video16.jpg",
