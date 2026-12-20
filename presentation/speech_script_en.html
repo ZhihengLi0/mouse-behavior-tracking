@@ -15,7 +15,7 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .li { margin-left: 10pt; }
 .intro { font-size: 9.5pt; line-height: 1.35; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script: Mouse eye tracking with few labels per video</h1>
-<p class='intro'>20-minute version: 17 slides, about 1205 s (2238 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1894 words). Bold = said while pointing at the screen.</p>
+<p class='intro'>20-minute version: 17 slides, about 1205 s (2240 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1896 words). Bold = said while pointing at the screen.</p>
 <section class='card'><h2>Slide 1: Title (about 40 s)</h2>
 <div class='en'><p>Hi everyone, I&#x27;m Zhiheng, an undergraduate from the University of Minnesota. I work with Kaiwen on tracking eight key points of the mouse eye. We built a pipeline. A person labels only a few frames per video, and the pipeline finds and repairs its own wrong frames. I&#x27;ll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output.</p>
 </div>
@@ -49,7 +49,7 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 </div>
 </section>
 <section class='card'><h2>Slide 9: Repair: second heat-map peak, checked by shape (about 75 s)</h2>
-<div class='en'><p>Now the repair. For each point, the model gives a heat map: how likely the point is at each position. Normally we take the highest peak. But when the point is wrong, the right position is often at the second peak. <b>In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. Picture three is enlarged, and the second peak is the right position. So in picture four, we move the point there.</b> Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. I checked 174 repairs by eye, and 149 of them are right.</p>
+<div class='en'><p>Now the repair. For each point, the model gives a heat map. It shows how likely the point is at each position. Normally we take the highest peak. But when the point is wrong, the right position is often at the second peak. <b>In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. Picture three is enlarged, and the second peak is the right position. So in picture four, we move the point there.</b> Before we replace a point, it has to pass a shape check. The eye shape must be inside the range of the human labels. I checked 174 repairs by eye, and 149 of them are right.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 10: Retrain on the video&#x27;s own frames (about 55 s)</h2>

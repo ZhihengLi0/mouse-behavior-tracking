@@ -512,11 +512,11 @@ s = new(Z("Repair: second heat-map peak, checked by shape", "修复：换到热�
            "替换之前，要先通过形状检查：眼睛的形状要在人工标注的范围里。"
            "我用眼睛核对了 %d 次修复，其中 %d 次是对的。"
            % (RP["eye_shown"], RP["eye_right"]),
-        en="Now the repair. For each point, the model gives a heat map: how likely the point is at each position. Normally we take the highest peak. "
+        en="Now the repair. For each point, the model gives a heat map. It shows how likely the point is at each position. Normally we take the highest peak. "
            "But when the point is wrong, the right position is often at the second peak. "
            "**In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. "
            "Picture three is enlarged, and the second peak is the right position. So in picture four, we move the point there.** "
-           "Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. "
+           "Before we replace a point, it has to pass a shape check. The eye shape must be inside the range of the human labels. "
            "I checked %d repairs by eye, and %d of them are right."
            % (RP["eye_shown"], RP["eye_right"]))
 PH_, COL_ = Inches(2.5), Inches(3.85)                      # four panels, two by two: each panel larger than in one row of four
