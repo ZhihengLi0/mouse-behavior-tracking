@@ -23,7 +23,7 @@ figure: `figures/keypoints_one.jpg`
 ### 4. The pipeline
 figure: `figures/pipeline.png`
 - First, in orange: active learning. A person labels 20 frames at a time, until the error stops improving.
-- Then, in blue: find, repair, retrain. No new labels.
+- Then, in blue: automatic repair. Find, repair, retrain, with no new labels.
 - Dashed arrow: we ran three turns, and one is enough. After each turn, a hand-labeled sample checks the result.
 
 ### 5. Labels needed per new video

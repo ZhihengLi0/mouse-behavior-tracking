@@ -412,14 +412,14 @@ def band(x0, x1, y0, y1, fc, ec, head, sub=None):
         ax.text(x0 + 0.18, y1 - 0.56, sub, ha="left", va="top", fontsize=13.5, color=ec, style="italic")
 
 
-# Two parts, one after the other: active learning until the error stops improving (orange), then find, repair and
-# retrain (blue). The arrow that closes the second part is dashed: a second turn was run and showed no effect.
+# Two parts, one after the other: active learning until the error stops improving (orange), then automatic repair
+# (find, repair, retrain; blue). The arrow that closes the second part is dashed: a second turn was run and showed no effect.
 Y, H, Wb = 2.3, 1.25, 1.95
 xs = [0.22, 2.72, 6.2, 8.86, 11.23]
 ws = [2.12, 2.12, 2.3, 2.01, 2.4]
 TOP = 5.87
 band(0.08, 4.97, Y - 0.3, TOP, "#FBF3E8", BROWN, "First: active learning")
-band(6.03, 13.72, 0.72, TOP, "#F1F4FA", NAVY, "Then: find, repair, retrain", "no new labels")
+band(6.03, 13.72, 0.72, TOP, "#F1F4FA", NAVY, "Then: automatic repair", "no new labels")
 txt = ["1  A person labels\n20 frames\nof the new video", "2  Train,\npredict\nevery frame", "3  Find frames that\nmay need repair\n(fitting + PCA)",
        "4  Repair based\non the heat map\n→ shape check", "5  Retrain on:\nunflagged + repaired\n→ predict"]
 for i, (x0, w_, t) in enumerate(zip(xs, ws, txt)):

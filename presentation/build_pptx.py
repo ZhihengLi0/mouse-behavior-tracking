@@ -369,8 +369,8 @@ s = new(Z("The pipeline", "整个流程"), fig="pipeline.png",
 fig_top(s, "pipeline.png", 4.35, [
     Z("First, in orange: active learning. A person labels 20 frames at a time, until the error stops improving.",
       "先是橙色：主动学习。人每次标 20 帧，直到误差不再下降。"),
-    Z("Then, in blue: find, repair, retrain. No new labels.",
-      "然后是蓝色：找错、修复、再训练。不加标注。"),
+    Z("Then, in blue: automatic repair. Find, repair, retrain, with no new labels.",
+      "然后是蓝色：自动修复。找错、修复、再训练，不加标注。"),
     Z("Dashed arrow: we ran three turns, and one is enough. After each turn, a hand-labeled sample checks the result.",
       "虚线箭头：一共跑了三圈，一圈就够。每一圈之后，人工再标一批帧来检查。")], size=16, gap=6)
 
