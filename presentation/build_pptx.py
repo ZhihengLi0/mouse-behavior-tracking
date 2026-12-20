@@ -647,7 +647,7 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
            "Fitting and PCA run four times, before the repair and after each turn. "
            "That gives five layers, by how often a frame was flagged. "
            "**These graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
-           "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink after one turn.** "
+           "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** "
            "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So our way of finding wrong frames works. "
            "After weighting, one turn takes the video from %.1f percent to %.1f percent. "
            "This is an estimate from a sample, so the real number can be higher, up to %d percent."
@@ -697,9 +697,9 @@ s = new(Z("Do more turns help? (2) Normal frames", "多跑几圈有没有用？�
            "**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。这也是我们只用一圈的原因。"
            "所以这两部分是互补的：主动学习让点更准，修复去掉错帧。",
         en="Now the second side: the normal frames. "
-           "**The y-axis is the median error on the truth frames, and almost all of them are normal.** The bars are the same as before. "
-           "**First, compare the dark gray and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. So it is consistent with the earlier result. Most videos reach the plateau within 40 labels. "
-           "**Then look at the turns.** After turn 1, the error changes only a little. After turns 2 and 3, it slowly goes up, in both groups. That's also why we use only one turn. "
+           "**The y-axis here is the median error on the truth frames, and almost all of them are normal frames.** The bars are the same as on the last slide. "
+           "**First, compare the dark gray bar and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. So it is consistent with the earlier result. Most videos reach the plateau within 40 labels. "
+           "**Then look at the turns.** After turn 1, the error changes only a little. After turn 2 and turn 3, it slowly goes up, in both groups. That's also why we use only one turn. "
            "So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames.")
 # the axis label is written horizontally beside the figure (the figure copy has no vertical label), "truth frames" in its own colour
 ACC_ = RGBColor(0xC0, 0x39, 0x2B)
