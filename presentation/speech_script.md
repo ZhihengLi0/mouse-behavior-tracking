@@ -1,8 +1,8 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2236 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1896 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2240 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1015 秒（16.9 分钟，1891 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1205 s (2236 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1896 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1205 s (2240 words). 15-minute version: skip the 3 slides marked ★, about 1015 s (1891 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
@@ -10,7 +10,7 @@
 
 脱稿的办法：每一页的话都按屏幕上的顺序讲（标题 → 图 → 要点从上到下 → 最后一句结论），讲稿里的每句话在屏幕上都有对应的东西。每页的“看屏幕的顺序”就是这一页的提纲：眼睛按这个顺序看屏幕，看到哪里说哪里。
 
-时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 105，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 60，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 100；合计约 1205 秒（不含 ★：1020 秒）。
+时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 100，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 65，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 100；合计约 1205 秒（不含 ★：1015 秒）。
 
 ---
 
@@ -170,7 +170,7 @@
 
 ---
 
-## Slide 13: How many frames are still wrong（约 105 秒）
+## Slide 13: How many frames are still wrong（约 100 秒）
 
 *先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 15：3.2% → 1.2%；上限还有约 6%。*
 
@@ -178,7 +178,7 @@
 
 **中文**：但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。按每一帧被标出过几次，分成五层。**这两张图以视频 15 为例。蓝柱是每一层有多大。大部分的帧，87%，从来没被标出，在最下面。****右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以我们找错帧的方法是有效的。加权之后，整段视频一圈之后从 3.2% 降到 1.2%。这是抽样估计出来的，所以真实的数字可能更高。上限大约是 6%。
 
-**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns, only as a test. The final model keeps one turn. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These two graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. After weighting, one turn takes the video from 3.2 percent to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to 6 percent.
+**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns as a test, but we keep only one. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So our way of finding wrong frames works. After weighting, one turn takes the video from 3.2 percent to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to 6 percent.
 
 
 ---
@@ -196,15 +196,15 @@
 
 ---
 
-## Slide 15: ★ Do more turns help? (2) Normal frames（约 60 秒）
+## Slide 15: ★ Do more turns help? (2) Normal frames（约 65 秒）
 
 *（15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。*
 
-*看屏幕的顺序：① 第二个方面：普通帧（变差了还是不变）② 纵轴换成真值帧上的中位误差，柱子和上一页一样 ③ 比较深灰和黑色：20 帧的模型和平台点模型接近，但没那么准（具体数字屏幕上有，不念）④ 第一圈变化很小，之后慢慢变高，所以只用一圈 ⑤ 结论：标注让点准，修复去掉错帧。*
+*看屏幕的顺序：① 第二个方面：普通帧（变差了还是不变）② 纵轴换成真值帧上的中位误差，柱子和上一页一样 ③ 比较深灰和黑色：20 帧的模型和平台点模型接近，但没那么准，和前面的结果一致（大部分视频 40 帧以内到平台点；具体数字屏幕上有，不念）④ 第一圈变化很小，之后慢慢变高，所以只用一圈 ⑤ 结论：标注让点准，修复去掉错帧。*
 
-**中文**：现在看第二个方面：普通帧。**这里的纵轴是真值帧上的中位误差，真值帧绝大部分都是普通帧。**柱子和上一页一样。**先比较深灰色和黑色两根柱子。**20 帧的模型和平台点模型很接近，但没那么准。**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。这也是我们只用一圈的原因。所以这两部分是互补的：主动学习让点更准，修复去掉错帧。
+**中文**：现在看第二个方面：普通帧。**这里的纵轴是真值帧上的中位误差，真值帧绝大部分都是普通帧。**柱子和上一页一样。**先比较深灰色和黑色两根柱子。**20 帧的模型和平台点模型很接近，但没那么准。这和前面的结果一致：大部分视频 40 帧以内就到平台点。**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。这也是我们只用一圈的原因。所以这两部分是互补的：主动学习让点更准，修复去掉错帧。
 
-**English**: Now the second side: the normal frames. **The y-axis here is the median error on the truth frames, and almost all of them are normal frames.** The bars are the same as on the last slide. **First, compare the dark gray bar and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. **Then look at the turns.** After turn 1, the error changes only a little. After turn 2 and turn 3, it slowly goes up, in both groups. That's also why we use only one turn. So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames.
+**English**: Now the second side: the normal frames. **The y-axis is the median error on the truth frames, and almost all of them are normal.** The bars are the same as before. **First, compare the dark gray and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. So it is consistent with the earlier result. Most videos reach the plateau within 40 labels. **Then look at the turns.** After turn 1, the error changes only a little. After turns 2 and 3, it slowly goes up, in both groups. That's also why we use only one turn. So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames.
 
 
 ---
@@ -226,11 +226,11 @@
 
 *三点总结，两个问题，两个下一步。最后说 Thank you。*
 
-*看屏幕的顺序：左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑥ 多个候选位置，受 DeepFly3D 启发；初步测试已经有改进 ⑦ 换几种骨干网络投票，ensemble，可能进一步改进。最后说 Thank you。*
+*看屏幕的顺序：左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进。最后说 Thank you。*
 
-**中文**：总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。第二，自动修复。在我们查过的四个视频上，一圈之后还有 0.3% 到 2.9% 的帧是错的。第三，模型输出。每一帧都能得到四个信号。还有两个没解决的问题。第一，闭眼的帧没有被修复。第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置，而不是只取最高的峰。所以我们也可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。我们的初步测试已经看到了改进。第二个想法是训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。谢谢大家，欢迎提问。
+**中文**：总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。第二，自动修复。在我们查过的四个视频上，一圈之后还有 0.3% 到 2.9% 的帧是错的。第三，模型输出。每一帧都能得到四个信号。还有两个没解决的问题。第一，闭眼的帧没有被修复。第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置。我们现在只取第二个峰，所以可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。我们的初步测试已经看到了改进。第二个想法是 Kaiwen 提出的。训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。谢谢大家，欢迎提问。
 
-**English**: To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. Second, the automatic repair. On the four videos we checked, after one turn, 0.3 to 2.9 percent of frames are still wrong. And third, the model output. We get four signals in every frame. We have two open questions. First, the closed-eye frames are not repaired. Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions, rather than only the highest peak. So we can also enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. Our first test has already shown an improvement. The second idea is to train different backbones and let them vote, as an ensemble. It may allow even further improvement. Thank you. I'm happy to take questions.
+**English**: To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. Second, the automatic repair. On the four videos we checked, after one turn, 0.3 to 2.9 percent of frames are still wrong. And third, the model output. We get four signals in every frame. We have two open questions. First, the closed-eye frames are not repaired. Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions. We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. Our first test already shows an improvement. The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow even further improvement. Thank you. I'm happy to take questions.
 
 
 ---

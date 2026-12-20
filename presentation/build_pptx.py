@@ -643,12 +643,12 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])),
         en="But how many frames are still wrong in the whole video? We cannot label every frame. "
            "My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. "
-           "We ran the repair for three turns, only as a test. The final model keeps one turn. "
+           "We ran the repair for three turns as a test, but we keep only one. "
            "Fitting and PCA run four times, before the repair and after each turn. "
            "That gives five layers, by how often a frame was flagged. "
-           "**These two graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
-           "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** "
-           "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. "
+           "**These graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
+           "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink after one turn.** "
+           "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So our way of finding wrong frames works. "
            "After weighting, one turn takes the video from %.1f percent to %.1f percent. "
            "This is an estimate from a sample, so the real number can be higher, up to %d percent."
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])))
@@ -690,16 +690,16 @@ fig_top(s, "page_fig_noal_vs_al_by_layers.png", 4.85, [
 tme, m31 = LP["truth_median_error_pct"], LP["median_error_turn3_vs_turn1"]
 s = new(Z("Do more turns help? (2) Normal frames", "多跑几圈有没有用？（2）普通帧"), fig="talk_noal_median.png", star=True,
         cue="（15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。",
-        order="① 第二个方面：普通帧（变差了还是不变）② 纵轴换成真值帧上的中位误差，柱子和上一页一样 ③ 比较深灰和黑色：20 帧的模型和平台点模型接近，但没那么准（具体数字屏幕上有，不念）④ 第一圈变化很小，之后慢慢变高，所以只用一圈 ⑤ 结论：标注让点准，修复去掉错帧。",
+        order="① 第二个方面：普通帧（变差了还是不变）② 纵轴换成真值帧上的中位误差，柱子和上一页一样 ③ 比较深灰和黑色：20 帧的模型和平台点模型接近，但没那么准，和前面的结果一致（大部分视频 40 帧以内到平台点；具体数字屏幕上有，不念）④ 第一圈变化很小，之后慢慢变高，所以只用一圈 ⑤ 结论：标注让点准，修复去掉错帧。",
         zh="现在看第二个方面：普通帧。"
            "**这里的纵轴是真值帧上的中位误差，真值帧绝大部分都是普通帧。**柱子和上一页一样。"
-           "**先比较深灰色和黑色两根柱子。**20 帧的模型和平台点模型很接近，但没那么准。"
+           "**先比较深灰色和黑色两根柱子。**20 帧的模型和平台点模型很接近，但没那么准。这和前面的结果一致：大部分视频 40 帧以内就到平台点。"
            "**再看每一圈。**第一圈之后，误差变化很小。第二圈、第三圈之后，两组的误差都慢慢变高。这也是我们只用一圈的原因。"
            "所以这两部分是互补的：主动学习让点更准，修复去掉错帧。",
         en="Now the second side: the normal frames. "
-           "**The y-axis here is the median error on the truth frames, and almost all of them are normal frames.** The bars are the same as on the last slide. "
-           "**First, compare the dark gray bar and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. "
-           "**Then look at the turns.** After turn 1, the error changes only a little. After turn 2 and turn 3, it slowly goes up, in both groups. That's also why we use only one turn. "
+           "**The y-axis is the median error on the truth frames, and almost all of them are normal.** The bars are the same as before. "
+           "**First, compare the dark gray and the black bar.** The 20-label model is close to the plateau model, but a little less accurate. So it is consistent with the earlier result. Most videos reach the plateau within 40 labels. "
+           "**Then look at the turns.** After turn 1, the error changes only a little. After turns 2 and 3, it slowly goes up, in both groups. That's also why we use only one turn. "
            "So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames.")
 # the axis label is written horizontally beside the figure (the figure copy has no vertical label), "truth frames" in its own colour
 ACC_ = RGBColor(0xC0, 0x39, 0x2B)
@@ -773,26 +773,26 @@ lines(s, [
 # ═════════════════════════════════════════════════════════════════ 17 summary
 s = new(Z("Summary, open questions and next steps", "总结、未解决的问题和下一步"),
         cue="三点总结，两个问题，两个下一步。最后说 Thank you。",
-        order="左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑥ 多个候选位置，受 DeepFly3D 启发；初步测试已经有改进 ⑦ 换几种骨干网络投票，ensemble，可能进一步改进。最后说 Thank you。",
+        order="左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进。最后说 Thank you。",
         zh="总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。"
            "第二，自动修复。在我们查过的四个视频上，一圈之后还有 %.1f%% 到 %.1f%% 的帧是错的。"
            "第三，模型输出。每一帧都能得到四个信号。"
            "还有两个没解决的问题。第一，闭眼的帧没有被修复。"
            "第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。"
-           "下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置，而不是只取最高的峰。"
-           "所以我们也可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。"
+           "下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置。"
+           "我们现在只取第二个峰，所以可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。"
            "我们的初步测试已经看到了改进。"
-           "第二个想法是训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。谢谢大家，欢迎提问。"
+           "第二个想法是 Kaiwen 提出的。训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。谢谢大家，欢迎提问。"
            % (after_lo, after_hi),
         en="To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. "
            "Second, the automatic repair. On the four videos we checked, after one turn, %.1f to %.1f percent of frames are still wrong. "
            "And third, the model output. We get four signals in every frame. "
            "We have two open questions. First, the closed-eye frames are not repaired. "
            "Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. "
-           "For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions, rather than only the highest peak. "
-           "So we can also enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. "
-           "Our first test has already shown an improvement. "
-           "The second idea is to train different backbones and let them vote, as an ensemble. It may allow even further improvement. "
+           "For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions. "
+           "We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. "
+           "Our first test already shows an improvement. "
+           "The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow even further improvement. "
            "Thank you. I'm happy to take questions."
            % (after_lo, after_hi))
 
