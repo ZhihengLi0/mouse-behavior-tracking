@@ -36,6 +36,11 @@ def Z(en, zh):
     return zh if ZH else en
 
 
+def R(en, zh):
+    """A bullet line the speaker has to say after the figure: drawn with a larger red bullet (see lines)."""
+    return "¤" + Z(en, zh)
+
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIG = os.path.join(HERE, "figures")
 NAME = "MouseEyeTracking_MitraLab_202612"
@@ -99,13 +104,19 @@ def lines(s, items, l, t, w, h, size=17, bullet=True, gap=10):
             pPr = p._p.get_or_add_pPr()
             ind = int(Pt(size) * 1.1)
             pPr.set("marL", str(ind)); pPr.set("indent", str(-ind))
+            if txt.startswith("¤"):                  # a line to say after the figure: larger red bullet, text unchanged
+                txt = txt[1:]
+                clr = pPr.makeelement(qn("a:buClr"), {})
+                clr.append(clr.makeelement(qn("a:srgbClr"), {"val": "C0392B"}))
+                pPr.append(clr)
+                pPr.append(pPr.makeelement(qn("a:buSzPct"), {"val": "160000"}))
             pPr.append(pPr.makeelement(qn("a:buFont"), {"typeface": "Arial"}))
             pPr.append(pPr.makeelement(qn("a:buChar"), {"char": "•"}))
         if txt.startswith("§"):                      # the point to remember, red like the reminder numbers
             run(p, txt[1:], size, RGBColor(0xC0, 0x39, 0x2B), bold=True)
         else:
             run(p, txt, size)
-    speech[-1]["lines"] += [t.lstrip("§") for t in items]
+    speech[-1]["lines"] += [t.lstrip("§¤") for t in items]
 
 
 def pic(s, name, l, t, max_w, max_h, align="center"):
@@ -335,7 +346,7 @@ lines(s, [Z("%d mice, %d videos, %s million frames; about %d minutes per video a
             "%d 只小鼠，%d 个视频，%s 万帧；每个视频约 %d 分钟，每秒 %d 帧。" % (D["mice"], D["videos"], frames_wan, minutes, D["fps"])),
           Z("Red: four points on the pupil edge. The pupil is treated as an ellipse.", "红色：瞳孔边缘的四个点。把瞳孔当成椭圆。"),
           Z("Blue: the middle of the upper and lower eyelid, and the two eye corners.", "蓝色：上下眼睑的中点，和两个眼角。"),
-          Z("The same written definitions in every video. Corner to corner = eye width, our main unit.",
+          R("The same written definitions in every video. Corner to corner = eye width, our main unit.",
             "每个点都有书面定义，所有视频一样。两个眼角的距离 = 眼宽，是主要的单位。")],
       L, T + MH + Inches(0.66), W, Inches(1.6), size=16, gap=4)
 
@@ -389,7 +400,7 @@ s = new(Z("Labels needed per new video", "每个新视频要标多少帧"), fig=
 fig_wide(s, "page_all_view_main.jpg", [
     Z("Each block is one video: 20 labels at a time, picked by a jump rule and clustering, until the test error stops improving.",
       "每一块是一个视频：每次 20 帧，由 jump 规则加聚类挑出，直到测试误差不再下降。"),
-    Z("%d of %d videos stop with 40 labels or fewer." % (LB["videos_le_40"], D["videos"]),
+    R("%d of %d videos stop with 40 labels or fewer." % (LB["videos_le_40"], D["videos"]),
       "%d 个视频里 %d 个，标到 40 帧或更少就停。" % (D["videos"], LB["videos_le_40"]))],
     cap=AXES_CAP, bands=MICE, ticks=PX_TICKS,
     notes=[(0.152, 0.122, 0.515, 0.196, Z("%d px with no labels, %d px with %d labels" % (round(PF["zero_px"]), round(PF["plateau_px"]), PF["labels"]),
@@ -417,7 +428,7 @@ s = new(Z("Do new videos hurt the earlier ones?", "加入新视频，会让旧�
 fig_wide(s, "talk_backtest_connected.png", [
     Z("Block = the video being added. Line = the video being tested: grey before its labels are added, colour after.",
       "一块 = 正在加入的视频。一条线 = 用来测试的视频：加入它的标注之前是灰色，之后是彩色。"),
-    Z("The lines stay flat. With the last model, %d of %d videos are within 20%% of the error at their own plateau."
+    R("The lines stay flat. With the last model, %d of %d videos are within 20%% of the error at their own plateau."
       % (TR["videos_within_20pct_of_own_plateau"], D["videos"]),
       "线是平的。用最后一个模型来测，%d 个视频里有 %d 个和自己平台点的误差相差 20%% 以内。"
       % (D["videos"], TR["videos_within_20pct_of_own_plateau"])),
@@ -455,7 +466,7 @@ caption(s, Z("Three of the %d wrong frames. Green: human label. Red: model. Yell
              "%d 张错帧里的三张。绿：人工标注。红：模型。黄线：跳走的点。" % WR["wrong_frames"]), L, y + ph + Inches(0.03), Inches(7.6))
 tl = L + FW + Inches(0.35)
 lines(s, [Z("Frame error: RMS error of the labeled points, divided by the eye width.", "帧误差：已标注点误差的均方根，除以眼宽。"),
-          Z("Wrong frame: error above %d%% of the eye width (about %d px)." % (line_pct, round(WR["line_px_median"])),
+          R("Wrong frame: error above %d%% of the eye width (about %d px)." % (line_pct, round(WR["line_px_median"])),
             "错帧：误差大于眼宽的 %d%%（约 %d px）。" % (line_pct, round(WR["line_px_median"]))),
           Z("%d of %s hand-labeled frames are wrong. No frame lies between %.1f%% and %.1f%%."
             % (WR["wrong_frames"], n0(WR["truth_frames"]), WR["last_below_pct"], WR["first_above_pct"]),
@@ -484,7 +495,7 @@ s = new(Z("Finding wrong frames without labels", "不用标注找出错帧"), fi
 fig_top(s, "page_fig_finders_share.png", 4.3, [
     Z("Fitting: a point is far from where its own track predicts it (a jump in time).", "fitting：一个点离它自己轨迹预测的位置很远（时间上的跳变）。"),
     Z("PCA: the eight points do not fit the eye shapes of the labeled frames.", "PCA：8 个点不符合标注帧里的眼睛形状。"),
-    Z("Both find all %d wrong frames. Together they flag %.1f%% of all frames (fitting + PCA)." % (WR["wrong_frames"], FD["either"]["flagged_pct"]),
+    R("Both find all %d wrong frames. Together they flag %.1f%% of all frames (fitting + PCA)." % (WR["wrong_frames"], FD["either"]["flagged_pct"]),
       "两种都找出全部 %d 张错帧。合起来的标出率（fitting + PCA）是 %.1f%%。" % (WR["wrong_frames"], FD["either"]["flagged_pct"]))],
     cap=Z("Figure of the project page: share of each video's frames flagged by fitting (blue) and by the PCA (red). All %s million frames: fitting %.1f%%, PCA %.1f%%."
           % (frames_m, FD["fit"]["flagged_pct"], FD["pca"]["flagged_pct"]),
@@ -526,9 +537,9 @@ for k, lab_ in enumerate([Z("1  Before: the model's eight points", "1  修复前
 tl = L + COL_ * 2 + Inches(0.25)
 lines(s, [Z("The model gives a heat map for each point. When a point is thrown, the second peak is often at the right place.",
             "模型对每个点给出一张热图。点被甩走时，第二个峰常常在正确的位置。"),
-          Z("A repair is accepted only if the eye shape is inside the range of the human labels. Otherwise nothing changes.",
+          R("A repair is accepted only if the eye shape is inside the range of the human labels. Otherwise nothing changes.",
             "只有眼睛形状落在人工标注的范围内才接受修复，否则不改。"),
-          Z("%d of %d wrong frames repaired. By eye, %d of %d repairs are right."
+          R("%d of %d wrong frames repaired. By eye, %d of %d repairs are right."
             % (RP["repaired_to_good"], RP["wrong_before"], RP["eye_right"], RP["eye_shown"]),
             "%d 张错帧修好 %d 张。人眼核对，%d 次修复里 %d 次是对的。"
             % (RP["wrong_before"], RP["repaired_to_good"], RP["eye_shown"], RP["eye_right"]))],
@@ -550,9 +561,9 @@ s = new(Z("Retrain on the video's own frames", "用这个视频自己的帧再�
            "So right now, the training set has the original human labels, and about %s newly added model frames per video. Then we train again, with no new human labels."
            % n0(model_frames))
 fig_top(s, "loop_training_set.png", 3.45, [
-    Z("Into training: every 30th frame that was never flagged, and the repaired frames that pass the shape check.",
+    R("Into training: every 30th frame that was never flagged, and the repaired frames that pass the shape check.",
       "进训练集的帧：没被标出的帧每 30 帧取 1，加上通过形状验收的修好的帧。"),
-    Z("About %s frames of the video are added, with no new human label." % n0(model_frames),
+    R("About %s frames of the video are added, with no new human label." % n0(model_frames),
       "每个视频加入约 %s 帧，不增加人工标注。" % n0(model_frames)),
     Z("One turn: about %d hours of computer time per video." % hours, "一圈：每个视频约 %d 小时机器时间。" % hours)])
 
@@ -573,7 +584,7 @@ fig_left(s, "training_sets.png", 8.3, 4.3, [
       "四个视频，%d 张盲标帧。只放修好的帧进训练就有效：错帧 %d → %d。" % (TS["blind_frames"], TS["start"], TS["repaired_only"])),
     Z("Frames never flagged alone: %d. Both kinds: %d. Both kinds are effective, so we do not rank them." % (TS["ordinary_only"], TS["both"]),
       "只放没被标出的帧：%d。两种都放：%d。两种帧都有效，所以不排名。" % (TS["ordinary_only"], TS["both"])),
-    Z("In the pipeline both kinds go into the training set.", "流程里两种帧都放进训练集。")],
+    R("In the pipeline both kinds go into the training set.", "流程里两种帧都放进训练集。")],
     cap=Z("Videos 1, 6, 8 and 15, 34 blind frames each, after one turn.", "视频 1、6、8、15，各 34 张盲标帧，一圈之后。"), top=0.1)
 # a reminder for the speaker, on top of the figure (the figure file is not changed): how many frames were labeled by hand
 _w0, _h0 = Image.open(os.path.join(FIG, "training_sets.png")).size
@@ -599,9 +610,9 @@ s = new(Z("Result on all %d videos" % D["videos"], "全部 %d 个视频上的结
            "In total, they go from %d down to %d. So one turn removes about two thirds of the wrong frames, with no new labels."
            % (D["videos"], t1["frames"], t1["wrong_before"], t1["wrong_after"]))
 fig_top(s, "check_turn1.png", 4.5, [
-    Z("%d check frames labeled by hand, drawn mostly from flagged frames: wrong frames %d → %d." % (t1["frames"], t1["wrong_before"], t1["wrong_after"]),
+    R("%d check frames labeled by hand, drawn mostly from flagged frames: wrong frames %d → %d." % (t1["frames"], t1["wrong_before"], t1["wrong_after"]),
       "%d 张人工标注的检验帧，主要从被标出的帧里抽：错帧 %d → %d。" % (t1["frames"], t1["wrong_before"], t1["wrong_after"])),
-    Z("%d of %d videos have fewer wrong frames, none has more." % (t1["videos_better"], D["videos"]),
+    R("%d of %d videos have fewer wrong frames, none has more." % (t1["videos_better"], D["videos"]),
       "%d 个视频里 %d 个错帧变少，没有变多的。" % (D["videos"], t1["videos_better"])),
     Z("On the %s truth frames: %d wrong before, %d after." % (n0(WR["truth_frames"]), LP["truth"][0], LP["truth"][1]),
       "在 %s 张真值帧上：之前 %d 张错，之后 %d 张。" % (n0(WR["truth_frames"]), LP["truth"][0], LP["truth"][1]))],
@@ -642,9 +653,9 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
 fig_top(s, "wrong_share_layers.png", 3.85, [
     Z("Every frame goes into one of five layers; a sample of each layer is labeled by hand (%d frames here)." % LY["checked_total"],
       "每一帧分到五层之一；每层取一些帧人工标注（这里共 %d 帧）。" % LY["checked_total"]),
-    Z("Video %d, wrong frames in the whole video: %.1f%% at the plateau, %.1f%% after one turn of the loop." % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
+    R("Video %d, wrong frames in the whole video: %.1f%% at the plateau, %.1f%% after one turn of the loop." % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
       "视频 %d，整段视频的错帧：平台点 %.1f%%，循环一圈之后 %.1f%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"])),
-    Z("Only %d frames of the stable layer are checked, so the 95%% upper limit is still %.1f%%." % (ly["E"]["checked"], LY["loop_hi"]),
+    R("Only %d frames of the stable layer are checked, so the 95%% upper limit is still %.1f%%." % (ly["E"]["checked"], LY["loop_hi"]),
       "稳定层只查了 %d 帧，所以 95%% 上限仍是 %.1f%%。" % (ly["E"]["checked"], LY["loop_hi"]))],
     cap=Z("Video %d. Flagged = flagged by fitting or PCA, before the loop or after turn 1, 2 or 3." % LY["video"],
           "视频 %d。被标出 = 被 fitting 或 PCA 标出，循环前或第 1、2、3 圈之后。" % LY["video"]))
@@ -666,7 +677,7 @@ s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？�
 fig_top(s, "page_fig_noal_vs_al_by_layers.png", 4.85, [
     Z("Left group: 20 labels only (dark grey), then the loop directly (solid). Right group: after active learning (black), then the loop (hatched).",
       "左边一组：只标 20 帧（深灰），直接循环（实心）。右边一组：主动学习之后（黑），再循环（斜线）。"),
-    Z("Turn 1 lowers the wrong frames in both groups, on all %d videos. Turns 2 and 3: no clear further change." % len(VID),
+    R("Turn 1 lowers the wrong frames in both groups, on all %d videos. Turns 2 and 3: no clear further change." % len(VID),
       "第 1 圈让两组的错帧都变少，%d 个视频都是。第 2、3 圈没有明显再变少。" % len(VID)),
     Z("All %d videos: the second turn changes the wrong check frames from %d to %d of %d, inside the random-seed noise (about %d frames)."
       % (D["videos"], t2["wrong_before"], t2["wrong_after"], t2["frames"], round(LP["seed_band_turn2"])),
@@ -711,7 +722,7 @@ lines(s, [
       % (tme[1], tme[2], tme[3], D["videos"], tme[0]),
       "每一圈：第 1 圈之后中位误差基本不变，之后慢慢变大：第 1、2、3 圈之后是眼宽的 %.2f → %.2f → %.2f%%（%d 个视频平均；循环之前 %.2f%%）。"
       % (tme[1], tme[2], tme[3], D["videos"], tme[0])),
-    Z("The two parts work together: labels make the points accurate, the repair removes the wrong frames.",
+    R("The two parts work together: labels make the points accurate, the repair removes the wrong frames.",
       "两部分互补：标注让点更准，修复去掉错帧。")], L, y, W, SH - y - Inches(0.1), size=13, gap=5)
 
 # ═════════════════════════════════════════════════════════════════ 16 what you get
@@ -749,12 +760,12 @@ for yf, lab_ in ((0.14, Z("pupil area", "瞳孔面积")), (0.37, Z("eye opening"
 caption(s, Z("Video %d, every frame of the %d minutes, model after one turn of the loop. x: time (s)." % (TC["video"], minutes),
              "视频 %d，%d 分钟里的每一帧，循环一圈之后的模型。横轴：时间（秒）。" % (TC["video"], minutes)), L + Inches(2.3), y + ph + Inches(0.02), Inches(9))
 lines(s, [
-    Z("Pupil area from the four pupil points: median error %.1f%% on %d test frames." % (AR["four_pct"], AR["frames"]),
+    R("Pupil area from the four pupil points: median error %.1f%% on %d test frames." % (AR["four_pct"], AR["frames"]),
       "瞳孔面积由四个瞳孔点算出：%d 张测试帧上中位误差 %.1f%%。" % (AR["frames"], AR["four_pct"])),
-    Z("Eye open or not, frame by frame. Threshold: %d%% of the eye width, the same for every mouse. Right on %d%% of %d frames judged by eye."
+    R("Eye open or not, frame by frame. Threshold: %d%% of the eye width, the same for every mouse. Right on %d%% of %d frames judged by eye."
       % (BR["ratio_pct"], BR["accuracy_pct"], BR["frames"]),
       "逐帧判断眼睛睁没睁开。阈值：眼宽的 %d%%，每只小鼠一样。在 %d 张人眼判断过的帧上，判对 %d%%。" % (BR["ratio_pct"], BR["frames"], BR["accuracy_pct"])),
-    Z("Raw traces: every frame, no smoothing. Frames still flagged keep a flag.",
+    R("Raw traces: every frame, no smoothing. Frames still flagged keep a flag.",
       "原始曲线：每一帧，不平滑。仍被标出的帧带标记。")], L, y + ph + Inches(0.3), W, Inches(0.8), size=13, gap=1)
 
 # ═════════════════════════════════════════════════════════════════ 17 summary
