@@ -14,7 +14,7 @@
 | 8 | Finding wrong frames without labels | Now we have the definition of a wrong frame. | Together, fitting and PCA flag only 4.2 percent of all the frames. | 只说一件事：两种信号并列，都找出全部 23 帧，只标出约 4% 的帧。图：每个视频两根柱，蓝 fitting，红 PCA。 |
 | 9 | Repair: second heat-map peak, checked by shape | Now the repair. | I checked 174 repairs by eye, and 149 of them are right. | 只说一件事：正确位置常常在第二个峰；形状合理才替换。 |
 | 10 | Retrain on the video's own frames | After the repair, we have three kinds of frames. | Then we train again, with no new human labels. | 只说一件事：两种帧进训练集（没被标出的每 30 帧取 1、修好的），不加人工标注。 |
-| 11 ★ | Which frames carry the gain | Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. | These three are about the same, so both kinds help, and we use both. | （15 分钟版跳过）只放修好的帧就有效（48 → 15）；两种帧都有效，不用排名，两种都放。 |
+| 11 ★ | Which frames carry the gain | Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. | So both kinds help, and we use both. | （15 分钟版跳过）只放修好的帧就有效（48 → 15）；两种帧都有效，不用排名，两种都放。 |
 | 12 | Result on all 19 videos | This is the result after one turn, on all 19 videos. | So one turn removes about two thirds of the wrong frames, with no new labels. | 主结果：266 → 88，18 个视频变好；真值帧 23 → 8。 |
 | 13 | How many frames are still wrong | But how many frames are still wrong in the whole video? | This is an estimate from a sample, so the real number can be higher, up to 6 percent. | 先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 15：3.2% → 1.2%；上限还有约 6%。 |
 | 14 | Do more turns help? (1) Wrong frames | Now we know how to estimate the wrong frames in a whole video. | So one turn is enough. | 只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频左边一组是 20 帧直接循环，右边一组是主动学习再循环。 |

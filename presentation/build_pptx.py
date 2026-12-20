@@ -570,14 +570,14 @@ fig_top(s, "loop_training_set.png", 3.45, [
 # ═════════════════════════════════════════════════════════════════ 11 STAR which frames carry the gain
 s = new(Z("Which frames carry the gain", "哪种帧起作用"), fig="training_sets.png", star=True,
         cue="（15 分钟版跳过）只放修好的帧就有效（%d → %d）；两种帧都有效，不用排名，两种都放。" % (TS["start"], TS["repaired_only"]),
-        order="① 先回忆：进训练集的帧有两种（没被标出的、修好的）；问题：哪种在起作用 ② 4 个视频，136 帧人工标注，数错帧 ③ 灰柱：主动学习之后的平台点模型，48 ④ 只放修好的，15；只放没被标出的，17；两种都放，14 ⑤ 差不多，都有效，所以两种都放。（这个实验是在定流程之前做的，有人问再说）",
+        order="① 先回忆：进训练集的帧有两种（没被标出的、修好的）；问题：哪种在起作用 ② 4 个视频，136 帧人工标注，数错帧 ③ 灰柱：主动学习之后的平台点模型，48 ④ 只放修好的，15；只放没被标出的，17；两种都放，14 ⑤ 两种都放更低；两种都有效，所以两种都放。（这个实验是在定流程之前做的，有人问再说）",
         zh="先帮大家回忆一下：进入再训练的帧有两种，从没被标出的，和修好的。那么到底是哪一种在起作用？在四个视频上，我分别用每一种帧重新训练，然后在 %d 张人工标注的帧上数错帧。"
-           "**灰柱是主动学习之后的平台点模型，有 %d 张错帧。**只放修好的帧，降到 %d。只放从没被标出的帧，是 %d。两种都放，是 %d。"
-           "这三个差不多，所以两种帧都有效，我们两种都用。"
+           "**灰柱是主动学习之后的平台点模型，有 %d 张错帧。**只放修好的帧，降到 %d。只放从没被标出的帧，是 %d。两种都放，更低，是 %d。"
+           "所以两种帧都有效，我们两种都用。"
            % (TS["blind_frames"], TS["start"], TS["repaired_only"], TS["ordinary_only"], TS["both"]),
         en="Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. So which kind really helps? On four videos, I retrained with each kind, and counted the wrong frames on %d hand-labeled frames. "
-           "**The gray bar is the plateau model after active learning, with %d wrong frames.** With only the repaired frames, it goes down to %d. With only the frames never flagged, it is %d. With both, it is %d. "
-           "These three are about the same, so both kinds help, and we use both."
+           "**The gray bar is the plateau model after active learning, with %d wrong frames.** With only the repaired frames, it goes down to %d. With only the frames never flagged, it is %d. With both, it is even lower, %d. "
+           "So both kinds help, and we use both."
            % (TS["blind_frames"], TS["start"], TS["repaired_only"], TS["ordinary_only"], TS["both"]))
 fig_left(s, "training_sets.png", 8.3, 4.3, [
     Z("Four videos, %d blind frames. Repaired frames alone in training are effective: %d → %d wrong." % (TS["blind_frames"], TS["start"], TS["repaired_only"]),

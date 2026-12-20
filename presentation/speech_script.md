@@ -1,8 +1,8 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2240 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1896 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2236 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1896 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1205 s (2240 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1896 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1205 s (2236 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1896 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
@@ -148,11 +148,11 @@
 
 *（15 分钟版跳过）只放修好的帧就有效（48 → 15）；两种帧都有效，不用排名，两种都放。*
 
-*看屏幕的顺序：① 先回忆：进训练集的帧有两种（没被标出的、修好的）；问题：哪种在起作用 ② 4 个视频，136 帧人工标注，数错帧 ③ 灰柱：主动学习之后的平台点模型，48 ④ 只放修好的，15；只放没被标出的，17；两种都放，14 ⑤ 差不多，都有效，所以两种都放。（这个实验是在定流程之前做的，有人问再说）*
+*看屏幕的顺序：① 先回忆：进训练集的帧有两种（没被标出的、修好的）；问题：哪种在起作用 ② 4 个视频，136 帧人工标注，数错帧 ③ 灰柱：主动学习之后的平台点模型，48 ④ 只放修好的，15；只放没被标出的，17；两种都放，14 ⑤ 两种都放更低；两种都有效，所以两种都放。（这个实验是在定流程之前做的，有人问再说）*
 
-**中文**：先帮大家回忆一下：进入再训练的帧有两种，从没被标出的，和修好的。那么到底是哪一种在起作用？在四个视频上，我分别用每一种帧重新训练，然后在 136 张人工标注的帧上数错帧。**灰柱是主动学习之后的平台点模型，有 48 张错帧。**只放修好的帧，降到 15。只放从没被标出的帧，是 17。两种都放，是 14。这三个差不多，所以两种帧都有效，我们两种都用。
+**中文**：先帮大家回忆一下：进入再训练的帧有两种，从没被标出的，和修好的。那么到底是哪一种在起作用？在四个视频上，我分别用每一种帧重新训练，然后在 136 张人工标注的帧上数错帧。**灰柱是主动学习之后的平台点模型，有 48 张错帧。**只放修好的帧，降到 15。只放从没被标出的帧，是 17。两种都放，更低，是 14。所以两种帧都有效，我们两种都用。
 
-**English**: Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. So which kind really helps? On four videos, I retrained with each kind, and counted the wrong frames on 136 hand-labeled frames. **The gray bar is the plateau model after active learning, with 48 wrong frames.** With only the repaired frames, it goes down to 15. With only the frames never flagged, it is 17. With both, it is 14. These three are about the same, so both kinds help, and we use both.
+**English**: Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. So which kind really helps? On four videos, I retrained with each kind, and counted the wrong frames on 136 hand-labeled frames. **The gray bar is the plateau model after active learning, with 48 wrong frames.** With only the repaired frames, it goes down to 15. With only the frames never flagged, it is 17. With both, it is even lower, 14. So both kinds help, and we use both.
 
 
 ---
