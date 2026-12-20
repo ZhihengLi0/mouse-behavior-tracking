@@ -96,11 +96,11 @@
 
 *只说一件事：错帧不是小误差，是点跳到了别的地方；线在眼宽的 14%。*
 
-*看屏幕的顺序：① 进入自动修复阶段：要修错帧，所以第一件事是定义什么是错帧 ② 思路：找一条线，把小误差和真的错分开 ③ 直方图：横轴是误差（除以眼宽），纵轴是帧数 ④ 大部分在 2% 左右，蓝色部分像一口钟；右边红色 23 帧（图上红字 23） ⑤ 中间有空档，线画在 14% ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。*
+*看屏幕的顺序：① 进入自动修复阶段：要修错帧，所以第一件事是定义什么是错帧 ② 思路：找一条线，把真的错和小误差分开 ③ 直方图：横轴是误差（除以眼宽），纵轴是帧数 ④ 大部分在 2% 左右，蓝色部分像一口钟；右边红色 23 帧（图上红字 23） ⑤ 中间有空档，线画在 14% ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。*
 
-**中文**：接下来进入自动修复这个阶段。我们要修的是错帧，所以第一件事是定义什么算错帧。我的想法是找一条线，把小误差和真的错分开。**所以我画了这张直方图，用的是全部 1,330 帧真值帧，它们是人工标注的，从不进训练。横轴是一帧的误差，除以眼宽。纵轴是有多少帧。**大部分帧在 2% 左右。蓝色这部分的形状像一口钟。**但是最右边有一块红色的，23 帧，误差非常大。**两群中间有一个空档，一帧都没有。所以我把线画在这里，眼宽的 14%。**看下面三张图：绿色是人工标注，红色是模型的输出。**点跳到了别的结构上，比如从瞳孔边缘跳到了毛上。所以这不是小误差，是真的错了。
+**中文**：接下来进入自动修复这个阶段。我们要修的是错帧，所以第一件事是定义什么算错帧。我的想法是找一条线，把真的错和小误差分开。**所以我画了这张直方图，用的是全部 1,330 帧真值帧，它们是人工标注的，从不进训练。横轴是一帧的误差，除以眼宽。纵轴是有多少帧。**大部分帧在 2% 左右。蓝色这部分的形状像一口钟。**但是最右边有一块红色的，23 帧，误差非常大。**两群中间有一个空档，一帧都没有。所以我把线画在这里，眼宽的 14%。**看下面三张图：绿色是人工标注，红色是模型的输出。**点跳到了别的结构上，比如从瞳孔边缘跳到了毛上。所以这不是小误差，是真的错了。
 
-**English**: Now we enter the stage of automatic repair. We want to repair the wrong frames, so the first thing is to define what a wrong frame is. My idea is to find a line that separates small errors from real mistakes. **So I drew this histogram, with all 1,330 truth frames. They are labeled by hand, and never used for training. The x-axis is the error of a frame, divided by the eye width. The y-axis is the number of frames.** Most frames are around 2 percent. The blue part looks like a bell. **But on the very right, there is a red part, 23 frames with a very large error.** Between the two groups there is a gap, with no frames at all. So I put the line here, at 14 percent of the eye width. **Look at the three pictures below. Green is the human label, and red is the model output.** The point has jumped to a different structure, for example from the pupil edge to the fur. So it is not a small error. It is a real mistake.
+**English**: Now we enter the stage of automatic repair. We want to repair the wrong frames, so the first thing is to define what a wrong frame is. My idea is to find a line that separates real mistakes from small errors. **So I drew this histogram, with all 1,330 truth frames. They are labeled by hand, and never used for training. The x-axis is the error of a frame, divided by the eye width. The y-axis is the number of frames.** Most frames are around 2 percent. The blue part looks like a bell. **But on the very right, there is a red part, 23 frames with a very large error.** Between the two groups there is a gap, with no frames at all. So I put the line here, at 14 percent of the eye width. **Look at the three pictures below. Green is the human label, and red is the model output.** The point has jumped to a different structure, for example from the pupil edge to the fur. So it is not a small error. It is a real mistake.
 
 
 ---

@@ -230,7 +230,7 @@ def fig_wide(s, name, items, cap, bands=(), ticks=(), notes=()):
     yb = y + ph + Inches(0.03)
     caption(s, cap, L, yb, W)
     yb += Inches(0.42)
-    lines(s, items, L, yb, W, SH - yb - Inches(0.1), size=16)
+    lines(s, items, L, yb, W, SH - yb - Inches(0.1), size=16, gap=10 if len(items) < 3 else 4)   # three lines: closer, clear of the buttons
 
 
 def n0(x):
@@ -428,16 +428,16 @@ fig_wide(s, "talk_backtest_connected.png", [
 # ═════════════════════════════════════════════════════════════════ 7 what counts as a wrong frame
 s = new(Z("What counts as a wrong frame", "什么算错帧"), fig="page_fig_error_line.png",
         cue="只说一件事：错帧不是小误差，是点跳到了别的地方；线在眼宽的 %d%%。" % line_pct,
-        order="① 进入自动修复阶段：要修错帧，所以第一件事是定义什么是错帧 ② 思路：找一条线，把小误差和真的错分开 ③ 直方图：横轴是误差（除以眼宽），纵轴是帧数 ④ 大部分在 2% 左右，蓝色部分像一口钟；右边红色 23 帧（图上红字 23） ⑤ 中间有空档，线画在 14% ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。",
+        order="① 进入自动修复阶段：要修错帧，所以第一件事是定义什么是错帧 ② 思路：找一条线，把真的错和小误差分开 ③ 直方图：横轴是误差（除以眼宽），纵轴是帧数 ④ 大部分在 2% 左右，蓝色部分像一口钟；右边红色 23 帧（图上红字 23） ⑤ 中间有空档，线画在 14% ⑥ 下面三张：绿是人，红是模型，点跳到了别的结构上。",
         zh="接下来进入自动修复这个阶段。我们要修的是错帧，所以第一件事是定义什么算错帧。"
-           "我的想法是找一条线，把小误差和真的错分开。"
+           "我的想法是找一条线，把真的错和小误差分开。"
            "**所以我画了这张直方图，用的是全部 %s 帧真值帧，它们是人工标注的，从不进训练。横轴是一帧的误差，除以眼宽。纵轴是有多少帧。**"
            "大部分帧在 2%% 左右。蓝色这部分的形状像一口钟。**但是最右边有一块红色的，%d 帧，误差非常大。**"
            "两群中间有一个空档，一帧都没有。所以我把线画在这里，眼宽的 %d%%。"
            "**看下面三张图：绿色是人工标注，红色是模型的输出。**点跳到了别的结构上，比如从瞳孔边缘跳到了毛上。所以这不是小误差，是真的错了。"
            % (n0(WR["truth_frames"]), WR["wrong_frames"], line_pct),
         en="Now we enter the stage of automatic repair. We want to repair the wrong frames, so the first thing is to define what a wrong frame is. "
-           "My idea is to find a line that separates small errors from real mistakes. "
+           "My idea is to find a line that separates real mistakes from small errors. "
            "**So I drew this histogram, with all %s truth frames. They are labeled by hand, and never used for training. The x-axis is the error of a frame, divided by the eye width. The y-axis is the number of frames.** "
            "Most frames are around 2 percent. The blue part looks like a bell. **But on the very right, there is a red part, %d frames with a very large error.** "
            "Between the two groups there is a gap, with no frames at all. So I put the line here, at %d percent of the eye width. "
