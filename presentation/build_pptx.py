@@ -791,8 +791,8 @@ s = new(Z("Summary, open questions and next steps", "总结、未解决的问题
            "Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. "
            "For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions. "
            "We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. "
-           "Our first test already shows an improvement. "
-           "The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow even further improvement. "
+           "Our first test has already shown an improvement. "
+           "The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow further improvement. "
            "Thank you. I'm happy to take questions."
            % (after_lo, after_hi))
 
