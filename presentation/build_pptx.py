@@ -101,8 +101,11 @@ def lines(s, items, l, t, w, h, size=17, bullet=True, gap=10):
             pPr.set("marL", str(ind)); pPr.set("indent", str(-ind))
             pPr.append(pPr.makeelement(qn("a:buFont"), {"typeface": "Arial"}))
             pPr.append(pPr.makeelement(qn("a:buChar"), {"char": "•"}))
-        run(p, txt, size)
-    speech[-1]["lines"] += list(items)
+        if txt.startswith("§"):                      # the point to remember, red like the reminder numbers
+            run(p, txt[1:], size, RGBColor(0xC0, 0x39, 0x2B), bold=True)
+        else:
+            run(p, txt, size)
+    speech[-1]["lines"] += [t.lstrip("§") for t in items]
 
 
 def pic(s, name, l, t, max_w, max_h, align="center"):
@@ -417,7 +420,8 @@ fig_wide(s, "talk_backtest_connected.png", [
     Z("The lines stay flat. With the last model, %d of %d videos are within 20%% of the error at their own plateau."
       % (TR["videos_within_20pct_of_own_plateau"], D["videos"]),
       "线是平的。用最后一个模型来测，%d 个视频里有 %d 个和自己平台点的误差相差 20%% 以内。"
-      % (D["videos"], TR["videos_within_20pct_of_own_plateau"]))],
+      % (D["videos"], TR["videos_within_20pct_of_own_plateau"])),
+    Z("§One model can work for all the videos.", "§一个模型就可以用于所有视频。")],
     cap=AXES_CAP.replace("Figure of the project page. ", "").replace("项目网页的原图。", ""), bands=MICE, ticks=[(0.33, "100 px"), (0.601, "10 px")],
     notes=[(0.634, 0.122, 0.945, 0.196, Z("flat: earlier videos do not get worse", "线是平的：旧视频没有变差"))])
 

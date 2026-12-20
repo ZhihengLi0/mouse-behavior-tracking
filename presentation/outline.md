@@ -35,6 +35,7 @@ figure: `figures/page_all_view_main.jpg`
 figure: `figures/talk_backtest_connected.png`
 - Block = the video being added. Line = the video being tested: grey before its labels are added, colour after.
 - The lines stay flat. With the last model, 18 of 19 videos are within 20% of the error at their own plateau.
+- One model can work for all the videos.
 
 ### 7. What counts as a wrong frame
 figure: `figures/page_fig_error_line.png`
