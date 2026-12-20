@@ -400,8 +400,8 @@ s = new(Z("Labels needed per new video", "每个新视频要标多少帧"), fig=
 fig_wide(s, "page_all_view_main.jpg", [
     Z("Each block is one video: 20 labels at a time, picked by a jump rule and clustering, until the test error stops improving.",
       "每一块是一个视频：每次 20 帧，由 jump 规则加聚类挑出，直到测试误差不再下降。"),
-    R("%d of %d videos stop with 40 labels or fewer." % (LB["videos_le_40"], D["videos"]),
-      "%d 个视频里 %d 个，标到 40 帧或更少就停。" % (D["videos"], LB["videos_le_40"]))],
+    R("%d of %d videos reach the plateau within 40 labels." % (LB["videos_le_40"], D["videos"]),
+      "%d 个视频里 %d 个，40 帧以内到达平台点。" % (D["videos"], LB["videos_le_40"]))],
     cap=AXES_CAP, bands=MICE, ticks=PX_TICKS,
     notes=[(0.152, 0.122, 0.515, 0.196, Z("%d px with no labels, %d px with %d labels" % (round(PF["zero_px"]), round(PF["plateau_px"]), PF["labels"]),
                                            "没有标注时 %d px，标 %d 帧后 %d px" % (round(PF["zero_px"]), PF["labels"], round(PF["plateau_px"]))))])

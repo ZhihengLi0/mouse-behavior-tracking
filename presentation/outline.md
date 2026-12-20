@@ -29,7 +29,7 @@ figure: `figures/pipeline.png`
 ### 5. Labels needed per new video
 figure: `figures/page_all_view_main.jpg`
 - Each block is one video: 20 labels at a time, picked by a jump rule and clustering, until the test error stops improving.
-- 16 of 19 videos stop with 40 labels or fewer.
+- 16 of 19 videos reach the plateau within 40 labels.
 
 ### 6. STAR Do new videos hurt the earlier ones?
 figure: `figures/talk_backtest_connected.png`
