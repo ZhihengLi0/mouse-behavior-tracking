@@ -15,8 +15,8 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 .li { margin-left: 10pt; }
 .intro { font-size: 9.5pt; line-height: 1.35; margin: 2pt 0; color: #444; }
 </style></head><body><h1>Speaker Script / 演讲稿: Mouse eye tracking with few labels per video</h1>
-<p class='intro'>20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2240 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1896 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。</p>
-<p class='intro'>20-minute version: 17 slides, about 1205 s (2240 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1896 words). Bold = said while pointing at the screen.</p>
+<p class='intro'>20 分钟版：17 页正片，约 1205 秒（20.1 分钟，2238 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1894 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。</p>
+<p class='intro'>20-minute version: 17 slides, about 1205 s (2238 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1894 words). Bold = said while pointing at the screen.</p>
 <p class='intro'>一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。</p>
 <p class='intro'>记号：<b>加粗</b> = 指着屏幕说的句子；<i class='hint'>灰色斜体</i> = 只给自己看的提示；★ = 15 分钟版跳过。</p>
 <p class='intro'>脱稿的办法：每一页的话都按屏幕上的顺序讲（标题 → 图 → 要点从上到下 → 最后一句结论），讲稿里的每句话在屏幕上都有对应的东西。每页的“看屏幕的顺序”就是这一页的提纲：眼睛按这个顺序看屏幕，看到哪里说哪里。</p>
@@ -36,10 +36,10 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 </div>
 </section>
 <section class='card'><h2>Slide 3: Data and the eight points（约 70 秒）</h2>
-<p><i class='hint'>数据规模 + 8 个点是什么；最后放视频。</i></p>
-<p><i class='hint'>看屏幕的顺序：① 数据规模 ② 右图：瞳孔当成椭圆，红色四个点 ③ 蓝色四个点 ④ 眼宽 = 两个眼角的距离，很稳定，大部分阈值和误差用它做单位，所以方法能用到别的视频和小鼠 ⑤ 最后点左边的视频：半速，瞳孔在变，一次眨眼。</i></p>
-<p class='zh'><b>中文</b>：我们有 3 只小鼠，19 个视频，一共 131 万帧。<b>右边这张图是我们怎么标的，一共 8 个点。</b>我们把瞳孔当成一个椭圆，就是这个红圈。<b>四个红点是它的上、下、左、右</b>，它们给出瞳孔大小。<b>四个蓝点是上眼睑、下眼睑和两个眼角</b>，它们给出眼睛睁开的程度。两个眼角之间的距离就是眼宽。它很稳定，所以我们大部分的阈值和误差都用它做单位。这样同一套方法可以用到其他视频和小鼠上。<b>左边是模型的原始输出</b>，半速播放。可以看到瞳孔大小在变，还有一次眨眼。</p>
-<div class='en'><p><b>English</b>: We have 3 mice and 19 videos, 1.3 million frames in total. <b>On the right is how we label them, with eight points.</b> We treat the pupil as an ellipse, the red circle here. <b>The four red points are its top, bottom, left and right.</b> They give the pupil size. <b>The four blue points are the eyelid top, the eyelid bottom, and the two corners.</b> They give the eye opening. The distance between the two corners is the eye width. It is quite stable, so we use it as the unit for most of our thresholds and errors. So the same method can carry over to other videos and mice. <b>On the left is the raw output of the model</b>, at half speed. You can see the pupil change size, and one blink.</p>
+<p><i class='hint'>数据规模 → 先放左边的视频 → 8 个点是什么。</i></p>
+<p><i class='hint'>看屏幕的顺序：① 数据规模 ② 先点左边的视频：模型的原始输出，半速，瞳孔在变，一次眨眼 ③ 右图：瞳孔当成椭圆，红色四个点 ④ 蓝色四个点 ⑤ 眼宽 = 两个眼角的距离，很稳定，大部分阈值和误差用它做单位，所以方法能用到别的视频和小鼠。</i></p>
+<p class='zh'><b>中文</b>：我们有 3 只小鼠，19 个视频，一共 131 万帧。<b>左边是模型的原始输出</b>，半速播放。可以看到瞳孔大小在变，还有一次眨眼。<b>右边这张图是我们怎么标的，一共 8 个点。</b>我们把瞳孔当成一个椭圆，就是这个红圈。<b>四个红点是它的上、下、左、右</b>，它们给出瞳孔大小。<b>四个蓝点是上眼睑、下眼睑和两个眼角</b>，它们给出眼睛睁开的程度。两个眼角之间的距离就是眼宽。它很稳定，所以我们大部分的阈值和误差都用它做单位。这样同一套方法可以用到其他视频和小鼠上。</p>
+<div class='en'><p><b>English</b>: We have 3 mice and 19 videos, 1.3 million frames in total. <b>On the left is the raw output of the model</b>, at half speed. You can see the pupil change size, and one blink. <b>On the right is how we label them, with eight points.</b> We treat the pupil as an ellipse, the red circle here. <b>The four red points are its top, bottom, left and right.</b> They give the pupil size. <b>The four blue points are the eyelid top, the eyelid bottom, and the two corners.</b> They give the eye opening. The distance between the two corners is the eye width. It is quite stable, so we use it as the unit for most of our thresholds and errors. So the same method can carry over to other videos and mice.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 4: The pipeline（约 75 秒）</h2>
@@ -79,9 +79,9 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 </section>
 <section class='card'><h2>Slide 9: Repair: second heat-map peak, checked by shape（约 75 秒）</h2>
 <p><i class='hint'>只说一件事：正确位置常常在第二个峰；形状合理才替换。</i></p>
-<p><i class='hint'>看屏幕的顺序：① 每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；它在右上角，红圈是最高的峰，蓝圈是第二个峰；放大看，在瞳孔边缘上；把点移过去 ③ 先过形状检查才替换 ④ 人眼核对 174 次里 149 次对。（真值帧 23 修好 15 在页面上，不用念）</i></p>
-<p class='zh'><b>中文</b>：现在来修复。每个点，模型都给出一张热图，表示这个点在每个位置的可能性有多大。平时我们取最高的峰。但是点错了的时候，正确的位置常常在第二个峰。<b>第一张图里，瞳孔左点不见了。第二张图里可以看到，它落在离眼睛很远的地方，在右上角。这个红圈是最高的峰。蓝圈是第二个峰。第三张是放大图，第二个峰正好在瞳孔边缘上。所以第四张图里，我们把点移过去。</b>替换之前，要先通过形状检查：眼睛的形状要在人工标注的范围里。我用眼睛核对了 174 次修复，其中 149 次是对的。</p>
-<div class='en'><p><b>English</b>: Now the repair. For each point, the model gives a heat map: how likely the point is at each position. Normally we take the highest peak. But when the point is wrong, the right position is often at the second peak. <b>In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. Picture three is enlarged, and the second peak is right on the pupil edge. So in picture four, we move the point there.</b> Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. I checked 174 repairs by eye, and 149 of them are right.</p>
+<p><i class='hint'>看屏幕的顺序：① 每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；它在右上角，红圈是最高的峰，蓝圈是第二个峰；放大看，第二个峰就是正确的位置；把点移过去 ③ 先过形状检查才替换 ④ 人眼核对 174 次里 149 次对。（真值帧 23 修好 15 在页面上，不用念）</i></p>
+<p class='zh'><b>中文</b>：现在来修复。每个点，模型都给出一张热图，表示这个点在每个位置的可能性有多大。平时我们取最高的峰。但是点错了的时候，正确的位置常常在第二个峰。<b>第一张图里，瞳孔左点不见了。第二张图里可以看到，它落在离眼睛很远的地方，在右上角。这个红圈是最高的峰。蓝圈是第二个峰。第三张是放大图，第二个峰就是正确的位置。所以第四张图里，我们把点移过去。</b>替换之前，要先通过形状检查：眼睛的形状要在人工标注的范围里。我用眼睛核对了 174 次修复，其中 149 次是对的。</p>
+<div class='en'><p><b>English</b>: Now the repair. For each point, the model gives a heat map: how likely the point is at each position. Normally we take the highest peak. But when the point is wrong, the right position is often at the second peak. <b>In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. Picture three is enlarged, and the second peak is the right position. So in picture four, we move the point there.</b> Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. I checked 174 repairs by eye, and 149 of them are right.</p>
 </div>
 </section>
 <section class='card'><h2>Slide 10: Retrain on the video&#x27;s own frames（约 55 秒）</h2>

@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. | I'll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output. | 开场：我是谁，和谁做，标题两行，讲四步。 |
 | 2 | What the lab needs | The lab uses an infrared camera to capture the mouse eye. | And after the model runs, which frames can we trust? | 只说一件事：每一帧都要对，所以不做平滑；留下两个问题。 |
-| 3 | Data and the eight points | We have 3 mice and 19 videos, 1.3 million frames in total. | You can see the pupil change size, and one blink. | 数据规模 + 8 个点是什么；最后放视频。 |
+| 3 | Data and the eight points | We have 3 mice and 19 videos, 1.3 million frames in total. | So the same method can carry over to other videos and mice. | 数据规模 → 先放左边的视频 → 8 个点是什么。 |
 | 4 | The pipeline | This is the whole pipeline. | That is one turn of the loop. | 两段：先橙色（主动学习，到误差不再下降），再蓝色（找错、修复、再训练，不加标注）；虚线 = 跑了三圈，多跑没有更多改进，一圈就够；每圈之后人工抽查。 |
 | 5 | Labels needed per new video | First question: how many labels does a new video need? | Out of our 19 videos, 16 reach the plateau within 40 labels. | 只说一件事：19 个视频里 16 个，40 帧以内就到平台。图：一块一个视频，彩色线是这个视频自己的下降。 |
 | 6 ★ | Do new videos hurt the earlier ones? | The next question: when we add labels from new videos, does the model get worse on the earlier ones? | So one model can work for all the videos. | （15 分钟版跳过）只说一件事：同一张图，每个视频一种颜色画到最后，线是平的，新视频不伤旧视频。 |

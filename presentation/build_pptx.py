@@ -297,20 +297,20 @@ fig_left(s, "raw_frame.jpg", 7.2, 4.75, [
           "一帧原始图像：头部固定的小鼠，一台红外相机，每秒 %d 帧。" % D["fps"]), size=18, top=0.15)
 
 # ═════════════════════════════════════════════════════════════════ 3 data and the eight points
-s = new(Z("Data and the eight points", "数据和 8 个点"), fig="keypoints_one.jpg", cue="数据规模 + 8 个点是什么；最后放视频。",
-        order="① 数据规模 ② 右图：瞳孔当成椭圆，红色四个点 ③ 蓝色四个点 ④ 眼宽 = 两个眼角的距离，很稳定，大部分阈值和误差用它做单位，所以方法能用到别的视频和小鼠 ⑤ 最后点左边的视频：半速，瞳孔在变，一次眨眼。",
+s = new(Z("Data and the eight points", "数据和 8 个点"), fig="keypoints_one.jpg", cue="数据规模 → 先放左边的视频 → 8 个点是什么。",
+        order="① 数据规模 ② 先点左边的视频：模型的原始输出，半速，瞳孔在变，一次眨眼 ③ 右图：瞳孔当成椭圆，红色四个点 ④ 蓝色四个点 ⑤ 眼宽 = 两个眼角的距离，很稳定，大部分阈值和误差用它做单位，所以方法能用到别的视频和小鼠。",
         zh="我们有 %d 只小鼠，%d 个视频，一共 %s 万帧。"
+           "**左边是模型的原始输出**，半速播放。可以看到瞳孔大小在变，还有一次眨眼。"
            "**右边这张图是我们怎么标的，一共 8 个点。**我们把瞳孔当成一个椭圆，就是这个红圈。**四个红点是它的上、下、左、右**，它们给出瞳孔大小。"
            "**四个蓝点是上眼睑、下眼睑和两个眼角**，它们给出眼睛睁开的程度。"
            "两个眼角之间的距离就是眼宽。它很稳定，所以我们大部分的阈值和误差都用它做单位。这样同一套方法可以用到其他视频和小鼠上。"
-           "**左边是模型的原始输出**，半速播放。可以看到瞳孔大小在变，还有一次眨眼。"
            % (D["mice"], D["videos"], frames_wan),
         en="We have %d mice and %d videos, %s million frames in total. "
+           "**On the left is the raw output of the model**, at half speed. You can see the pupil change size, and one blink. "
            "**On the right is how we label them, with eight points.** We treat the pupil as an ellipse, the red circle here. "
            "**The four red points are its top, bottom, left and right.** They give the pupil size. "
            "**The four blue points are the eyelid top, the eyelid bottom, and the two corners.** They give the eye opening. "
-           "The distance between the two corners is the eye width. It is quite stable, so we use it as the unit for most of our thresholds and errors. So the same method can carry over to other videos and mice. "
-           "**On the left is the raw output of the model**, at half speed. You can see the pupil change size, and one blink."
+           "The distance between the two corners is the eye width. It is quite stable, so we use it as the unit for most of our thresholds and errors. So the same method can carry over to other videos and mice."
            % (D["mice"], D["videos"], frames_m))
 MW, MH = Inches(5.45), Inches(5.45 * 576 / 888)
 clip, poster = os.path.join(FIG, "demo_clip.mp4"), os.path.join(FIG, "demo_frame.jpg")
@@ -490,17 +490,17 @@ fig_top(s, "page_fig_finders_share.png", 4.3, [
 # ═════════════════════════════════════════════════════════════════ 9 repair
 s = new(Z("Repair: second heat-map peak, checked by shape", "修复：换到热图的第二个峰，用形状验收"), fig="repair_example.jpg",
         cue="只说一件事：正确位置常常在第二个峰；形状合理才替换。",
-        order="① 每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；它在右上角，红圈是最高的峰，蓝圈是第二个峰；放大看，在瞳孔边缘上；把点移过去 ③ 先过形状检查才替换 ④ 人眼核对 174 次里 149 次对。（真值帧 23 修好 15 在页面上，不用念）",
+        order="① 每个点有一张热图，平时取最高的峰；点错了，正确位置常常在第二个峰 ② 左边四格按 1、2、3、4 走：瞳孔左点不见了；它在右上角，红圈是最高的峰，蓝圈是第二个峰；放大看，第二个峰就是正确的位置；把点移过去 ③ 先过形状检查才替换 ④ 人眼核对 174 次里 149 次对。（真值帧 23 修好 15 在页面上，不用念）",
         zh="现在来修复。每个点，模型都给出一张热图，表示这个点在每个位置的可能性有多大。平时我们取最高的峰。"
            "但是点错了的时候，正确的位置常常在第二个峰。"
-           "**第一张图里，瞳孔左点不见了。第二张图里可以看到，它落在离眼睛很远的地方，在右上角。这个红圈是最高的峰。蓝圈是第二个峰。第三张是放大图，第二个峰正好在瞳孔边缘上。所以第四张图里，我们把点移过去。**"
+           "**第一张图里，瞳孔左点不见了。第二张图里可以看到，它落在离眼睛很远的地方，在右上角。这个红圈是最高的峰。蓝圈是第二个峰。第三张是放大图，第二个峰就是正确的位置。所以第四张图里，我们把点移过去。**"
            "替换之前，要先通过形状检查：眼睛的形状要在人工标注的范围里。"
            "我用眼睛核对了 %d 次修复，其中 %d 次是对的。"
            % (RP["eye_shown"], RP["eye_right"]),
         en="Now the repair. For each point, the model gives a heat map: how likely the point is at each position. Normally we take the highest peak. "
            "But when the point is wrong, the right position is often at the second peak. "
            "**In picture one, the pupil left point is missing. In picture two, we can see it landed far away from the eye, up here in the corner. The red circle here is the highest peak. The blue circle is the second peak. "
-           "Picture three is enlarged, and the second peak is right on the pupil edge. So in picture four, we move the point there.** "
+           "Picture three is enlarged, and the second peak is the right position. So in picture four, we move the point there.** "
            "Before we replace a point, it has to pass a shape check: the eye shape must be inside the range of the human labels. "
            "I checked %d repairs by eye, and %d of them are right."
            % (RP["eye_shown"], RP["eye_right"]))
@@ -508,14 +508,17 @@ PH_, COL_ = Inches(2.5), Inches(3.85)                      # four panels, two by
 for k, lab_ in enumerate([Z("1  Before: the model's eight points", "1  修复前：模型的 8 个点"),
                           Z("2  Heat map of the thrown point:\nhighest peak (red), second peak (blue)", "2  被甩走的点的热图：\n最高峰（红），第二个峰（蓝）"),
                           Z("3  The dashed box enlarged:\nthe second peak is on the pupil edge", "3  虚线框放大：\n第二个峰在瞳孔边缘上"),
-                          Z("4  After: the point moved\nto the second peak (blue)", "4  修复后：这个点移到了\n第二个峰（蓝）")]):
+                          Z("4  After: moved to the second peak (blue)\n§(first it has to pass a shape check)", "4  修复后：这个点移到了第二个峰（蓝）\n§（替换之前，先要通过形状检查）")]):
     cx, cy = L + COL_ * (k % 2), T + (PH_ + Inches(0.52)) * (k // 2)
     pic(s, "repair_panel_%d.jpg" % (k + 1), cx, cy, COL_ - Inches(0.12), PH_)
     tb = textbox(s, cx, cy + PH_, COL_ - Inches(0.12), Inches(0.5))
     for j, part in enumerate(lab_.split("\n")):
         p_ = tb.text_frame.paragraphs[0] if j == 0 else tb.text_frame.add_paragraph()
         p_.alignment = PP_ALIGN.CENTER
-        run(p_, part, 12, GRAY)
+        if part.startswith("§"):                     # reminder for the speaker, red like the reminder numbers
+            run(p_, part[1:], 12, RGBColor(0xC0, 0x39, 0x2B), bold=True)
+        else:
+            run(p_, part, 12, GRAY)
 tl = L + COL_ * 2 + Inches(0.25)
 lines(s, [Z("The model gives a heat map for each point. When a point is thrown, the second peak is often at the right place.",
             "模型对每个点给出一张热图。点被甩走时，第二个峰常常在正确的位置。"),
