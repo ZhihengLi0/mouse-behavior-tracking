@@ -4,7 +4,7 @@
 
 | # | Slide | First sentence | Last sentence | 这一页只说 |
 |---|---|---|---|---|
-| 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. | I'll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output. | 开场：我是谁，和谁做，标题两行，讲四步。 |
+| 1 | Title | Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. | Fourth, what we get from the model output. | 开场：我是谁，和谁做，标题两行，讲四步。 |
 | 2 | What the lab needs | The lab uses an infrared camera to capture the mouse eye. | And after the model runs, which frames can we trust? | 只说一件事：每一帧都要对，所以不做平滑；留下两个问题。 |
 | 3 | Data and the eight points | We have 3 mice and 19 videos, 1.3 million frames in total. | So the same method can carry over to other videos and mice. | 数据规模 → 先放左边的视频 → 8 个点是什么。 |
 | 4 | The pipeline | This is the whole pipeline. | That is one turn of the loop. | 两段：先橙色（主动学习，到误差不再下降），再蓝色（找错、修复、再训练，不加标注）；虚线 = 跑了三圈，多跑没有更多改进，一圈就够；每圈之后人工抽查。 |
@@ -16,7 +16,7 @@
 | 10 | Retrain on the video's own frames | After the repair, we have three kinds of frames. | Then we train again, with no new human labels. | 只说一件事：两种帧进训练集（没被标出的每 30 帧取 1、修好的），不加人工标注。 |
 | 11 ★ | Which frames carry the gain | Let me remind you: two kinds of frames go into retraining, the ones never flagged and the repaired ones. | These three are about the same, so both kinds help, and we use both. | （15 分钟版跳过）只放修好的帧就有效（48 → 15）；两种帧都有效，不用排名，两种都放。 |
 | 12 | Result on all 19 videos | This is the result after one turn, on all 19 videos. | So one turn removes about two thirds of the wrong frames, with no new labels. | 主结果：266 → 88，18 个视频变好；真值帧 23 → 8。 |
-| 13 | How many frames are still wrong | But how many frames are still wrong in the whole video? | This is an estimate from a sample, so the real number can be higher, up to about 6 percent. | 先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 15：3.2% → 1.2%；上限还有约 6%。 |
+| 13 | How many frames are still wrong | But how many frames are still wrong in the whole video? | This is an estimate from a sample, so the real number can be higher, up to 6 percent. | 先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 15：3.2% → 1.2%；上限还有约 6%。 |
 | 14 | Do more turns help? (1) Wrong frames | Now we know how to estimate the wrong frames in a whole video. | So one turn is enough. | 只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频左边一组是 20 帧直接循环，右边一组是主动学习再循环。 |
 | 15 ★ | Do more turns help? (2) Normal frames | Now the second side: the normal frames. | So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames. | （15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。 |
 | 16 | Analyzing the model output, frame by frame | Now we can use the model output to analyze the eye. | We analyze every frame, with no smoothing. | 只说一件事：用循环一圈之后的模型输出，逐帧分析四个量；眨眼的时候四条曲线一起变。图：视频 16 整段，四行。 |

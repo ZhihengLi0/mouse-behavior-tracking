@@ -276,13 +276,13 @@ turn1_cut = int(round(100.0 * (t1["wrong_before"] - t1["wrong_after"]) / t1["wro
 
 # ═════════════════════════════════════════════════════════════════ 1 title
 s = new(None, cue="开场：我是谁，和谁做，标题两行，讲四步。",
-        order="① 名字、学校、和 Kaiwen 合作 ② 标题：只标少量帧，自己找出并修复错帧 ③ 报四步：标多少、怎么找、怎么修、得到什么。",
+        order="① 名字、学校、和 Kaiwen 合作 ② 标题：只标少量帧，自己找出并修复错帧 ③ 报四步，一步一句：第一标多少，第二怎么找，第三怎么修，第四得到什么。",
         zh="大家好，我是李志恒，明尼苏达大学的本科生，和 Kaiwen 一起做小鼠眼睛 8 个关键点的追踪。"
            "我们做了一套流程：每个视频人只标很少的帧，流程自己找出并修复错帧。"
-           "我分四步讲：一个新视频要标多少帧，怎么找出错帧，怎么修，最后从模型的输出里能得到什么。",
+           "我分四步讲。第一，一个新视频要标多少帧。第二，怎么找出错帧。第三，怎么修。第四，从模型的输出里能得到什么。",
         en="Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. I work with Kaiwen on tracking eight key points of the mouse eye. "
-           "We built a pipeline. A person labels only a few frames per video, and the pipeline finds and repairs its own wrong frames. "
-           "I'll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output.")
+           "We built a pipeline. A person labels only a few frames per video, and it finds and repairs its own wrong frames. "
+           "I'll go in four steps. First, how many labels a new video needs. Second, how we find wrong frames. Third, how we repair them. Fourth, what we get from the model output.")
 tb = textbox(s, Inches(0.9), Inches(2.2), Inches(11.5), Inches(2.0))
 run(tb.text_frame.paragraphs[0], Z("Mouse eye tracking with few labels per video", "每个视频只标少量帧的小鼠眼睛追踪"), 36, NAVY, bold=True)
 run(tb.text_frame.add_paragraph(), Z("a pipeline that finds and repairs its own wrong frames", "一套自己找出并修复错帧的流程"), 20, GRAY)
@@ -649,8 +649,8 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
            "**These two graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
            "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** "
            "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. "
-           "After weighting, one turn takes the video from %.1f percent down to %.1f percent. "
-           "This is an estimate from a sample, so the real number can be higher, up to about %d percent."
+           "After weighting, one turn takes the video from %.1f percent to %.1f percent. "
+           "This is an estimate from a sample, so the real number can be higher, up to %d percent."
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])))
 fig_top(s, "wrong_share_layers.png", 3.85, [
     Z("Every frame goes into one of five layers; a sample of each layer is labeled by hand (%d frames here)." % LY["checked_total"],

@@ -18,11 +18,11 @@
 
 *开场：我是谁，和谁做，标题两行，讲四步。*
 
-*看屏幕的顺序：① 名字、学校、和 Kaiwen 合作 ② 标题：只标少量帧，自己找出并修复错帧 ③ 报四步：标多少、怎么找、怎么修、得到什么。*
+*看屏幕的顺序：① 名字、学校、和 Kaiwen 合作 ② 标题：只标少量帧，自己找出并修复错帧 ③ 报四步，一步一句：第一标多少，第二怎么找，第三怎么修，第四得到什么。*
 
-**中文**：大家好，我是李志恒，明尼苏达大学的本科生，和 Kaiwen 一起做小鼠眼睛 8 个关键点的追踪。我们做了一套流程：每个视频人只标很少的帧，流程自己找出并修复错帧。我分四步讲：一个新视频要标多少帧，怎么找出错帧，怎么修，最后从模型的输出里能得到什么。
+**中文**：大家好，我是李志恒，明尼苏达大学的本科生，和 Kaiwen 一起做小鼠眼睛 8 个关键点的追踪。我们做了一套流程：每个视频人只标很少的帧，流程自己找出并修复错帧。我分四步讲。第一，一个新视频要标多少帧。第二，怎么找出错帧。第三，怎么修。第四，从模型的输出里能得到什么。
 
-**English**: Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. I work with Kaiwen on tracking eight key points of the mouse eye. We built a pipeline. A person labels only a few frames per video, and the pipeline finds and repairs its own wrong frames. I'll go in four steps: how many labels a new video needs, how we find wrong frames, how we repair them, and what we get from the model output.
+**English**: Hi everyone, I'm Zhiheng, an undergraduate from the University of Minnesota. I work with Kaiwen on tracking eight key points of the mouse eye. We built a pipeline. A person labels only a few frames per video, and it finds and repairs its own wrong frames. I'll go in four steps. First, how many labels a new video needs. Second, how we find wrong frames. Third, how we repair them. Fourth, what we get from the model output.
 
 
 ---
@@ -178,7 +178,7 @@
 
 **中文**：但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。按每一帧被标出过几次，分成五层。**这两张图以视频 15 为例。蓝柱是每一层有多大。大部分的帧，87%，从来没被标出，在最下面。****右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以我们找错帧的方法是有效的。加权之后，整段视频一圈之后从 3.2% 降到 1.2%。这是抽样估计出来的，所以真实的数字可能更高。上限大约是 6%。
 
-**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns, only as a test. The final model keeps one turn. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These two graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. After weighting, one turn takes the video from 3.2 percent down to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to about 6 percent.
+**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns, only as a test. The final model keeps one turn. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These two graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. After weighting, one turn takes the video from 3.2 percent to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to 6 percent.
 
 
 ---
