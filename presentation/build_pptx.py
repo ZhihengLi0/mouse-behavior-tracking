@@ -628,27 +628,29 @@ run(p12, "%d → %d" % (t1["wrong_before"], t1["wrong_after"]), 20, RED12, bold=
 
 # ═════════════════════════════════════════════════════════════════ 13 how many frames are still wrong
 s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="wrong_share_layers.png",
-        cue="只说一件事：按层抽样估整段；视频 %d：%.1f%% → %.1f%%；上限还有约 6%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
-        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层③ 左图：每层占视频多少，最下面 87% 从来没被标出 ④ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑤ 错帧在最上面，最下面没有，所以找错帧的方法有效 ⑥ 按大小加权：3.2% → 1.2% ⑦ 这是估计，上限约 6%。",
+        cue="先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 %d：%.1f%% → %.1f%%；上限还有约 6%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
+        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以找错帧的方法有效 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。",
         zh="但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。"
+           "我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。"
            "修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。"
            "所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。"
-           "我把所有的帧分成五层，看每一帧被标出过几次。"
+           "按每一帧被标出过几次，分成五层。"
            "**这两张图以视频 %d 为例。蓝柱是每一层有多大。大部分的帧，%d%%，从来没被标出，在最下面。**"
            "**右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**"
            "错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以我们找错帧的方法是有效的。"
-           "然后按每一层的大小加权，得到整段视频的一个数字。一圈之后，从 %.1f%% 降到 %.1f%%。"
+           "加权之后，整段视频一圈之后从 %.1f%% 降到 %.1f%%。"
            "这是抽样估计出来的，所以真实的数字可能更高。上限大约是 %d%%。"
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])),
         en="But how many frames are still wrong in the whole video? We cannot label every frame. "
-           "We ran the repair for three turns, but only as a test. Our final model keeps just one turn. "
-           "So fitting and PCA run four times: before the repair, and after each turn. "
-           "I put the frames into five layers, by how many times each was flagged. "
+           "My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. "
+           "We ran the repair for three turns, only as a test. The final model keeps one turn. "
+           "Fitting and PCA run four times, before the repair and after each turn. "
+           "That gives five layers, by how often a frame was flagged. "
            "**These two graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
            "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** "
            "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found no wrong frame. So our way of finding wrong frames works. "
-           "Then we weight each layer by its size, and get one number for the video. After one turn, it goes from %.1f percent down to %.1f percent. "
-           "This is an estimate from a sample, so the real number can be higher. The upper limit is about %d percent."
+           "After weighting, one turn takes the video from %.1f percent down to %.1f percent. "
+           "This is an estimate from a sample, so the real number can be higher, up to about %d percent."
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])))
 fig_top(s, "wrong_share_layers.png", 3.85, [
     Z("Every frame goes into one of five layers; a sample of each layer is labeled by hand (%d frames here)." % LY["checked_total"],
