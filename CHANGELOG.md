@@ -8,6 +8,26 @@ Only aggregate tables, figures, reports, and code are versioned here. Videos,
 frames, labels, model weights, and predictions stay in ignored local
 directories.
 
+## Milestones
+
+One row per phase of the project, oldest first. The same table is on the front page (`README.md`); the tables below list every tag.
+
+| phase | tag | state of | what it established |
+|---|---|---|---|
+| Training recipe | `v0.1.0`, `v0.2.0`, [`v0.3.0`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v0.3.0) | 2026-09-11 | Batch size and network chosen on a rebuilt validation split: batch 2 selected, internal and external scores agree. |
+| Active learning on one video, first label standard | `v0.4.0`, `v0.5.0`, [`v0.5.1`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v0.5.1) | 2026-09-18 | The error stays flat through 12 rounds and the three ways of picking frames are tied. One claim was retracted after an audit found a change of the metric formula (`v0.5.1`). |
+| New label standard: the pupil as an ellipse | `v0.6.0-pre-cleanup`, `v0.7.0-newstd-corner-v1`, [`v0.9.0-convention2`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v0.9.0-convention2) | 2026-09-26 | The four pupil points are the ends of the pupil ellipse; labeling convention v2; four-point rule for the pupil area; first back-test of every model on every test set. |
+| Labels per video: 19 videos of 3 mice | one tag per finished video, last [`v0.9.20-video18-plateau`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v0.9.20-video18-plateau) | 2026-10-12 | Each new video is brought to its plateau with active learning: 0 to 80 own labels per video. Adding videos does not hurt the earlier ones. |
+| Report page | [`v1.0.0-labels-per-video-report`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.0.0-labels-per-video-report) | 2026-10-23 | Every step of the experiment written up on the project page; accepted at the group meeting of 2026-10-24. |
+| Finding wrong frames | [`v1.1.0-wrong-frame-finders`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.1.0-wrong-frame-finders) | 2026-10-25 | Every signal and two trained detectors compared on held-out videos; the fitting signal on the pupil points stays the best (AUC 0.850 for frames more than 20 px off, 0.973 for more than 50 px). |
+| Automatic repair | [`v1.2.0-automatic-repair`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.2.0-automatic-repair) | 2026-10-31 | A wrong frame is a frame whose root-mean-square error over its labeled points is above 0.14 eye width. Two finders (fitting, PCA) each find 23 of 23 wrong truth frames; a flagged point moves to the second peak of its heat map only if the eye shape passes the check. |
+| Retraining loop on four videos | [`v1.3.0-retraining-loop`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.3.0-retraining-loop) | 2026-11-15 | The model is retrained on its own repaired and ordinary frames and judged on blind hand-labeled frames; every chain stopped by the fixed rule. |
+| Final loop on all 19 videos | [`v1.4.0-final-loop-all-videos`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.4.0-final-loop-all-videos) | 2026-11-28 | Turn 1 lowers the wrong frames from 266 to 88 of 629 hand-labeled check frames; turn 2 shows no effect (98 to 91 of 601). |
+| Controls and extensions | [`v1.5.0-controls-and-extensions`](https://github.com/ZhihengLi0/mouse-behavior-tracking/tree/v1.5.0-controls-and-extensions) | 2026-12-06 | The loop straight from 20 labels against active learning, whole-video estimate of the wrong share, a second network (HRNet-W32), the candidate-pool test for the repair step, literature survey. |
+| Talk for the Mitra lab | not tagged yet | in preparation | Deck, speaker script and number checks under `presentation/`. |
+
+Tags are annotated tags on `main`. From `v1.0.0` on, `v1.x.0` marks a finished phase and `v1.x.y` an addition or a correction inside it. The six `v1.x.0` tags were added on 2026-12-19, each on the last commit of its phase.
+
 ## Version tags (from v0.6.0 on)
 
 Each tag marks an audited state; `git checkout <tag>` restores the code, README and aggregate results of that moment.
@@ -15,6 +35,12 @@ Important changes (a video finished, a protocol or label-convention change, a ne
 
 | tag | date | what it marks |
 |---|---|---|
+| `v1.5.0-controls-and-extensions` | 2026-12-06 | Controls and extensions: the loop straight from 20 labels against active learning (page section 5e), whole-video estimate of the wrong share, a second network (HRNet-W32), the candidate-pool test for the repair step; `docs/` holds the literature survey, the related-work comparison and the design of the control experiment. |
+| `v1.4.0-final-loop-all-videos` | 2026-11-28 | Final loop on all 19 videos, judged on hand-labeled frames drawn once per turn: turn 1 lowers the wrong frames from 266 to 88 of 629; turn 2 shows no effect (98 to 91 of 601). Turn 3 was run on every video; its own check frames were still being labeled at this state (the turn-3 model on the turn-2 frames: 91 to 94 of 601). |
+| `v1.3.0-retraining-loop` | 2026-11-15 | Retraining loop tested on four videos (experiments 1 to 5 of page section 9.4): the model is retrained on its own repaired and ordinary frames and judged on blind hand-labeled frames; every chain stopped by the fixed rule (`results/self_training/README.md`). |
+| `v1.2.0-automatic-repair` | 2026-10-31 | Automatic find and repair on all 19 videos. Errors in units of the eye width; a wrong frame is a frame whose root-mean-square error over its labeled points is above 0.14 eye width. Two finders (fitting, PCA) each find 23 of 23 wrong truth frames. A flagged point moves to the second peak of its heat map only if the eye shape then lies inside the range of the human labels; frames that are not flagged stay untouched, nothing is smoothed over time. |
+| `v1.1.0-wrong-frame-finders` | 2026-10-25 | Finding wrong frames without labels: every signal and two trained detectors compared on held-out videos. `fit_pupil` stays the best: AUC 0.850 for frames more than 20 px off and 0.973 for more than 50 px; with 5 % of the frames flagged it finds 35 % of the frames more than 20 px off (`results/error_detector/README.md`). |
+| `v1.0.0-labels-per-video-report` | 2026-10-23 | Labels-per-video experiment reported: 19 videos of 3 mice, each brought to its plateau with active learning; every step on the project page, accepted at the group meeting of 2026-10-24, which opened the next phase (find and repair the frames that cannot be trusted). |
 | `v0.9.20-video18-plateau` | 2026-10-12 | Video 18 (Terra, 2025-10-08; the last video of the set) finished: plateau at 40 labels, 12.38 px (0 / 20 / 40 / 60 / 80 = 38.24 / 13.13 / 12.38 / 12.27 / 13.96 px; rule fired at 80; closed under the standing rule). All 19 videos are now at their plateau. |
 | `v0.9.19-video17-plateau` | 2026-10-11 | Video 17 (Terra, 2025-10-09) finished: plateau at 40 labels, 4.47 px (0 / 20 / 40 / 60 / 80 = 6.38 / 4.75 / 4.47 / 4.89 / 4.50 px; rule fired at 80; closed under the standing rule); batches 1-2 carried, 780 labels into video 18. Video 18 (the last video) started. |
 | `v0.9.18-video16-plateau` | 2026-10-10 | Video 16 (Terra, 2025-10-10) finished: plateau at 40 labels, 7.15 px (0 / 20 / 40 / 60 / 80 = 11.35 / 7.72 / 7.15 / 7.26 / 7.78 px; rule fired at 80; user decision); batches 1-2 carried, 740 labels into video 17. Video 17 started. |
