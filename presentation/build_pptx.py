@@ -561,9 +561,9 @@ s = new(Z("Retrain on the video's own frames", "用这个视频自己的帧再�
            "So right now, the training set has the original human labels, and about %s newly added model frames per video. Then we train again, with no new human labels."
            % n0(model_frames))
 fig_top(s, "loop_training_set.png", 3.45, [
-    R("Into training: every 30th frame that was never flagged, and the repaired frames that pass the shape check.",
+    Z("Into training: every 30th frame that was never flagged, and the repaired frames that pass the shape check.",
       "进训练集的帧：没被标出的帧每 30 帧取 1，加上通过形状验收的修好的帧。"),
-    R("About %s frames of the video are added, with no new human label." % n0(model_frames),
+    Z("About %s frames of the video are added, with no new human label." % n0(model_frames),
       "每个视频加入约 %s 帧，不增加人工标注。" % n0(model_frames)),
     Z("One turn: about %d hours of computer time per video." % hours, "一圈：每个视频约 %d 小时机器时间。" % hours)])
 
