@@ -98,107 +98,111 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 <div class='en'><p>So how do we define each point? <b>On the left, the pupil is an ellipse.</b> The four red points are the ends of its two axes. Sometimes the lid or the fur hides the top. Then we complete the ellipse, and still mark its top. <b>On the right are the four blue points.</b> The eyelid top and bottom are the midpoints of the two lid margins. The corners are where the two margins cross. We take the outer side of the shadow and the outer side of the reflections, because we think both are still part of the eye. The distance between the two corners is the eye width. We use it as the unit for most errors and thresholds, so the same method can carry over to other videos and mice.</p>
 </div>
 </section>
-<section class='card'><p><b>21. Backup: labels per video and error at the plateau</b></p>
+<section class='card'><p><b>21. Backup: how the error is computed</b></p>
+<div class='en'><p>The error is in pixels. For one point, it is the distance between the model and the human label. For one frame, we take the root mean square of the eight distances. For one video, we take the median over its 50 test frames, so a few frames that are far off do not change the number.</p>
+</div>
+</section>
+<section class='card'><p><b>22. Backup: labels per video and error at the plateau</b></p>
 <div class='en'><p>The same numbers as the main slide, one bar per video.</p>
 </div>
 </section>
-<section class='card'><p><b>22. Backup: a first batch of 5 or 10 labels</b></p>
+<section class='card'><p><b>23. Backup: a first batch of 5 or 10 labels</b></p>
 <div class='en'><p>Fewer labels in the first batch.</p>
 </div>
 </section>
-<section class='card'><p><b>23. Backup: error and confidence of each point</b></p>
+<section class='card'><p><b>24. Backup: error and confidence of each point</b></p>
 <div class='en'><p>Per-point error.</p>
 </div>
 </section>
-<section class='card'><p><b>24. Backup: all 23 wrong truth frames</b></p>
+<section class='card'><p><b>25. Backup: all 23 wrong truth frames</b></p>
 <div class='en'><p>Every wrong truth frame.</p>
 </div>
 </section>
-<section class='card'><p><b>25. Backup: how the finders were chosen (1), all signals</b></p>
+<section class='card'><p><b>26. Backup: how the finders were chosen (1), all signals</b></p>
 <div class='en'><p>We first compared the signals in DeepLabCut: jump, low confidence and fitting. Fitting was clearly the best. Then we tried a PCA of the eye shape, and it works just as well. The other good ones are a trained detector and combinations, which are more complex.</p>
 </div>
 </section>
-<section class='card'><p><b>26. Backup: how the finders were chosen (2), why both</b></p>
+<section class='card'><p><b>27. Backup: how the finders were chosen (2), why both</b></p>
 <div class='en'><p>They look at different things, so each one misses some wrong frames. Fitting looks at time, so it misses frames where the points move together and stay there. The PCA looks at shape, so it misses frames where the shape still looks normal. Missing a wrong frame is worse than flagging a right one, because a flagged right frame is at most not used for training. So we take the union.</p>
 </div>
 </section>
-<section class='card'><p><b>27. Backup: the PCA with few labels</b></p>
+<section class='card'><p><b>28. Backup: the PCA with few labels</b></p>
 <div class='en'><p>The PCA learns from the human labels, so we were worried about few labels. With a fixed threshold that was a real problem. With a threshold relative to the video&#x27;s own median, it is stable. And fitting needs no labels at all.</p>
 </div>
 </section>
-<section class='card'><p><b>28. Backup: how the shape check works</b></p>
+<section class='card'><p><b>29. Backup: how the shape check works</b></p>
 <div class='en'><p>The shape check has two parts. The pupil points are checked against the corners and eyelids of the same frame. The corners are checked against the whole video, and the eyelids against the corners.</p>
 </div>
 </section>
-<section class='card'><p><b>29. Backup: acceptance checks compared</b></p>
+<section class='card'><p><b>30. Backup: acceptance checks compared</b></p>
 <div class='en'><p>How the shape check was chosen.</p>
 </div>
 </section>
-<section class='card'><p><b>30. Backup: repairs checked by eye</b></p>
+<section class='card'><p><b>31. Backup: repairs checked by eye</b></p>
 <div class='en'><p>Check by eye on the whole videos.</p>
 </div>
 </section>
-<section class='card'><p><b>31. Backup: more repair examples</b></p>
+<section class='card'><p><b>32. Backup: more repair examples</b></p>
 <div class='en'><p>Examples.</p>
 </div>
 </section>
-<section class='card'><p><b>32. Backup: three turns of the loop, all 19 videos</b></p>
+<section class='card'><p><b>33. Backup: three turns of the loop, all 19 videos</b></p>
 <div class='en'><p>In turn 1, 191 wrong frames became right, and 13 right frames became wrong. Turn 1 reduces wrong frames; turn 2: no effect seen; turn 3: not judged yet.</p>
 </div>
 </section>
-<section class='card'><p><b>33. Backup: the hand-labeled frames, three sets</b></p>
+<section class='card'><p><b>34. Backup: the hand-labeled frames, three sets</b></p>
 <div class='en'><p>Three sets of hand-labeled frames. None of them is ever trained on.</p>
 </div>
 </section>
-<section class='card'><p><b>34. Backup: how the check frames were drawn</b></p>
+<section class='card'><p><b>35. Backup: how the check frames were drawn</b></p>
 <div class='en'><p>One draw per video after turn 2, in five layers by which models flag the frame.</p>
 </div>
 </section>
-<section class='card'><p><b>35. Backup: how the whole-video sample was drawn</b></p>
+<section class='card'><p><b>36. Backup: how the whole-video sample was drawn</b></p>
 <div class='en'><p>One random sample per video after all three turns, labeled once and reused for every model.</p>
 </div>
 </section>
-<section class='card'><p><b>36. Backup: how a closed eye is recognised in the repair</b></p>
+<section class='card'><p><b>37. Backup: how a closed eye is recognised in the repair</b></p>
 <div class='en'><p>In the repair, an eye counts as closed when the pupil cannot be seen. We measure this with the confidence of the four pupil points, not with the eyelid distance, because at this stage the eyelid points themselves can be wrong.</p>
 </div>
 </section>
-<section class='card'><p><b>37. Backup: which frames go into training, two turns</b></p>
+<section class='card'><p><b>38. Backup: which frames go into training, two turns</b></p>
 <div class='en'><p>Repaired frames alone are effective; the three versions are close.</p>
 </div>
 </section>
-<section class='card'><p><b>38. Backup: 20 labels and the loop against the plateau, four models</b></p>
+<section class='card'><p><b>39. Backup: 20 labels and the loop against the plateau, four models</b></p>
 <div class='en'><p>The four models that the comparison is about.</p>
 </div>
 </section>
-<section class='card'><p><b>39. Backup: moving the 14% line</b></p>
+<section class='card'><p><b>40. Backup: moving the 14% line</b></p>
 <div class='en'><p>What if we move the line? Here we only move the line. The flagged frames stay the same. On the left are the frames each model flags, and the curve shows how many of them are above the line. The black curve is before the loop, the colored curves are after it. The black curve stays on top, so after the loop, fewer of the flagged frames are above it. On the right are the frames we did not flag. Near our line, almost none of them is above it, so we do not miss much. Both results stay the same if we move the line a little.</p>
 </div>
 </section>
-<section class='card'><p><b>40. Backup: next step, more candidate positions</b></p>
+<section class='card'><p><b>41. Backup: next step, more candidate positions</b></p>
 <div class='en'><p>Only the repair step changes; no training and no new labels. Not yet run on whole videos.</p>
 </div>
 </section>
-<section class='card'><p><b>41. Backup: how the four signals are calculated</b></p>
+<section class='card'><p><b>42. Backup: how the four signals are calculated</b></p>
 <div class='en'><p>All four come from the eight points of the same frame. The pupil area is the area of the ellipse: pi over four, times the width, times the height. The eye opening is the distance between the two eyelid points. The confidence is the lowest one of the four pupil points. The position is the center of the pupil.</p>
 </div>
 </section>
-<section class='card'><p><b>42. Backup: 30 seconds of the traces</b></p>
+<section class='card'><p><b>43. Backup: 30 seconds of the traces</b></p>
 <div class='en'><p>A blink frame by frame, no smoothing.</p>
 </div>
 </section>
-<section class='card'><p><b>43. Backup: pupil area, four points or three</b></p>
+<section class='card'><p><b>44. Backup: pupil area, four points or three</b></p>
 <div class='en'><p>The top point is the hardest point, but we still need it. With three points, we measure half of the height and double it. So if a point is 5 pixels off, the height is 10 pixels off. So four points are better.</p>
 </div>
 </section>
-<section class='card'><p><b>44. Backup: how the open / not open threshold was chosen</b></p>
+<section class='card'><p><b>45. Backup: how the open / not open threshold was chosen</b></p>
 <div class='en'><p>We did it in two steps. First, I judged 226 frames by eye, without seeing any number. The two groups separate, so we put the line at 35 percent of the eye width. Then I judged 81 new frames, from other videos, and tested the same line. It is right on 91 percent of them.</p>
 </div>
 </section>
-<section class='card'><p><b>45. Backup: related work</b></p>
+<section class='card'><p><b>46. Backup: related work</b></p>
 <div class='en'><p>Every part of the pipeline exists somewhere. DeepLabCut has rules to pick suspicious frames, but a person relabels them. DeepFly3D takes several heat-map peaks and retrains on corrected frames. But it needs seven cameras, and people still corrected about six thousand frames by hand. The Lightning Pose group retrains on confident frames, but with several cameras and smoothing over time. Pupil tools delete or smooth the bad frames. Ours is the last row: one camera, no smoothing, and no person in the repair step. We did not find identical work. It is a new combination, not a new idea. We also did not find a paper that compares active learning with automatic repair on the same videos.</p>
 </div>
 </section>
-<section class='card'><p><b>46. Backup: where the 0.3 to 2.9% comes from</b></p>
+<section class='card'><p><b>47. Backup: where the 0.3 to 2.9% comes from</b></p>
 <div class='en'><p>We did the same calculation as on slide 13 for four videos. The pink bars are after one turn. The lowest one is video 17, 0.3 percent, and the highest one is video 10, 2.9 percent. That is the range. In video 10, we found one wrong frame in the stable layer. This layer is 94 percent of the video, so this one frame adds 1.3 points. That is why the estimate is still an open question.</p>
 </div>
 </section>

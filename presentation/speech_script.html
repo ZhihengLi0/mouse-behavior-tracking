@@ -154,107 +154,111 @@ code { font-family: monospace; font-size: 11pt; background: #EEE; padding: 0 3px
 <p>中文：每个点怎么定义？<b>左边，瞳孔是一个椭圆。</b>四个红点是它两条轴的端点。有时候眼睑或毛挡住了最上面，我们就把椭圆补全，仍然标它的最高点。<b>右边是四个蓝点。</b>上、下眼睑点是两条眼睑边缘的中点。眼角是两条边缘相交的地方。我们取阴影的外侧和反光的外侧，因为我们认为这两处仍然是眼睛的一部分。两个眼角之间的距离就是眼宽。大部分误差和阈值用它做单位，这样同一套方法可以用到其他视频和小鼠上。</p>
 <p>English: So how do we define each point? <b>On the left, the pupil is an ellipse.</b> The four red points are the ends of its two axes. Sometimes the lid or the fur hides the top. Then we complete the ellipse, and still mark its top. <b>On the right are the four blue points.</b> The eyelid top and bottom are the midpoints of the two lid margins. The corners are where the two margins cross. We take the outer side of the shadow and the outer side of the reflections, because we think both are still part of the eye. The distance between the two corners is the eye width. We use it as the unit for most errors and thresholds, so the same method can carry over to other videos and mice.</p>
 </section>
-<section class='card'><p><b>21. Backup: labels per video and error at the plateau</b></p>
+<section class='card'><p><b>21. Backup: how the error is computed</b></p>
+<p>中文：误差的单位是像素。一个点的误差，是模型的位置和人工标注之间的距离。一帧的误差，是 8 个距离的均方根。一个视频的误差，是它 50 张测试帧的中位数，所以少数几张偏得很远的帧不会改变这个数。</p>
+<p>English: The error is in pixels. For one point, it is the distance between the model and the human label. For one frame, we take the root mean square of the eight distances. For one video, we take the median over its 50 test frames, so a few frames that are far off do not change the number.</p>
+</section>
+<section class='card'><p><b>22. Backup: labels per video and error at the plateau</b></p>
 <p>中文：和正片同样的数字，每个视频一根柱。</p>
 <p>English: The same numbers as the main slide, one bar per video.</p>
 </section>
-<section class='card'><p><b>22. Backup: a first batch of 5 or 10 labels</b></p>
+<section class='card'><p><b>23. Backup: a first batch of 5 or 10 labels</b></p>
 <p>中文：第一批少标一些。</p>
 <p>English: Fewer labels in the first batch.</p>
 </section>
-<section class='card'><p><b>23. Backup: error and confidence of each point</b></p>
+<section class='card'><p><b>24. Backup: error and confidence of each point</b></p>
 <p>中文：每个点的误差。</p>
 <p>English: Per-point error.</p>
 </section>
-<section class='card'><p><b>24. Backup: all 23 wrong truth frames</b></p>
+<section class='card'><p><b>25. Backup: all 23 wrong truth frames</b></p>
 <p>中文：所有错的真值帧。</p>
 <p>English: Every wrong truth frame.</p>
 </section>
-<section class='card'><p><b>25. Backup: how the finders were chosen (1), all signals</b></p>
+<section class='card'><p><b>26. Backup: how the finders were chosen (1), all signals</b></p>
 <p>中文：我们先比了 DeepLabCut 自带的信号：jump、低置信度和 fitting，fitting 明显最好。后来试了眼睛形状的 PCA，效果一样好。另外两种好的是专门训练的检测器和几种信号的组合，都更复杂。</p>
 <p>English: We first compared the signals in DeepLabCut: jump, low confidence and fitting. Fitting was clearly the best. Then we tried a PCA of the eye shape, and it works just as well. The other good ones are a trained detector and combinations, which are more complex.</p>
 </section>
-<section class='card'><p><b>26. Backup: how the finders were chosen (2), why both</b></p>
+<section class='card'><p><b>27. Backup: how the finders were chosen (2), why both</b></p>
 <p>中文：它们看的东西不同，所以各自都会漏。fitting 看时间，几个点一起偏过去并停在那里，它就看不出来。PCA 看形状，形状还像正常的，它就看不出来。漏掉一张错帧，比误标一张对的更糟：误标最多是这一帧不进训练。所以取并集。</p>
 <p>English: They look at different things, so each one misses some wrong frames. Fitting looks at time, so it misses frames where the points move together and stay there. The PCA looks at shape, so it misses frames where the shape still looks normal. Missing a wrong frame is worse than flagging a right one, because a flagged right frame is at most not used for training. So we take the union.</p>
 </section>
-<section class='card'><p><b>27. Backup: the PCA with few labels</b></p>
+<section class='card'><p><b>28. Backup: the PCA with few labels</b></p>
 <p>中文：PCA 是从人工标注里学的，所以我们担心标注太少。用固定阈值时，这确实是个问题。改成相对这个视频自己中位数的阈值，就稳定了。而且 fitting 完全不需要标注。</p>
 <p>English: The PCA learns from the human labels, so we were worried about few labels. With a fixed threshold that was a real problem. With a threshold relative to the video&#x27;s own median, it is stable. And fitting needs no labels at all.</p>
 </section>
-<section class='card'><p><b>28. Backup: how the shape check works</b></p>
+<section class='card'><p><b>29. Backup: how the shape check works</b></p>
 <p>中文：形状检查分两部分。瞳孔的点对照同一帧的眼角和眼睑来检查。眼角对照整个视频来检查，眼睑对照眼角来检查。</p>
 <p>English: The shape check has two parts. The pupil points are checked against the corners and eyelids of the same frame. The corners are checked against the whole video, and the eyelids against the corners.</p>
 </section>
-<section class='card'><p><b>29. Backup: acceptance checks compared</b></p>
+<section class='card'><p><b>30. Backup: acceptance checks compared</b></p>
 <p>中文：形状验收是怎么选的。</p>
 <p>English: How the shape check was chosen.</p>
 </section>
-<section class='card'><p><b>30. Backup: repairs checked by eye</b></p>
+<section class='card'><p><b>31. Backup: repairs checked by eye</b></p>
 <p>中文：整段视频上的人眼核对。</p>
 <p>English: Check by eye on the whole videos.</p>
 </section>
-<section class='card'><p><b>31. Backup: more repair examples</b></p>
+<section class='card'><p><b>32. Backup: more repair examples</b></p>
 <p>中文：例子。</p>
 <p>English: Examples.</p>
 </section>
-<section class='card'><p><b>32. Backup: three turns of the loop, all 19 videos</b></p>
+<section class='card'><p><b>33. Backup: three turns of the loop, all 19 videos</b></p>
 <p>中文：第一圈里，191 帧从错变对，13 帧从对变错。第一圈减少错帧；第二圈没看到效果；第三圈还不能判断。</p>
 <p>English: In turn 1, 191 wrong frames became right, and 13 right frames became wrong. Turn 1 reduces wrong frames; turn 2: no effect seen; turn 3: not judged yet.</p>
 </section>
-<section class='card'><p><b>33. Backup: the hand-labeled frames, three sets</b></p>
+<section class='card'><p><b>34. Backup: the hand-labeled frames, three sets</b></p>
 <p>中文：三套人工标注的帧，都从不用于训练。</p>
 <p>English: Three sets of hand-labeled frames. None of them is ever trained on.</p>
 </section>
-<section class='card'><p><b>34. Backup: how the check frames were drawn</b></p>
+<section class='card'><p><b>35. Backup: how the check frames were drawn</b></p>
 <p>中文：每个视频在第 2 圈之后抽一次，按哪些模型标出这一帧分五层。</p>
 <p>English: One draw per video after turn 2, in five layers by which models flag the frame.</p>
 </section>
-<section class='card'><p><b>35. Backup: how the whole-video sample was drawn</b></p>
+<section class='card'><p><b>36. Backup: how the whole-video sample was drawn</b></p>
 <p>中文：每个视频在三圈都跑完后随机抽一次，标一次，所有模型共用。</p>
 <p>English: One random sample per video after all three turns, labeled once and reused for every model.</p>
 </section>
-<section class='card'><p><b>36. Backup: how a closed eye is recognised in the repair</b></p>
+<section class='card'><p><b>37. Backup: how a closed eye is recognised in the repair</b></p>
 <p>中文：修复里，瞳孔看不见才算闭眼。用瞳孔四个点的置信度判断，不用眼睑的距离，因为这时候眼睑的点本身可能是错的。</p>
 <p>English: In the repair, an eye counts as closed when the pupil cannot be seen. We measure this with the confidence of the four pupil points, not with the eyelid distance, because at this stage the eyelid points themselves can be wrong.</p>
 </section>
-<section class='card'><p><b>37. Backup: which frames go into training, two turns</b></p>
+<section class='card'><p><b>38. Backup: which frames go into training, two turns</b></p>
 <p>中文：只放修好的帧就有效；三个版本接近。</p>
 <p>English: Repaired frames alone are effective; the three versions are close.</p>
 </section>
-<section class='card'><p><b>38. Backup: 20 labels and the loop against the plateau, four models</b></p>
+<section class='card'><p><b>39. Backup: 20 labels and the loop against the plateau, four models</b></p>
 <p>中文：比较所涉及的四个模型。</p>
 <p>English: The four models that the comparison is about.</p>
 </section>
-<section class='card'><p><b>39. Backup: moving the 14% line</b></p>
+<section class='card'><p><b>40. Backup: moving the 14% line</b></p>
 <p>中文：如果移动这条线呢？这里只移动线，被标出的帧不变。左边是每个模型自己标出的帧，曲线是其中有多少超过这条线。黑线是循环之前，彩色线是循环之后。黑线一直在最上面，说明循环之后，标出的帧里超过线的更少。右边是没被标出的帧，在我们这条线附近几乎没有超过线的，所以漏掉的很少。线稍微移动，这两个结果都不变。</p>
 <p>English: What if we move the line? Here we only move the line. The flagged frames stay the same. On the left are the frames each model flags, and the curve shows how many of them are above the line. The black curve is before the loop, the colored curves are after it. The black curve stays on top, so after the loop, fewer of the flagged frames are above it. On the right are the frames we did not flag. Near our line, almost none of them is above it, so we do not miss much. Both results stay the same if we move the line a little.</p>
 </section>
-<section class='card'><p><b>40. Backup: next step, more candidate positions</b></p>
+<section class='card'><p><b>41. Backup: next step, more candidate positions</b></p>
 <p>中文：只改了修复这一步；没有训练，没有新标注。还没有在整段视频上跑。</p>
 <p>English: Only the repair step changes; no training and no new labels. Not yet run on whole videos.</p>
 </section>
-<section class='card'><p><b>41. Backup: how the four signals are calculated</b></p>
+<section class='card'><p><b>42. Backup: how the four signals are calculated</b></p>
 <p>中文：四个量都来自同一帧的八个点。瞳孔面积是椭圆的面积：四分之 π，乘宽，乘高。睁眼高度是两个眼睑点之间的距离。置信度取四个瞳孔点里最低的一个。位置是瞳孔的中心。</p>
 <p>English: All four come from the eight points of the same frame. The pupil area is the area of the ellipse: pi over four, times the width, times the height. The eye opening is the distance between the two eyelid points. The confidence is the lowest one of the four pupil points. The position is the center of the pupil.</p>
 </section>
-<section class='card'><p><b>42. Backup: 30 seconds of the traces</b></p>
+<section class='card'><p><b>43. Backup: 30 seconds of the traces</b></p>
 <p>中文：逐帧看一次眨眼，没有平滑。</p>
 <p>English: A blink frame by frame, no smoothing.</p>
 </section>
-<section class='card'><p><b>43. Backup: pupil area, four points or three</b></p>
+<section class='card'><p><b>44. Backup: pupil area, four points or three</b></p>
 <p>中文：上点是最难标的点，但还是需要它。只用三个点，是量一半的高度再乘 2。所以点偏 5 个像素，高度就差 10 个像素。所以四个点更好。</p>
 <p>English: The top point is the hardest point, but we still need it. With three points, we measure half of the height and double it. So if a point is 5 pixels off, the height is 10 pixels off. So four points are better.</p>
 </section>
-<section class='card'><p><b>44. Backup: how the open / not open threshold was chosen</b></p>
+<section class='card'><p><b>45. Backup: how the open / not open threshold was chosen</b></p>
 <p>中文：我们分两步做的。第一步，我用眼睛判断了 226 帧，判断的时候看不到任何数字。两群能分开，所以线画在眼宽的 35%。第二步，我又判断了别的视频的 81 张新帧，用同一条线检验，91% 是对的。</p>
 <p>English: We did it in two steps. First, I judged 226 frames by eye, without seeing any number. The two groups separate, so we put the line at 35 percent of the eye width. Then I judged 81 new frames, from other videos, and tested the same line. It is right on 91 percent of them.</p>
 </section>
-<section class='card'><p><b>45. Backup: related work</b></p>
+<section class='card'><p><b>46. Backup: related work</b></p>
 <p>中文：流程里的每一部分都有人做过。DeepLabCut 有挑可疑帧的规则，但这些帧要人重新标。DeepFly3D 取热图的多个峰，并用修正过的帧再训练，但它需要七台相机，而且仍然有大约六千帧是人手改的。Lightning Pose 那个组用可信的帧再训练，但用了多台相机和时间平滑。瞳孔工具把坏帧删掉，或者平滑掉。最后一行是我们：只有一台相机，不做平滑，修复这一步没有人参与。我们没有找到完全一样的工作。这是一个新的组合，不是一个新的想法。</p>
 <p>English: Every part of the pipeline exists somewhere. DeepLabCut has rules to pick suspicious frames, but a person relabels them. DeepFly3D takes several heat-map peaks and retrains on corrected frames. But it needs seven cameras, and people still corrected about six thousand frames by hand. The Lightning Pose group retrains on confident frames, but with several cameras and smoothing over time. Pupil tools delete or smooth the bad frames. Ours is the last row: one camera, no smoothing, and no person in the repair step. We did not find identical work. It is a new combination, not a new idea. We also did not find a paper that compares active learning with automatic repair on the same videos.</p>
 </section>
-<section class='card'><p><b>46. Backup: where the 0.3 to 2.9% comes from</b></p>
+<section class='card'><p><b>47. Backup: where the 0.3 to 2.9% comes from</b></p>
 <p>中文：对四个视频做了和第 13 页一样的计算。粉色是一圈之后。最低是视频 17，0.3%，最高是视频 10，2.9%，这就是这个范围。视频 10 的稳定层里找到了一张错帧。这一层占视频的 94%，所以这一张就加了 1.3 个百分点。这也是为什么怎么估计还是一个没解决的问题。</p>
 <p>English: We did the same calculation as on slide 13 for four videos. The pink bars are after one turn. The lowest one is video 17, 0.3 percent, and the highest one is video 10, 2.9 percent. That is the range. In video 10, we found one wrong frame in the stable layer. This layer is 94 percent of the video, so this one frame adds 1.3 points. That is why the estimate is still an open question.</p>
 </section>

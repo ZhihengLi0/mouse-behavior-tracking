@@ -897,6 +897,21 @@ backup("how each point is defined", "每个点怎么定义", "point_definitions.
            "**右边是四个蓝点。**上、下眼睑点是两条眼睑边缘的中点。眼角是两条边缘相交的地方。"
            "我们取阴影的外侧和反光的外侧，因为我们认为这两处仍然是眼睛的一部分。"
            "两个眼角之间的距离就是眼宽。大部分误差和阈值用它做单位，这样同一套方法可以用到其他视频和小鼠上。")
+EX = st["error_example"]
+backup("how the error is computed", "误差怎么算的", "error_example.png",
+       [Z("Frames: the video's %d test frames, labeled by hand, never used in training. Example: video %d at its plateau."
+          % (EX["test_frames"], EX["video"]),
+          "用的帧：这个视频的 %d 张测试帧，人工标注，从不进训练。例子：视频 %d，平台点的模型。" % (EX["test_frames"], EX["video"])),
+        Z("One point: the distance in pixels between the model and the human label. One frame: the root mean square of the distances of its labeled points (at most %d)."
+          % EX["points"],
+          "一个点：模型的位置和人工标注之间的距离（像素）。一帧：这一帧里已标注的点（最多 %d 个）距离的均方根。" % EX["points"]),
+        Z("One video, one model: the median over the test frames. This is the y-axis of the main slide.",
+          "一个视频、一个模型：测试帧的中位数。这就是正片的纵坐标。")],
+       h=4.0, note_en="The error is in pixels. For one point, it is the distance between the model and the human label. "
+                       "For one frame, we take the root mean square of the eight distances. "
+                       "For one video, we take the median over its 50 test frames, so a few frames that are far off do not change the number.",
+       note_zh="误差的单位是像素。一个点的误差，是模型的位置和人工标注之间的距离。一帧的误差，是 8 个距离的均方根。"
+               "一个视频的误差，是它 50 张测试帧的中位数，所以少数几张偏得很远的帧不会改变这个数。")
 backup("labels per video and error at the plateau", "每个视频的标注数和平台点的误差", "labels_to_plateau.png",
        [Z("Left: labels of each video at its plateau; %d of %d videos need 40 or fewer. Colour = mouse." % (LB["videos_le_40"], D["videos"]),
           "左：每个视频到平台点时的标注数；%d 个视频里 %d 个不超过 40 帧。颜色 = 小鼠。" % (D["videos"], LB["videos_le_40"])),
@@ -1327,7 +1342,8 @@ CHOSE1, CHOSE2, FEWPCA = "how the finders were chosen (1), all signals", "how th
 QUESTIONS = {                                   # main slide title (start) -> questions (button text, backup slide) and page figure
     "Data and the eight": ([(Z("How is each point defined?", "每个点怎么定义？"), "how each point is defined")], None),
     "The pipeline": ([(Z("Model settings", "模型设置"), "model and settings"), (Z("Why ResNet-50", "为什么用 ResNet-50"), "backbone")], None),
-    "Labels needed": ([(Z("Numbers of each video", "每个视频的数字"), "labels per video and error at the plateau"),
+    "Labels needed": ([(Z("Error formula", "误差怎么算的"), "how the error is computed"),
+                       (Z("Numbers of each video", "每个视频的数字"), "labels per video and error at the plateau"),
                        (Z("Only 5 or 10 labels?", "只标 5 或 10 帧？"), "a first batch of 5 or 10 labels"),
                        (Z("Which point is the hardest?", "哪个点最难？"), "error and confidence of each point")], "5-4"),
     "Do new videos hurt": ([(Z("Numbers of each video", "每个视频的数字"), "labels per video and error at the plateau")], "7-1"),

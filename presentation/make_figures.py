@@ -702,5 +702,78 @@ fig.savefig(os.path.join(FIG, "spotcheck_review_talk.png"), dpi=150)
 plt.close(fig)
 # end of the check-by-eye figure
 
+# how the error is computed: a worked example for the backup slide of "Labels needed per new video". One real test frame of video 1
+# with the model at its plateau (20 labels of video 1): the 8 distances, their root mean square (the frame), the median of 50 frames.
+# Same numbers as training-data/eval/x020_step01_final/per_frame_errors.csv, which scale_step.py::evaluate wrote; nothing is recomputed
+# with another formula.
+import glob as _glob
+import cv2 as _cv2
+_U = os.path.join(ROOT, "v2_new_pupil_top_video_scaling", "1_20251031_Pluto_spont_1", "training-data")
+_EV = os.path.join(_U, "eval", "x020_step01_final")
+_per = pd.read_csv(os.path.join(_EV, "per_frame_errors.csv"), index_col=0)
+_BP = ["pupil_top", "pupil_bottom", "pupil_left", "pupil_right", "eyelid_top", "eyelid_bottom", "eye_nasal_corner", "eye_temporal_corner"]
+_NM = ["pupil top", "pupil bottom", "pupil left", "pupil right", "eyelid top", "eyelid bottom", "nasal corner", "temporal corner"]
+_e = _per[[b + "_error_px" for b in _BP]]
+_fr = np.sqrt((_e ** 2).mean(axis=1))                       # frame error, as in evaluate()
+_med = float(_fr.median())
+_ex = (_fr - _med).abs().idxmin()                           # the test frame nearest the median
+assert abs(_med - st["labels"]["pluto_first"]["plateau_px"]) < 0.01, _med
+_gt = pd.read_hdf(_glob.glob(os.path.join(_U, "labels", "test50", "CollectedData_*.h5"))[0])
+_gt.index = [i[-1] if isinstance(i, tuple) else os.path.basename(i) for i in _gt.index]
+_gt.columns = pd.MultiIndex.from_tuples([(c[-2], c[-1]) for c in _gt.columns])
+_pr = pd.read_hdf(_glob.glob(os.path.join(_EV, "image_predictions_*.h5"))[0])
+_pr.index = [i[-1] if isinstance(i, tuple) else os.path.basename(str(i)) for i in _pr.index]
+_pr.columns = pd.MultiIndex.from_tuples([(c[-2], c[-1]) for c in _pr.columns])
+_G = np.array([[_gt.loc[_ex, (b, "x")], _gt.loc[_ex, (b, "y")]] for b in _BP], float)
+_P = np.array([[_pr.loc[_ex, (b, "x")], _pr.loc[_ex, (b, "y")]] for b in _BP], float)
+_d = np.hypot(*(_P - _G).T)
+assert np.allclose(_d, _e.loc[_ex].to_numpy(), atol=0.01)
+_img = _cv2.imread(os.path.join(_U, "labels", "test50", _ex), 0)
+_lo, _hi = np.percentile(_img, (1, 99.5))
+_img = (np.clip((_img.astype(float) - _lo) / (_hi - _lo), 0, 1) ** 0.6 * 255).astype(np.uint8)
+_all = np.vstack([_G, _P]); _c = (_all.min(0) + _all.max(0)) / 2; _w = max(np.ptp(_all[:, 0]) + 110, (np.ptp(_all[:, 1]) + 110) * 1.25)
+_x0, _x1, _y0, _y1 = _c[0] - _w / 2, _c[0] + _w / 2, _c[1] - _w * 0.5, _c[1] + _w * 0.5
+fig = plt.figure(figsize=(17.5, 5.9))
+gs = fig.add_gridspec(1, 3, width_ratios=[1.2, 1.0, 1.05], wspace=0.42)
+ax = fig.add_subplot(gs[0])
+ax.imshow(_img, cmap="gray", vmin=0, vmax=255)
+for g_, p_ in zip(_G, _P):
+    ax.plot([g_[0], p_[0]], [g_[1], p_[1]], color="#ffd84d", lw=2.2, zorder=3)
+ax.plot(_G[:, 0], _G[:, 1], "o", mfc="none", mec="#35c9f0", ms=11, mew=2.2, zorder=4, label="human label")
+ax.plot(_P[:, 0], _P[:, 1], "x", color="#ff4d4d", ms=10, mew=2.4, zorder=5, label="model")
+ax.set_xlim(_x0, _x1); ax.set_ylim(_y1, _y0); ax.set_xticks([]); ax.set_yticks([])
+for sp in ax.spines.values():
+    sp.set_visible(False)
+ax.legend(loc="upper left", fontsize=13, frameon=True, facecolor="black", edgecolor="none", labelcolor="white", framealpha=0.6, handletextpad=0.3)
+ax.set_title("1. One point: distance between\nthe model and the human label", loc="left", fontsize=17, color=NAVY, weight="bold")
+ax = fig.add_subplot(gs[1])
+_yy = np.arange(8)[::-1]
+ax.barh(_yy, _d, color=BLUE, height=0.62)
+for y_, v_ in zip(_yy, _d):
+    ax.text(v_ + 0.4, y_, "%.1f" % v_, va="center", fontsize=14, color=DARK, zorder=6, bbox=dict(fc="white", ec="none", pad=1.5))
+ax.set_yticks(_yy); ax.set_yticklabels(_NM, fontsize=14)
+_rms = float(_fr[_ex])
+ax.axvline(_rms, color=RED, lw=2, ls="--")
+ax.text(_rms + 0.5, 9.35, "root mean square\n= %.1f px" % _rms, color=RED, fontsize=14, weight="bold", va="top")
+ax.set_xlim(0, max(_d.max(), _rms) * 1.75); ax.set_ylim(-0.6, 9.5); ax.set_xlabel("distance, px", fontsize=15); ax.tick_params(axis="x", labelsize=13)
+ax.set_title("2. One frame: root mean square\nof its 8 distances", loc="left", fontsize=17, color=NAVY, weight="bold")
+ax = fig.add_subplot(gs[2])
+_s = _fr.sort_values(); _rk = np.arange(1, len(_s) + 1)
+ax.plot(_rk, _s.to_numpy(), "o", color=LIGHT, mec=GRAY, ms=7, mew=0.8)
+_k = int(np.where(_s.index == _ex)[0][0])
+ax.plot(_rk[_k], _s.iloc[_k], "o", color=RED, ms=11, mec="white", mew=1.2, zorder=5)
+ax.annotate("this frame", (_rk[_k], _s.iloc[_k]), xytext=(-12, 34), textcoords="offset points", color=RED, fontsize=14, weight="bold", ha="right",
+            arrowprops=dict(arrowstyle="-", color=RED, lw=1.2))
+ax.axhline(_med, color=RED, lw=2, ls="--")
+ax.text(len(_s) + 0.5, _med * 0.86, "median = %.1f px" % _med, color=RED, fontsize=14, weight="bold", ha="right", va="top")
+ax.set_yscale("log"); ax.set_yticks([5, 10, 20, 50, 100]); ax.set_yticklabels(["5", "10", "20", "50", "100"]); ax.minorticks_off()
+ax.set_ylim(min(3, _s.min() * 0.8), max(60, _s.max() * 1.3))
+ax.set_xlabel("the %d test frames of video 1, sorted" % len(_s), fontsize=15); ax.set_ylabel("frame error, px (log scale)", fontsize=15); ax.tick_params(labelsize=13)
+ax.set_title("3. One video: median over\nits %d test frames" % len(_s), loc="left", fontsize=17, color=NAVY, weight="bold")
+save(fig, "error_example.png")
+st["error_example"] = {"video": 1, "frame": _ex, "points": 8, "frame_error_px": round(_rms, 2), "median_px": round(_med, 2), "test_frames": int(len(_s)),
+                       "distances_px": [round(float(v), 1) for v in _d]}
+# end of the error example
+
 json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_ascii=False)
 print("done")

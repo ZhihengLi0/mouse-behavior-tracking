@@ -630,5 +630,23 @@
   "open_called_closed": 5,
   "open_total": 46,
   "opening_best_right_pct": 61
+ },
+ "error_example": {
+  "video": 1,
+  "frame": "img067208.png",
+  "points": 8,
+  "frame_error_px": 10.36,
+  "median_px": 10.37,
+  "test_frames": 50,
+  "distances_px": [
+   9.5,
+   11.5,
+   13.8,
+   8.2,
+   10.8,
+   12.5,
+   3.8,
+   9.4
+  ]
  }
 }
