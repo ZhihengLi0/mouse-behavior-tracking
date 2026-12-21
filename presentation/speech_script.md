@@ -1,8 +1,8 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1220 秒（20.3 分钟，2270 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1025 秒（17.1 分钟，1914 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1245 秒（20.8 分钟，2324 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1050 秒（17.5 分钟，1968 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1220 s (2270 words). 15-minute version: skip the 3 slides marked ★, about 1025 s (1914 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1245 s (2324 words). 15-minute version: skip the 3 slides marked ★, about 1050 s (1968 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
@@ -10,7 +10,7 @@
 
 脱稿的办法：每一页的话都按屏幕上的顺序讲（标题 → 图 → 要点从上到下 → 最后一句结论），讲稿里的每句话在屏幕上都有对应的东西。每页的“看屏幕的顺序”就是这一页的提纲：眼睛按这个顺序看屏幕，看到哪里说哪里。
 
-时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 110，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 70，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 100；合计约 1220 秒（不含 ★：1025 秒）。
+时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 110，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 70，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 125；合计约 1245 秒（不含 ★：1050 秒）。
 
 ---
 
@@ -222,15 +222,15 @@
 
 ---
 
-## Slide 17: Summary, open questions and next steps（约 100 秒）
+## Slide 17: Summary, open questions and next steps（约 125 秒）
 
-*三点总结，两个问题，两个下一步。最后说 Thank you。*
+*三点总结，两个问题，三个下一步。最后说 Thank you。*
 
-*看屏幕的顺序：左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面两个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进。最后说 Thank you。*
+*看屏幕的顺序：左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面三个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进 ⑧ 我自己的想法，还没测试：主动学习和修复现在是分开的两步，放进同一个循环（标 20 帧 → 修复一圈 → 重复），每一轮都有新标注，错帧可能进一步下降。最后说 Thank you。*
 
-**中文**：总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。第二，自动修复。在我们查过的四个视频上，一圈之后还有 0.3% 到 2.9% 的帧是错的。第三，模型输出。每一帧都能得到四个信号。还有两个没解决的问题。第一，闭眼的帧没有被修复。第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。下一步我有两个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置。我们现在只取第二个峰，所以可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。我们的初步测试已经看到了改进。第二个想法是 Kaiwen 提出的。训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。谢谢大家，欢迎提问。
+**中文**：总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。第二，自动修复。在我们查过的四个视频上，一圈之后还有 0.3% 到 2.9% 的帧是错的。第三，模型输出。每一帧都能得到四个信号。还有两个没解决的问题。第一，闭眼的帧没有被修复。第二，怎么用很少的标注，准确地估计整段视频里有多少错帧？现在一两张错帧就能让结果变很多。下一步我有三个想法。第一个是受一篇文章 DeepFly3D 的启发。他们取好几个候选位置。我们现在只取第二个峰，所以可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。我们的初步测试已经看到了改进。第二个想法是 Kaiwen 提出的。训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。第三个是我自己的想法，还没有测试。现在主动学习和修复是分开的两步。我们可以把它们放进同一个循环：标 20 帧，跑一圈修复，然后重复。每一轮都有新的标注，错帧可能会进一步下降。谢谢大家，欢迎提问。
 
-**English**: To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. Second, the automatic repair. On the four videos we checked, after one turn, 0.3 to 2.9 percent of frames are still wrong. And third, the model output. We get four signals in every frame. We have two open questions. First, the closed-eye frames are not repaired. Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. For next steps, I have two ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions. We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. Our first test has already shown an improvement. The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow further improvement. Thank you. I'm happy to take questions.
+**English**: To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. Second, the automatic repair. On the four videos we checked, after one turn, 0.3 to 2.9 percent of frames are still wrong. And third, the model output. We get four signals in every frame. We have two open questions. First, the closed-eye frames are not repaired. Second, how can we estimate the wrong frames in a whole video accurately, with few labels? Right now, one or two wrong frames can change the result a lot. For next steps, I have three ideas. The first one is inspired by a paper, DeepFly3D. They take several candidate positions. We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. Our first test has already shown an improvement. The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow further improvement. The third one is my own idea, and it is not tested yet. Now active learning and the repair are two separate steps. We could put them into one loop: label 20 frames, run one turn of the repair, and repeat. With new labels in every round, the wrong frames may go down further. Thank you. I'm happy to take questions.
 
 
 ---

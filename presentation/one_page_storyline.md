@@ -1,6 +1,6 @@
 # One-page storyline / 一页纸
 
-脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 20.3 分钟，15 分钟版约 17.1 分钟。
+脱稿用：每页记住第一句（怎么开口）和最后一句（结论）。★ = 15 分钟版跳过。时间：20 分钟版约 20.8 分钟，15 分钟版约 17.5 分钟。
 
 | # | Slide | First sentence | Last sentence | 这一页只说 |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@
 | 14 | Do more turns help? (1) Wrong frames | Now we know how to estimate the wrong frames in a whole video. | So one turn is enough. | 只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频左边一组是 20 帧直接循环，右边一组是主动学习再循环。 |
 | 15 ★ | Do more turns help? (2) Normal frames | Now the second side: the normal frames. | So the two parts work together: active learning makes the points accurate, and the repair removes the wrong frames. | （15 分钟版跳过）两件事：第一圈不伤普通帧，再多跑误差慢慢变大；标注和修复是互补的。 |
 | 16 | Analyzing the model output, frame by frame | Now we can use the model output to analyze the eye. | We analyze every frame, with no smoothing. | 只说一件事：用循环一圈之后的模型输出，逐帧分析四个量；眨眼的时候四条曲线一起变。图：视频 16 整段，四行。 |
-| 17 | Summary, open questions and next steps | To sum up, I have three points. | Thank you. I'm happy to take questions. | 三点总结，两个问题，两个下一步。最后说 Thank you。 |
+| 17 | Summary, open questions and next steps | To sum up, I have three points. | Thank you. I'm happy to take questions. | 三点总结，两个问题，三个下一步。最后说 Thank you。 |
 
 ## Numbers to know by heart / 要背的 12 组数字
 

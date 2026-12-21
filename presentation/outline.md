@@ -108,6 +108,7 @@ figure: `figures/page_eyets_video16.jpg`
 - How to estimate the wrong frames of a whole video accurately, with few labels? Now one or two wrong frames can change the result a lot.
 - In the repair step: not only the second peak, but several candidate positions (third peak, eye shape), inspired by DeepFly3D. First test, without the eye shape: wrong frames after repair 143 → 108.
 - Train different backbones and let them vote (an ensemble): may allow further improvement.
+- Put active learning and the repair into one loop: label 20 frames, run one turn of the repair, repeat. Not tested yet.
 
 ## Backup
 
