@@ -979,16 +979,35 @@ lines(s, [Z("Allowed range of each quantity: from the smallest to the largest va
             "两步：被标出的帧如果已经在范围内，就不动。否则把超过阈值的点换成第二个峰，换完之后 20 个量都在范围内，才保留这次修复。")],
       L, T + Inches(3.65), W, Inches(2.0), size=15, gap=7)
 
+# what the figure counts: results/flag_and_repair/all_videos/acceptance_by_finder.csv (the table behind the page figure)
+import csv
+_acc = {r_["finder"]: r_ for r_ in csv.DictReader(open(os.path.join(HERE, "..", "v2_new_pupil_top_video_scaling", "results", "flag_and_repair",
+                                                                   "all_videos", "acceptance_by_finder.csv"))) if r_["accept"] == "labelregion"}
+assert int(_acc["fit"]["wrong_before"]) == int(_acc["pca"]["wrong_flagged"]) == int(_acc["fit"]["wrong_flagged"]) == WR["wrong_frames"]
 backup("acceptance checks compared", "几种验收方法的比较", "backup_fig_acceptance_by_finder.png",
-       [Z("Seven ways to accept a repair, on the frames each finder flags (pupil points only). We use the first: the range of the human labels.",
-          "七种验收方法，分别用在两种信号标出的帧上（只看瞳孔点）。我们用第一种：人工标注的范围。")],
-       h=4.6, note_en="How the shape check was chosen.", note_zh="形状验收是怎么选的。")
+       [Z("Frames: the %s human-labeled truth frames (%d per video, %d videos). By the labels, %d are wrong. "
+          "Fitting flags these %d and %d right frames; PCA flags these %d and %d right frames."
+          % (n0(WR["truth_frames"]), WR["truth_frames"] // D["videos"], D["videos"], WR["wrong_frames"],
+             WR["wrong_frames"], int(_acc["fit"]["good_flagged"]), WR["wrong_frames"], int(_acc["pca"]["good_flagged"])),
+          "用的帧：%s 张人工标注的真值帧（每个视频 %d 张，%d 个视频）。对照标注，其中 %d 张是错的。"
+          "fitting 标出这 %d 张，另外标出 %d 张对的帧；PCA 标出这 %d 张，另外标出 %d 张对的帧。"
+          % (n0(WR["truth_frames"]), WR["truth_frames"] // D["videos"], D["videos"], WR["wrong_frames"],
+             WR["wrong_frames"], int(_acc["fit"]["good_flagged"]), WR["wrong_frames"], int(_acc["pca"]["good_flagged"]))),
+        Z("x-axis: seven ways to accept a repair (pupil points only). y-axis: number of frames. "
+          "Repaired and made worse are judged against the human labels. We use the first way: the range of the human labels.",
+          "横轴：七种验收方法（只看瞳孔点）。纵轴：帧数。修好和改坏都对照人工标注来判断。我们用第一种：人工标注的范围。")],
+       h=4.15, note_en="How the shape check was chosen.", note_zh="形状验收是怎么选的。")
 backup("repairs checked by eye", "人眼核对修复结果", "backup_fig_spotcheck_review.png",
-       [Z("Repaired frames: %d of %d right, %d closer but not right, %d not better." % (RP["eye_right"], RP["eye_shown"], RP["eye_closer"], RP["eye_not_better"]),
+       [Z("Frames: drawn at random from the whole videos, frames without human labels. At most 10 repaired and 10 still-flagged frames "
+          "per video, %d in all, judged by eye. Each bar is one video; the y-axis is the number of frames shown."
+          % (RP["eye_shown"] + RP["still_flagged_shown"]),
+          "用的帧：从整段视频里随机抽的、没有人工标注的帧。每个视频最多 10 张修过的和 10 张仍被标出的，共 %d 张，人眼判断。"
+          "每根柱子是一个视频，纵轴是看了多少帧。" % (RP["eye_shown"] + RP["still_flagged_shown"])),
+        Z("Repaired frames: %d of %d right, %d closer but not right, %d not better." % (RP["eye_right"], RP["eye_shown"], RP["eye_closer"], RP["eye_not_better"]),
           "修好的帧：%d 帧里 %d 帧对，%d 帧更近但还不对，%d 帧没有更好。" % (RP["eye_shown"], RP["eye_right"], RP["eye_closer"], RP["eye_not_better"])),
         Z("Frames that stay flagged: %d of %d are actually wrong." % (RP["still_flagged_really_wrong"], RP["still_flagged_shown"]),
           "仍被标出的帧：%d 帧里 %d 帧确实是错的。" % (RP["still_flagged_shown"], RP["still_flagged_really_wrong"]))],
-       h=4.0, note_en="Check by eye on the whole videos.", note_zh="整段视频上的人眼核对。")
+       h=3.75, note_en="Check by eye on the whole videos.", note_zh="整段视频上的人眼核对。")
 backup("more repair examples", "更多修复的例子", "repair_examples_more.jpg",
        [Z("Top: repaired wrong frames (red = model, blue = accepted second peak, green = human label).", "上：修好的错帧（红 = 模型，蓝 = 接受的第二峰，绿 = 人工标注）。"),
         Z("Bottom: wrong frames that stay flagged.", "下：仍被标出的错帧。")],

@@ -90,6 +90,7 @@ OTHER = {
     "the clip: 8 s at half speed": [8, 0.5],
     "backup slide on the pupil area, spoken example: a point 5 px off makes the height 10 px off": [5, 10],
     "figure numbers of the project page on the web buttons (9-22, 9-31, 9-34, 9-37, 9-38); PCA threshold = 3.9 times the video's median": [22, 31, 34, 37, 38, 3.9],
+    "backup slide on the check by eye: 358 frames shown = 174 repaired + 184 still flagged, both in stats.json (results/flag_and_repair/README.md, spot check by eye)": [358],
 }
 for why, vals in OTHER.items():
     for v in vals:

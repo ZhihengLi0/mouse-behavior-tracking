@@ -171,10 +171,12 @@ figure: `figures/backup_fig_pca_vs_labels.png`
 
 ### 30. Backup: acceptance checks compared
 figure: `figures/backup_fig_acceptance_by_finder.png`
-- Seven ways to accept a repair, on the frames each finder flags (pupil points only). We use the first: the range of the human labels.
+- Frames: the 1,330 human-labeled truth frames (70 per video, 19 videos). By the labels, 23 are wrong. Fitting flags these 23 and 28 right frames; PCA flags these 23 and 14 right frames.
+- x-axis: seven ways to accept a repair (pupil points only). y-axis: number of frames. Repaired and made worse are judged against the human labels. We use the first way: the range of the human labels.
 
 ### 31. Backup: repairs checked by eye
 figure: `figures/backup_fig_spotcheck_review.png`
+- Frames: drawn at random from the whole videos, frames without human labels. At most 10 repaired and 10 still-flagged frames per video, 358 in all, judged by eye. Each bar is one video; the y-axis is the number of frames shown.
 - Repaired frames: 149 of 174 right, 19 closer but not right, 4 not better.
 - Frames that stay flagged: 101 of 184 are actually wrong.
 
