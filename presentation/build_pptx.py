@@ -544,7 +544,7 @@ lines(s, [Z("The model gives a heat map for each point. When a point is thrown, 
             "%d 张错帧修好 %d 张。人眼核对，%d 次修复里 %d 次是对的。"
             % (RP["wrong_before"], RP["repaired_to_good"], RP["eye_shown"], RP["eye_right"]))],
       tl, T + Inches(0.1), SW - tl - Inches(0.45), Inches(4.6), size=15, gap=10)
-caption(s, Z("One wrong frame of video 10: the pupil-left point.", "视频 10 的一张错帧：瞳孔左点。"), tl, T + Inches(5.1), SW - tl - Inches(0.45))
+caption(s, Z("One wrong frame of video 10: the pupil-left point.", "视频 10 的一张错帧：瞳孔左点。"), tl, T + Inches(4.8), SW - tl - Inches(0.45))
 
 # ═════════════════════════════════════════════════════════════════ 10 retrain
 s = new(Z("Retrain on the video's own frames", "用这个视频自己的帧再训练"), fig="loop_training_set.png",
@@ -1319,7 +1319,7 @@ QUESTIONS = {                                   # main slide title (start) -> qu
                         (Z("What if the line moves?", "换一条线呢？"), "moving the %d%% line" % line_pct)], "9-1"),
     "Finding wrong frames": ([(Z("Why these two methods?", "为什么选这两种？"), CHOSE1), (Z("Why both, not one?", "为什么两种都用？"), CHOSE2),
                               (Z("PCA with few labels?", "标注少时 PCA 行吗？"), FEWPCA), (Z("On the truth frames", "在真值帧上"), "the two signals on the truth frames")], "9-5"),
-    "Repair": ([(Z("Shape check: how?", "形状检查怎么做？"), "how the shape check works"), (Z("Other shape checks?", "别的形状检查？"), "acceptance checks compared"), (Z("Checked by eye", "人眼核对"), "repairs checked by eye"),
+    "Repair": ([(Z("Final shape check rule", "最终的形状检查规则"), "how the shape check works"), (Z("Compare different shape check rules", "比较不同的形状检查规则"), "acceptance checks compared"), (Z("Checked by eye", "人眼核对"), "repairs checked by eye"),
                 (Z("More examples", "更多例子"), "more repair examples"), (Z("More candidates?", "更多候选位置？"), "next step, more candidate positions")], "9-7"),
     "Retrain": ([(Z("Model settings", "模型设置"), "model and settings"), (Z("Closed eye: how is it found?", "怎么判断闭眼？"), "how a closed eye is recognised in the repair")], None),
     "Which frames carry": ([(Z("Two turns", "两圈的结果"), "which frames go into training, two turns")], None),
@@ -1356,7 +1356,7 @@ for key, (qs, fig_) in QUESTIONS.items():
     n_ = [i for i, k_ in enumerate(MAIN_EN) if k_.startswith(key)]
     assert len(n_) == 1, (key, n_)
     buttons(MAIN[n_[0]], [(text, BACKUPS[b_]) + ((page_at(WEB_FIG[b_]),) if b_ in WEB_FIG else ()) for text, b_ in qs] + ([(web_label(fig_), page_at(fig_))] if fig_ else []),
-            **(dict(x0=L + Inches(7.95), y0=Inches(6.6)) if key == "Repair" else {}))     # slide 9: the panels fill the bottom left
+            **(dict(x0=L + Inches(7.95), y0=Inches(6.3)) if key == "Repair" else {}))     # slide 9: the panels fill the bottom left
     for _, b_ in qs:
         BACK.setdefault(b_, []).append(n_[0])
 for b_, slide_ in BACKUPS.items():
