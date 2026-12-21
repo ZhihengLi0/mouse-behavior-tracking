@@ -1329,7 +1329,7 @@ MAIN = list(prs.slides)[:N_MAIN]
 CHOSE1, CHOSE2, FEWPCA = "how the finders were chosen (1), all signals", "how the finders were chosen (2), why both", "the PCA with few labels"
 QUESTIONS = {                                   # main slide title (start) -> questions (button text, backup slide) and page figure
     "Data and the eight": ([(Z("How is each point defined?", "每个点怎么定义？"), "how each point is defined")], None),
-    "The pipeline": ([(Z("Model settings", "模型设置"), "model and settings"), (Z("Why ResNet-50?", "为什么用 ResNet-50？"), "backbone")], None),
+    "The pipeline": ([(Z("Model settings", "模型设置"), "model and settings"), (Z("Why ResNet-50", "为什么用 ResNet-50"), "backbone")], None),
     "Labels needed": ([(Z("Numbers of each video", "每个视频的数字"), "labels per video and error at the plateau"),
                        (Z("Only 5 or 10 labels?", "只标 5 或 10 帧？"), "a first batch of 5 or 10 labels"),
                        (Z("Which point is the hardest?", "哪个点最难？"), "error and confidence of each point")], "5-4"),
