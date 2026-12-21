@@ -124,8 +124,8 @@ C = np.array([[pm[(pm.video.astype(str) == str(v)) & (pm.keypoint == k)].mean_co
 fig, ax = plt.subplots(1, 3, figsize=(24, 6.2), constrained_layout=True, gridspec_kw={"width_ratios": [1, 1, 1]})
 order = np.argsort(-E[:, -1])                                         # keypoints sorted by pooled error, worst on top
 ypos = np.arange(8)[::-1]
-for a_, M, fmt, xl, t_ in ((ax[0], E, "%.1f px", "median error (px)", "Median error of each keypoint: bar = all videos pooled, dots = the 12 videos"),
-                           (ax[1], C, "%.2f", "mean confidence", "Mean confidence of each keypoint: bar = all videos pooled, dots = the 12 videos")):
+for a_, M, fmt, xl, t_ in ((ax[0], E, "%.1f px", "median error (px)", f"Median error of each keypoint: bar = all videos pooled, dots = the {len(PL)} videos"),
+                           (ax[1], C, "%.2f", "mean confidence", f"Mean confidence of each keypoint: bar = all videos pooled, dots = the {len(PL)} videos")):
     a_.barh(ypos, M[order, -1], color=[COL[i] for i in order], alpha=0.55, height=0.62)
     for yy, i in zip(ypos, order):
         a_.plot(M[i, :-1], np.full(M.shape[1] - 1, yy), "o", color=COL[i], ms=5.5, mec="white", mew=0.7)
