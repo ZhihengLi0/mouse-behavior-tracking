@@ -773,7 +773,7 @@ lines(s, [
 # ═════════════════════════════════════════════════════════════════ 17 summary
 s = new(Z("Summary, open questions and next steps", "总结、未解决的问题和下一步"),
         cue="三点总结，两个问题，三个下一步。最后说 Thank you。",
-        order="左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面三个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进 ⑧ 我自己的想法，还没测试：主动学习和修复现在是分开的两步，放进同一个循环（标 20 帧 → 修复一圈 → 重复），每一轮都有新标注，错帧可能进一步下降。最后说 Thank you。",
+        order="左栏讲三点：① 主动学习：40 帧以内 ② 自动修复：一圈之后还有 0.3% 到 2.9% ③ 模型输出：四个信号（文献那一条屏幕上有，不念）。右栏上面两个问题：④ 闭眼的帧没有修 ⑤ 怎么用很少的标注准确估计：现在一两张错帧影响就很大。右栏下面三个下一步：⑥ 多个候选位置，受 DeepFly3D 启发（我们现在只取第二个峰）；初步测试已经有改进 ⑦ Kaiwen 提出的：换几种骨干网络投票，ensemble，可能进一步改进 ⑧ 我刚想到的，还没测试：主动学习和修复现在是分开的两步，放进同一个循环（标 20 帧 → 修复一圈 → 重复），每一轮都有新标注，错帧可能进一步下降。最后说 Thank you。",
         zh="总结一下，一共三点。第一，主动学习。一个新视频只需要标 40 帧以内。"
            "第二，自动修复。在我们查过的四个视频上，一圈之后还有 %.1f%% 到 %.1f%% 的帧是错的。"
            "第三，模型输出。每一帧都能得到四个信号。"
@@ -783,7 +783,7 @@ s = new(Z("Summary, open questions and next steps", "总结、未解决的问题
            "我们现在只取第二个峰，所以可以扩大候选的范围，比如第三峰，或者用眼睛的形状推出来的位置。"
            "我们的初步测试已经看到了改进。"
            "第二个想法是 Kaiwen 提出的。训练几种不同的骨干网络，让它们投票，也就是 ensemble（集成）。这可能带来进一步的改进。"
-           "第三个是我自己的想法，还没有测试。现在主动学习和修复是分开的两步。我们可以把它们放进同一个循环：标 20 帧，跑一圈修复，然后重复。"
+           "第三个是我刚想到的，还没有测试。现在主动学习和修复是分开的两步。我们可以把它们放进同一个循环：标 20 帧，跑一圈修复，然后重复。"
            "每一轮都有新的标注，错帧可能会进一步下降。谢谢大家，欢迎提问。"
            % (after_lo, after_hi),
         en="To sum up, I have three points. First, active learning. We only need to label up to 40 frames for a new video. "
@@ -795,7 +795,7 @@ s = new(Z("Summary, open questions and next steps", "总结、未解决的问题
            "We only take the second peak, so we can enlarge our candidate set: for example, the third peak, or a position predicted from the eye shape. "
            "Our first test has already shown an improvement. "
            "The second idea was suggested by Kaiwen. We train different backbones and let them vote, as an ensemble. It may allow further improvement. "
-           "The third one is my own idea, and it is not tested yet. Now active learning and the repair are two separate steps. "
+           "The third one is an idea I just came up with, and it is not tested yet. Now active learning and the repair are two separate steps. "
            "We could put them into one loop: label 20 frames, run one turn of the repair, and repeat. "
            "With new labels in every round, the wrong frames may go down further. "
            "Thank you. I'm happy to take questions."
