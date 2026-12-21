@@ -82,7 +82,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
 
 <header>
   <h1><span lang="en">Mouse eye keypoint tracking: what was done and what came out</span></h1>
-  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-12-05 20:37 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
+  <p class="muted small">Zhiheng Li (University of Minnesota), Kaiwen Sheng (Stanford) · <span lang="en">page built</span> 2026-12-12 12:33 · <a href="https://github.com/ZhihengLi0/mouse-behavior-tracking">GitHub: ZhihengLi0/mouse-behavior-tracking</a></p>
 
   
   <div class="text" lang="en">
@@ -120,8 +120,8 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <li><b>Do new videos make old ones worse?</b> No (step 7).</li>
       <li><b>Which points are accurate, and can the confidence be trusted?</b> Pupil top is the least accurate (median error 10.2 px; the other 7 points 3.5–6.0 px); for every point a lower confidence goes with a larger error, but pupil top has 8.3 px even at high confidence (step 8).</li>
       <li><b>Which frames of a whole video cannot be trusted, and how to repair them?</b> A frame error above 14% of the eye width is a wrong frame, 23 of the 1330 truth frames; two finders, fitting for jumps in time with the same line as threshold and a PCA of the pose shape with a per-video threshold, find all 23; a thrown point is replaced by the second peak of its heatmap and accepted by the human-label range, 15 frames repaired, the rest stay flagged, nothing deleted; on the whole videos about six of seven repairs are right by eye Making finding, repair and check into a loop, with the unflagged and the repaired frames retraining the model next to the human labels, clearly reduces the wrong frames on all four videos after one turn (wrong predictions among the 136 blind frames labeled afterwards fall from 48 to 14 to 17) and lowers the flagged share; the kinds of frames give similar results alone or together; a second and a third turn bring no fewer wrong frames (step 9).</li>
-      <li><b>How to compute the pupil area?</b> Under the definitions made explicit on 2026-09-20 all four pupil points are ellipse endpoints, and on the 940 test frames of 19 videos the four-point area has a median error of 5.4% against 8.4% for the three-point rule; on videos 4 and 8 the area is still not accurate (step 10).</li>
-      <li><b>How to detect blinks?</b> Definition: not open = the eye is closed or the lid covers part of the pupil. The analysis here is static, frame by frame; blink dynamics are a separate analysis. Criterion: one pixel threshold per mouse, not open when the eyelid distance is below it, Pluto 147.5 px, Terra 150.5 px. The threshold is chosen on 327 judged frames (the labeler judged open / not open from the raw frame alone), 94% (Pluto) and 89% (Terra) accurate. The model's eyelid distance is within 2 px of the labels on 949 test frames. In 9 videos (3, 4, 8–12, 15, 18) 20–79% of the frames are below the threshold: a half-covered eye is the resting state of those recordings, and blinks are a subset (step 11).</li>
+      <li><b>How to compute the pupil area?</b> Under the definitions made explicit on 2026-09-20 all four pupil points are ellipse endpoints; with the model after one turn of the loop (step 9.4), on the 940 test frames of 19 videos the four-point area has a median error of 5.1% against 8.6% for the three-point rule; on videos 4 and 8 the area is still not accurate (step 10).</li>
+      <li><b>How to detect blinks?</b> Definition: not open = the eye is closed or the lid covers part of the pupil. The analysis here is static, frame by frame; blink dynamics are a separate analysis. Criterion: one pixel threshold per mouse, not open when the eyelid distance is below it, Pluto 155 px, Terra 153 px. The threshold is chosen on 327 judged frames (the labeler judged open / not open from the raw frame alone), 94% (Pluto) and 90% (Terra) accurate. The model's eyelid distance is within 2 px of the labels on 949 test frames. In 9 videos (3, 4, 8–12, 15, 18) 34–89% of the frames are below the threshold: a half-covered eye is the resting state of those recordings, and blinks are a subset (step 11).</li>
     </ol>
     <p><b>Status:</b> 19 videos finished (videos 0–18).</p>
   </div>
@@ -153,7 +153,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <li><a href="#s8"><span lang="en">Error and confidence of each keypoint</span></a></li>
       <li><a href="#s9"><span lang="en">Unreliable frames: which frames, how to find them, how to repair them</span></a></li>
       <li><a href="#s10"><span lang="en">Pupil area: the four-point rule</span></a></li>
-      <li><a href="#s11"><span lang="en">Blinks (static, per frame): one pixel threshold per mouse, Pluto 147.5 / Terra 150.5 px</span></a></li>
+      <li><a href="#s11"><span lang="en">Blinks (static, per frame): one pixel threshold per mouse, Pluto 155 / Terra 153 px</span></a></li>
       <li><a href="#s12"><span lang="en">Time series of the whole videos</span></a></li>
       <li><a href="#s13"><span lang="en">Where there is no conclusion yet</span></a></li>
       <li><a href="#s14"><span lang="en">Appendix: the selection sheet of every batch of every video</span></a></li>
@@ -1866,9 +1866,9 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   <div class="tablebox"><table class="info"><tbody>
     <tr><th><span lang="en">Videos</span></th><td><span lang="en">All 19 videos (videos 0–18; 1 of mouse A, 10 of Pluto, 8 of Terra).</span></td></tr>
     <tr><th><span lang="en">Label standard</span></th><td><span lang="en">The keypoint definitions made explicit on 2026-09-20 (step 4).</span></td></tr>
-    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model at its own plateau point (table of step 5; videos 7 and 12, whose plateau is at 0 labels, use their 20-label models). ResNet-50, batch 2, 120 epochs, final snapshot; every frame of the whole video is predicted, with no confidence cut-off.</span></td></tr>
-    <tr><th><span lang="en">Frames used</span></th><td><span lang="en">The frames among each video's 50 frozen test frames in which all four pupil points have human labels, 940 frames in total. Test frames come from the final 10% of the video; no model was trained on them.</span></td></tr>
-    <tr><th><span lang="en">Script and results</span></th><td><span lang="en"><code>v2_new_pupil_top_video_scaling/scripts/blink_and_area.py</code> (part A); results in <code>v2_new_pupil_top_video_scaling/results/blink_and_area/</code>.</span></td></tr>
+    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model after one turn of the loop (step 9.4): starting from the model at its own plateau point (table of step 5; videos 7 and 12, whose plateau is at 0 labels, start from their 20-label models), wrong frames are found and repaired, and the model is trained once more with frames of this video. Every frame of the whole video is predicted; the raw network output is used, with no confidence cut-off.</span></td></tr>
+    <tr><th><span lang="en">Frames used</span></th><td><span lang="en">The frames among each video's 50 frozen test frames in which all four pupil points have human labels, 940 frames in total. Test frames come from the final 10% of the video; no model was trained on them, and the turn of the loop also keeps the 60 frames on each side of every test frame out of its training set.</span></td></tr>
+    <tr><th><span lang="en">Script and results</span></th><td><span lang="en"><code>v2_new_pupil_top_video_scaling/scripts/blink_and_area.py --model loop1</code> (part A); results in <code>v2_new_pupil_top_video_scaling/results/outputs_after_loop/blink_and_area/</code>. The same script with the plateau model wrote <code>results/blink_and_area/</code>; the two models are compared item by item in <code>results/outputs_after_loop/comparison_plateau_vs_loop.csv</code>.</span></td></tr>
   </tbody></table></div>
   
   <div class="text" lang="en">
@@ -1889,10 +1889,10 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   
   <div class="concl" lang="en"><span class="tag">Conclusion on the area:</span>Among these rules the four-point rule has the lowest error, but on some videos the area is still not accurate.
     <ol>
-      <li>Pooled over the 19 videos the four-point rule has a median error of 5.4%, the lowest group of the 9 rules; the three-point rule 8.4%; leaving out the bottom, left or right point 9.7–11.0%.</li>
-      <li>Per video the four-point rule is lower than the three-point rule on 15 of the 19 videos; on videos 1, 2, 5 and 7 the three-point rule is lower.</li>
-      <li>A median filter over time does not help (5 frames 5.2%, 31 frames 5.3%): the error is mostly not frame-to-frame jitter but runs of consecutive frames that are off together, which a median cannot correct.</li>
-      <li>The error differs a lot between videos: 1.5–10% on 13 videos, 10.5–13.3% on 4 (videos 5, 10, 15, 18), 43.8% on video 4 and 24.0% on video 8, video 8 is also the video with the largest keypoint error (step 5: 25.34 px) and video 4 the third (15.01 px; video 5 is at 15.85 px but its area error is only 10.7%). The pooled 90th percentile is 34%: in one frame of ten the area is off by about a third or more.</li>
+      <li>Pooled over the 19 videos the four-point rule has a median error of 5.1%, the lowest group of the 9 rules; the three-point rule 8.6%; leaving out the bottom, left or right point 9.6–11.4%.</li>
+      <li>Per video the four-point rule is lower than the three-point rule on 14 of the 19 videos; on videos 1, 2, 5, 7 and 14 the three-point rule is lower (on video 14 by 0.03 percentage points only).</li>
+      <li>A median filter over time does not help (unfiltered 5.1%, 5 frames 5.0%, 31 frames 5.1%): the error is mostly not frame-to-frame jitter but runs of consecutive frames that are off together, which a median cannot correct.</li>
+      <li>The error differs a lot between videos: 2.0–9.8% on 14 videos, 10.0–12.9% on 3 (videos 5, 9, 10), 47.5% on video 4 and 21.2% on video 8, video 8 is also the video with the largest keypoint error (step 5: 25.34 px) and video 4 the third (15.01 px; video 5 is at 15.85 px but its area error is only 10.0%). The pooled 90th percentile is 33%: in one frame of ten the area is off by about a third or more.</li>
       <li><b>Why the four-point rule is better:</b> both rules use the same width; they differ in the height. The four-point rule measures the height directly from top to bottom. The three-point rule has no top point, so it assumes that the left and right points lie exactly at mid-height of the ellipse and takes twice the distance from the bottom point to the line through them. A labeler cannot place the left and right points exactly at mid-height; they are always a few pixels too high or too low. The four-point rule uses only the x coordinates of these two points and is not affected, whereas the three-point rule doubles this offset into the height. Applying the three-point formula to the human points themselves (no model involved) differs from the human four-point area by a median of 5.0% over the 940 frames (13.0% on video 3, 9.0% on video 6). The model learns from the human labels and carries the same offset.</li>
     </ol>
   </div>
@@ -1901,17 +1901,17 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
 
 <!-- 11 -->
 <section id="s11">
-  <h2><span class="no">11</span><span lang="en">Blinks, static per-frame analysis: not open = the eye is closed or the lid covers part of the pupil; the criterion is an eyelid distance below the mouse's threshold (Pluto 147.5 px, Terra 150.5 px), 94% (Pluto) and 89% (Terra) accurate on the 327 judged frames (the 289 with plausible eyelid points); 9 videos have 20–79% of their frames below the threshold</span></h2>
+  <h2><span class="no">11</span><span lang="en">Blinks, static per-frame analysis: not open = the eye is closed or the lid covers part of the pupil; the criterion is an eyelid distance below the mouse's threshold (Pluto 155 px, Terra 153 px), 94% (Pluto) and 90% (Terra) accurate on the 327 judged frames (the 307 with plausible eyelid points); 9 videos have 34–89% of their frames below the threshold</span></h2>
   
   <p class="text" lang="en"><span class="hl">Scope: a static per-frame analysis with two states per frame, open / not open.</span></p>
   <p class="text"><b><span lang="en">Basic information</span></b></p>
   <div class="tablebox"><table class="info"><tbody>
     <tr><th><span lang="en">Videos</span></th><td><span lang="en">All 19 videos (videos 0–18; 1 of mouse A, 10 of Pluto, 8 of Terra).</span></td></tr>
     <tr><th><span lang="en">Label standard</span></th><td><span lang="en">The keypoint definitions made explicit on 2026-09-20 (step 4).</span></td></tr>
-    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model at its own plateau point (table of step 5); every frame of the whole video is predicted.</span></td></tr>
-    <tr><th><span lang="en">Per-frame quantity</span></th><td><span lang="en">Eye opening O = y of the lower eyelid point − y of the upper one (pixels, image y axis pointing down). The eyelid points are <b>implausible</b> when O &lt; 0 (upper point below the lower one), the two points are more than 30% of the eye width W apart horizontally (W = the median distance between the two eye corners of the video), or either confidence is below 0.3. Implausible frames are 0.02–1.6% of each video.</span></td></tr>
-    <tr><th><span lang="en">Truth</span></th><td><span lang="en">327 frames judged one by one by the labeler (called judged frames below). At most 18 frames per video for the 19 videos, drawn at random in strata of the model's r (O ÷ the video's median O): 4 frames each at r &lt; 0.70, 0.70–0.85, 0.85–1.00, ≥ 1.00, plus 2 frames with implausible eyelid points, any two frames of a video at least 60 frames apart; videos 0, 5 and 7, whose eye is wide open throughout, have no frame with r &lt; 0.70 and so 14 frames each. 330 drawn, 327 judged. The labeler saw only the single raw frame and no number; three choices: open / not open / cannot tell; no "cannot tell" was given. 141 of the 327 frames are not open; the 289 frames with plausible eyelid points are used for the threshold. Frames and verdicts in appendix 2.</span></td></tr>
-    <tr><th><span lang="en">Scripts and results</span></th><td><span lang="en"><code>scripts/blink_notopen_frames_sample.py</code>, <code>blink_notopen_frames_sample_r2.py</code> (sampling and the judgement sheets), <code>blink_per_mouse_threshold_px_v2.py</code> (threshold scan, per-video shares, example sheets, time courses), <code>blink_px_validation.py</code> (the two checks). Results in <code>results/blink_eyelid_distance/results/every_mouse/px/</code>, verdicts in <code>results/blink_eyelid_distance/labels/frames/</code>.</span></td></tr>
+    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model after one turn of the loop (step 9.4: starting from the plateau model, wrong frames are found and repaired, and the model is trained once more with frames of this video); every frame of the whole video is predicted and the raw network output is used.</span></td></tr>
+    <tr><th><span lang="en">Per-frame quantity</span></th><td><span lang="en">Eye opening O = y of the lower eyelid point − y of the upper one (pixels, image y axis pointing down). The eyelid points are <b>implausible</b> when O &lt; 0 (upper point below the lower one), the two points are more than 30% of the eye width W apart horizontally (W = the median distance between the two eye corners of the video), or either confidence is below 0.3. Implausible frames are 0.01–1.0% of each video.</span></td></tr>
+    <tr><th><span lang="en">Truth</span></th><td><span lang="en">327 frames judged one by one by the labeler (called judged frames below). At most 18 frames per video for the 19 videos, drawn at random in strata of the plateau model's r (O ÷ the video's median O): 4 frames each at r &lt; 0.70, 0.70–0.85, 0.85–1.00, ≥ 1.00, plus 2 frames with implausible eyelid points, any two frames of a video at least 60 frames apart; videos 0, 5 and 7, whose eye is wide open throughout, have no frame with r &lt; 0.70 and so 14 frames each. 330 drawn, 327 judged. The labeler saw only the single raw frame and no number; three choices: open / not open / cannot tell; no "cannot tell" was given. 163 of the 327 frames are not open; the 307 frames with plausible eyelid points (146 of them not open) are used for the threshold. Frames and verdicts in appendix 2.</span></td></tr>
+    <tr><th><span lang="en">Scripts and results</span></th><td><span lang="en"><code>scripts/blink_notopen_frames_sample.py</code>, <code>blink_notopen_frames_sample_r2.py</code> (sampling and the judgement sheets), <code>blink_per_mouse_threshold_px_v2.py</code> (threshold scan, per-video shares, example sheets, time courses), <code>blink_px_validation.py</code> (the two checks). The last two scripts are run with <code>--model loop1</code>; results in <code>results/outputs_after_loop/blink_eyelid_distance_px/</code> (the same two scripts with the plateau model wrote <code>results/blink_eyelid_distance/results/every_mouse/px/</code>; the two models are compared item by item in <code>results/outputs_after_loop/comparison_plateau_vs_loop.csv</code>), verdicts in <code>results/blink_eyelid_distance/labels/frames/</code>.</span></td></tr>
   </tbody></table></div>
   
   <div class="text" lang="en">
@@ -1922,16 +1922,16 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <li>Eye size differs between mice, so each mouse gets its own threshold.</li>
     </ul>
     <p>Example frames at the threshold and at 180 px were drawn so that the eye opening at the threshold can be checked by eye (Figure 11-2).</p>
-    <p><b>Criterion (per frame).</b> One threshold T per mouse: <b>Pluto 147.5 px, Terra 150.5 px</b> (shown as 148 / 150 in the figures). Mouse A cannot be set: all 12 of its judged frames are open.</p>
+    <p><b>Criterion (per frame).</b> One threshold T per mouse: <b>Pluto 155 px, Terra 153 px</b>. Mouse A cannot be set: all 12 of its judged frames are open.</p>
     <ol>
       <li>Frames with plausible eyelid points: O &lt; T → not open; O ≥ T → open.</li>
-      <li>Frames with implausible eyelid points (0.02–1.6% of each video): no usable O, so the pupil is used instead. Mean confidence of the model's four pupil points &lt; 0.527 → not open, otherwise open. Basis: when the eye is closed the pupil is not visible and the model's confidence in the pupil points is low.</li>
+      <li>Frames with implausible eyelid points (0.01–1.0% of each video): no usable O, so the pupil is used instead. Mean confidence of the model's four pupil points &lt; 0.527 → not open, otherwise open. Basis: when the eye is closed the pupil is not visible and the model's confidence in the pupil points is low.</li>
     </ol>
-    <p>0.527 was chosen the same way as T: on the 2371 human-labeled frames the model was not trained on, with the 43 frames the labeler checked by eye and judged not open (record: <code>results/blink_eyelid_distance/labels/frames/pupil_empty_frames_to_verify/</code>) and the 2328 open frames as truth, every threshold was tried and the one with the largest recall − false-alarm rate taken (part B of <code>scripts/blink_and_area.py</code>). 0.527 was chosen on the frames of videos 0–16; on the 2371 frames of all 19 videos the same criterion gives 0.412. On these 2371 frames, 0.527 finds 42 of the 43 not-open frames and misjudges 87 of the 2328 open frames (3.7%) as not open; 0.412 also finds 42 and misjudges 23 (1.0%). The two values differ only on the 0.02–1.6% of frames with implausible eyelid points; the scripts keep 0.527.</p>
+    <p>0.527 was chosen the same way as T: on human-labeled frames that the model of the time was not trained on, with the frames the labeler checked by eye and judged not open (record: <code>results/blink_eyelid_distance/labels/frames/pupil_empty_frames_to_verify/</code>) and the open frames as truth, every threshold was tried and the one with the largest recall − false-alarm rate taken (part B of <code>scripts/blink_and_area.py</code>). The value was set with the models before the loop and the scripts keep it. Checked with the model after one turn of the loop: on the 2095 frames that this model did not train on as human labels (940 test frames, 378 validation frames, 777 frames of the label batches after the plateau point; 31 not open, 2064 open), 0.527 finds 30 of the 31 not-open frames and misjudges 14 of the 2064 open frames (0.7%) as not open; the same criterion on these 2095 frames gives 0.531. 37 of the 2095 frames are in the training set of that turn (with the model's own predictions as labels); all of them are open. 0.527 only matters on the 0.01–1.0% of frames with implausible eyelid points.</p>
   </div>
   
   <div class="text" lang="en">
-    <p><b>Where the threshold is (Figure 11-1).</b> Conclusion: Pluto 147.5 px, Terra 150.5 px, the candidate with the highest recall − false-alarm rate; leave-one-video-out ranges Pluto 147.5–160.5 px, Terra 143.5–154.5 px. The computation follows the figure.</p>
+    <p><b>Where the threshold is (Figure 11-1).</b> Conclusion: Pluto 155 px, Terra 153 px, the candidate with the highest recall − false-alarm rate; leave-one-video-out ranges Pluto 149.5–160 px, Terra 153–155.5 px. The computation follows the figure.</p>
   </div>
   <figure>
     <div class="figbox wide"><img src="assets/fig_blink_scan.jpg" alt="Threshold scan per mouse on the judged frames"></div>
@@ -1941,7 +1941,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
         <li>x: candidate threshold T in pixels.</li>
         <li>Blue: agreement, the share of all judged frames on which "O &lt; T → not open" agrees with the labeler.</li>
         <li>Orange: recall minus false-alarm rate (formulas under "How the threshold is chosen" above). The orange vertical line is the chosen threshold, the orange band the range of equally good values, the dotted lines the candidates 120 / 140 / 160 / 180 px.</li>
-        <li>Three things to read: where the peak is (the threshold); how wide it is (Pluto is almost flat from 147 to 160, Terra's peak is sharper); whether the two mice agree (148 against 150).</li>
+        <li>Three things to read: where the peak is (the threshold); how wide it is (Pluto is almost flat from 147 to 160, Terra's peak is sharper); whether the two mice agree (155 against 153).</li>
         <li>The mouse-A panel carries no information: all 12 frames are open, so a higher threshold can only misjudge wide-open eyes.</li>
       </ul>
     </figcaption>
@@ -1963,19 +1963,19 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
       <li>agreement (accuracy) = (hits + correct rejections) ÷ all frames</li>
     </ul>
     <p>Choice: the orange line is recall − false-alarm rate, the blue line the agreement. <b>The T with the highest orange value</b> is taken, the middle of a tied range.</p>
-    <p>Why orange rather than blue: the agreement pools the two classes and leans toward whichever is more frequent. In the extreme, with 90% of the frames open, a threshold of 0 that flags nothing still agrees 90%. Recall − false-alarm rate takes one rate per class and subtracts, so it does not depend on the class proportions. Here the classes are nearly balanced (Pluto 77 against 74, Terra 64 against 62) and both lines peak at the same T.</p>
+    <p>Why orange rather than blue: the agreement pools the two classes and leans toward whichever is more frequent. In the extreme, with 90% of the frames open, a threshold of 0 that flags nothing still agrees 90%. Recall − false-alarm rate takes one rate per class and subtracts, so it does not depend on the class proportions. Here the classes are nearly balanced (Pluto 79 against 82, Terra 67 against 67) and both lines peak at the same T.</p>
     <p>With the actual numbers:</p>
     <ul>
-      <li>Terra, 126 frames (64 not open, 62 open). T = 150.5: hits 59, misses 5, false alarms 9, correct rejections 53. Recall 59 ÷ 64 = 92.2%, false-alarm rate 9 ÷ 62 = 14.5%, orange 92.2 − 14.5 = 77.7, agreement (59 + 53) ÷ 126 = 88.9%.</li>
-      <li>Pluto, 151 frames (77 not open, 74 open). T = 147.5: hits 71, misses 6, false alarms 3, correct rejections 71. Recall 71 ÷ 77 = 92.2%, false-alarm rate 3 ÷ 74 = 4.1%, orange 92.2 − 4.1 = 88.2, agreement (71 + 71) ÷ 151 = 94.0%.</li>
+      <li>Terra, 134 frames (67 not open, 67 open). T = 153: hits 64, misses 3, false alarms 10, correct rejections 57. Recall 64 ÷ 67 = 95.5%, false-alarm rate 10 ÷ 67 = 14.9%, orange 95.5 − 14.9 = 80.6, agreement (64 + 57) ÷ 134 = 90.3%.</li>
+      <li>Pluto, 161 frames (79 not open, 82 open). T = 155: hits 78, misses 1, false alarms 9, correct rejections 73. Recall 78 ÷ 79 = 98.73%, false-alarm rate 9 ÷ 82 = 10.98%, orange 98.73 − 10.98 = 87.8, agreement (78 + 73) ÷ 161 = 93.8%.</li>
     </ul>
     <p>Stability: leave-one-video-out. The choice is repeated with each video's frames removed in turn, and the range of T is reported (see the conclusion of this step).</p>
   </div>
   <div class="tablebox"><table>
     <thead><tr><th><span lang="en">Mouse</span></th><th><span lang="en">Videos / frames judged (not open)</span></th><th><span lang="en">Threshold (px)</span></th><th><span lang="en">Best range</span></th><th><span lang="en">Leave-one-video-out</span></th><th><span lang="en">Accuracy at the threshold</span></th><th>120 px</th><th>140 px</th><th>160 px</th><th>180 px</th></tr></thead>
     <tbody>
-      <tr><td>Pluto</td><td>10 / 151 (77)</td><td><b>147.5</b></td><td>147–148</td><td>147.5–160.5</td><td>94.0%</td><td>78.1%</td><td>90.1%</td><td>93.4%</td><td>78.8%</td></tr>
-      <tr><td>Terra</td><td>8 / 126 (64)</td><td><b>150.5</b></td><td>150–151</td><td>143.5–154.5</td><td>88.9%</td><td>74.6%</td><td>85.7%</td><td>86.5%</td><td>77.0%</td></tr>
+      <tr><td>Pluto</td><td>10 / 161 (79)</td><td><b>155</b></td><td>155</td><td>149.5–160</td><td>93.8%</td><td>77.0%</td><td>90.1%</td><td>92.5%</td><td>79.5%</td></tr>
+      <tr><td>Terra</td><td>8 / 134 (67)</td><td><b>153</b></td><td>153</td><td>153–155.5</td><td>90.3%</td><td>75.4%</td><td>85.8%</td><td>87.3%</td><td>78.4%</td></tr>
       <tr><td>mouse A</td><td>1 / 12 (0)</td><td><span lang="en">none (no not-open frame)</span></td><td>–</td><td>–</td><td>–</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr>
     </tbody>
   </table></div>
@@ -1986,11 +1986,11 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   <figure>
     <div class="figbox scroll"><img src="assets/fig_blink_examples.jpg" style="width:4200px;max-width:none" alt="The eye at the mouse threshold and at 180 px, one frame per video"></div>
     
-    <figcaption lang="en"><span class="tag">Figure 11-2:</span>The eye at the threshold: the upper lid already covers the top of the pupil, which is the definition of not open; at 180 px the eye is fully open. Two rows per mouse (threshold row, Terra 150 px and Pluto 148 px; 180 px row), one frame per video whose opening in the whole-video predictions is within 3 px of that value; yellow = eyelid points, blue = eye corners. Scroll sideways.</figcaption>
+    <figcaption lang="en"><span class="tag">Figure 11-2:</span>The eye at the threshold: the upper lid already covers the top of the pupil, which is the definition of not open; at 180 px the eye is fully open. Two rows per mouse (threshold row, Terra 153 px and Pluto 155 px; 180 px row), one frame per video whose opening in the whole-video predictions is within 3 px of that value; yellow = eyelid points, blue = eye corners. Scroll sideways.</figcaption>
   </figure>
   
   <div class="text" lang="en">
-    <p><b>Check one: do the judged frames separate on the distribution of the eye opening over all frames of the mouse (Figure 11-3).</b> Conclusion: they do; the misjudged frames almost all lie within 20 px of the threshold (one Terra frame excepted).</p>
+    <p><b>Check one: do the judged frames separate on the distribution of the eye opening over all frames of the mouse (Figure 11-3).</b> Conclusion: they do; 20 of the 23 misjudged frames lie within 20 px of the threshold (two Pluto frames and one Terra frame excepted).</p>
   </div>
   <figure>
     <div class="figbox wide"><img src="assets/fig_blink_dist.jpg" alt="Eye opening distribution per mouse with the judged frames overlaid"></div>
@@ -1998,48 +1998,48 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
     <figcaption lang="en"><span class="tag">Figure 11-3:</span>One column per mouse.
       <ul>
         <li>Top row: histogram of the eye opening over every frame of all the mouse's videos (gray), dashed line = the threshold. Terra is bimodal and the threshold sits in the valley; Pluto is unimodal and the threshold cuts the left slope. This is why Terra's peak in Figure 11-1 is sharp and Pluto's flat.</li>
-        <li>Bottom row: the judged frames. Red = judged not open, green = judged open, x = the opening the model gives that frame. Almost all red dots lie left of the threshold, almost all green ones right of it. Misjudged frames: Pluto 9, all within 14 px of the threshold; Terra 14, 13 within 17 px and one 37 px away. Mouse A's 12 frames are all open, so no boundary can be drawn.</li>
+        <li>Bottom row: the judged frames. Red = judged not open, green = judged open, x = the opening the model gives that frame. Almost all red dots lie left of the threshold, almost all green ones right of it. Misjudged frames: Pluto 10, 8 within 15 px of the threshold and two 24 and 35 px away; Terra 13, 12 within 19 px and one 41 px away. Mouse A's 12 frames are all open, so no boundary can be drawn.</li>
       </ul>
     </figcaption>
   </figure>
   
   <div class="text" lang="en">
-    <p><b>Check two: how far the model's eyelid distance is from the labeler's own labels (Figure 11-4).</b> Data: the 50 test frames held out per video (never trained on, 949 frames over the 19 videos), the distance from the labeled eyelid points against the distance from the model's points on the same frame. Conclusion: median difference 2 px, no bias, only 2–4% of the test frames change side of the threshold, so most errors near the threshold are not the model's.</p>
+    <p><b>Check two: how far the model's eyelid distance is from the labeler's own labels (Figure 11-4).</b> Data: the 50 test frames held out per video (never trained on, 949 frames over the 19 videos), the distance from the labeled eyelid points against the distance from the model's points on the same frame. Conclusion: median difference 2 px, a bias below 1 px, only 2–3% of the test frames change side of the threshold, so most errors near the threshold are not the model's.</p>
   </div>
   <figure>
     <div class="figbox wide"><img src="assets/fig_blink_labelcheck.jpg" alt="Eyelid distance from the labels against the model on the test frames"></div>
     
     <figcaption lang="en"><span class="tag">Figure 11-4:</span>One dot per test frame. x = the distance between the labeler's two eyelid points, y = the distance between the model's two. Black diagonal = equal, dotted lines = ±10 px, dashed line = the mouse threshold.
       <ul>
-        <li>The dots hug the diagonal: the model hardly errs on this quantity. Median difference Pluto 1.9 px (499 frames), Terra 2.2 px (400 frames), 90% of the frames within 6.3 px, no bias.</li>
-        <li>Frames moved to the other side of the threshold by the model's error: Pluto 12 (2.4%), Terra 14 (3.5%), all within 20 px of the threshold.</li>
-        <li>Mouse A differs by 6.8 px and reads 5.5 px large (its model saw only the 60 labels of its one video), but that eye is wide open throughout, so it does not matter.</li>
+        <li>The dots hug the diagonal: the model hardly errs on this quantity. Median difference Pluto 1.6 px (499 frames), Terra 2.2 px (400 frames), 90% of the frames within 6.5 px, bias Pluto −0.5 px, Terra 0.0 px.</li>
+        <li>Frames moved to the other side of the threshold by the model's error: Pluto 12 (2.4%), Terra 13 (3.2%), all within 20 px of the threshold.</li>
+        <li>Mouse A differs by 6.4 px and reads 6.1 px large (its model saw only the 60 labels of its one video), but that eye is wide open throughout, so it does not matter.</li>
       </ul>
     </figcaption>
   </figure>
   <div class="tablebox"><table>
     <thead><tr><th><span lang="en">Mouse</span></th><th><span lang="en">Test frames</span></th><th><span lang="en">Median |model − label|</span></th><th><span lang="en">90th percentile</span></th><th><span lang="en">Max</span></th><th><span lang="en">Bias (median)</span></th><th><span lang="en">On different sides of the threshold</span></th><th><span lang="en">Among frames within 20 px of the line</span></th></tr></thead>
     <tbody>
-      <tr><td>Pluto</td><td>499</td><td>1.9 px</td><td>6.3 px</td><td>45 px</td><td>+0.1 px</td><td>12 (2.4%)</td><td>12 / 150 (8%)</td></tr>
-      <tr><td>Terra</td><td>400</td><td>2.2 px</td><td>6.2 px</td><td>34 px</td><td>−0.1 px</td><td>14 (3.5%)</td><td>14 / 140 (10%)</td></tr>
-      <tr><td>mouse A</td><td>50</td><td>6.8 px</td><td>14.3 px</td><td>24 px</td><td>+5.5 px</td><td>–</td><td>–</td></tr>
-      <tr><td><span lang="en">By opening (labeled): &lt;100 / 100–150 / 150–200 / 200–250 / &gt;250 px</span></td><td>56 / 354 / 285 / 196 / 58</td><td>3.4 / 2.3 / 2.0 / 1.3 / 5.2 px</td><td>6.4 / 7.0 / 6.3 / 4.1 / 13.9 px</td><td colspan="4"><span lang="en">slightly larger on the most narrowed frames, still a few pixels</span></td></tr>
+      <tr><td>Pluto</td><td>499</td><td>1.6 px</td><td>6.8 px</td><td>25 px</td><td>−0.5 px</td><td>12 (2.4%)</td><td>12 / 121 (10%)</td></tr>
+      <tr><td>Terra</td><td>400</td><td>2.2 px</td><td>6.1 px</td><td>35 px</td><td>0.0 px</td><td>13 (3.2%)</td><td>13 / 136 (10%)</td></tr>
+      <tr><td>mouse A</td><td>50</td><td>6.4 px</td><td>14.4 px</td><td>24 px</td><td>+6.1 px</td><td>–</td><td>–</td></tr>
+      <tr><td><span lang="en">By opening (labeled): &lt;100 / 100–150 / 150–200 / 200–250 / &gt;250 px</span></td><td>56 / 354 / 285 / 196 / 58</td><td>4.2 / 2.1 / 1.7 / 1.4 / 5.4 px</td><td>7.5 / 8.2 / 5.8 / 3.8 / 13.5 px</td><td colspan="4"><span lang="en">slightly larger on the most narrowed frames, still a few pixels</span></td></tr>
     </tbody>
   </table></div>
   
   <div class="text" lang="en">
     <p><b>Premise check: can a pixel threshold be used across days, i.e. is the eye the same size in the image every day.</b></p>
     <p>Conclusion: yes. Apart from Pluto's three earliest days the eye width varies by less than 6% between days, and all videos use the same threshold.</p>
-    <p><span class="hl">One caveat:</span> on Pluto's three earliest days (10-22, 10-23, 10-24; videos 10, 9, 8) the eye is 3–12% smaller in the image. The cause cannot be told apart: a slightly more distant camera, or a narrowed eye (narrowing shortens the corner distance too). Even if all of it is treated as camera distance and the threshold lowered by the same factor, more than half of the frames of those days stay below it. So "narrowed most of the time on those three days" stands; only the share is uncertain, between 56% and 79%.</p>
+    <p><span class="hl">One caveat:</span> on Pluto's three earliest days (10-22, 10-23, 10-24; videos 10, 9, 8) the eye is 3–12% smaller in the image. The cause cannot be told apart: a slightly more distant camera, or a narrowed eye (narrowing shortens the corner distance too). Even if all of it is treated as camera distance and the threshold lowered by the same factor, more than half of the frames of those days stay below it. So "narrowed most of the time on those three days" stands; only the share is uncertain, between 58% and 89%.</p>
     <p>How: eye width W = median over the video of the distance between the model's two eye corners. Lowering the threshold in proportion to W amounts to recounting the frames below 140 px and below 120 px.</p>
     <div class="tablebox"><table>
-      <thead><tr><th>Video</th><th>Date</th><th>Eye width W (px)</th><th>Against the median of Pluto from 10-27 on, 444 px</th><th>Frames below 147.5 px</th><th>Below 140 px</th><th>Below 120 px</th></tr></thead>
+      <thead><tr><th>Video</th><th>Date</th><th>Eye width W (px)</th><th>Against the median of Pluto from 10-27 on, 444 px</th><th>Frames below 155 px</th><th>Below 140 px</th><th>Below 120 px</th></tr></thead>
       <tbody>
-        <tr><td>Pluto 10</td><td>10-22</td><td>392</td><td>−12%</td><td>79.4%</td><td>72.6%</td><td>56.1%</td></tr>
-        <tr><td>Pluto 9</td><td>10-23</td><td>414</td><td>−7%</td><td>59.5%</td><td>53.6%</td><td>23.1%</td></tr>
-        <tr><td>Pluto 8</td><td>10-24</td><td>428</td><td>−3%</td><td>44.6%</td><td>36.8%</td><td>10.4%</td></tr>
-        <tr><td>Pluto 1–7</td><td>10-27 to 10-31</td><td>417–468</td><td>−6% to +5%</td><td>0.1–48.8%</td><td>0.1–36.1%</td><td>0–4.5%</td></tr>
-        <tr><td>Terra 11–18</td><td>10-08 to 10-17</td><td>417–465</td><td>–</td><td>0.2–72.2% (threshold 150.5 px)</td><td>0.1–55.4%</td><td>0–33.3%</td></tr>
+        <tr><td>Pluto 10</td><td>10-22</td><td>390</td><td>−12%</td><td>88.8%</td><td>74.6%</td><td>58.1%</td></tr>
+        <tr><td>Pluto 9</td><td>10-23</td><td>412</td><td>−7%</td><td>65.2%</td><td>54.7%</td><td>24.2%</td></tr>
+        <tr><td>Pluto 8</td><td>10-24</td><td>427</td><td>−3%</td><td>50.3%</td><td>37.6%</td><td>11.5%</td></tr>
+        <tr><td>Pluto 1–7</td><td>10-27 to 10-31</td><td>417–467</td><td>−6% to +6%</td><td>0.1–61.3%</td><td>0.1–36.3%</td><td>0–5.3%</td></tr>
+        <tr><td>Terra 11–18</td><td>10-08 to 10-17</td><td>416–464</td><td>–</td><td>0.2–75.9% (threshold 153 px)</td><td>0.1–54.1%</td><td>0.1–31.8%</td></tr>
       </tbody>
     </table></div>
     <p>On those three days the eye also sits 45–60 px to the lower right in the image (confirmed with the labeler's own corner labels), but the threshold only uses the difference in y between the two eyelid points, which a translation leaves unchanged, so nothing needs to be done. For Terra the two days with the smallest eye width (videos 11, 18) are also the two most narrowed days, as for Pluto, which points to narrowing itself as the cause of the smaller width.</p>
@@ -2051,25 +2051,25 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   <div class="tablebox"><table>
     <thead><tr><th><span lang="en">Video</span></th><th><span lang="en">Mouse</span></th><th><span lang="en">Date</span></th><th><span lang="en">Median opening (px)</span></th><th><span lang="en">Mouse threshold</span></th><th><span lang="en">Frames below it</span></th><th>&lt; 140 px</th><th>&lt; 160 px</th></tr></thead>
     <tbody>
-      <tr><td>0</td><td>mouse A</td><td>5-min</td><td>289</td><td>–</td><td>–</td><td>0.3%</td><td>0.3%</td></tr>
-      <tr><td>1</td><td>Pluto</td><td>2025-10-31</td><td>180</td><td>148</td><td>9.1%</td><td>4.9%</td><td>24.1%</td></tr>
-      <tr><td>2</td><td>Pluto</td><td>2025-10-31</td><td>185</td><td>148</td><td>3.3%</td><td>1.3%</td><td>14.8%</td></tr>
-      <tr><td>3</td><td>Pluto</td><td>2025-10-31</td><td>148</td><td>148</td><td>48.8%</td><td>36.1%</td><td>66.2%</td></tr>
-      <tr><td>4</td><td>Pluto</td><td>2025-10-30</td><td>166</td><td>148</td><td>20.5%</td><td>10.8%</td><td>42.2%</td></tr>
-      <tr><td>5</td><td>Pluto</td><td>2025-10-29</td><td>229</td><td>148</td><td>0.1%</td><td>0.1%</td><td>0.2%</td></tr>
-      <tr><td>6</td><td>Pluto</td><td>2025-10-28</td><td>215</td><td>148</td><td>0.8%</td><td>0.6%</td><td>3.0%</td></tr>
-      <tr><td>7</td><td>Pluto</td><td>2025-10-27</td><td>203</td><td>148</td><td>0.3%</td><td>0.2%</td><td>0.4%</td></tr>
-      <tr><td>8</td><td>Pluto</td><td>2025-10-24</td><td>156</td><td>148</td><td>44.6%</td><td>36.8%</td><td>53.3%</td></tr>
-      <tr><td>9</td><td>Pluto</td><td>2025-10-23</td><td>136</td><td>148</td><td>59.5%</td><td>53.6%</td><td>69.2%</td></tr>
-      <tr><td>10</td><td>Pluto</td><td>2025-10-22</td><td>117</td><td>148</td><td>79.4%</td><td>72.6%</td><td>90.7%</td></tr>
-      <tr><td>11</td><td>Terra</td><td>2025-10-17</td><td>144</td><td>150</td><td>68.9%</td><td>39.6%</td><td>81.6%</td></tr>
-      <tr><td>12</td><td>Terra</td><td>2025-10-16</td><td>164</td><td>150</td><td>37.1%</td><td>18.1%</td><td>46.1%</td></tr>
-      <tr><td>13</td><td>Terra</td><td>2025-10-15</td><td>203</td><td>150</td><td>0.3%</td><td>0.3%</td><td>0.4%</td></tr>
-      <tr><td>14</td><td>Terra</td><td>2025-10-14</td><td>175</td><td>150</td><td>14.2%</td><td>8.0%</td><td>26.5%</td></tr>
-      <tr><td>15</td><td>Terra</td><td>2025-10-13</td><td>153</td><td>150</td><td>48.9%</td><td>41.6%</td><td>54.5%</td></tr>
-      <tr><td>16</td><td>Terra</td><td>2025-10-10</td><td>214</td><td>150</td><td>0.2%</td><td>0.1%</td><td>0.3%</td></tr>
-      <tr><td>17</td><td>Terra</td><td>2025-10-09</td><td>196</td><td>150</td><td>1.1%</td><td>0.8%</td><td>1.7%</td></tr>
-      <tr><td>18</td><td>Terra</td><td>2025-10-08</td><td>135</td><td>150</td><td>72.2%</td><td>55.4%</td><td>83.6%</td></tr>
+      <tr><td>0</td><td>mouse A</td><td>5-min</td><td>290</td><td>–</td><td>–</td><td>0.2%</td><td>0.2%</td></tr>
+      <tr><td>1</td><td>Pluto</td><td>2025-10-31</td><td>180</td><td>155</td><td>18.2%</td><td>4.7%</td><td>24.6%</td></tr>
+      <tr><td>2</td><td>Pluto</td><td>2025-10-31</td><td>185</td><td>155</td><td>9.4%</td><td>1.4%</td><td>15.5%</td></tr>
+      <tr><td>3</td><td>Pluto</td><td>2025-10-31</td><td>148</td><td>155</td><td>61.3%</td><td>36.3%</td><td>66.5%</td></tr>
+      <tr><td>4</td><td>Pluto</td><td>2025-10-30</td><td>166</td><td>155</td><td>33.9%</td><td>10.6%</td><td>43.0%</td></tr>
+      <tr><td>5</td><td>Pluto</td><td>2025-10-29</td><td>228</td><td>155</td><td>0.1%</td><td>0.1%</td><td>0.2%</td></tr>
+      <tr><td>6</td><td>Pluto</td><td>2025-10-28</td><td>214</td><td>155</td><td>1.9%</td><td>0.6%</td><td>3.3%</td></tr>
+      <tr><td>7</td><td>Pluto</td><td>2025-10-27</td><td>202</td><td>155</td><td>0.3%</td><td>0.2%</td><td>0.5%</td></tr>
+      <tr><td>8</td><td>Pluto</td><td>2025-10-24</td><td>155</td><td>155</td><td>50.3%</td><td>37.6%</td><td>53.8%</td></tr>
+      <tr><td>9</td><td>Pluto</td><td>2025-10-23</td><td>136</td><td>155</td><td>65.2%</td><td>54.7%</td><td>69.4%</td></tr>
+      <tr><td>10</td><td>Pluto</td><td>2025-10-22</td><td>116</td><td>155</td><td>88.8%</td><td>74.6%</td><td>92.1%</td></tr>
+      <tr><td>11</td><td>Terra</td><td>2025-10-17</td><td>143</td><td>153</td><td>74.7%</td><td>40.6%</td><td>82.3%</td></tr>
+      <tr><td>12</td><td>Terra</td><td>2025-10-16</td><td>163</td><td>153</td><td>39.9%</td><td>18.4%</td><td>46.4%</td></tr>
+      <tr><td>13</td><td>Terra</td><td>2025-10-15</td><td>202</td><td>153</td><td>0.2%</td><td>0.1%</td><td>0.3%</td></tr>
+      <tr><td>14</td><td>Terra</td><td>2025-10-14</td><td>175</td><td>153</td><td>17.7%</td><td>7.9%</td><td>26.8%</td></tr>
+      <tr><td>15</td><td>Terra</td><td>2025-10-13</td><td>153</td><td>153</td><td>50.4%</td><td>41.7%</td><td>54.5%</td></tr>
+      <tr><td>16</td><td>Terra</td><td>2025-10-10</td><td>213</td><td>153</td><td>0.2%</td><td>0.1%</td><td>0.3%</td></tr>
+      <tr><td>17</td><td>Terra</td><td>2025-10-09</td><td>196</td><td>153</td><td>1.2%</td><td>0.7%</td><td>1.7%</td></tr>
+      <tr><td>18</td><td>Terra</td><td>2025-10-08</td><td>136</td><td>153</td><td>75.9%</td><td>54.1%</td><td>83.5%</td></tr>
     </tbody>
   </table></div>
   
@@ -2079,16 +2079,16 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   <figure>
     <div class="figbox wide"><img src="assets/fig_blink_opening_terra.jpg" alt="Terra: eye opening over time per video with the mouse threshold"></div>
     
-    <figcaption lang="en"><span class="tag">Figure 11-5:</span>One row per Terra video; x = time in minutes, the line is the median eye opening of each 10 s, the band reaches down to the 10th percentile, the black line is the mouse threshold 150 px. Where the line is above the black line the eye is open (13, 16, 17 almost throughout), where it is below the eye is narrowed (11 and 18 most of the time). Without any threshold, this line is the eye opening as a continuous variable. The same figures for Pluto and mouse A are in the results folder.</figcaption>
+    <figcaption lang="en"><span class="tag">Figure 11-5:</span>One row per Terra video; x = time in minutes, the line is the median eye opening of each 10 s, the band reaches down to the 10th percentile, the black line is the mouse threshold 153 px. Where the line is above the black line the eye is open (13, 16, 17 almost throughout), where it is below the eye is narrowed (11 and 18 most of the time). Without any threshold, this line is the eye opening as a continuous variable. The same figures for Pluto and mouse A are in the results folder.</figcaption>
   </figure>
   
-  <div class="concl" lang="en"><span class="tag">Conclusion:</span>One pixel threshold per mouse, <b>Pluto 147.5 px, Terra 150.5 px</b>, almost the same for the two mice.
+  <div class="concl" lang="en"><span class="tag">Conclusion:</span>One pixel threshold per mouse, <b>Pluto 155 px, Terra 153 px</b>, almost the same for the two mice.
     <ul>
-      <li><b>Basis:</b> on the mouse's judged frames, the threshold with the highest recall − false-alarm rate (Figure 11-1). Accuracy Pluto 94.0%, Terra 88.9%.</li>
-      <li><b>Stability:</b> leave-one-video-out ranges Pluto 147.5–160.5 px, Terra 143.5–154.5 px. Pluto's optimum is flat (92–94% accuracy from 147 to 160 px); Terra's is sharp because many frames of videos 11 and 18 have their opening right at the threshold.</li>
-      <li><b>Two checks:</b> the judged frames separate on the distribution of all frames, the misjudged ones almost all within 20 px of the threshold (Figure 11-3); the model's eyelid distance is within a median 2 px of the labels and moves only 2–4% of the test frames across the threshold (Figure 11-4). So most errors near the threshold come from borderline frames being hard to judge, not from the model.</li>
-      <li><b>Day by day:</b> videos 0, 5, 6, 7, 13, 16, 17 have at most 1.1% of their frames below the threshold; videos 1, 2, 14 have 3–14%; videos 3, 4, 8, 9, 10, 11, 12, 15, 18 have 20–79%, among them videos 9, 10, 11, 18 with 59–79%, a narrowed eye all day. Not-open is a sustained state in these recordings; blinks are only a subset of it.</li>
-      <li><b>Limits:</b> one judge, repeatability not measured. The sample is stratified by opening, so the accuracies are those of the stratified sample, not per-frame accuracies of whole videos. The threshold is scored on the frames it was chosen on; leave-one-video-out is the only check of that. On Pluto's three earliest days the eye width is 3–12% smaller; the same threshold is used (see the premise check). All 17 judged frames of video 18 are not open, so Terra's threshold is driven mainly by the days narrowed all day. Mouse A cannot be set. 330 frames drawn, 3 not judged.</li>
+      <li><b>Basis:</b> on the mouse's judged frames, the threshold with the highest recall − false-alarm rate (Figure 11-1). Accuracy Pluto 93.8%, Terra 90.3%.</li>
+      <li><b>Stability:</b> leave-one-video-out ranges Pluto 149.5–160 px, Terra 153–155.5 px. Pluto's optimum is flat (92.5–93.8% accuracy from 147 to 160 px), so for Pluto the share of frames below the threshold depends on where in this range the threshold sits: on video 1 it is 4.7% at 140 px, 18.2% at 155 px and 24.6% at 160 px (all videos in the table above); Terra's is sharp because many frames of videos 11 and 18 have their opening right at the threshold.</li>
+      <li><b>Two checks:</b> the judged frames separate on the distribution of all frames, 20 of the 23 misjudged ones within 20 px of the threshold (Figure 11-3); the model's eyelid distance is within a median 2 px of the labels and moves only 2–3% of the test frames across the threshold (Figure 11-4). So most errors near the threshold come from borderline frames being hard to judge, not from the model.</li>
+      <li><b>Day by day:</b> videos 0, 5, 6, 7, 13, 16, 17 have at most 1.9% of their frames below the threshold; videos 1, 2, 14 have 9–18%; videos 3, 4, 8, 9, 10, 11, 12, 15, 18 have 34–89%, among them videos 9, 10, 11, 18 with 65–89%, a narrowed eye all day. Not-open is a sustained state in these recordings; blinks are only a subset of it.</li>
+      <li><b>Limits:</b> one judge, repeatability not measured. The sample is stratified by the opening the plateau model gives, so the accuracies are those of the stratified sample, not per-frame accuracies of whole videos. 11 of the 327 judged frames are in the training set of the turn of the loop (with the model's own predictions as labels); without them the accuracies are 93.6% (Pluto) and 89.8% (Terra). The threshold is scored on the frames it was chosen on; leave-one-video-out is the only check of that. On Pluto's three earliest days the eye width is 3–12% smaller; the same threshold is used (see the premise check). All 17 judged frames of video 18 are not open, so Terra's threshold is driven mainly by the days narrowed all day. Mouse A cannot be set. 330 frames drawn, 3 not judged.</li>
     </ul>
   </div>
 </section>
@@ -2100,9 +2100,9 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
   <div class="tablebox"><table class="info"><tbody>
     <tr><th><span lang="en">Videos</span></th><td><span lang="en">All 19 videos (videos 0–18; 1 of mouse A, 10 of Pluto, 8 of Terra). Video 0 is 5 min long, the others 19.9 min (71,748 frames at 60 frames/s).</span></td></tr>
     <tr><th><span lang="en">Label standard</span></th><td><span lang="en">The keypoint definitions made explicit on 2026-09-20 (step 4).</span></td></tr>
-    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model at its own plateau point (table of step 5; videos 7 and 12, whose plateau is at 0 labels, use their 20-label models). ResNet-50, batch 2, 120 epochs, final snapshot; every frame of the whole video is predicted, with no confidence cut-off, no smoothing and no frame removed.</span></td></tr>
+    <tr><th><span lang="en">Model</span></th><td><span lang="en">For each video the model after one turn of the loop (step 9.4): starting from the model at its own plateau point (table of step 5; videos 7 and 12, whose plateau is at 0 labels, start from their 20-label models), wrong frames are found and repaired, and the model is trained once more with frames of this video. Every frame of the whole video is predicted; the raw network output is used, with no confidence cut-off, no smoothing and no frame removed.</span></td></tr>
     <tr><th><span lang="en">Per-frame quantities</span></th><td><span lang="en">Four-point area = π/4 × |x(pupil right) − x(pupil left)| × |y(pupil bottom) − y(pupil top)| (definition of step 10); eye opening O = y(eyelid bottom) − y(eyelid top) (definition of step 11); lowest pupil confidence = minimum of the four pupil points' confidence; pupil centre = (mean x of left and right, mean y of top and bottom), drawn minus its median position over the video.</span></td></tr>
-    <tr><th><span lang="en">Script and results</span></th><td><span lang="en"><code>v2_new_pupil_top_video_scaling/scripts/area_timeseries.py</code>; results in <code>v2_new_pupil_top_video_scaling/results/area_timeseries/</code>; the time series of each video is <code>area_timeseries_videoNN.png</code> there, the frame count and median area of each video are in <code>area_timeseries_all_videos.csv</code>.</span></td></tr>
+    <tr><th><span lang="en">Script and results</span></th><td><span lang="en"><code>v2_new_pupil_top_video_scaling/scripts/area_timeseries.py --model loop1</code>; results in <code>v2_new_pupil_top_video_scaling/results/outputs_after_loop/area_timeseries/</code> (the same script with the plateau model wrote <code>results/area_timeseries/</code>); the time series of each video is <code>area_timeseries_videoNN.png</code> there, the frame count and median area of each video are in <code>area_timeseries_all_videos.csv</code>.</span></td></tr>
   </tbody></table></div>
   
   <p class="text" lang="en"><span class="tag">Scope:</span>This section only plots the per-frame quantities against time and draws no conclusion. Closed frames are judged frame by frame by the rule of step 11 and are not marked here; the time course of blinks (start to end of a blink, duration, frequency) is a separate analysis.</p>
@@ -2146,7 +2146,7 @@ math[display="block"]{margin:10px 0 6px;text-align:left;overflow-x:auto;max-widt
     <ul>
       <li><b>Unreliable frames:</b> finding and repairing wrong frames now has one pipeline (9.2, 9.3): two finders, fitting for jumps in time and the PCA for implausible shapes; all 23 wrong frames are found and 15 repaired. The check by eye on the whole videos: about six of seven repairs are right, about three of five still-flagged frames are real errors. Open are the remaining 8 (4 with several points thrown at once, 4 judged closed-eye), how to repair the errors the PCA adds, how to cut the two in five false alarms among the still-flagged frames, and the check by eye not yet repeated on the smallest-subset repair. <b>Loop (9.4):</b> whether the checked or the repaired frames should enter the training set cannot be decided on the 40 supplementary blind frames, and the direction changes with the video (on video 6 the repaired frames added to the training set misplace pupil_left on a few frames); experiment 1 was run on ten videos; the final version ran three turns on all 19 videos (5d), and the check frames drawn for turn 3 are labeled on 3 of them only; every turn trains on the human labels plus that turn's frames only, and cumulative training that carries the earlier turns' frames along was not run, so the finding that later turns bring no gain holds for the current procedure only.</li>
       <li><b>Videos 4, 5 and 8 have larger errors</b> (video 8 above 25 px). The cause is a blurry image: the points are hard to place even by eye, so the labeler's own judgement is unstable. Whole-image sharpness and brightness do not differ from the other Pluto videos; the blur is local, at the pupil edge, and has not been quantified.</li>
-      <li><b>Area:</b> the four-point rule is used; median error 5.4% on all test frames against 8.4% for the three-point rule. But on 4 of the 19 videos (videos 1, 2, 5, 7) the three-point rule is lower, and on videos 4 and 8 both rules are inaccurate (43.8%, 24.0%); neither is explained. <b>Plateau points</b> cluster at 20–40 labels (20 and 40 labels: 7 videos each; 0 labels: 2; 60 labels: 2; 80 labels: 1), but each point is a single training run on 50 test frames, so differences within ±20 labels cannot be resolved.</li>
+      <li><b>Area:</b> the four-point rule is used; median error 5.1% on all test frames against 8.6% for the three-point rule. But on 5 of the 19 videos (videos 1, 2, 5, 7, 14) the three-point rule is lower, and on videos 4 and 8 both rules are inaccurate (47.5%, 21.2%); neither is explained. <b>Plateau points</b> cluster at 20–40 labels (20 and 40 labels: 7 videos each; 0 labels: 2; 60 labels: 2; 80 labels: 1), but each point is a single training run on 50 test frames, so differences within ±20 labels cannot be resolved.</li>
     </ul>
   </div>
 </section>

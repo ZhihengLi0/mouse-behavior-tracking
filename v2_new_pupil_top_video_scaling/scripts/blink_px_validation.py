@@ -26,6 +26,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import output_model as om  # noqa: E402
 import pupil_trace as pt  # noqa: E402
 from scale_step import HERE  # noqa: E402
 
@@ -33,7 +34,7 @@ DX_FRAC, CONF_MIN = 0.3, 0.3
 ROOT = HERE / "results" / "blink_eyelid_distance"   # folder layout since 2026-10-12: labels/{segments,frames} = the labeler's verdicts; results/{every_video,one_threshold,every_mouse}
 LAB_SEG, LAB_FR = ROOT / "labels" / "segments", ROOT / "labels" / "frames"
 RES_EV, RES_ONE, RES_MOUSE = ROOT / "results" / "every_video", ROOT / "results" / "one_threshold", ROOT / "results" / "every_mouse"
-OUT = RES_MOUSE / "px"; OUT.mkdir(parents=True, exist_ok=True)
+MODEL, OUT = om.parse(RES_MOUSE / "px", "blink_eyelid_distance_px")      # --model plateau (default) / loop1, see output_model.py
 PL = pd.read_csv(HERE / "results" / "labels_to_plateau.csv"); PL = PL[PL.status == "final"]
 MICE = ["mouse A", "Pluto", "Terra"]
 NEAR = 20.0   # px: "near the line"
@@ -57,11 +58,10 @@ def frame_values(d):
     return O, trusted
 
 # ---- load every video once: whole-video O and the test-frame comparison ----------------------------------------------
-allO, rows = {m: [] for m in MICE}, []
+allO, rows, NOW = {m: [] for m in MICE}, [], {}
 for rr in PL.itertuples():
     step = max(1, int(rr.labels_at_plateau) // 20)
-    h5 = sorted(glob.glob(str(HERE / rr.unit / "training-data" / f"predictions_step{step:02d}" / "*snapshot*120*.h5")))
-    O, tr = frame_values(pt.load(h5[-1])); allO[rr.mouse].append(O[tr])
+    O, tr = frame_values(pt.load(om.prediction(rr.unit, rr.video, step, MODEL))); allO[rr.mouse].append(O[tr]); NOW[int(rr.video)] = (O, tr)
     L = pd.read_csv(glob.glob(str(HERE / rr.unit / "training-data" / "labels" / "test50" / "CollectedData_*.csv"))[0], header=[0, 1, 2], index_col=[0, 1, 2])
     L.columns = [f"{b}_{c}" for s, b, c in L.columns]
     for idx, r in L.iterrows():
@@ -73,6 +73,8 @@ D.to_csv(OUT / "eyelid_distance_label_vs_model.csv", index=False)
 
 # ---- the judged frames ------------------------------------------------------------------------------------------------
 Q = pd.read_csv(LAB_FR / "blink_notopen_frames_combined_all_videos.csv")
+if MODEL != "plateau":      # the stored O_px / trusted are the plateau model's; for another model take its own values at the same frames
+    Q["O_px"] = [float(NOW[int(v)][0][int(f)]) for v, f in zip(Q.video, Q.frame)]; Q["trusted"] = [bool(NOW[int(v)][1][int(f)]) for v, f in zip(Q.video, Q.frame)]
 J = Q[Q.human_verdict.notna() & ~Q.human_verdict.astype(str).str.startswith("cannot") & Q.trusted.astype(bool)].copy()
 J["notopen"] = J.human_verdict.str.startswith("not open")
 J["mouse"] = J.video.map(lambda v: PL.set_index("video").mouse.get(int(v)))
@@ -116,7 +118,7 @@ for k, m in enumerate(MICE):
     a.set_title(f"{m}: {len(g)} test frames\n|model - label| median {row['median_absdiff_px']} px, 90th percentile {row['p90_absdiff_px']} px", fontsize=11)
     a.set_xlim(lim); a.set_ylim(lim); a.set_xlabel("O from the labeler's eyelid points (px)"); a.set_ylabel("O from the model's eyelid points (px)"); a.legend(loc="lower right", fontsize=9)
     summ.append(row)
-fig.suptitle("Eyelid distance: the labeler's labels against the plateau model on the 50 frozen test frames of every video (never trained on)", fontsize=12)
+fig.suptitle(f"Eyelid distance: the labeler's labels against the {om.short(MODEL)} on the 50 frozen test frames of every video (never trained on)", fontsize=12)
 fig.tight_layout(); fig.savefig(OUT / "eyelid_distance_label_vs_model.png", dpi=110); plt.close(fig)
 
 D["opening_band_px"] = pd.cut(D.O_label_px, [0, 100, 150, 200, 250, 400]).astype(str)

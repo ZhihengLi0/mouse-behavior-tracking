@@ -1,0 +1,115 @@
+section,quantity,plateau,after_one_turn
+area,test frames with four labeled pupil points,940,940
+area,"pooled median error %, rule four",5.4,5.07
+area,"pooled median error %, rule no_top",8.38,8.56
+area,"pooled median error %, rule no_bottom",10.21,10.14
+area,"pooled median error %, rule no_left",11.02,11.35
+area,"pooled median error %, rule no_right",9.65,9.62
+area,"pooled median error %, rule drop_lowconf",8.97,9.65
+area,"pooled median error %, rule four_fallback",5.76,5.12
+area,"pooled median error %, rule four_med5",5.16,5.03
+area,"pooled median error %, rule four_med31",5.28,5.1
+area,"pooled median error %, rule no_top_on_human_labels",5.05,5.05
+area,"pooled 90th percentile %, rule four",33.57,32.51
+area,videos where four < no_top,15,14
+area,videos where no_top is lower,1 2 5 7,1 2 5 7 14
+area per video,video 0: four / no_top / four_med31 (median error %),2.6 / 6.0 / 2.6,2.5 / 6.9 / 2.3
+area per video,video 1: four / no_top / four_med31 (median error %),9.5 / 6.0 / 10.9,8.8 / 5.6 / 10.4
+area per video,video 2: four / no_top / four_med31 (median error %),5.3 / 3.9 / 4.5,4.1 / 3.0 / 4.6
+area per video,video 3: four / no_top / four_med31 (median error %),2.2 / 14.8 / 2.5,2.2 / 16.4 / 2.7
+area per video,video 4: four / no_top / four_med31 (median error %),43.8 / 50.9 / 47.1,47.5 / 61.8 / 45.6
+area per video,video 5: four / no_top / four_med31 (median error %),10.7 / 2.4 / 10.5,10.0 / 2.9 / 9.7
+area per video,video 6: four / no_top / four_med31 (median error %),2.7 / 8.8 / 3.1,2.6 / 8.3 / 2.7
+area per video,video 7: four / no_top / four_med31 (median error %),5.6 / 2.4 / 5.5,5.6 / 3.8 / 5.3
+area per video,video 8: four / no_top / four_med31 (median error %),24.0 / 38.2 / 25.8,21.2 / 29.3 / 21.9
+area per video,video 9: four / no_top / four_med31 (median error %),7.6 / 13.7 / 8.9,10.3 / 14.9 / 10.8
+area per video,video 10: four / no_top / four_med31 (median error %),13.3 / 13.8 / 14.1,12.9 / 17.1 / 14.5
+area per video,video 11: four / no_top / four_med31 (median error %),3.9 / 5.0 / 4.0,3.5 / 7.1 / 3.9
+area per video,video 12: four / no_top / four_med31 (median error %),1.5 / 3.0 / 2.7,2.8 / 4.0 / 2.8
+area per video,video 13: four / no_top / four_med31 (median error %),3.3 / 10.9 / 3.8,4.0 / 13.4 / 4.0
+area per video,video 14: four / no_top / four_med31 (median error %),6.1 / 7.2 / 6.0,5.8 / 5.8 / 7.0
+area per video,video 15: four / no_top / four_med31 (median error %),11.1 / 12.2 / 9.2,9.8 / 13.2 / 10.5
+area per video,video 16: four / no_top / four_med31 (median error %),3.6 / 7.0 / 3.1,2.8 / 8.5 / 3.0
+area per video,video 17: four / no_top / four_med31 (median error %),1.8 / 10.9 / 1.8,2.0 / 12.1 / 2.1
+area per video,video 18: four / no_top / four_med31 (median error %),10.4 / 10.6 / 9.7,8.3 / 10.7 / 9.4
+area,videos with four <= 10%,0 1 2 3 6 7 9 11 12 13 14 16 17,0 1 2 3 6 7 11 12 13 14 15 16 17 18
+area,videos with four > 10%,4 (43.8) 5 (10.7) 8 (24.0) 10 (13.3) 15 (11.1) 18 (10.4),4 (47.5) 5 (10.0) 8 (21.2) 9 (10.3) 10 (12.9)
+closed-eye line,frames used (not open / open),2371 (43 / 2328),2095 (31 / 2064)
+closed-eye line,sets used,batch:1053 test:940 val:378,batch:777 test:940 val:378
+closed-eye line,mean confidence line the same criterion gives on these frames,0.412,0.531
+closed-eye line,mean confidence < 0.527: found of the not-open frames,42 of 43,30 of 31
+closed-eye line,mean confidence < 0.527: open frames misjudged,87 of 2328 (3.7%),14 of 2064 (0.7%)
+closed-eye line,mean confidence < 0.412: found of the not-open frames,42 of 43,27 of 31
+closed-eye line,mean confidence < 0.412: open frames misjudged,23 of 2328 (1.0%),8 of 2064 (0.4%)
+judged frames,frames with a verdict / not open,327 / 163,327 / 163
+judged frames,with plausible eyelid points (used for the threshold) / not open,289 / 141,307 / 146
+threshold Pluto,threshold px,147.5,155.0
+threshold Pluto,best range px,147-148,155-155
+threshold Pluto,leave-one-video-out range px,147.5-160.5,149.5-160
+threshold Pluto,"videos / frames (not open, open)","10 / 151 (77, 74)","10 / 161 (79, 82)"
+threshold Pluto,"hits, misses, false alarms, correct rejections","71, 6, 3, 71","78, 1, 9, 73"
+threshold Pluto,recall % / false-alarm rate % / difference,92.2 / 4.1 / 88.2,98.7 / 11.0 / 87.8
+threshold Pluto,accuracy at threshold %,94.0,93.8
+threshold Pluto,accuracy at 120 / 140 / 160 / 180 px %,78.1 / 90.1 / 93.4 / 78.8,77.0 / 90.1 / 92.5 / 79.5
+threshold Pluto,misjudged frames: count; distances from the threshold (px),9; 1 1 4 7 7 8 8 11 14,10; 3 5 5 6 7 7 14 15 24 35
+threshold Pluto,accuracy at the plateau model's threshold 147.5 px %,94.0 (recall - false alarms 88.2),93.8 (recall - false alarms 87.5)
+threshold Pluto,accuracy % from 147 to 160 px (min-max),92.1-94.0,92.5-93.8
+threshold Terra,threshold px,150.5,153.0
+threshold Terra,best range px,150-151,153-153
+threshold Terra,leave-one-video-out range px,143.5-154.5,153-155.5
+threshold Terra,"videos / frames (not open, open)","8 / 126 (64, 62)","8 / 134 (67, 67)"
+threshold Terra,"hits, misses, false alarms, correct rejections","59, 5, 9, 53","64, 3, 10, 57"
+threshold Terra,recall % / false-alarm rate % / difference,92.2 / 14.5 / 77.7,95.5 / 14.9 / 80.6
+threshold Terra,accuracy at threshold %,88.9,90.3
+threshold Terra,accuracy at 120 / 140 / 160 / 180 px %,74.6 / 85.7 / 86.5 / 77.0,75.4 / 85.8 / 87.3 / 78.4
+threshold Terra,misjudged frames: count; distances from the threshold (px),14; 2 3 3 3 5 5 6 7 9 11 12 13 16 37,13; 1 2 4 6 8 8 8 10 12 14 16 19 41
+threshold Terra,accuracy at the plateau model's threshold 150.5 px %,88.9 (recall - false alarms 77.7),88.8 (recall - false alarms 77.6)
+threshold Terra,accuracy % from 147 to 160 px (min-max),86.5-88.9,87.3-90.3
+threshold mouse A,frames / not open,12 / 0,12 / 0
+"eyelid distance, label vs model","mouse A: test frames; median, 90th pct, max |diff| px; bias px","50; 6.8, 14.3, 24; +5.5","50; 6.4, 14.4, 24; +6.1"
+"eyelid distance, label vs model","Pluto: test frames; median, 90th pct, max |diff| px; bias px","499; 1.9, 6.3, 46; +0.1","499; 1.6, 6.8, 25; -0.5"
+"eyelid distance, label vs model",Pluto: other side of the threshold; within 20 px of it,12 (2.4%); 12 / 150 (8%),12 (2.4%); 12 / 121 (10%)
+"eyelid distance, label vs model","Terra: test frames; median, 90th pct, max |diff| px; bias px","400; 2.2, 6.2, 34; -0.1","400; 2.2, 6.1, 35; -0.0"
+"eyelid distance, label vs model",Terra: other side of the threshold; within 20 px of it,14 (3.5%); 14 / 140 (10%),13 (3.2%); 13 / 136 (10%)
+"eyelid distance, label vs model","by opening band (<100, 100-150, 150-200, 200-250, >250): frames",56 / 354 / 285 / 196 / 58,56 / 354 / 285 / 196 / 58
+"eyelid distance, label vs model",by opening band: median |diff| px,3.4 / 2.3 / 2.0 / 1.3 / 5.2,4.2 / 2.1 / 1.7 / 1.4 / 5.4
+"eyelid distance, label vs model",by opening band: 90th pct px,6.4 / 7.0 / 6.3 / 4.1 / 13.9,7.5 / 8.2 / 5.8 / 3.8 / 13.5
+"eyelid distance, label vs model",test frames with labeled eyelid points,949,949
+"eyelid distance, label vs model",Pluto + Terra: 90% of the frames within px,6.3,6.5
+per video,implausible eyelid frames % (min-max over videos),0.02-1.62,0.01-0.96
+eye width,median of Pluto videos 1-7 px,444,443
+eye width,Pluto video 10: W px; against that median; share < threshold / 140 / 120 px %,392; -12%; 79.4 / 72.6 / 56.1,390; -12%; 88.8 / 74.6 / 58.1
+eye width,Pluto video 9: W px; against that median; share < threshold / 140 / 120 px %,414; -7%; 59.5 / 53.6 / 23.1,412; -7%; 65.2 / 54.7 / 24.2
+eye width,Pluto video 8: W px; against that median; share < threshold / 140 / 120 px %,428; -3%; 44.6 / 36.8 / 10.4,427; -3%; 50.3 / 37.6 / 11.5
+eye width,Pluto videos 1-7: W px; against the Pluto median; share < threshold / 140 / 120 px %,417-468; -6% to +5%; 0.1-48.8 / 0.1-36.1 / 0.0-4.5,417-467; -6% to +6%; 0.1-61.3 / 0.1-36.3 / 0.0-5.3
+eye width,Terra videos 11-18: W px; against the Pluto median; share < threshold / 140 / 120 px %,417-465; -6% to +5%; 0.2-72.2 / 0.1-55.4 / 0.0-33.3,416-464; -6% to +5%; 0.2-75.9 / 0.1-54.1 / 0.1-31.8
+eye width,all videos but Pluto 8-10: largest difference of W between days of a mouse %,"Pluto 1-7 12.3, Terra 11.5","Pluto 1-7 12.1, Terra 11.7"
+per video,video 0 (mouse A): median opening px; share < threshold / 140 / 160 px %,289; - / 0.3 / 0.3,290; - / 0.2 / 0.2
+per video,video 1 (Pluto): median opening px; share < threshold / 140 / 160 px %,180; 9.1 / 4.9 / 24.1,180; 18.2 / 4.7 / 24.6
+per video,video 2 (Pluto): median opening px; share < threshold / 140 / 160 px %,185; 3.3 / 1.3 / 14.8,185; 9.4 / 1.4 / 15.5
+per video,video 3 (Pluto): median opening px; share < threshold / 140 / 160 px %,148; 48.8 / 36.1 / 66.2,148; 61.3 / 36.3 / 66.5
+per video,video 4 (Pluto): median opening px; share < threshold / 140 / 160 px %,166; 20.5 / 10.8 / 42.2,166; 33.9 / 10.6 / 43.0
+per video,video 5 (Pluto): median opening px; share < threshold / 140 / 160 px %,229; 0.1 / 0.1 / 0.2,228; 0.1 / 0.1 / 0.2
+per video,video 6 (Pluto): median opening px; share < threshold / 140 / 160 px %,215; 0.8 / 0.6 / 3.0,214; 1.9 / 0.6 / 3.3
+per video,video 7 (Pluto): median opening px; share < threshold / 140 / 160 px %,203; 0.3 / 0.2 / 0.4,202; 0.3 / 0.2 / 0.5
+per video,video 8 (Pluto): median opening px; share < threshold / 140 / 160 px %,156; 44.6 / 36.8 / 53.3,155; 50.3 / 37.6 / 53.8
+per video,video 9 (Pluto): median opening px; share < threshold / 140 / 160 px %,136; 59.5 / 53.6 / 69.2,136; 65.2 / 54.7 / 69.4
+per video,video 10 (Pluto): median opening px; share < threshold / 140 / 160 px %,117; 79.4 / 72.6 / 90.7,116; 88.8 / 74.6 / 92.1
+per video,video 11 (Terra): median opening px; share < threshold / 140 / 160 px %,144; 68.9 / 39.6 / 81.6,143; 74.7 / 40.6 / 82.3
+per video,video 12 (Terra): median opening px; share < threshold / 140 / 160 px %,164; 37.1 / 18.1 / 46.1,163; 39.9 / 18.4 / 46.4
+per video,video 13 (Terra): median opening px; share < threshold / 140 / 160 px %,203; 0.3 / 0.3 / 0.4,202; 0.2 / 0.1 / 0.3
+per video,video 14 (Terra): median opening px; share < threshold / 140 / 160 px %,175; 14.2 / 8.0 / 26.5,175; 17.7 / 7.9 / 26.8
+per video,video 15 (Terra): median opening px; share < threshold / 140 / 160 px %,153; 48.9 / 41.6 / 54.5,153; 50.4 / 41.7 / 54.5
+per video,video 16 (Terra): median opening px; share < threshold / 140 / 160 px %,214; 0.2 / 0.1 / 0.3,213; 0.2 / 0.1 / 0.3
+per video,video 17 (Terra): median opening px; share < threshold / 140 / 160 px %,196; 1.1 / 0.8 / 1.7,196; 1.2 / 0.7 / 1.7
+per video,video 18 (Terra): median opening px; share < threshold / 140 / 160 px %,135; 72.2 / 55.4 / 83.6,136; 75.9 / 54.1 / 83.5
+per video,videos with a share below 2% below the threshold (video 0 at 140 px),0 5 6 7 13 16 17  [0.1-1.1%],0 5 6 7 13 16 17  [0.1-1.9%]
+per video,videos with a share 2 to 20% below the threshold (video 0 at 140 px),1 2 14  [3.3-14.2%],1 2 14  [9.4-18.2%]
+per video,videos with a share 20% and more below the threshold (video 0 at 140 px),3 4 8 9 10 11 12 15 18  [20.5-79.4%],3 4 8 9 10 11 12 15 18  [33.9-88.8%]
+per video,videos with a share 55% and more below the threshold (video 0 at 140 px),9 10 11 18  [59.5-79.4%],3 9 10 11 18  [61.3-88.8%]
+closed-eye line,"of these frames, model-labeled frames of the turn's training set",,37 (0 not open)
+threshold Pluto,judged frames among the model-labeled training frames of the turn,,4
+threshold Pluto,accuracy at threshold without them %,,93.6 (157 frames)
+threshold Terra,judged frames among the model-labeled training frames of the turn,,6
+threshold Terra,accuracy at threshold without them %,,89.8 (128 frames)
+judged frames,among the model-labeled training frames of the turn (all 327 / plausible),,11 / 11

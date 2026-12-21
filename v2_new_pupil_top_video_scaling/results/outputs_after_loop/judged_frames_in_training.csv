@@ -1,0 +1,328 @@
+video,frame,mouse,human_verdict,notopen,O_now,trusted_now,pupil_mean_conf_now,in_turn_training_frames
+0,3720,mouse A,eye open,False,309.12530517578125,True,0.9293251633644104,True
+0,11834,mouse A,eye open,False,245.98333740234375,True,0.9297440499067308,False
+0,2381,mouse A,eye open,False,277.9405517578125,True,0.9172521084547044,False
+0,16245,mouse A,eye open,False,250.69012451171875,True,0.7080823630094528,False
+0,521,mouse A,eye open,False,278.3078308105469,True,0.898563951253891,False
+0,17210,mouse A,eye open,False,235.0093688964844,True,0.8201474845409393,False
+0,6792,mouse A,eye open,False,319.9215087890625,True,0.9364850223064424,False
+0,16951,mouse A,eye open,False,239.7342834472656,True,0.9077557176351548,False
+0,17833,mouse A,eye open,False,269.1035461425781,True,0.973157435655594,False
+0,13233,mouse A,eye open,False,278.9941711425781,True,0.9671952426433564,False
+0,15392,mouse A,eye open,False,329.48260498046875,True,0.7941154986619949,False
+0,11474,mouse A,eye open,False,296.6731262207031,True,0.983641728758812,False
+0,5108,mouse A,eye open,False,470.8695526123047,False,0.7492135390639305,False
+0,16318,mouse A,eye open,False,461.057502746582,False,0.5232488699257374,False
+1,31057,Pluto,eye open,False,184.19573974609375,True,0.9181052595376968,False
+1,33529,Pluto,eye open,False,193.41537475585935,True,0.9419783651828766,False
+1,44996,Pluto,"not open (closed, or the lid covers part of the pupil)",True,110.33447265625,True,0.6395566985011101,False
+1,22210,Pluto,eye open,False,239.38265991210935,True,0.9105141013860704,False
+1,60285,Pluto,"not open (closed, or the lid covers part of the pupil)",True,154.498779296875,True,0.9284791499376296,False
+1,22768,Pluto,eye open,False,202.118896484375,True,0.9284079372882844,False
+1,11013,Pluto,"not open (closed, or the lid covers part of the pupil)",True,122.38540649414062,True,0.7933591231703758,True
+1,62846,Pluto,"not open (closed, or the lid covers part of the pupil)",True,132.39633178710938,True,0.8447434902191162,True
+1,63177,Pluto,"not open (closed, or the lid covers part of the pupil)",True,146.22549438476562,True,0.8954463005065918,True
+1,6881,Pluto,eye open,False,268.7497863769531,True,0.843330591917038,False
+1,62204,Pluto,"not open (closed, or the lid covers part of the pupil)",True,109.81881713867188,True,0.5799388736486435,False
+1,65123,Pluto,"not open (closed, or the lid covers part of the pupil)",True,148.31622314453125,True,0.8735584318637848,False
+1,11903,Pluto,eye open,False,175.11306762695312,True,0.8522012531757355,False
+1,27564,Pluto,eye open,False,148.76351928710938,True,0.9668308347463608,False
+1,15046,Pluto,eye open,False,171.30865478515625,True,0.9021465480327606,False
+1,51654,Pluto,"not open (closed, or the lid covers part of the pupil)",True,115.61965942382812,True,0.8081862479448318,False
+1,19120,Pluto,eye open,False,161.4461669921875,True,0.9441448003053664,False
+1,66604,Pluto,"not open (closed, or the lid covers part of the pupil)",True,124.99655151367188,True,0.8535123765468597,False
+2,68329,Pluto,eye open,False,237.38494873046875,True,0.786836676299572,False
+2,23683,Pluto,eye open,False,180.466552734375,True,0.9636449217796326,False
+2,31425,Pluto,eye open,False,185.11203002929688,True,0.9129409044981004,False
+2,59723,Pluto,eye open,False,240.2335205078125,True,0.9147014319896698,False
+2,18126,Pluto,"not open (closed, or the lid covers part of the pupil)",True,158.31814575195312,True,0.9927494674921036,False
+2,63941,Pluto,eye open,False,198.74075317382812,True,0.965974062681198,False
+2,2362,Pluto,eye open,False,192.1918029785156,True,0.9294536113739014,False
+2,23803,Pluto,"not open (closed, or the lid covers part of the pupil)",True,138.93649291992188,True,0.9344775527715684,False
+2,42151,Pluto,eye open,False,157.13339233398438,True,0.9525396823883056,False
+2,28168,Pluto,"not open (closed, or the lid covers part of the pupil)",True,104.78228759765624,True,0.6413875073194504,False
+2,15064,Pluto,"not open (closed, or the lid covers part of the pupil)",True,-19.70965576171875,False,0.2898304294794798,False
+2,33514,Pluto,"not open (closed, or the lid covers part of the pupil)",True,122.0194091796875,True,0.7458604127168655,False
+2,54103,Pluto,eye open,False,166.328857421875,True,0.9763757139444352,False
+2,69402,Pluto,"not open (closed, or the lid covers part of the pupil)",True,255.11895751953125,False,0.6133821681141853,False
+2,56012,Pluto,eye open,False,187.53543090820312,True,0.965438947081566,False
+2,17010,Pluto,"not open (closed, or the lid covers part of the pupil)",True,154.46957397460938,True,0.9627232253551484,True
+2,21081,Pluto,"not open (closed, or the lid covers part of the pupil)",True,75.18228149414062,True,0.4785435013473034,False
+2,18857,Pluto,"not open (closed, or the lid covers part of the pupil)",True,142.21109008789062,True,0.9733898490667344,False
+3,69116,Pluto,"not open (closed, or the lid covers part of the pupil)",True,103.59652709960938,True,0.8642122149467468,False
+3,9054,Pluto,eye open,False,188.677001953125,True,0.953735813498497,False
+3,16089,Pluto,"not open (closed, or the lid covers part of the pupil)",True,147.75210571289062,True,0.965105563402176,False
+3,65927,Pluto,"not open (closed, or the lid covers part of the pupil)",True,100.97879028320312,True,0.8347275406122208,False
+3,69714,Pluto,"not open (closed, or the lid covers part of the pupil)",True,137.84320068359375,True,0.911188781261444,False
+3,23557,Pluto,"not open (closed, or the lid covers part of the pupil)",True,126.33599853515624,True,0.8603710830211639,False
+3,53835,Pluto,"not open (closed, or the lid covers part of the pupil)",True,112.66973876953124,True,0.9349820613861084,False
+3,52097,Pluto,"not open (closed, or the lid covers part of the pupil)",True,116.25286865234376,True,0.9620692878961564,False
+3,61601,Pluto,"not open (closed, or the lid covers part of the pupil)",True,137.29263305664062,True,0.943104475736618,False
+3,54206,Pluto,"not open (closed, or the lid covers part of the pupil)",True,115.25445556640624,True,0.9459922909736632,False
+3,19637,Pluto,"not open (closed, or the lid covers part of the pupil)",True,134.2769775390625,True,0.9362492561340332,False
+3,29475,Pluto,"not open (closed, or the lid covers part of the pupil)",True,82.54498291015625,True,0.386410647071898,False
+3,24361,Pluto,eye open,False,175.08450317382812,True,0.9439782053232192,False
+3,15089,Pluto,eye open,False,158.96450805664062,True,0.9813077002763748,False
+3,2815,Pluto,"not open (closed, or the lid covers part of the pupil)",True,126.75958251953124,False,0.5973770916461945,False
+3,10001,Pluto,"not open (closed, or the lid covers part of the pupil)",True,95.8717041015625,True,0.7929166406393051,False
+3,13540,Pluto,eye open,False,155.01849365234375,True,0.9360476583242416,False
+3,60486,Pluto,eye open,False,119.7786865234375,True,0.8989125192165375,False
+4,4910,Pluto,eye open,False,195.4048767089844,True,0.9821582436561584,False
+4,3024,Pluto,"not open (closed, or the lid covers part of the pupil)",True,66.1729736328125,True,0.2702109888195991,False
+4,5777,Pluto,eye open,False,187.9442443847656,True,0.960082545876503,False
+4,26539,Pluto,eye open,False,164.7701416015625,True,0.85544353723526,False
+4,36718,Pluto,"not open (closed, or the lid covers part of the pupil)",True,140.8677978515625,False,0.5380476340651512,False
+4,2851,Pluto,"not open (closed, or the lid covers part of the pupil)",True,49.593505859375,False,0.1910546673461794,False
+4,48211,Pluto,eye open,False,147.52200317382812,True,0.9491851627826692,False
+4,22012,Pluto,eye open,False,130.85235595703125,True,0.7873143702745438,False
+4,70562,Pluto,"not open (closed, or the lid covers part of the pupil)",True,129.93359375,True,0.8968743085861206,False
+4,69956,Pluto,"not open (closed, or the lid covers part of the pupil)",True,139.839599609375,True,0.831313893198967,False
+4,68665,Pluto,"not open (closed, or the lid covers part of the pupil)",True,77.35791015625,True,0.7301731556653976,False
+4,37024,Pluto,"not open (closed, or the lid covers part of the pupil)",True,99.94952392578124,True,0.7001701220870018,False
+4,9238,Pluto,eye open,False,179.794189453125,True,0.9753733575344086,False
+4,71688,Pluto,"not open (closed, or the lid covers part of the pupil)",True,141.76971435546875,True,0.932939186692238,False
+4,56090,Pluto,"not open (closed, or the lid covers part of the pupil)",True,102.75973510742188,True,0.8191875964403152,False
+4,56855,Pluto,"not open (closed, or the lid covers part of the pupil)",True,143.66265869140625,True,0.9829560816287994,False
+4,32461,Pluto,eye open,False,150.35009765625,True,0.8730115592479706,False
+5,23371,Pluto,eye open,False,164.40371704101562,True,0.8275531083345413,False
+5,25572,Pluto,eye open,False,199.83663940429688,True,0.9299170672893524,False
+5,3446,Pluto,eye open,False,257.6889953613281,True,0.8096527606248856,False
+5,23304,Pluto,eye open,False,190.065185546875,True,0.8713993579149246,False
+5,22642,Pluto,eye open,False,193.3309326171875,True,0.9344621747732162,False
+5,32737,Pluto,eye open,False,242.9075927734375,True,0.8437987193465233,False
+5,60155,Pluto,eye open,False,232.89956665039065,True,0.8598330914974213,False
+5,39268,Pluto,eye open,False,222.26824951171875,True,0.9630491435527802,False
+5,48848,Pluto,eye open,False,231.3572998046875,True,0.9952720254659652,False
+5,44446,Pluto,eye open,False,242.63668823242188,True,0.8249557688832283,False
+5,23658,Pluto,eye open,False,210.10092163085935,True,0.969938576221466,False
+5,22427,Pluto,eye open,False,193.30877685546875,True,0.9426196217536926,False
+5,33953,Pluto,eye open,False,267.0790100097656,True,0.8236839696764946,False
+5,10575,Pluto,eye open,False,226.4122314453125,True,0.9408989548683168,False
+6,23089,Pluto,eye open,False,194.70687866210935,True,0.9469604194164276,False
+6,69738,Pluto,eye open,False,225.56793212890625,True,0.9017406553030014,False
+6,42478,Pluto,eye open,False,147.62359619140625,True,0.812294565141201,False
+6,37832,Pluto,"not open (closed, or the lid covers part of the pupil)",True,101.12557983398438,False,0.0882704304531216,False
+6,41867,Pluto,eye open,False,166.86526489257812,True,0.9233801960945128,False
+6,5798,Pluto,eye open,False,235.65365600585935,True,0.9620110988616944,False
+6,8969,Pluto,eye open,False,263.0146789550781,True,0.97904834151268,False
+6,41048,Pluto,eye open,False,178.21926879882812,True,0.8779406398534775,False
+6,30657,Pluto,eye open,False,174.47476196289062,True,0.9237186759710312,False
+6,34966,Pluto,eye open,False,183.12420654296875,True,0.98002390563488,False
+6,6353,Pluto,eye open,False,224.3321533203125,True,0.9505510926246644,False
+6,27542,Pluto,eye open,False,140.12765502929688,True,0.8299788683652878,False
+6,52214,Pluto,eye open,False,227.4014587402344,True,0.8777377158403397,False
+6,57819,Pluto,eye open,False,208.5216064453125,True,0.9282345026731492,False
+6,14915,Pluto,"not open (closed, or the lid covers part of the pupil)",True,147.15985107421875,True,0.6054067686200142,False
+6,19300,Pluto,eye open,False,181.867919921875,True,0.9572095572948456,False
+6,35369,Pluto,eye open,False,186.00750732421875,True,0.9576847851276398,False
+6,27674,Pluto,eye open,False,150.30593872070312,True,0.8468877300620079,False
+7,59758,Pluto,eye open,False,166.25772094726562,True,0.9690012335777284,False
+7,55306,Pluto,eye open,False,171.47137451171875,True,0.9508419036865234,False
+7,46539,Pluto,eye open,False,186.22967529296875,True,0.9940529614686966,False
+7,16334,Pluto,eye open,False,223.69354248046875,True,0.948612317442894,False
+7,50459,Pluto,eye open,False,180.02188110351562,True,0.9643023908138276,False
+7,67393,Pluto,eye open,False,194.12213134765625,True,0.949772298336029,False
+7,58544,Pluto,eye open,False,173.1881103515625,True,0.927743211388588,False
+7,59887,Pluto,eye open,False,165.8072509765625,True,0.9790258854627608,False
+7,78,Pluto,eye open,False,262.79913330078125,True,0.750703863799572,False
+7,59384,Pluto,eye open,False,162.53265380859375,True,0.800822950899601,False
+7,27875,Pluto,eye open,False,207.93161010742188,True,0.9519550502300262,False
+7,9443,Pluto,eye open,False,215.98989868164065,True,0.9865196049213408,False
+7,35362,Pluto,eye open,False,211.1160888671875,True,0.980271890759468,False
+7,3744,Pluto,eye open,False,236.09915161132812,True,0.9769710153341292,False
+8,1861,Pluto,eye open,False,173.36767578125,True,0.8608022034168243,False
+8,54397,Pluto,"not open (closed, or the lid covers part of the pupil)",True,99.85110473632812,True,0.807792529463768,False
+8,55898,Pluto,"not open (closed, or the lid covers part of the pupil)",True,117.68472290039062,True,0.8323558270931244,False
+8,64546,Pluto,eye open,False,167.68893432617188,True,0.919035792350769,False
+8,5169,Pluto,eye open,False,233.39398193359375,True,0.9365380853414536,False
+8,62895,Pluto,"not open (closed, or the lid covers part of the pupil)",True,148.3946533203125,True,0.9364791065454484,False
+8,59752,Pluto,"not open (closed, or the lid covers part of the pupil)",True,113.62921142578124,True,0.8392012566328049,False
+8,15811,Pluto,eye open,False,220.00241088867188,True,0.9412532150745392,False
+8,62136,Pluto,"not open (closed, or the lid covers part of the pupil)",True,155.722412109375,False,0.1552981184795498,False
+8,69783,Pluto,"not open (closed, or the lid covers part of the pupil)",True,130.90512084960938,True,0.7516284435987473,False
+8,47004,Pluto,"not open (closed, or the lid covers part of the pupil)",True,135.51910400390625,True,0.9071816653013228,False
+8,57487,Pluto,"not open (closed, or the lid covers part of the pupil)",True,127.032470703125,True,0.8554877787828445,False
+8,47625,Pluto,"not open (closed, or the lid covers part of the pupil)",True,140.87472534179688,True,0.9621242880821228,False
+8,67109,Pluto,"not open (closed, or the lid covers part of the pupil)",True,107.22598266601562,True,0.8218204528093338,False
+8,50639,Pluto,"not open (closed, or the lid covers part of the pupil)",True,92.2451171875,True,0.7943709939718246,False
+8,50820,Pluto,"not open (closed, or the lid covers part of the pupil)",True,101.56051635742188,True,0.8462766259908676,False
+8,34949,Pluto,"not open (closed, or the lid covers part of the pupil)",True,137.37710571289062,True,0.925948530435562,False
+8,65649,Pluto,"not open (closed, or the lid covers part of the pupil)",True,134.18307495117188,True,0.7859285920858383,False
+9,2249,Pluto,eye open,False,163.53536987304688,True,0.815467044711113,False
+9,47622,Pluto,"not open (closed, or the lid covers part of the pupil)",True,-401.8248748779297,False,0.2743368968367576,False
+9,28170,Pluto,"not open (closed, or the lid covers part of the pupil)",True,68.14306640625,False,0.288874939084053,False
+9,39244,Pluto,"not open (closed, or the lid covers part of the pupil)",True,114.77120971679688,True,0.8677367120981216,False
+9,34203,Pluto,"not open (closed, or the lid covers part of the pupil)",True,115.009765625,True,0.9402099996805192,False
+9,69450,Pluto,"not open (closed, or the lid covers part of the pupil)",True,93.93011474609376,True,0.857333317399025,False
+9,42395,Pluto,"not open (closed, or the lid covers part of the pupil)",True,124.98486328125,True,0.834916740655899,False
+9,25132,Pluto,"not open (closed, or the lid covers part of the pupil)",True,123.73727416992188,True,0.9396288990974426,False
+9,17412,Pluto,"not open (closed, or the lid covers part of the pupil)",True,56.17559814453125,True,0.3500192072242498,False
+9,33869,Pluto,"not open (closed, or the lid covers part of the pupil)",True,123.1981201171875,True,0.9077061861753464,False
+9,58715,Pluto,"not open (closed, or the lid covers part of the pupil)",True,139.46319580078125,True,0.8486208021640778,False
+9,53300,Pluto,"not open (closed, or the lid covers part of the pupil)",True,127.97998046875,True,0.9584406465291976,False
+9,71527,Pluto,"not open (closed, or the lid covers part of the pupil)",True,90.16741943359376,True,0.9074434787034988,False
+9,5974,Pluto,eye open,False,179.75894165039062,True,0.8928567618131638,False
+9,50540,Pluto,eye open,False,170.85052490234375,True,0.9026006907224656,False
+9,68405,Pluto,"not open (closed, or the lid covers part of the pupil)",True,99.82327270507812,True,0.8823471069335938,False
+9,65696,Pluto,"not open (closed, or the lid covers part of the pupil)",True,114.22039794921876,True,0.9013371616601944,False
+9,66778,Pluto,"not open (closed, or the lid covers part of the pupil)",True,94.17623901367188,True,0.8050318658351898,False
+10,36535,Pluto,"not open (closed, or the lid covers part of the pupil)",True,76.95892333984375,True,0.9234554320573808,False
+10,9534,Pluto,"not open (closed, or the lid covers part of the pupil)",True,146.3739013671875,True,0.9599003791809082,False
+10,36647,Pluto,"not open (closed, or the lid covers part of the pupil)",True,108.38339233398438,True,0.9428331702947615,False
+10,67684,Pluto,"not open (closed, or the lid covers part of the pupil)",True,91.47406005859376,True,0.8949375450611115,False
+10,52778,Pluto,"not open (closed, or the lid covers part of the pupil)",True,111.94308471679688,True,0.8836987316608429,False
+10,68576,Pluto,"not open (closed, or the lid covers part of the pupil)",True,88.0638427734375,True,0.8691205531358719,False
+10,65658,Pluto,"not open (closed, or the lid covers part of the pupil)",True,108.02120971679688,True,0.9632576704025269,False
+10,63591,Pluto,"not open (closed, or the lid covers part of the pupil)",True,51.5184326171875,True,0.7696552872657776,False
+10,61779,Pluto,"not open (closed, or the lid covers part of the pupil)",True,67.9384765625,True,0.8207233399152756,False
+10,8668,Pluto,"not open (closed, or the lid covers part of the pupil)",True,135.524658203125,True,0.6439664885401726,False
+10,45280,Pluto,"not open (closed, or the lid covers part of the pupil)",True,143.534912109375,True,0.9656188040971756,False
+10,57685,Pluto,"not open (closed, or the lid covers part of the pupil)",True,90.81842041015624,True,0.867878794670105,False
+10,17375,Pluto,eye open,False,140.59494018554688,True,0.8674199432134628,False
+10,57160,Pluto,"not open (closed, or the lid covers part of the pupil)",True,97.9244384765625,False,0.2992425449192524,False
+10,63933,Pluto,"not open (closed, or the lid covers part of the pupil)",True,73.867919921875,True,0.8812231570482254,False
+10,50905,Pluto,"not open (closed, or the lid covers part of the pupil)",True,107.0452880859375,True,0.9008612781763076,False
+10,61286,Pluto,"not open (closed, or the lid covers part of the pupil)",True,89.3590087890625,True,0.8848104625940323,False
+10,56078,Pluto,"not open (closed, or the lid covers part of the pupil)",True,116.4224853515625,True,0.9059661626815796,False
+11,33748,Terra,eye open,False,145.07028198242188,True,0.9767545014619828,False
+11,50385,Terra,eye open,False,154.34872436523438,True,0.9844379276037216,False
+11,57329,Terra,eye open,False,112.32254028320312,True,1.0,False
+11,45662,Terra,"not open (closed, or the lid covers part of the pupil)",True,94.948974609375,True,0.938897892832756,False
+11,45935,Terra,"not open (closed, or the lid covers part of the pupil)",True,95.20068359375,True,0.9646058082580566,True
+11,33562,Terra,"not open (closed, or the lid covers part of the pupil)",True,105.55581665039062,True,0.9015214294195176,False
+11,35768,Terra,"not open (closed, or the lid covers part of the pupil)",True,117.07205200195312,True,0.9780514538288116,False
+11,54509,Terra,"not open (closed, or the lid covers part of the pupil)",True,145.35336303710938,True,0.933905765414238,False
+11,50055,Terra,eye open,False,182.5492248535156,True,0.9602287262678146,False
+11,58437,Terra,"not open (closed, or the lid covers part of the pupil)",True,113.46697998046876,True,0.9964554458856584,False
+11,23861,Terra,eye open,False,155.08950805664062,True,0.9815419763326644,False
+11,48722,Terra,"not open (closed, or the lid covers part of the pupil)",True,142.10955810546875,True,0.9940622299909592,False
+11,33939,Terra,"not open (closed, or the lid covers part of the pupil)",True,96.66513061523438,True,0.9953724592924118,False
+11,40025,Terra,eye open,False,138.70590209960938,True,0.9943373203277588,False
+11,44999,Terra,eye open,False,134.26791381835938,True,0.9884274154901505,False
+11,31835,Terra,"not open (closed, or the lid covers part of the pupil)",True,112.191650390625,True,0.9692639857530594,False
+11,19915,Terra,eye open,False,136.84127807617188,True,0.9961080998182296,False
+11,33829,Terra,"not open (closed, or the lid covers part of the pupil)",True,73.78228759765625,True,0.8641019463539124,True
+12,12808,Terra,eye open,False,251.41439819335935,True,0.87491874396801,False
+12,9417,Terra,eye open,False,204.22634887695312,True,0.9737723767757416,False
+12,68272,Terra,"not open (closed, or the lid covers part of the pupil)",True,65.9892578125,True,0.5080529600381851,False
+12,6456,Terra,eye open,False,212.72335815429688,True,0.942523553967476,False
+12,18762,Terra,"not open (closed, or the lid covers part of the pupil)",True,113.0084228515625,True,0.9496075659990312,False
+12,36237,Terra,eye open,False,172.72042846679688,True,0.9439462423324584,False
+12,38909,Terra,"not open (closed, or the lid covers part of the pupil)",True,144.7381591796875,True,0.9680450856685638,False
+12,55083,Terra,"not open (closed, or the lid covers part of the pupil)",True,152.22439575195312,True,0.9936643242836,False
+12,16811,Terra,"not open (closed, or the lid covers part of the pupil)",True,108.324951171875,True,0.9466202557086943,False
+12,24711,Terra,"not open (closed, or the lid covers part of the pupil)",True,141.30007934570312,True,0.97769296169281,False
+12,19206,Terra,"not open (closed, or the lid covers part of the pupil)",True,108.5748291015625,True,0.947917342185974,False
+12,4777,Terra,eye open,False,207.87796020507812,True,0.953791543841362,False
+12,22038,Terra,"not open (closed, or the lid covers part of the pupil)",True,126.03982543945312,True,0.9576071351766586,False
+12,17472,Terra,"not open (closed, or the lid covers part of the pupil)",True,123.5135498046875,True,0.9424614906311036,False
+12,18566,Terra,"not open (closed, or the lid covers part of the pupil)",True,115.13311767578124,True,0.9515740126371384,False
+12,26330,Terra,"not open (closed, or the lid covers part of the pupil)",True,127.78475952148438,True,0.9732464253902436,False
+12,28701,Terra,eye open,False,151.72076416015625,True,0.9869596511125563,False
+12,17008,Terra,"not open (closed, or the lid covers part of the pupil)",True,106.6617431640625,True,0.9511783868074416,False
+13,46143,Terra,eye open,False,144.98446655273438,True,0.897701621055603,False
+13,31639,Terra,eye open,False,164.83126831054688,True,0.9952273070812224,False
+13,53815,Terra,eye open,False,194.5267333984375,True,0.9749462753534316,False
+13,32393,Terra,eye open,False,171.33590698242188,True,0.9892993569374084,False
+13,15838,Terra,eye open,False,143.29495239257812,True,0.8205445855855942,False
+13,9504,Terra,eye open,False,207.66998291015625,True,0.958253487944603,False
+13,8104,Terra,eye open,False,206.1622009277344,True,0.9689421504735948,False
+13,50731,Terra,eye open,False,211.40582275390625,True,0.9702368974685668,False
+13,21408,Terra,"not open (closed, or the lid covers part of the pupil)",True,100.91561889648438,False,0.2961693629622459,False
+13,22590,Terra,eye open,False,254.746337890625,True,0.874927207827568,True
+13,50350,Terra,"not open (closed, or the lid covers part of the pupil)",True,143.4879150390625,True,0.5964539349079132,True
+13,66017,Terra,eye open,False,199.4300842285156,True,0.966665893793106,False
+13,71356,Terra,eye open,False,171.55462646484375,True,0.9552772045135498,False
+13,46692,Terra,eye open,False,189.3998107910156,True,0.9871175736188889,False
+13,32817,Terra,eye open,False,170.52899169921875,True,0.9933121502399443,False
+13,52982,Terra,eye open,False,230.77682495117188,True,0.8815908581018448,False
+13,28520,Terra,eye open,False,205.74127197265625,True,0.9765591472387314,False
+13,52439,Terra,eye open,False,202.41409301757812,True,0.9904775321483612,False
+14,43515,Terra,"not open (closed, or the lid covers part of the pupil)",True,120.89053344726562,True,0.9387689530849456,False
+14,5865,Terra,eye open,False,192.72625732421875,True,0.9683832228183746,False
+14,7581,Terra,eye open,False,203.118408203125,True,0.9525482654571532,False
+14,65211,Terra,eye open,False,191.17269897460935,True,0.9651680439710616,False
+14,43703,Terra,"not open (closed, or the lid covers part of the pupil)",True,135.37600708007812,True,0.9347029328346252,False
+14,5074,Terra,eye open,False,180.56497192382812,True,0.9924139827489852,False
+14,22529,Terra,"not open (closed, or the lid covers part of the pupil)",True,100.19671630859376,False,0.4642804116010666,False
+14,2030,Terra,"not open (closed, or the lid covers part of the pupil)",True,154.60952758789062,True,0.9534754157066344,False
+14,30668,Terra,eye open,False,174.69158935546875,True,0.9458302557468414,False
+14,21453,Terra,eye open,False,203.65472412109375,True,0.6698359400033951,False
+14,54417,Terra,eye open,False,156.0753173828125,True,0.9682837277650832,False
+14,55717,Terra,"not open (closed, or the lid covers part of the pupil)",True,119.02890014648438,True,0.93520188331604,False
+14,52116,Terra,"not open (closed, or the lid covers part of the pupil)",True,137.06097412109375,True,0.8826227933168411,False
+14,30305,Terra,eye open,False,157.73709106445312,True,0.892234280705452,False
+14,21861,Terra,"not open (closed, or the lid covers part of the pupil)",True,123.11517333984376,True,0.5204297788441181,False
+14,45725,Terra,eye open,False,141.47463989257812,True,0.8555386066436768,False
+14,47270,Terra,"not open (closed, or the lid covers part of the pupil)",True,122.32965087890624,True,0.9685637205839156,False
+14,39639,Terra,"not open (closed, or the lid covers part of the pupil)",True,136.5306396484375,True,0.72554811835289,False
+15,41466,Terra,"not open (closed, or the lid covers part of the pupil)",True,112.92782592773438,True,0.945534974336624,False
+15,40754,Terra,eye open,False,144.8702392578125,True,0.8098848611116409,False
+15,57062,Terra,"not open (closed, or the lid covers part of the pupil)",True,97.70449829101562,True,0.9840639382600784,False
+15,46882,Terra,"not open (closed, or the lid covers part of the pupil)",True,121.86709594726562,True,0.8852783888578415,False
+15,36539,Terra,"not open (closed, or the lid covers part of the pupil)",True,-575.4625091552734,False,0.1134163253009319,False
+15,63134,Terra,"not open (closed, or the lid covers part of the pupil)",True,109.19976806640624,True,0.9788941890001296,False
+15,71411,Terra,"not open (closed, or the lid covers part of the pupil)",True,137.45687866210938,True,0.9834018796682358,False
+15,16254,Terra,eye open,False,173.55804443359375,True,0.9284242540597916,False
+15,69421,Terra,eye open,False,156.49951171875,True,0.9137377738952636,False
+15,50269,Terra,"not open (closed, or the lid covers part of the pupil)",True,12.721405029296877,False,0.1054826602339744,False
+15,63238,Terra,"not open (closed, or the lid covers part of the pupil)",True,111.43927001953124,True,0.9572291225194932,False
+15,68976,Terra,eye open,False,153.04248046875,True,0.9583793580532074,False
+15,7142,Terra,eye open,False,263.1098937988281,True,0.9617849886417388,False
+15,35485,Terra,eye open,False,227.1536865234375,True,0.8362266421318054,False
+15,40393,Terra,"not open (closed, or the lid covers part of the pupil)",True,85.4644775390625,True,0.9355051815509796,False
+15,70400,Terra,"not open (closed, or the lid covers part of the pupil)",True,151.21145629882812,True,0.9657049477100372,False
+15,40984,Terra,"not open (closed, or the lid covers part of the pupil)",True,104.22976684570312,True,0.950891688466072,False
+15,39251,Terra,"not open (closed, or the lid covers part of the pupil)",True,86.46029663085938,True,0.9261724352836608,False
+16,50129,Terra,eye open,False,214.79330444335935,True,0.9632215648889542,False
+16,19647,Terra,"not open (closed, or the lid covers part of the pupil)",True,144.74493408203125,True,0.4811064749956131,False
+16,67382,Terra,"not open (closed, or the lid covers part of the pupil)",True,150.35818481445312,True,0.6333261132240295,False
+16,66478,Terra,"not open (closed, or the lid covers part of the pupil)",True,110.51934814453124,True,0.5007201433181763,False
+16,69422,Terra,eye open,False,210.43719482421875,True,0.9765684902668,False
+16,67762,Terra,eye open,False,186.3861389160156,True,0.8400042057037354,False
+16,26607,Terra,"not open (closed, or the lid covers part of the pupil)",True,158.89797973632812,True,0.6088101714849472,False
+16,53871,Terra,eye open,False,209.20904541015625,True,0.9734856188297272,False
+16,60065,Terra,eye open,False,182.04901123046875,False,0.7008551023900509,False
+16,30610,Terra,eye open,False,165.3756103515625,True,0.7004222124814987,False
+16,45084,Terra,eye open,False,217.7210693359375,True,0.9959909617900848,False
+16,66090,Terra,eye open,False,188.48370361328125,True,0.9216582775115968,False
+16,54437,Terra,eye open,False,165.85488891601562,True,0.6710026934742928,False
+16,22346,Terra,eye open,False,232.77590942382812,True,0.9548700004816056,False
+16,61350,Terra,eye open,False,169.18154907226562,True,0.8016068041324615,False
+16,20868,Terra,eye open,False,270.1247863769531,True,0.9350863993167876,False
+16,64815,Terra,"not open (closed, or the lid covers part of the pupil)",True,149.71832275390625,True,0.53830686211586,False
+17,34514,Terra,eye open,False,202.07052612304688,True,0.9410961270332336,False
+17,31841,Terra,"not open (closed, or the lid covers part of the pupil)",True,152.6490478515625,True,0.8883541971445084,False
+17,70843,Terra,eye open,False,185.0523376464844,True,0.9159869998693466,False
+17,67169,Terra,eye open,False,182.90167236328125,True,0.948964774608612,False
+17,17296,Terra,eye open,False,193.34027099609375,True,0.97191122174263,False
+17,49633,Terra,eye open,False,161.59542846679688,True,0.891231045126915,False
+17,2260,Terra,"not open (closed, or the lid covers part of the pupil)",True,109.7586669921875,False,0.3726666290313005,False
+17,3018,Terra,"not open (closed, or the lid covers part of the pupil)",True,114.12405395507812,True,0.404586598277092,False
+17,3442,Terra,"not open (closed, or the lid covers part of the pupil)",True,-411.04209899902344,False,0.3146399389952421,False
+17,3261,Terra,"not open (closed, or the lid covers part of the pupil)",True,106.995361328125,True,0.4797593653202057,False
+17,3636,Terra,"not open (closed, or the lid covers part of the pupil)",True,78.479248046875,True,0.3618357963860035,False
+17,3732,Terra,"not open (closed, or the lid covers part of the pupil)",True,138.28207397460938,True,0.6671026945114136,False
+17,5251,Terra,eye open,False,162.774169921875,True,0.9219404608011246,False
+17,36199,Terra,eye open,False,199.56668090820312,True,0.9748915731906892,False
+17,59992,Terra,eye open,False,205.8367919921875,True,0.9464221596717834,False
+17,58027,Terra,eye open,False,186.1405334472656,True,0.9790959507226944,False
+17,2126,Terra,eye open,False,244.83074951171875,True,0.8566389977931976,False
+17,49710,Terra,eye open,False,159.26205444335938,True,0.9224339127540588,True
+18,45623,Terra,"not open (closed, or the lid covers part of the pupil)",True,121.71017456054688,True,0.9624967873096466,False
+18,71191,Terra,"not open (closed, or the lid covers part of the pupil)",True,97.79144287109376,True,0.922981783747673,False
+18,19127,Terra,"not open (closed, or the lid covers part of the pupil)",True,139.55984497070312,True,0.8099829852581024,False
+18,10837,Terra,"not open (closed, or the lid covers part of the pupil)",True,81.39639282226562,True,0.9724926352500916,False
+18,11616,Terra,"not open (closed, or the lid covers part of the pupil)",True,84.30044555664062,True,0.9608146250247956,False
+18,52509,Terra,"not open (closed, or the lid covers part of the pupil)",True,111.6123046875,True,0.9493647813796996,False
+18,65121,Terra,"not open (closed, or the lid covers part of the pupil)",True,94.73480224609376,True,0.9708495140075684,False
+18,46260,Terra,"not open (closed, or the lid covers part of the pupil)",True,121.12564086914062,True,0.9765169620513916,True
+18,7404,Terra,"not open (closed, or the lid covers part of the pupil)",True,58.730377197265625,True,0.4125931188464165,False
+18,11847,Terra,"not open (closed, or the lid covers part of the pupil)",True,82.58795166015625,True,0.9634322375059128,False
+18,66636,Terra,"not open (closed, or the lid covers part of the pupil)",True,112.14154052734376,True,0.9880848526954652,False
+18,36008,Terra,"not open (closed, or the lid covers part of the pupil)",True,156.50717163085938,True,0.913823500275612,False
+18,44374,Terra,"not open (closed, or the lid covers part of the pupil)",True,120.43966674804688,True,0.9927274733781816,False
+18,15956,Terra,"not open (closed, or the lid covers part of the pupil)",True,145.4132080078125,True,0.8060192167758942,False
+18,6810,Terra,"not open (closed, or the lid covers part of the pupil)",True,29.66156005859375,False,0.4662060812115669,False
+18,68780,Terra,"not open (closed, or the lid covers part of the pupil)",True,114.16387939453124,True,0.988383948802948,False
+18,18866,Terra,"not open (closed, or the lid covers part of the pupil)",True,135.7080078125,True,0.8953591585159302,False

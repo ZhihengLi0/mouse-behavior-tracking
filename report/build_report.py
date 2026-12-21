@@ -36,20 +36,20 @@ FIGURES = [
     (V2 / "results/cross_video_matrix.png", "cross_video_matrix.jpg", 6265),   # 149 models: native width, the page scrolls sideways
     (V2 / "results/pupil_area_variants.png", "fig_area_variants.jpg", 2000),
     (V2 / "results/blink_area_consistency.png", "fig_blink_area.jpg", 2400),
-    (V2 / "results/blink_and_area/blink_area_area_methods_all_videos.png", "fig_eye_area.jpg", 2400),
+    (V2 / "results/outputs_after_loop/blink_and_area/blink_area_area_methods_all_videos.png", "fig_eye_area.jpg", 2400),
     (V2 / "results/blink_and_area/blink_area_closure_signals_all_videos.png", "fig_eye_blink.jpg", 2600),
     (V2 / "results/blink_and_area/blink_area_closed_frames_all_videos.jpg", "fig_closed_frames.jpg", 2784),
-    (V2 / "results/area_timeseries/area_timeseries_all_videos.png", "fig_eye_timeseries.jpg", 2200),
+    (V2 / "results/outputs_after_loop/area_timeseries/area_timeseries_all_videos.png", "fig_eye_timeseries.jpg", 2200),
     (V2 / "results/keypoint_confidence_error/keypoint_confidence_error_all_videos.png", "fig_kp_conf_error.jpg", 2880),
     (V2 / "results/unreliable_frames/unreliable_frames_all_videos.png", "fig_unreliable.jpg", 2625),
     (V2 / "results/error_detector/detectors_page.png", "fig_detectors.jpg", 2400),
     (V2 / "results/blink_eyelid_distance/results/every_video/blink_final_summary.png", "fig_blink_final.jpg", 2210),
     (V2 / "results/blink_eyelid_distance/results/one_threshold/blink_notopen_rule_summary.png", "fig_blink_notopen.jpg", 1875),
-    (V2 / "results/blink_eyelid_distance/results/every_mouse/px/threshold_scan_per_mouse.png", "fig_blink_scan.jpg", 2600),
-    (V2 / "results/blink_eyelid_distance/results/every_mouse/px/examples_all.png", "fig_blink_examples.jpg", 4200),
-    (V2 / "results/blink_eyelid_distance/results/every_mouse/px/opening_timeseries_Terra.png", "fig_blink_opening_terra.jpg", 1800),
-    (V2 / "results/blink_eyelid_distance/results/every_mouse/px/opening_distribution_with_verdicts.png", "fig_blink_dist.jpg", 1980),
-    (V2 / "results/blink_eyelid_distance/results/every_mouse/px/eyelid_distance_label_vs_model.png", "fig_blink_labelcheck.jpg", 1980),
+    (V2 / "results/outputs_after_loop/blink_eyelid_distance_px/threshold_scan_per_mouse.png", "fig_blink_scan.jpg", 2600),
+    (V2 / "results/outputs_after_loop/blink_eyelid_distance_px/examples_all.png", "fig_blink_examples.jpg", 4200),
+    (V2 / "results/outputs_after_loop/blink_eyelid_distance_px/opening_timeseries_Terra.png", "fig_blink_opening_terra.jpg", 1800),
+    (V2 / "results/outputs_after_loop/blink_eyelid_distance_px/opening_distribution_with_verdicts.png", "fig_blink_dist.jpg", 1980),
+    (V2 / "results/outputs_after_loop/blink_eyelid_distance_px/eyelid_distance_label_vs_model.png", "fig_blink_labelcheck.jpg", 1980),
     (ROOT / "keypoint_definitions/figures/fig1_all_keypoints.jpg", "kp_all_keypoints.jpg", 2000),
     (ROOT / "keypoint_definitions/figures/fig8_construction_pupil.jpg", "kp_construction_pupil.jpg", 2000),
     (ROOT / "keypoint_definitions/figures/fig7_construction_corners.jpg", "kp_construction_corners.jpg", 2000),
@@ -146,7 +146,7 @@ def strip_of(pattern, prefix, width, cap_zh, cap_en):
 
 fewer_strip = strip_of(lambda r: V2 / r.unit / "results/fewer_labels.png", "fewer", 1500, "", "")
 kp_strip = strip_of(lambda r: V2 / f"results/keypoint_confidence_error/keypoint_confidence_error_video{int(r.video):02d}.png", "kpconf", 1700, "", "")
-ts_strip = strip_of(lambda r: V2 / f"results/area_timeseries/area_timeseries_video{int(r.video):02d}.png", "eyets", 1700, "", "")
+ts_strip = strip_of(lambda r: V2 / f"results/outputs_after_loop/area_timeseries/area_timeseries_video{int(r.video):02d}.png", "eyets", 1700, "", "")
 
 # appendix: every selection sheet of every video, one scrolling row per video
 appendix = []

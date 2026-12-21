@@ -23,19 +23,21 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import output_model as om  # noqa: E402
 import pupil_trace as pt  # noqa: E402
 from scale_step import HERE  # noqa: E402
 
 FPS = 60.0
-OUT = HERE / "results" / "area_timeseries"
-OUT.mkdir(exist_ok=True)
+MODEL, OUT = om.parse(HERE / "results" / "area_timeseries", "area_timeseries")      # --model plateau (default) / loop1, see output_model.py
 PL = pd.read_csv(HERE / "results" / "labels_to_plateau.csv")
 PL = PL[PL.status == "final"]
 
 
+VIDEO = dict(zip(PL.unit, PL.video))
+
+
 def whole_pred(unit, step):
-    h = sorted(glob.glob(str(HERE / unit / "training-data" / f"predictions_step{step:02d}" / "*snapshot*120*.h5")))
-    return h[-1] if h else None
+    return om.prediction(unit, VIDEO[unit], step, MODEL)
 
 
 rows, traces = [], []
@@ -62,7 +64,7 @@ for r in PL.itertuples():
     ax[3].plot(t, cx - np.nanmedian(cx), lw=0.5, color="#457B9D", label="x")
     ax[3].plot(t, cy - np.nanmedian(cy), lw=0.5, color="#E9C46A", label="y")
     ax[3].set_ylim(-80, 80); ax[3].set_ylabel("pupil centre - median (px)"); ax[3].legend(loc="upper right", ncol=2, fontsize=9); ax[3].set_xlabel("time (s)")
-    fig.suptitle(f"Video {r.video} ({r.mouse}, {r.date}), model at the plateau point ({int(r.labels_at_plateau)} labels): "
+    fig.suptitle(f"Video {r.video} ({r.mouse}, {r.date}), {om.phrase(MODEL, r.labels_at_plateau)}: "
                  f"{len(d):,} frames, {len(d) / FPS / 60:.1f} min, every frame", fontsize=12)
     fig.savefig(OUT / f"area_timeseries_video{int(r.video):02d}.png", dpi=110)
     plt.close(fig)

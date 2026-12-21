@@ -66,6 +66,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import output_model as om  # noqa: E402
 import pupil_trace as pt  # noqa: E402
 from scale_step import HERE, flat, human_table  # noqa: E402
 
@@ -75,10 +76,10 @@ GAP = 15                                    # frames; flagged frames closer than
 P4 = ["pupil_top", "pupil_bottom", "pupil_left", "pupil_right"]
 DROP = {"pupil_top": "no_top", "pupil_bottom": "no_bottom", "pupil_left": "no_left", "pupil_right": "no_right"}
 RULES = ["four", "no_top", "no_bottom", "no_left", "no_right", "drop_lowconf", "four_fallback", "four_med5", "four_med31"]
-OUT = HERE / "results" / "blink_and_area"
-OUT.mkdir(exist_ok=True)
+MODEL, OUT = om.parse(HERE / "results" / "blink_and_area", "blink_and_area")      # --model plateau (default) / loop1, see output_model.py
 PL = pd.read_csv(HERE / "results" / "labels_to_plateau.csv")
 PL = PL[PL.status == "final"]
+VIDEO = dict(zip(PL.unit, PL.video))
 
 
 def fidx(name):
@@ -86,8 +87,7 @@ def fidx(name):
 
 
 def whole_pred(unit, step):
-    h = sorted(glob.glob(str(HERE / unit / "training-data" / f"predictions_step{step:02d}" / "*snapshot*120*.h5")))
-    return h[-1] if h else None
+    return om.prediction(unit, VIDEO[unit], step, MODEL)      # loop1: one model per video, whatever the step
 
 
 def areas(d, conf=None):
@@ -149,7 +149,7 @@ cache = {}
 
 
 def pred(unit, step):
-    k = (unit, step)
+    k = (unit, step if MODEL == "plateau" else 0)
     if k not in cache:
         d = pt.load(whole_pred(unit, step))
         cache[k] = (d, *signals(d))
@@ -196,6 +196,8 @@ for r in PL.itertuples():
     step = max(1, int(r.labels_at_plateau) // 20)
     labs = HERE / r.unit / "training-data" / "labels"
     sets = [("test50", step), ("val20", step)] + [(b.name, int(b.name[5:]) - 1) for b in sorted(labs.glob("batch*")) if int(b.name[5:]) >= 2]
+    if MODEL != "plateau":      # one model: only the frames that are not among its human labels (its human labels = batches up to the plateau step)
+        sets = [("test50", step), ("val20", step)] + [(b.name, step) for b in sorted(labs.glob("batch*")) if int(b.name[5:]) > step]
     for s, st in sets:
         if not glob.glob(str(labs / s / "CollectedData_*.h5")) or not whole_pred(r.unit, st):
             continue
@@ -291,7 +293,8 @@ for r in PL.itertuples():
     ax[3].plot(t, np.where(flag, np.nan, cys - np.nanmedian(cys)), lw=0.5, color="#E9C46A", label="y")
     ax[3].set_ylim(-80, 80); ax[3].set_ylabel("pupil centre - median (px)"); ax[3].legend(loc="upper right", ncol=2, fontsize=9); ax[3].set_xlabel("time (s)")
     c = rowsC[-1]
-    fig.suptitle(f"Video {r.video} ({r.unit}), model of step {step}: closure rule {c['rule']} flags {c['flagged_frames_pct']}% of frames in {c['events']} events "
+    which = f"model of step {step}" if MODEL == "plateau" else om.phrase(MODEL)
+    fig.suptitle(f"Video {r.video} ({r.unit}), {which}: closure rule {c['rule']} flags {c['flagged_frames_pct']}% of frames in {c['events']} events "
                  f"({c['events_per_min']} per min, median {c['median_event_ms']:.0f} ms); red = flagged", fontsize=12)
     fig.savefig(OUT / f"blink_area_timeseries_video{int(r.video):02d}.png", dpi=110)
     plt.close(fig)
@@ -317,7 +320,7 @@ x = np.arange(PL.video.nunique())
 for rule, col, off in [("four", "#2A9D8F", -0.27), ("no_top", "0.6", 0), ("four_med31", "#264653", 0.27)]:
     ax.bar(x + off, per[per.rule == rule].median_abs_err_pct, 0.27, color=col, label=NAMES[rule].replace("\n", " "))
 ax.set_xticks(x); ax.set_xticklabels([str(v) for v in PL.video], fontsize=9); ax.set_xlabel("video"); ax.set_ylabel("median area error (%)")
-ax.legend(fontsize=9); ax.grid(axis="y", alpha=0.3); ax.set_title("B. Per video (50 test frames each, model at the plateau point)", fontsize=11)
+ax.legend(fontsize=9); ax.grid(axis="y", alpha=0.3); ax.set_title(f"B. Per video (50 test frames each, {om.phrase(MODEL)})", fontsize=11)
 fig.savefig(OUT / "blink_area_area_methods_all_videos.png", dpi=130)
 plt.close(fig)
 

@@ -1,0 +1,5 @@
+mouse,videos_with_verdicts,trusted_judged_frames,judged_not_open,threshold_px,best_range_low_px,best_range_high_px,leave_one_video_out_min_px,leave_one_video_out_max_px,accuracy_at_threshold_pct,accuracy_at_120px_pct,accuracy_at_140px_pct,accuracy_at_160px_pct,accuracy_at_180px_pct
+all mice pooled,19,307,146,155.0,155.0,155.0,155.0,155.0,92.2,77.2,88.6,90.6,79.8
+mouse A,1,12,0,,,,,,,100.0,100.0,100.0,100.0
+Pluto,10,161,79,155.0,155.0,155.0,149.5,160.0,93.8,77.0,90.1,92.5,79.5
+Terra,8,134,67,153.0,153.0,153.0,153.0,155.5,90.3,75.4,85.8,87.3,78.4

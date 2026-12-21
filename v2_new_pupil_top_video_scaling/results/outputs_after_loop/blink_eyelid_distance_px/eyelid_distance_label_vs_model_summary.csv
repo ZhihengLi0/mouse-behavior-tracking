@@ -1,0 +1,9 @@
+mouse,test_frames,median_absdiff_px,p90_absdiff_px,max_absdiff_px,median_bias_px,threshold_px,different_side,different_side_pct,near_frames,near_different_side,near_different_side_pct,opening_band_px
+mouse A,50,6.4,14.4,23.7,6.1,,,,,,,
+Pluto,499,1.6,6.8,25.4,-0.5,155.0,12.0,2.4,121.0,12.0,9.9,
+Terra,400,2.2,6.1,34.7,-0.0,153.0,13.0,3.2,136.0,13.0,9.6,
+,56,4.2,7.5,,,,,,,,,"(0, 100]"
+,354,2.1,8.2,,,,,,,,,"(100, 150]"
+,285,1.7,5.8,,,,,,,,,"(150, 200]"
+,196,1.4,3.8,,,,,,,,,"(200, 250]"
+,58,5.4,13.5,,,,,,,,,"(250, 400]"

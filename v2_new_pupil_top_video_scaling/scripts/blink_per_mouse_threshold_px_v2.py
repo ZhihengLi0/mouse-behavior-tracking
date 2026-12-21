@@ -33,6 +33,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import output_model as om  # noqa: E402
 import pupil_trace as pt  # noqa: E402
 from scale_step import HERE  # noqa: E402
 
@@ -42,7 +43,7 @@ GRID = np.arange(60, 301, 1.0)                     # px
 ROOT = HERE / "results" / "blink_eyelid_distance"   # folder layout since 2026-10-12: labels/{segments,frames} = the labeler's verdicts; results/{every_video,one_threshold,every_mouse}
 LAB_SEG, LAB_FR = ROOT / "labels" / "segments", ROOT / "labels" / "frames"
 RES_EV, RES_ONE, RES_MOUSE = ROOT / "results" / "every_video", ROOT / "results" / "one_threshold", ROOT / "results" / "every_mouse"
-SRC = LAB_FR; OUT = RES_MOUSE / "px"; OUT.mkdir(parents=True, exist_ok=True)
+SRC = LAB_FR; MODEL, OUT = om.parse(RES_MOUSE / "px", "blink_eyelid_distance_px")      # --model plateau (default) / loop1, see output_model.py
 PL = pd.read_csv(HERE / "results" / "labels_to_plateau.csv"); PL = PL[PL.status == "final"]
 P4 = ["pupil_top", "pupil_bottom", "pupil_left", "pupil_right"]
 KEY = {"mouse A": "mouseA", "Pluto": "Pluto", "Terra": "Terra"}
@@ -67,8 +68,7 @@ def small(O, trusted, pmean, T):
 V = {}
 for rr in PL.itertuples():
     v = int(rr.video); step = max(1, int(rr.labels_at_plateau) // 20)
-    h5 = sorted(glob.glob(str(HERE / rr.unit / "training-data" / f"predictions_step{step:02d}" / "*snapshot*120*.h5")))
-    d = pt.load(h5[-1]); O, wf, W, cx, cy, trusted, pmean = frame_values(d)
+    d = pt.load(om.prediction(rr.unit, v, step, MODEL)); O, wf, W, cx, cy, trusted, pmean = frame_values(d)
     V[v] = dict(unit=rr.unit, mouse=rr.mouse, date=rr.date, d=d, O=O, wf=wf, W=W, cx=cx, cy=cy, trusted=trusted, pmean=pmean)
 MICE = [m for m in ["mouse A", "Pluto", "Terra"] if any(x["mouse"] == m for x in V.values())]
 lab = lambda v: f"v{v}\n{V[v]['date'][5:] if V[v]['date'][:2] == '20' else ''}"
@@ -111,6 +111,8 @@ J = Q[Q.human_verdict.notna() & ~Q.human_verdict.astype(str).str.startswith("can
 J["notopen"] = J.human_verdict.str.startswith("not open"); J["mouse"] = J.video.map(lambda v: V[v]["mouse"])
 J["O_now"] = [float(V[v]["O"][f]) for v, f in zip(J.video, J.frame)]; J["trusted_now"] = [bool(V[v]["trusted"][f]) for v, f in zip(J.video, J.frame)]
 JT = J[J.trusted_now]
+J["pupil_mean_conf_now"] = [float(V[v]["pmean"][f]) for v, f in zip(J.video, J.frame)]
+J[["video", "frame", "mouse", "human_verdict", "notopen", "O_now", "trusted_now", "pupil_mean_conf_now"]].to_csv(OUT / "judged_frames_values.csv", index=False)   # every judged frame with the values this model gives it
 
 def scan(g):
     o, y = g.O_now.to_numpy(), g.notopen.to_numpy(); pos, neg = max(1, y.sum()), max(1, (~y).sum())
@@ -169,7 +171,7 @@ for m in MICE:
     ax.plot([idx[0] - 0.45, idx[-1] + 0.45], [TM[m]] * 2, color=COLM[m], lw=2.5, label=f"{m}: threshold {TM[m]:.0f} px")
 ax.set_xticks(np.arange(len(V))); ax.set_xticklabels([lab(v) for v in V], fontsize=8)
 ax.set_ylim(0, 350); ax.set_ylabel("eye opening (px)"); ax.grid(axis="y", alpha=0.3); ax.legend(fontsize=8, ncol=4, loc="upper right")
-ax.set_title(f"Distribution of the eye opening over all trusted frames of each video (plateau model); dotted = {' / '.join(str(c) for c in CAND)} px", fontsize=11)
+ax.set_title(f"Distribution of the eye opening over all trusted frames of each video ({om.short(MODEL)}); dotted = {' / '.join(str(c) for c in CAND)} px", fontsize=11)
 fig.savefig(OUT / "opening_distribution_per_video.png", dpi=125); plt.close(fig)
 
 # ---- 5. O over time: the continuous variable ----------------------------------------------------------------------------
