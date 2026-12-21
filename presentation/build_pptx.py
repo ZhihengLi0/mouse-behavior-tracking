@@ -908,16 +908,6 @@ backup("all %d wrong truth frames" % WR["wrong_frames"], "全部 %d 张错的真
         Z("In every frame a point has jumped to another structure.", "每一帧里都有一个点跳到了别的结构上。"),
         Z("They are in %d of the %d videos." % (WR["videos_with_wrong"], D["videos"]), "它们分布在 %d 个视频里的 %d 个。" % (D["videos"], WR["videos_with_wrong"]))],
        left=(7.4, 5.7), note_en="Every wrong truth frame.", note_zh="所有错的真值帧。")
-backup("the two signals on the truth frames", "两种信号在真值帧上", "finders.png",
-       [Z("Left: wrong truth frames found, all %d by each signal. Middle: right truth frames flagged by mistake, %d (fitting) and %d (PCA) of %s."
-          % (WR["wrong_frames"], FD["fit"]["good_flagged"], FD["pca"]["good_flagged"], n0(FD["good_total"])),
-          "左：找出的错真值帧，两种信号都是全部 %d 张。中：误标的对真值帧，%s 张里 %d 张（fitting）和 %d 张（PCA）。"
-          % (WR["wrong_frames"], n0(FD["good_total"]), FD["fit"]["good_flagged"], FD["pca"]["good_flagged"])),
-        Z("Right: share of all %s million frames flagged: %.1f%% (fitting), %.1f%% (PCA), %.1f%% (fitting + PCA)."
-          % (frames_m, FD["fit"]["flagged_pct"], FD["pca"]["flagged_pct"], FD["either"]["flagged_pct"]),
-          "右：全部 %s 万帧的标出率：%.1f%%（fitting），%.1f%%（PCA），%.1f%%（fitting + PCA）。"
-          % (frames_wan, FD["fit"]["flagged_pct"], FD["pca"]["flagged_pct"], FD["either"]["flagged_pct"]))],
-       h=4.0, note_en="Both signals on the truth frames and on all frames.", note_zh="两种信号在真值帧和全部帧上。")
 DG = st["disagree"]
 backup("how the finders were chosen (1), all signals", "两种找法怎么选出来的（1）：全部信号", "backup_fig_finders_all_signals.png",
        [Z("Each signal's threshold is set to just find all %d wrong frames. The bar: right frames flagged by mistake; further left is better." % WR["wrong_frames"],
@@ -1337,7 +1327,7 @@ QUESTIONS = {                                   # main slide title (start) -> qu
     "What counts as": ([(Z("All wrong frames", "全部错帧"), "all %d wrong truth frames" % WR["wrong_frames"]),
                         (Z("What if the line moves?", "换一条线呢？"), "moving the %d%% line" % line_pct)], "9-1"),
     "Finding wrong frames": ([(Z("Why these two methods?", "为什么选这两种？"), CHOSE1), (Z("Why both, not one?", "为什么两种都用？"), CHOSE2),
-                              (Z("PCA with few labels?", "标注少时 PCA 行吗？"), FEWPCA), (Z("On the truth frames", "在真值帧上"), "the two signals on the truth frames")], "9-5"),
+                              (Z("PCA with few labels?", "标注少时 PCA 行吗？"), FEWPCA)], "9-5"),
     "Repair": ([(Z("Final shape check rule", "最终的形状检查规则"), "how the shape check works"), (Z("Compare different shape check rules", "比较不同的形状检查规则"), "acceptance checks compared"), (Z("Checked by eye", "人眼核对"), "repairs checked by eye"),
                 (Z("More examples", "更多例子"), "more repair examples"), (Z("More candidates?", "更多候选位置？"), "next step, more candidate positions")], "9-7"),
     "Retrain": ([(Z("Model settings", "模型设置"), "model and settings"), (Z("Closed eye: how is it found?", "怎么判断闭眼？"), "how a closed eye is recognised in the repair")], None),
