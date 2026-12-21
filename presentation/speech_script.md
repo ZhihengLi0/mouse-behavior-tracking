@@ -1,8 +1,8 @@
 # Speaker Script / 演讲稿: Mouse eye tracking with few labels per video
 
-20 分钟版：17 页正片，约 1215 秒（20.2 分钟，2259 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1020 秒（17.0 分钟，1903 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
+20 分钟版：17 页正片，约 1220 秒（20.3 分钟，2270 个英文词）。15 分钟版：跳过标 ★ 的 3 页，剩 14 页，约 1025 秒（17.1 分钟，1914 个词）。语速按每分钟 112 个词。后面是备用页（只在被问到时用）。每页先中文、后英文，意思一样，英文可以直接照着念。
 
-20-minute version: 17 slides, about 1215 s (2259 words). 15-minute version: skip the 3 slides marked ★, about 1020 s (1903 words). Bold = said while pointing at the screen.
+20-minute version: 17 slides, about 1220 s (2270 words). 15-minute version: skip the 3 slides marked ★, about 1025 s (1914 words). Bold = said while pointing at the screen.
 
 一句话主线：组里需要逐帧都对的瞳孔和眨眼信号 → 每个新视频只标 20 到 40 帧 → 不用标注找出不可信的帧 → 用模型自己的热图修、用形状验收 → 用这个视频自己的帧再训练一次 → 整段视频里大约 1% 的帧还是错的 → 输出逐帧的瞳孔面积、睁眼高度和位置。
 
@@ -10,7 +10,7 @@
 
 脱稿的办法：每一页的话都按屏幕上的顺序讲（标题 → 图 → 要点从上到下 → 最后一句结论），讲稿里的每句话在屏幕上都有对应的东西。每页的“看屏幕的顺序”就是这一页的提纲：眼睛按这个顺序看屏幕，看到哪里说哪里。
 
-时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 105，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 70，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 100；合计约 1215 秒（不含 ★：1020 秒）。
+时间（秒）：1 Title 40，2 What the lab needs 40，3 Data and the eight points 70，4 The pipeline 75，5 Labels needed per new video 60，6 ★Do new videos hurt the earlier ones? 75，7 What counts as a wrong frame 100，8 Finding wrong frames without labels 85，9 Repair: second heat-map peak, checked by shape 75，10 Retrain on the video's own frames 55，11 ★Which frames carry the gain 50，12 Result on all 19 videos 50，13 How many frames are still wrong 110，14 Do more turns help? (1) Wrong frames 95，15 ★Do more turns help? (2) Normal frames 70，16 Analyzing the model output, frame by frame 70，17 Summary, open questions and next steps 100；合计约 1220 秒（不含 ★：1025 秒）。
 
 ---
 
@@ -170,15 +170,15 @@
 
 ---
 
-## Slide 13: How many frames are still wrong（约 105 秒）
+## Slide 13: How many frames are still wrong（约 110 秒）
 
 *先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 15：3.2% → 1.2%；上限还有约 6%。*
 
-*看屏幕的顺序：① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以 fitting 和 PCA 找错帧找得好 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。*
+*看屏幕的顺序：① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，后面会讲一圈就够，所以最后的流程只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以 fitting 和 PCA 找错帧找得好 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。*
 
-**中文**：但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。按每一帧被标出过几次，分成五层。**这两张图以视频 15 为例。蓝柱是每一层有多大。大部分的帧，87%，从来没被标出，在最下面。****右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以 fitting 和 PCA 找错帧找得很好。加权之后，整段视频一圈之后从 3.2% 降到 1.2%。这是抽样估计出来的，所以真实的数字可能更高。上限大约是 6%。
+**中文**：但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。修复我们一共跑了三圈，作为测试。后面我会讲到一圈就够，所以最后的流程里只保留一圈。所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。按每一帧被标出过几次，分成五层。**这两张图以视频 15 为例。蓝柱是每一层有多大。大部分的帧，87%，从来没被标出，在最下面。****右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以 fitting 和 PCA 找错帧找得很好。加权之后，整段视频一圈之后从 3.2% 降到 1.2%。这是抽样估计出来的，所以真实的数字可能更高。上限大约是 6%。
 
-**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns as a test, but we keep only one at the end. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So fitting and PCA work well in finding wrong frames. After weighting, one turn takes the video from 3.2 percent to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to 6 percent.
+**English**: But how many frames are still wrong in the whole video? We cannot label every frame. My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. We ran the repair for three turns as a test. Later, I will show that one turn is enough, so we keep only one turn in the final pipeline. Fitting and PCA run four times, before the repair and after each turn. That gives five layers, by how often a frame was flagged. **These graphs take video 15 as an example. The blue bars show how big each layer is. Most of the frames, 87 percent, were never flagged by fitting or PCA.** **The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So fitting and PCA work well in finding wrong frames. After weighting, one turn takes the video from 3.2 percent to 1.2 percent. This is an estimate from a sample, so the real number can be higher, up to 6 percent.
 
 
 ---

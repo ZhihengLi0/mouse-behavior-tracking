@@ -629,10 +629,10 @@ run(p12, "%d → %d" % (t1["wrong_before"], t1["wrong_after"]), 20, RED12, bold=
 # ═════════════════════════════════════════════════════════════════ 13 how many frames are still wrong
 s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="wrong_share_layers.png",
         cue="先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 %d：%.1f%% → %.1f%%；上限还有约 6%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
-        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以 fitting 和 PCA 找错帧找得好 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。",
+        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，后面会讲一圈就够，所以最后的流程只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以 fitting 和 PCA 找错帧找得好 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。",
         zh="但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。"
            "我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。"
-           "修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。"
+           "修复我们一共跑了三圈，作为测试。后面我会讲到一圈就够，所以最后的流程里只保留一圈。"
            "所以 fitting 和 PCA 一共跑了四次：修复之前一次，每一圈之后各一次。"
            "按每一帧被标出过几次，分成五层。"
            "**这两张图以视频 %d 为例。蓝柱是每一层有多大。大部分的帧，%d%%，从来没被标出，在最下面。**"
@@ -643,7 +643,7 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])),
         en="But how many frames are still wrong in the whole video? We cannot label every frame. "
            "My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. "
-           "We ran the repair for three turns as a test, but we keep only one at the end. "
+           "We ran the repair for three turns as a test. Later, I will show that one turn is enough, so we keep only one turn in the final pipeline. "
            "Fitting and PCA run four times, before the repair and after each turn. "
            "That gives five layers, by how often a frame was flagged. "
            "**These graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
