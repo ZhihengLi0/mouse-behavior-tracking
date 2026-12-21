@@ -629,7 +629,7 @@ run(p12, "%d → %d" % (t1["wrong_before"], t1["wrong_after"]), 20, RED12, bold=
 # ═════════════════════════════════════════════════════════════════ 13 how many frames are still wrong
 s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="wrong_share_layers.png",
         cue="先说思路（分层 → 数错帧 → 加权），再说实验跑了三圈；视频 %d：%.1f%% → %.1f%%；上限还有约 6%%。" % (LY["video"], LY["plateau_pct"], LY["loop_pct"]),
-        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以找错帧的方法有效 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。",
+        order="① 标题的问题：整段视频还有多少帧是错的 ② 不能每一帧都标；思路：分层 → 数每层的错帧 → 按大小加权 ③ 实验：修复跑了三圈只是测试，最后的模型只留一圈；fitting 和 PCA 共跑 4 次（修复前 + 每圈之后），按被标出几次分五层 ④ 左图：每层占视频多少，最下面 87% 从来没被标出 ⑤ 右图：抽查的帧里有多少是错的，灰色是之前，粉色是一圈之后 ⑥ 错帧在最上面，最下面没有，所以 fitting 和 PCA 找错帧找得好 ⑦ 加权之后：3.2% → 1.2% ⑧ 这是估计，上限约 6%。",
         zh="但是整段视频里，还有多少帧是错的？我们不可能把每一帧都标一遍。"
            "我的想法是把帧分层，数每一层里有多少错帧，再按每层的大小加权。"
            "修复我们一共跑了三圈，但只是作为测试，最后的模型只保留一圈。"
@@ -637,18 +637,18 @@ s = new(Z("How many frames are still wrong", "还有多少帧是错的"), fig="w
            "按每一帧被标出过几次，分成五层。"
            "**这两张图以视频 %d 为例。蓝柱是每一层有多大。大部分的帧，%d%%，从来没被标出，在最下面。**"
            "**右图是抽查的帧里有多少是错的。灰色是修复之前，粉色是一圈之后。**"
-           "错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以我们找错帧的方法是有效的。"
+           "错帧大多在最上面一层，也就是四次都被标出的帧。最下面这一层，一帧错的都没找到。所以 fitting 和 PCA 找错帧找得很好。"
            "加权之后，整段视频一圈之后从 %.1f%% 降到 %.1f%%。"
            "这是抽样估计出来的，所以真实的数字可能更高。上限大约是 %d%%。"
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])),
         en="But how many frames are still wrong in the whole video? We cannot label every frame. "
            "My idea is to split the frames into layers, count the wrong frames in each layer, and weight them by size. "
-           "We ran the repair for three turns as a test, but we keep only one. "
+           "We ran the repair for three turns as a test, but we keep only one at the end. "
            "Fitting and PCA run four times, before the repair and after each turn. "
            "That gives five layers, by how often a frame was flagged. "
            "**These graphs take video %d as an example. The blue bars show how big each layer is. Most of the frames, %d percent, were never flagged by fitting or PCA.** "
            "**The right graph shows how many of the checked frames are wrong. Gray is before the repair, pink is after one turn.** "
-           "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So our way of finding wrong frames works. "
+           "Most of the wrong frames are in the top layer, flagged all four times. In the bottom layer, we found none. So fitting and PCA work well in finding wrong frames. "
            "After weighting, one turn takes the video from %.1f percent to %.1f percent. "
            "This is an estimate from a sample, so the real number can be higher, up to %d percent."
            % (LY["video"], round(ly["E"]["share_pct"]), LY["plateau_pct"], LY["loop_pct"], round(LY["loop_hi"])))
@@ -666,12 +666,12 @@ fig_top(s, "wrong_share_layers.png", 3.85, [
 s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？（1）错帧"), fig="page_fig_noal_vs_al_by_layers.png",
         cue="只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频左边一组是 20 帧直接循环，右边一组是主动学习再循环。",
         order="① 先理逻辑：已经会估计整段视频的错帧 → 用同样的方法看更多视频 → 同时回答：多跑几圈有没有用？两个方面：第一是整段视频里的错帧还在不在继续减少（这一页），第二是普通帧变没变差（下一页）② 图：四个视频，纵轴和上一页一样 ③ 先讲左边一组：深灰是只标 20 帧（不做主动学习），彩色是修复 1、2、3 圈（最左边浅灰是没有标注，不用念）④ 再讲右边一组：黑色是主动学习之后，斜线是同样的三圈 ⑤ 第一圈都降，第二、三圈变化很小 ⑥ 一圈就够。（19 个视频的噪声范围在页面上，有人问再说）",
-        zh="现在我们知道怎么估计整段视频里的错帧了。所以我们用同样的方法看更多的视频。同时也想回答一个问题：修复多跑几圈有没有用？我们从两个方面看。第一，整段视频里的错帧：还在继续减少吗？第二，下一页讲普通帧：它们是变差了，还是保持不变？"
+        zh="现在我们知道怎么估计整段视频里的错帧了。所以我们用同样的方法看更多的视频。同时也想回答一个问题：修复多跑几圈有没有用？我们从两个方面看。第一，先看整段视频里的错帧，还在继续减少吗？第二，下一页再看普通帧，它们是变差了，还是保持不变？"
            "**这张图是四个视频，纵轴和上一页一样。**每个视频有两组柱子。"
            "**左边一组，从只标 20 帧的模型开始，也就是深灰色的柱子，不做主动学习。彩色的柱子是修复一圈、两圈、三圈之后。"
            "右边一组，从主动学习之后的模型开始，也就是黑色的柱子。斜线的柱子是同样的三圈。**"
            "第一圈之后，两组的错帧在四个视频上都变少了。第二圈、第三圈的变化很小。所以一圈就够。",
-        en="Now we know how to estimate the wrong frames in a whole video. So let's use the same method on more videos. We also want to answer one question: do more turns of the repair help? We look at it from two sides. First, the wrong frames in the whole video: do they keep going down? Second, on the next slide, the normal frames: do they get worse, or stay the same? "
+        en="Now we know how to estimate the wrong frames in a whole video. So let's use the same method on more videos. We also want to answer one question: do more turns of the repair help? We look at it from two sides. First, we look at the wrong frames in the whole video. Do they keep going down? Second, on the next slide, we look at the normal frames. Do they get worse, or stay the same? "
            "**This graph shows four videos. The y-axis is the same as on the last slide.** "
            "**On the left, we start from the model with only 20 labels, the dark gray bar, without active learning. The coloured bars are after one, two and three turns of the repair. "
            "On the right, we start from the model after active learning, the black bar. The hatched bars are the same three turns.** "
