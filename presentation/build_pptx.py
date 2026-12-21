@@ -997,7 +997,7 @@ backup("acceptance checks compared", "几种验收方法的比较", "backup_fig_
           "Repaired and made worse are judged against the human labels. We use the first way: the range of the human labels.",
           "横轴：七种验收方法（只看瞳孔点）。纵轴：帧数。修好和改坏都对照人工标注来判断。我们用第一种：人工标注的范围。")],
        h=4.15, note_en="How the shape check was chosen.", note_zh="形状验收是怎么选的。")
-backup("repairs checked by eye", "人眼核对修复结果", "backup_fig_spotcheck_review.png",
+backup("repairs checked by eye", "人眼核对修复结果", "spotcheck_review_talk.png",
        [Z("Frames: drawn at random from the whole videos, frames without human labels. At most 10 repaired and 10 still-flagged frames "
           "per video, %d in all, judged by eye. Each bar is one video; the y-axis is the number of frames shown."
           % (RP["eye_shown"] + RP["still_flagged_shown"]),

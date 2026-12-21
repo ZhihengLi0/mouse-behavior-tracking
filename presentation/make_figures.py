@@ -665,5 +665,42 @@ for prefix, names_ in (("page_", PAGE_MAIN), ("backup_", PAGE_BACKUP)):
             shutil.copy(p, os.path.join(FIG, prefix + src))
         else:
             raise SystemExit("missing page figure: " + src)
+# check by eye, talk version: the page figure fig_spotcheck_review.png drawn again from the same table with one legend entry in plain
+# words ("right, but flagged by fitting" instead of a name of our own); bars, colours, titles and axes as in scripts/spotcheck_review_eval.py
+_sv = pd.read_csv(R("flag_and_repair", "spotcheck_review", "spotcheck_review_result.csv"))
+_a = _sv[_sv.video.astype(str) == "all"].iloc[0]
+_pv = _sv[_sv.video.astype(str) != "all"].copy()
+_pv["video"] = _pv.video.astype(int)
+fig, axes = plt.subplots(1, 2, figsize=(14, 4.4), constrained_layout=True)
+_x = np.arange(len(_pv))
+ax = axes[0]
+_b0 = _pv.repaired_right
+ax.bar(_x, _b0, color="#2f6db3", label="on the pupil where it belongs")
+ax.bar(_x, _pv.repaired_better_not_right, bottom=_b0, color="#e0a458", label="closer, but still not right")
+ax.bar(_x, _pv.repaired_no, bottom=_b0 + _pv.repaired_better_not_right, color="#d1495b", label="not better")
+ax.bar(_x, _pv.repaired_cannot_tell, bottom=_b0 + _pv.repaired_better_not_right + _pv.repaired_no, color="#cfcfcf", label="cannot tell")
+ax.set_title("Repaired frames, judged by eye: %d of %d right" % (_a.repaired_right, _a.repaired_shown), fontsize=12)
+ax.set_ylabel("frames shown (one per episode, at most 10 per video)", fontsize=10)
+ax = axes[1]
+_b0 = _pv.flagged_really_wrong
+ax.bar(_x, _b0, color="#2f6db3", label="a point is really wrong")
+ax.bar(_x, _pv.flagged_false_alarm, bottom=_b0, color="#e0a458", label="right, but flagged by fitting")
+ax.bar(_x, _pv.flagged_cannot_tell, bottom=_b0 + _pv.flagged_false_alarm, color="#cfcfcf", label="cannot tell")
+ax.set_title("Still-flagged frames, judged by eye: %d of %d really wrong" % (_a.flagged_really_wrong, _a.flagged_shown), fontsize=12)
+for ax in axes:
+    ax.set_xticks(_x)
+    ax.set_xticklabels([str(v) for v in _pv.video], fontsize=10)
+    ax.set_xlabel("video", fontsize=10)
+    ax.set_ylim(0, 13.5)
+    ax.set_yticks(range(0, 11, 2))
+    ax.tick_params(axis="y", labelsize=10)
+    ax.legend(frameon=False, fontsize=9, loc="upper center", ncol=2)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="0.92")
+    ax.set_axisbelow(True)
+fig.savefig(os.path.join(FIG, "spotcheck_review_talk.png"), dpi=150)
+plt.close(fig)
+# end of the check-by-eye figure
+
 json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_ascii=False)
 print("done")

@@ -175,7 +175,7 @@ figure: `figures/backup_fig_acceptance_by_finder.png`
 - x-axis: seven ways to accept a repair (pupil points only). y-axis: number of frames. Repaired and made worse are judged against the human labels. We use the first way: the range of the human labels.
 
 ### 31. Backup: repairs checked by eye
-figure: `figures/backup_fig_spotcheck_review.png`
+figure: `figures/spotcheck_review_talk.png`
 - Frames: drawn at random from the whole videos, frames without human labels. At most 10 repaired and 10 still-flagged frames per video, 358 in all, judged by eye. Each bar is one video; the y-axis is the number of frames shown.
 - Repaired frames: 149 of 174 right, 19 closer but not right, 4 not better.
 - Frames that stay flagged: 101 of 184 are actually wrong.
