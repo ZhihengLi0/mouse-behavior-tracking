@@ -1012,7 +1012,13 @@ backup("acceptance checks compared", "几种验收方法的比较", "backup_fig_
         Z("x-axis: seven ways to accept a repair (pupil points only). y-axis: number of frames. "
           "Repaired and made worse are judged against the human labels. We use the first way: the range of the human labels.",
           "横轴：七种验收方法（只看瞳孔点）。纵轴：帧数。修好和改坏都对照人工标注来判断。我们用第一种：人工标注的范围。")],
-       h=4.15, note_en="How the shape check was chosen.", note_zh="形状验收是怎么选的。")
+       h=4.15, note_en="We compared seven ways to accept a repair, on the truth frames. The top row is for the frames that fitting flags, the bottom row for the PCA. "
+                       "On the left, a higher blue bar is better: more wrong frames are repaired. "
+                       "On the right, a higher grey bar is better: more right frames are left alone. Red means a right frame was made worse. "
+                       "The first way, the range of the human labels, is the best in both rows. So we use it.",
+       note_zh="我们在真值帧上比了七种验收办法。上面一行是 fitting 标出的帧，下面一行是 PCA 标出的帧。"
+               "左边，蓝柱越高越好：修好的错帧更多。右边，灰柱越高越好：没被动的对帧更多；红色是把对的帧改坏了。"
+               "第一种，也就是人工标注的范围，在两行里都是最好的，所以我们用它。")
 backup("repairs checked by eye", "人眼核对修复结果", "spotcheck_review_talk.png",
        [Z("Frames: drawn at random from the whole videos, frames without human labels. At most 10 repaired and 10 still-flagged frames "
           "per video, %d in all, judged by eye. Each bar is one video; the y-axis is the number of frames shown."
@@ -1023,7 +1029,13 @@ backup("repairs checked by eye", "人眼核对修复结果", "spotcheck_review_t
           "修好的帧：%d 帧里 %d 帧对，%d 帧更近但还不对，%d 帧没有更好。" % (RP["eye_shown"], RP["eye_right"], RP["eye_closer"], RP["eye_not_better"])),
         Z("Frames that stay flagged: %d of %d are actually wrong." % (RP["still_flagged_really_wrong"], RP["still_flagged_shown"]),
           "仍被标出的帧：%d 帧里 %d 帧确实是错的。" % (RP["still_flagged_shown"], RP["still_flagged_really_wrong"]))],
-       h=3.75, note_en="Check by eye on the whole videos.", note_zh="整段视频上的人眼核对。")
+       h=3.75, note_en="This is a check by eye on the whole videos, on frames without labels. Of %d repaired frames, %d are right. "
+                       "Of %d frames that stay flagged, %d are really wrong. The rest are mostly right, but flagged by fitting. "
+                       "This check was done with fitting only, before we added the PCA."
+                       % (RP["eye_shown"], RP["eye_right"], RP["still_flagged_shown"], RP["still_flagged_really_wrong"]),
+       note_zh="这是在整段视频上、没有标注的帧上做的人眼核对。%d 张修复过的帧里，%d 张是对的。"
+               "%d 张仍被标出的帧里，%d 张是真错，其余大多是对的、但被 fitting 标出。这次核对只用了 fitting，是在加入 PCA 之前做的。"
+               % (RP["eye_shown"], RP["eye_right"], RP["still_flagged_shown"], RP["still_flagged_really_wrong"]))
 backup("more repair examples", "更多修复的例子", "repair_examples_more.jpg",
        [Z("Top: repaired wrong frames (red = model, blue = accepted second peak, green = human label).", "上：修好的错帧（红 = 模型，蓝 = 接受的第二峰，绿 = 人工标注）。"),
         Z("Bottom: wrong frames that stay flagged.", "下：仍被标出的错帧。")],
@@ -1472,8 +1484,8 @@ QA = [
      "From this, on %d check frames, the number of wrong frames can change by about %d just by chance. In turn 2, it goes from %d to %d. That is only %d frames, so it is within the noise."
      % (t2["frames"], round(LP["seed_band_turn2"]), t2["wrong_before"], t2["wrong_after"], t2["wrong_before"] - t2["wrong_after"])),
     ("第 12 页：修复之后有没有新的错帧？", "Slide 12: are there any new wrong frames after the repair?",
-     "有，但是很少。第一圈里，%d 帧从错变对，%d 帧从对变错。可以点 Three turns 按钮看表。" % (t1["wrong_to_right"], t1["right_to_wrong"]),
-     "Yes, a few. In turn 1, %d wrong frames became right, and %d right frames became wrong. The table is on the backup slide, the Three turns button."
+     "有，但是很少。第一圈里，%d 帧从错变对，%d 帧从对变错。备用页里有这张表。" % (t1["wrong_to_right"], t1["right_to_wrong"]),
+     "Yes, a few. In turn 1, %d wrong frames became right, and %d right frames became wrong. The table is on a backup slide."
      % (t1["wrong_to_right"], t1["right_to_wrong"])),
     ("第 10 页：怎么判断眼睛是闭着的？为什么和后面的眨眼阈值不一样？", "Slide 10: how do you decide that an eye is closed? Why is it not the blink threshold?",
      "修复这一步问的是：这一帧的瞳孔还看不看得见。我们用瞳孔四个点的平均置信度，低于 %.2f 就算闭眼。这些帧不修，也不进训练集。"

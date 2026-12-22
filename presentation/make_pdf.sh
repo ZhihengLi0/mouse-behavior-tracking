@@ -28,8 +28,9 @@ done
 rm -rf "${LO:?}"
 "$PY" build_speech_pdf.py speech_script.md speech_script.html
 "$PY" build_speech_pdf.py speech_script.md speech_script_en.html --en
+"$PY" make_qa_sheet.py
 PROFILE=$(mktemp -d)
-for b in speech_script speech_script_en; do
+for b in speech_script speech_script_en qa_sheet; do
     "$CHROME" --headless --disable-gpu --no-first-run --user-data-dir="$PROFILE" --no-pdf-header-footer \
         --print-to-pdf="$HERE/$b.pdf" "file://$HERE/$b.html" >/dev/null 2>&1
 done

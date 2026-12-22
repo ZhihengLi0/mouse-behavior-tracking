@@ -290,12 +290,12 @@ English: The PCA learns from the human labels, so we were worried about few labe
 English: The shape check has two parts. The pupil points are checked against the corners and eyelids of the same frame. The corners are checked against the whole video, and the eyelids against the corners.
 
 **31. Backup: acceptance checks compared**
-中文：形状验收是怎么选的。
-English: How the shape check was chosen.
+中文：我们在真值帧上比了七种验收办法。上面一行是 fitting 标出的帧，下面一行是 PCA 标出的帧。左边，蓝柱越高越好：修好的错帧更多。右边，灰柱越高越好：没被动的对帧更多；红色是把对的帧改坏了。第一种，也就是人工标注的范围，在两行里都是最好的，所以我们用它。
+English: We compared seven ways to accept a repair, on the truth frames. The top row is for the frames that fitting flags, the bottom row for the PCA. On the left, a higher blue bar is better: more wrong frames are repaired. On the right, a higher grey bar is better: more right frames are left alone. Red means a right frame was made worse. The first way, the range of the human labels, is the best in both rows. So we use it.
 
 **32. Backup: repairs checked by eye**
-中文：整段视频上的人眼核对。
-English: Check by eye on the whole videos.
+中文：这是在整段视频上、没有标注的帧上做的人眼核对。174 张修复过的帧里，149 张是对的。184 张仍被标出的帧里，101 张是真错，其余大多是对的、但被 fitting 标出。这次核对只用了 fitting，是在加入 PCA 之前做的。
+English: This is a check by eye on the whole videos, on frames without labels. Of 174 repaired frames, 149 are right. Of 184 frames that stay flagged, 101 are really wrong. The rest are mostly right, but flagged by fitting. This check was done with fitting only, before we added the PCA.
 
 **33. Backup: more repair examples**
 中文：例子。
@@ -378,8 +378,8 @@ English: In this experiment, I ran the automatic repair for three turns. So we c
 English: I trained the same model again, with the same training frames but a different random seed, and compared the two models on the check frames. From this, on 601 check frames, the number of wrong frames can change by about 14 just by chance. In turn 2, it goes from 98 to 91. That is only 7 frames, so it is within the noise.
 
 **Q3. 第 12 页：修复之后有没有新的错帧？ / Slide 12: are there any new wrong frames after the repair?**
-中文：有，但是很少。第一圈里，191 帧从错变对，13 帧从对变错。可以点 Three turns 按钮看表。
-English: Yes, a few. In turn 1, 191 wrong frames became right, and 13 right frames became wrong. The table is on the backup slide, the Three turns button.
+中文：有，但是很少。第一圈里，191 帧从错变对，13 帧从对变错。备用页里有这张表。
+English: Yes, a few. In turn 1, 191 wrong frames became right, and 13 right frames became wrong. The table is on a backup slide.
 
 **Q4. 第 10 页：怎么判断眼睛是闭着的？为什么和后面的眨眼阈值不一样？ / Slide 10: how do you decide that an eye is closed? Why is it not the blink threshold?**
 中文：修复这一步问的是：这一帧的瞳孔还看不看得见。我们用瞳孔四个点的平均置信度，低于 0.40 就算闭眼。这些帧不修，也不进训练集。这里不用上下眼睑的距离，因为这时候眼睑的点本身可能是错的，睁着的眼也会被算成闭眼。后面的眨眼信号问的是另一件事：眼睛睁没睁开。它用的是最后那个模型的输出。半闭但瞳孔看得见的帧，照常修复。
