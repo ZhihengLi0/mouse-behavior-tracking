@@ -775,5 +775,23 @@ st["error_example"] = {"video": 1, "frame": _ex, "points": 8, "frame_error_px": 
                        "distances_px": [round(float(v), 1) for v in _d]}
 # end of the error example
 
+# slide "Do more turns help? (1)": the page figure fig_noal_vs_al_by_layers.png without the black confidence-interval lines
+# (Kaiwen, 2026-12-21: on the main slide the lines are all about the same length and get in the way). Drawn by the page script's own
+# bars() from the table it stored, with err=None; the page figure with the lines stays as it is and is shown on a backup slide.
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "v2_new_pupil_top_video_scaling", "scripts"))
+import noal_vs_al_figures as _NV
+_X = pd.read_csv(os.path.join(str(_NV.OUT), "noal_vs_al_by_layers.csv"))
+_keep_fig, _keep_rc = _NV.FIG, dict(plt.rcParams)
+from pathlib import Path as _Path
+_NV.FIG = _Path(FIG)
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 11, "savefig.dpi": "figure", "savefig.bbox": None})
+_NV.bars(_X, "layers_corrected_pct", "estimated wrong frames\nin the whole video, %",
+         "Estimated share of wrong frames in the whole video, weighted by layer (%d videos)" % _X.video.nunique(),
+         "talk_noal_layers.png", fmt="{:.2f}", clip=6.0)
+_NV.FIG = _keep_fig
+plt.rcParams.update(_keep_rc)
+# end of the figure without the interval lines
+
 json.dump(st, open(os.path.join(HERE, "stats.json"), "w"), indent=1, ensure_ascii=False)
 print("done")

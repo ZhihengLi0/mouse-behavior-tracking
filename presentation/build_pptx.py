@@ -663,7 +663,7 @@ fig_top(s, "wrong_share_layers.png", 3.85, [
           "视频 %d。被标出 = 被 fitting 或 PCA 标出，循环前或第 1、2、3 圈之后。" % LY["video"]))
 
 # ═════════════════════════════════════════════════════════════════ 14 more turns (1): wrong frames
-s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？（1）错帧"), fig="page_fig_noal_vs_al_by_layers.png",
+s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？（1）错帧"), fig="talk_noal_layers.png",
         cue="只说一件事：不管从哪里开始，第一圈都让错帧变少，再多跑没有明显变少。图：每个视频左边一组是 20 帧直接循环，右边一组是主动学习再循环。",
         order="① 先理逻辑：已经会估计整段视频的错帧 → 用同样的方法看更多视频 → 同时回答：多跑几圈有没有用？两个方面：第一是整段视频里的错帧还在不在继续减少（这一页），第二是普通帧变没变差（下一页）② 图：四个视频，纵轴和上一页一样 ③ 先讲左边一组：深灰是只标 20 帧（不做主动学习），彩色是修复 1、2、3 圈（最左边浅灰是没有标注，不用念）④ 再讲右边一组：黑色是主动学习之后，斜线是同样的三圈 ⑤ 第一圈都降，第二、三圈变化很小 ⑥ 一圈就够。（19 个视频的噪声范围在页面上，有人问再说）",
         zh="现在我们知道怎么估计整段视频里的错帧了。所以我们用同样的方法看更多的视频。同时也想回答一个问题：修复多跑几圈有没有用？我们从两个方面看。第一，先看整段视频里的错帧，还在继续减少吗？第二，下一页再看普通帧，它们是变差了，还是保持不变？"
@@ -676,7 +676,7 @@ s = new(Z("Do more turns help? (1) Wrong frames", "多跑几圈有没有用？�
            "**On the left, we start from the model with only 20 labels, the dark gray bar, without active learning. The coloured bars are after one, two and three turns of the repair. "
            "On the right, we start from the model after active learning, the black bar. The hatched bars are the same three turns.** "
            "After the first turn, the wrong frames go down in all four videos, in both groups. In turn 2 and turn 3, they only change a little. So one turn is enough.")
-fig_top(s, "page_fig_noal_vs_al_by_layers.png", 4.85, [
+fig_top(s, "talk_noal_layers.png", 4.85, [
     Z("Left group: 20 labels only (dark grey), then the loop directly (solid). Right group: after active learning (black), then the loop (hatched).",
       "左边一组：只标 20 帧（深灰），直接循环（实心）。右边一组：主动学习之后（黑），再循环（斜线）。"),
     R("Turn 1 lowers the wrong frames in both groups, on all %d videos. Turns 2 and 3: no clear further change." % len(VID),
@@ -845,6 +845,10 @@ lines(s, [Z("In the repair step: not only the second peak, but several candidate
       R0, T + Inches(2.55), RW, Inches(2.6), size=16, gap=5)
 N_MAIN = n_slide
 MAIN_EN = [EN_OF.get(x["title"], x["title"]) for x in speech]
+MAIN_TTL = [x["title"] for x in speech]         # in the language of the deck
+# the main slides carry no boxes (Kaiwen, 2026-12-21): the page number of a main slide is the way to its backup slides. With one backup
+# slide it jumps there; with several it jumps to this index, which lists the questions of every main slide.
+IDX = new(Z("Backup: index", "备用：目录"), backup=True, en="Index of the backup slides.", zh="备用页目录。")
 
 
 # ═════════════════════════════════════════════════════════════════ backup
@@ -1271,6 +1275,19 @@ caption(s, Z("About 100 papers surveyed, about 70 read in full.", "调研约 100
 
 RG, RANGE = st["whole_video_range"], "where the %.1f to %.1f%% comes from" % (after_lo, after_hi)
 assert (RG["lowest_pct"], RG["highest_pct"]) == (after_lo, after_hi)
+CI_KEY = "the estimate with %d%% confidence intervals" % SM["whole_video"]["interval_pct"]
+backup(CI_KEY, "带 %d%% 置信区间的估计" % SM["whole_video"]["interval_pct"], "page_fig_noal_vs_al_by_layers.png",
+       [Z("Frames: the hand-labeled sample of each layer, as on slide 13, for %d videos. The same bars as on the main slide." % len(VID),
+          "用的帧：每一层里人工标注的抽样帧，和第 13 页一样，%d 个视频。柱子和正片是同一组。" % len(VID)),
+        Z("Black line: the %d%% confidence interval of the bar, the range where the value for the whole video can be."
+          % SM["whole_video"]["interval_pct"],
+          "黑线：这根柱子的 %d%% 置信区间。柱子是在抽样帧上数出来的；黑线是整段视频的真实值可能落在的范围。" % SM["whole_video"]["interval_pct"]),
+        Z("The lines are long: the stable layer is most of the video, and only a few dozen of its frames are checked (the second open question).",
+          "黑线很长，是因为稳定层占了视频的大部分，而这一层只检查了几十帧。这就是第二个未解决的问题。")],
+       h=4.05, note_en="The black lines are %d percent confidence intervals. The bars are counted on a sample, so the real value for the whole video can be anywhere on the line. "
+                      "The lines are long because the stable layer is most of the video, and we only checked a few dozen of its frames." % SM["whole_video"]["interval_pct"],
+       note_zh="黑线是 %d%% 置信区间。柱子是在抽样帧上数出来的，所以整段视频的真实值可能落在黑线上的任何位置。"
+               "黑线很长，是因为稳定层占了视频的大部分，而这一层我们只检查了几十帧。" % SM["whole_video"]["interval_pct"])
 backup(RANGE, "%.1f%% 到 %.1f%% 是怎么来的" % (after_lo, after_hi), "backup_fig_whole_video_range.png",
        [Z("Each bar is one video, calculated as on slide 13: five layers, weighted by their size. Lines: %d%% intervals." % SM["whole_video"]["interval_pct"],
           "每根柱子是一个视频，算法和第 13 页一样：五层，按大小加权。细线：%d%% 区间。" % SM["whole_video"]["interval_pct"]),
@@ -1335,6 +1352,7 @@ def buttons(s, items, x0=Inches(2.2), y0=Inches(7.2), x1=Inches(12.45)):
             half(1, Z("web", "网页"), web[0], x + w, w2, NAVY, RGBColor(0xFF, 0xFF, 0xFF))
         x += w + w2 + GAP
     assert y + BH <= SH, ("too many buttons", [i_[0] for i_ in items])
+    return y + BH
 
 
 MAIN = list(prs.slides)[:N_MAIN]
@@ -1360,7 +1378,8 @@ QUESTIONS = {                                   # main slide title (start) -> qu
                        (Z("Three turns", "三圈的结果"), "three turns of the loop, all %d videos" % D["videos"])], "9-31"),
     "How many frames are": ([(Z("How was the sample drawn?", "怎么抽样的？"), "how the whole-video sample was drawn"),
                              (Z("What if the line moves?", "换一条线呢？"), "moving the %d%% line" % line_pct)], "9-37"),
-    "Do more turns help? (1)": ([(Z("Three turns, all videos", "三圈，全部视频"), "three turns of the loop, all %d videos" % D["videos"])], "9-37"),
+    "Do more turns help? (1)": ([(Z("%d%% confidence intervals" % SM["whole_video"]["interval_pct"], "%d%% 置信区间" % SM["whole_video"]["interval_pct"]), CI_KEY),
+                                 (Z("Three turns, all videos", "三圈，全部视频"), "three turns of the loop, all %d videos" % D["videos"])], "9-37"),
     "Do more turns help? (2)": ([(Z("20 labels and the loop", "20 帧加循环"), "20 labels and the loop against the plateau, four models")], "9-34"),
     "Analyzing the model output": ([(Z("How are they calculated?", "怎么算的？"), CALC), (Z("Why four points?", "为什么用四个点？"), AREA),
                                     (Z("Blink threshold", "眨眼阈值"), "how the open / not open threshold was chosen"), (Z("30 seconds", "放大 30 秒"), "30 seconds of the traces")], "12-2"),
@@ -1372,7 +1391,7 @@ WEB_FIG = {                                     # backup slide -> the figure of 
     "error and confidence of each point": "8-1", "all %d wrong truth frames" % WR["wrong_frames"]: "9-2a", "moving the %d%% line" % line_pct: "9-38",
     CHOSE1: "9-3", CHOSE2: "9-6", FEWPCA: "9-4", "acceptance checks compared": "9-8", "repairs checked by eye": "9-11", "more repair examples": "9-10",
     "how a closed eye is recognised in the repair": "9-22", "which frames go into training, two turns": "9-19", "three turns of the loop, all %d videos" % D["videos"]: "9-29",
-    "how the whole-video sample was drawn": "9-36", "20 labels and the loop against the plateau, four models": "9-37", RANGE: "9-37",
+    "how the whole-video sample was drawn": "9-36", "20 labels and the loop against the plateau, four models": "9-37", RANGE: "9-37", CI_KEY: "9-37",
     "30 seconds of the traces": "12-2"}
 assert set(WEB_FIG) <= set(BACKUPS), set(WEB_FIG) - set(BACKUPS)
 # a web button that says what it opens, instead of the figure number (Figure 12-2 = the time series of every video, side by side)
@@ -1383,14 +1402,51 @@ def web_label(fig_):
     return WEB_LABEL.get(fig_, Z("web: Figure %s", "网页：图 %s") % fig_)
 
 
-BACK = {}
+BACK, ROWS = {}, []
 for key, (qs, fig_) in QUESTIONS.items():
     n_ = [i for i, k_ in enumerate(MAIN_EN) if k_.startswith(key)]
     assert len(n_) == 1, (key, n_)
-    buttons(MAIN[n_[0]], [(text, BACKUPS[b_]) + ((page_at(WEB_FIG[b_]),) if b_ in WEB_FIG else ()) for text, b_ in qs] + ([(web_label(fig_), page_at(fig_))] if fig_ else []),
-            **(dict(x0=L + Inches(7.95), y0=Inches(6.3)) if key == "Repair" else {}))     # slide 9: the panels fill the bottom left
+    ROWS.append((n_[0], qs, fig_))
     for _, b_ in qs:
         BACK.setdefault(b_, []).append(n_[0])
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+
+
+def no_style(shape):
+    """Without the theme style of the shape: the style carries a shadow that some programs draw even when the shape says it has none."""
+    st_ = shape._element.find("{http://schemas.openxmlformats.org/presentationml/2006/main}style")
+    if st_ is not None:
+        shape._element.remove(st_)
+
+
+def corner(s_, n, to):
+    """The page number of a main slide as the way to its backup slides: a white box with the number, so nothing new is seen on the slide."""
+    b = s_.shapes.add_shape(1, Inches(12.42), Inches(7.0), Inches(0.7), Inches(0.42))
+    b.fill.solid(); b.fill.fore_color.rgb = WHITE
+    b.line.fill.background(); b.shadow.inherit = False
+    tf = b.text_frame
+    tf.margin_left = Inches(0.08); tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.paragraphs[0].alignment = PP_ALIGN.LEFT
+    run(tf.paragraphs[0], str(n), 10, GRAY)
+    b.click_action.target_slide = to
+    no_style(b)
+
+
+y_ = T + Inches(0.02)
+for i, qs, fig_ in sorted(ROWS, key=lambda r_: r_[0]):
+    corner(MAIN[i], i + 1, BACKUPS[qs[0][1]] if len(qs) == 1 else IDX)
+    lab = IDX.shapes.add_shape(1, L, y_, Inches(4.25), Inches(0.25))          # slide number and title: back to that main slide
+    lab.fill.solid(); lab.fill.fore_color.rgb = WHITE
+    lab.line.fill.background(); lab.shadow.inherit = False
+    tf = lab.text_frame
+    tf.word_wrap = False
+    tf.margin_left = tf.margin_right = Inches(0.03); tf.margin_top = tf.margin_bottom = 0
+    tf.paragraphs[0].alignment = PP_ALIGN.LEFT
+    run(tf.paragraphs[0], "%d   %s" % (i + 1, MAIN_TTL[i]), 11, NAVY, bold=True)
+    lab.click_action.target_slide = MAIN[i]
+    no_style(lab)
+    y_ = buttons(IDX, [(text, BACKUPS[b_]) for text, b_ in qs] + ([(web_label(fig_), page_at(fig_))] if fig_ else []),
+                 x0=L + Inches(4.4), y0=y_, x1=Inches(12.95)) + Inches(0.085)
 for b_, slide_ in BACKUPS.items():
     assert b_ in BACK, "no button leads to the backup slide: " + b_
     buttons(slide_, [(Z("back to slide %d", "回到第 %d 页") % (i + 1), MAIN[i]) for i in BACK[b_]]

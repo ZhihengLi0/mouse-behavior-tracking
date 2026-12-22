@@ -237,123 +237,131 @@
 
 ## 备用页 / Backup slides（被问到才翻）
 
-**18. Backup: model and settings**
+**18. Backup: index**
+中文：备用页目录。
+English: Index of the backup slides.
+
+**19. Backup: model and settings**
 中文：所有模型的设置。
 English: Settings of every model in the talk.
 
-**19. Backup: backbone**
+**20. Backup: backbone**
 中文：为什么用 ResNet-50：第一个视频上五种里测试误差最低，而且快。
 English: Why ResNet-50: lowest test error of the five on the first video, and fast.
 
-**20. Backup: how each point is defined**
+**21. Backup: how each point is defined**
 中文：每个点怎么定义？**左边，瞳孔是一个椭圆。**四个红点是它两条轴的端点。有时候眼睑或毛挡住了最上面，我们就把椭圆补全，仍然标它的最高点。**右边是四个蓝点。**上、下眼睑点是两条眼睑边缘的中点。眼角是两条边缘相交的地方。我们取阴影的外侧和反光的外侧，因为我们认为这两处仍然是眼睛的一部分。两个眼角之间的距离就是眼宽。大部分误差和阈值用它做单位，这样同一套方法可以用到其他视频和小鼠上。
 English: So how do we define each point? **On the left, the pupil is an ellipse.** The four red points are the ends of its two axes. Sometimes the lid or the fur hides the top. Then we complete the ellipse, and still mark its top. **On the right are the four blue points.** The eyelid top and bottom are the midpoints of the two lid margins. The corners are where the two margins cross. We take the outer side of the shadow and the outer side of the reflections, because we think both are still part of the eye. The distance between the two corners is the eye width. We use it as the unit for most errors and thresholds, so the same method can carry over to other videos and mice.
 
-**21. Backup: how the error is computed**
+**22. Backup: how the error is computed**
 中文：误差的单位是像素。一个点的误差，是模型的位置和人工标注之间的距离。一帧的误差，是 8 个距离的均方根。一个视频的误差，是它 50 张测试帧的中位数，所以少数几张偏得很远的帧不会改变这个数。
 English: The error is in pixels. For one point, it is the distance between the model and the human label. For one frame, we take the root mean square of the eight distances. For one video, we take the median over its 50 test frames, so a few frames that are far off do not change the number.
 
-**22. Backup: labels per video and error at the plateau**
+**23. Backup: labels per video and error at the plateau**
 中文：和正片同样的数字，每个视频一根柱。
 English: The same numbers as the main slide, one bar per video.
 
-**23. Backup: a first batch of 5 or 10 labels**
+**24. Backup: a first batch of 5 or 10 labels**
 中文：第一批少标一些。
 English: Fewer labels in the first batch.
 
-**24. Backup: error and confidence of each point**
+**25. Backup: error and confidence of each point**
 中文：每个点的误差。
 English: Per-point error.
 
-**25. Backup: all 23 wrong truth frames**
+**26. Backup: all 23 wrong truth frames**
 中文：所有错的真值帧。
 English: Every wrong truth frame.
 
-**26. Backup: how the finders were chosen (1), all signals**
+**27. Backup: how the finders were chosen (1), all signals**
 中文：我们先比了 DeepLabCut 自带的信号：jump、低置信度和 fitting，fitting 明显最好。后来试了眼睛形状的 PCA，效果一样好。另外两种好的是专门训练的检测器和几种信号的组合，都更复杂。
 English: We first compared the signals in DeepLabCut: jump, low confidence and fitting. Fitting was clearly the best. Then we tried a PCA of the eye shape, and it works just as well. The other good ones are a trained detector and combinations, which are more complex.
 
-**27. Backup: how the finders were chosen (2), why both**
+**28. Backup: how the finders were chosen (2), why both**
 中文：它们看的东西不同，所以各自都会漏。fitting 看时间，几个点一起偏过去并停在那里，它就看不出来。PCA 看形状，形状还像正常的，它就看不出来。漏掉一张错帧，比误标一张对的更糟：误标最多是这一帧不进训练。所以取并集。
 English: They look at different things, so each one misses some wrong frames. Fitting looks at time, so it misses frames where the points move together and stay there. The PCA looks at shape, so it misses frames where the shape still looks normal. Missing a wrong frame is worse than flagging a right one, because a flagged right frame is at most not used for training. So we take the union.
 
-**28. Backup: the PCA with few labels**
+**29. Backup: the PCA with few labels**
 中文：PCA 是从人工标注里学的，所以我们担心标注太少。用固定阈值时，这确实是个问题。改成相对这个视频自己中位数的阈值，就稳定了。而且 fitting 完全不需要标注。
 English: The PCA learns from the human labels, so we were worried about few labels. With a fixed threshold that was a real problem. With a threshold relative to the video's own median, it is stable. And fitting needs no labels at all.
 
-**29. Backup: how the shape check works**
+**30. Backup: how the shape check works**
 中文：形状检查分两部分。瞳孔的点对照同一帧的眼角和眼睑来检查。眼角对照整个视频来检查，眼睑对照眼角来检查。
 English: The shape check has two parts. The pupil points are checked against the corners and eyelids of the same frame. The corners are checked against the whole video, and the eyelids against the corners.
 
-**30. Backup: acceptance checks compared**
+**31. Backup: acceptance checks compared**
 中文：形状验收是怎么选的。
 English: How the shape check was chosen.
 
-**31. Backup: repairs checked by eye**
+**32. Backup: repairs checked by eye**
 中文：整段视频上的人眼核对。
 English: Check by eye on the whole videos.
 
-**32. Backup: more repair examples**
+**33. Backup: more repair examples**
 中文：例子。
 English: Examples.
 
-**33. Backup: three turns of the loop, all 19 videos**
+**34. Backup: three turns of the loop, all 19 videos**
 中文：第一圈里，191 帧从错变对，13 帧从对变错。第一圈减少错帧；第二圈没看到效果；第三圈还不能判断。
 English: In turn 1, 191 wrong frames became right, and 13 right frames became wrong. Turn 1 reduces wrong frames; turn 2: no effect seen; turn 3: not judged yet.
 
-**34. Backup: the hand-labeled frames, three sets**
+**35. Backup: the hand-labeled frames, three sets**
 中文：三套人工标注的帧，都从不用于训练。
 English: Three sets of hand-labeled frames. None of them is ever trained on.
 
-**35. Backup: how the check frames were drawn**
+**36. Backup: how the check frames were drawn**
 中文：每个视频在第 2 圈之后抽一次，按哪些模型标出这一帧分五层。
 English: One draw per video after turn 2, in five layers by which models flag the frame.
 
-**36. Backup: how the whole-video sample was drawn**
+**37. Backup: how the whole-video sample was drawn**
 中文：每个视频在三圈都跑完后随机抽一次，标一次，所有模型共用。
 English: One random sample per video after all three turns, labeled once and reused for every model.
 
-**37. Backup: how a closed eye is recognised in the repair**
+**38. Backup: how a closed eye is recognised in the repair**
 中文：修复里，瞳孔看不见才算闭眼。用瞳孔四个点的置信度判断，不用眼睑的距离，因为这时候眼睑的点本身可能是错的。
 English: In the repair, an eye counts as closed when the pupil cannot be seen. We measure this with the confidence of the four pupil points, not with the eyelid distance, because at this stage the eyelid points themselves can be wrong.
 
-**38. Backup: which frames go into training, two turns**
+**39. Backup: which frames go into training, two turns**
 中文：只放修好的帧就有效；三个版本接近。
 English: Repaired frames alone are effective; the three versions are close.
 
-**39. Backup: 20 labels and the loop against the plateau, four models**
+**40. Backup: 20 labels and the loop against the plateau, four models**
 中文：比较所涉及的四个模型。
 English: The four models that the comparison is about.
 
-**40. Backup: moving the 14% line**
+**41. Backup: moving the 14% line**
 中文：如果移动这条线呢？这里只移动线，被标出的帧不变。左边是每个模型自己标出的帧，曲线是其中有多少超过这条线。黑线是循环之前，彩色线是循环之后。黑线一直在最上面，说明循环之后，标出的帧里超过线的更少。右边是没被标出的帧，在我们这条线附近几乎没有超过线的，所以漏掉的很少。线稍微移动，这两个结果都不变。
 English: What if we move the line? Here we only move the line. The flagged frames stay the same. On the left are the frames each model flags, and the curve shows how many of them are above the line. The black curve is before the loop, the colored curves are after it. The black curve stays on top, so after the loop, fewer of the flagged frames are above it. On the right are the frames we did not flag. Near our line, almost none of them is above it, so we do not miss much. Both results stay the same if we move the line a little.
 
-**41. Backup: next step, more candidate positions**
+**42. Backup: next step, more candidate positions**
 中文：只改了修复这一步；没有训练，没有新标注。还没有在整段视频上跑。
 English: Only the repair step changes; no training and no new labels. Not yet run on whole videos.
 
-**42. Backup: how the four signals are calculated**
+**43. Backup: how the four signals are calculated**
 中文：四个量都来自同一帧的八个点。瞳孔面积是椭圆的面积：四分之 π，乘宽，乘高。睁眼高度是两个眼睑点之间的距离。置信度取四个瞳孔点里最低的一个。位置是瞳孔的中心。
 English: All four come from the eight points of the same frame. The pupil area is the area of the ellipse: pi over four, times the width, times the height. The eye opening is the distance between the two eyelid points. The confidence is the lowest one of the four pupil points. The position is the center of the pupil.
 
-**43. Backup: 30 seconds of the traces**
+**44. Backup: 30 seconds of the traces**
 中文：逐帧看一次眨眼，没有平滑。
 English: A blink frame by frame, no smoothing.
 
-**44. Backup: pupil area, four points or three**
+**45. Backup: pupil area, four points or three**
 中文：上点是最难标的点，但还是需要它。只用三个点，是量一半的高度再乘 2。所以点偏 5 个像素，高度就差 10 个像素。所以四个点更好。
 English: The top point is the hardest point, but we still need it. With three points, we measure half of the height and double it. So if a point is 5 pixels off, the height is 10 pixels off. So four points are better.
 
-**45. Backup: how the open / not open threshold was chosen**
+**46. Backup: how the open / not open threshold was chosen**
 中文：我们分两步做的。第一步，我用眼睛判断了 226 帧，判断的时候看不到任何数字。两群能分开，所以线画在眼宽的 35%。第二步，我又判断了别的视频的 81 张新帧，用同一条线检验，91% 是对的。
 English: We did it in two steps. First, I judged 226 frames by eye, without seeing any number. The two groups separate, so we put the line at 35 percent of the eye width. Then I judged 81 new frames, from other videos, and tested the same line. It is right on 91 percent of them.
 
-**46. Backup: related work**
+**47. Backup: related work**
 中文：流程里的每一部分都有人做过。DeepLabCut 有挑可疑帧的规则，但这些帧要人重新标。DeepFly3D 取热图的多个峰，并用修正过的帧再训练，但它需要七台相机，而且仍然有大约六千帧是人手改的。Lightning Pose 那个组用可信的帧再训练，但用了多台相机和时间平滑。瞳孔工具把坏帧删掉，或者平滑掉。最后一行是我们：只有一台相机，不做平滑，修复这一步没有人参与。我们没有找到完全一样的工作。这是一个新的组合，不是一个新的想法。
 English: Every part of the pipeline exists somewhere. DeepLabCut has rules to pick suspicious frames, but a person relabels them. DeepFly3D takes several heat-map peaks and retrains on corrected frames. But it needs seven cameras, and people still corrected about six thousand frames by hand. The Lightning Pose group retrains on confident frames, but with several cameras and smoothing over time. Pupil tools delete or smooth the bad frames. Ours is the last row: one camera, no smoothing, and no person in the repair step. We did not find identical work. It is a new combination, not a new idea. We also did not find a paper that compares active learning with automatic repair on the same videos.
 
-**47. Backup: where the 0.3 to 2.9% comes from**
+**48. Backup: the estimate with 95% confidence intervals**
+中文：黑线是 95% 置信区间。柱子是在抽样帧上数出来的，所以整段视频的真实值可能落在黑线上的任何位置。黑线很长，是因为稳定层占了视频的大部分，而这一层我们只检查了几十帧。
+English: The black lines are 95 percent confidence intervals. The bars are counted on a sample, so the real value for the whole video can be anywhere on the line. The lines are long because the stable layer is most of the video, and we only checked a few dozen of its frames.
+
+**49. Backup: where the 0.3 to 2.9% comes from**
 中文：对四个视频做了和第 13 页一样的计算。粉色是一圈之后。最低是视频 17，0.3%，最高是视频 10，2.9%，这就是这个范围。视频 10 的稳定层里找到了一张错帧。这一层占视频的 94%，所以这一张就加了 1.3 个百分点。这也是为什么怎么估计还是一个没解决的问题。
 English: We did the same calculation as on slide 13 for four videos. The pink bars are after one turn. The lowest one is video 17, 0.3 percent, and the highest one is video 10, 2.9 percent. That is the range. In video 10, we found one wrong frame in the stable layer. This layer is 94 percent of the video, so this one frame adds 1.3 points. That is why the estimate is still an open question.
 
