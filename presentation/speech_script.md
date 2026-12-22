@@ -365,6 +365,50 @@ English: The black lines are 95 percent confidence intervals. The bars are count
 中文：对四个视频做了和第 13 页一样的计算。粉色是一圈之后。最低是视频 17，0.3%，最高是视频 10，2.9%，这就是这个范围。视频 10 的稳定层里找到了一张错帧。这一层占视频的 94%，所以这一张就加了 1.3 个百分点。这也是为什么怎么估计还是一个没解决的问题。
 English: We did the same calculation as on slide 13 for four videos. The pink bars are after one turn. The lowest one is video 17, 0.3 percent, and the highest one is video 10, 2.9 percent. That is the range. In video 10, we found one wrong frame in the stable layer. This layer is 94 percent of the video, so this one frame adds 1.3 points. That is why the estimate is still an open question.
 
+**50. Backup: slide 4, The pipeline**
+中文：第 4 页的备用页。
+English: The backup slides of slide 4.
+
+**51. Backup: slide 5, Labels needed per new video**
+中文：第 5 页的备用页。
+English: The backup slides of slide 5.
+
+**52. Backup: slide 7, What counts as a wrong frame**
+中文：第 7 页的备用页。
+English: The backup slides of slide 7.
+
+**53. Backup: slide 8, Finding wrong frames without labels**
+中文：第 8 页的备用页。
+English: The backup slides of slide 8.
+
+**54. Backup: slide 9, Repair: second heat-map peak, checked by shape**
+中文：第 9 页的备用页。
+English: The backup slides of slide 9.
+
+**55. Backup: slide 10, Retrain on the video's own frames**
+中文：第 10 页的备用页。
+English: The backup slides of slide 10.
+
+**56. Backup: slide 12, Result on all 19 videos**
+中文：第 12 页的备用页。
+English: The backup slides of slide 12.
+
+**57. Backup: slide 13, How many frames are still wrong**
+中文：第 13 页的备用页。
+English: The backup slides of slide 13.
+
+**58. Backup: slide 14, Do more turns help? (1) Wrong frames**
+中文：第 14 页的备用页。
+English: The backup slides of slide 14.
+
+**59. Backup: slide 16, Analyzing the model output, frame by frame**
+中文：第 16 页的备用页。
+English: The backup slides of slide 16.
+
+**60. Backup: slide 17, Summary, open questions and next steps**
+中文：第 17 页的备用页。
+English: The backup slides of slide 17.
+
 ---
 
 ## 可能被问的问题 / Likely questions（回答一两句就够）

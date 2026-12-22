@@ -847,7 +847,8 @@ N_MAIN = n_slide
 MAIN_EN = [EN_OF.get(x["title"], x["title"]) for x in speech]
 MAIN_TTL = [x["title"] for x in speech]         # in the language of the deck
 # the main slides carry no boxes (Kaiwen, 2026-12-21): the page number of a main slide is the way to its backup slides. With one backup
-# slide it jumps there; with several it jumps to this index, which lists the questions of every main slide.
+# slide it jumps there; with several it jumps to a list of that slide's own backup slides (own_list, at the end of the deck).
+# This index lists the questions of every main slide; the lists link to it.
 IDX = new(Z("Backup: index", "备用：目录"), backup=True, en="Index of the backup slides.", zh="备用页目录。")
 
 
@@ -1444,9 +1445,40 @@ def corner(s_, n, to):
     no_style(b)
 
 
+def own_list(i, qs, fig_):
+    """The backup slides of one main slide, on a slide of their own (the user, 2026-12-21: the page number should lead to a list of
+    this slide only, with a way back). Large rows to click; at the bottom: back to the main slide, the full index, the page figure."""
+    s_ = new(Z("Backup: slide %d, %s", "备用：第 %d 页，%s") % (i + 1, MAIN_TTL[i]), backup=True,
+             en="The backup slides of slide %d." % (i + 1), zh="第 %d 页的备用页。" % (i + 1))
+    for k_, (text, b_) in enumerate(qs):
+        b = s_.shapes.add_shape(5, L + Inches(0.3), T + Inches(0.25 + 0.78 * k_), Inches(7.6), Inches(0.58))
+        b.fill.solid(); b.fill.fore_color.rgb = HEAD
+        b.line.color.rgb = RGBColor(0xB8, 0xC4, 0xD6); b.line.width = Pt(0.75); b.shadow.inherit = False
+        tf = b.text_frame
+        tf.word_wrap = False
+        tf.margin_left = Inches(0.2); tf.margin_top = tf.margin_bottom = 0
+        tf.paragraphs[0].alignment = PP_ALIGN.LEFT
+        run(tf.paragraphs[0], text, 18, NAVY)
+        b.click_action.target_slide = BACKUPS[b_]
+        no_style(b)
+    b = s_.shapes.add_shape(5, L + Inches(0.3), T + Inches(0.25 + 0.78 * len(qs) + 0.25), Inches(3.4), Inches(0.58))      # the way back, as large as the rows
+    b.fill.solid(); b.fill.fore_color.rgb = NAVY
+    b.line.fill.background(); b.shadow.inherit = False
+    tf = b.text_frame
+    tf.word_wrap = False
+    tf.margin_left = Inches(0.2); tf.margin_top = tf.margin_bottom = 0
+    tf.paragraphs[0].alignment = PP_ALIGN.LEFT
+    run(tf.paragraphs[0], Z("← Back to slide %d", "← 回到第 %d 页") % (i + 1), 18, WHITE)
+    b.click_action.target_slide = MAIN[i]
+    no_style(b)
+    buttons(s_, [(Z("back to slide %d", "回到第 %d 页") % (i + 1), MAIN[i]), (Z("all backup slides", "全部备用页"), IDX)]
+            + ([(web_label(fig_), page_at(fig_))] if fig_ else []))
+    return s_
+
+
 y_ = T + Inches(0.02)
 for i, qs, fig_ in sorted(ROWS, key=lambda r_: r_[0]):
-    corner(MAIN[i], i + 1, BACKUPS[qs[0][1]] if len(qs) == 1 else IDX)
+    corner(MAIN[i], i + 1, BACKUPS[qs[0][1]] if len(qs) == 1 else own_list(i, qs, fig_))
     lab = IDX.shapes.add_shape(1, L, y_, Inches(4.25), Inches(0.25))          # slide number and title: back to that main slide
     lab.fill.solid(); lab.fill.fore_color.rgb = WHITE
     lab.line.fill.background(); lab.shadow.inherit = False

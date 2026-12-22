@@ -260,6 +260,28 @@ figure: `figures/backup_fig_whole_video_range.png`
 - After one turn (pink): lowest 0.3% in video 17, highest 2.9% in video 10. Video 15, the example on slide 13, goes from 3.2 to 1.2%.
 - Video 10: 1.3 points of its 2.9% come from 1 wrong frame among 73 checked frames of the stable layer.
 
+### 50. Backup: slide 4, The pipeline
+
+### 51. Backup: slide 5, Labels needed per new video
+
+### 52. Backup: slide 7, What counts as a wrong frame
+
+### 53. Backup: slide 8, Finding wrong frames without labels
+
+### 54. Backup: slide 9, Repair: second heat-map peak, checked by shape
+
+### 55. Backup: slide 10, Retrain on the video's own frames
+
+### 56. Backup: slide 12, Result on all 19 videos
+
+### 57. Backup: slide 13, How many frames are still wrong
+
+### 58. Backup: slide 14, Do more turns help? (1) Wrong frames
+
+### 59. Backup: slide 16, Analyzing the model output, frame by frame
+
+### 60. Backup: slide 17, Summary, open questions and next steps
+
 ## Where each number comes from
 
 Every number is computed by `make_figures.py` from a result table and stored in `stats.json`; `build_pptx.py` reads only `stats.json`.
