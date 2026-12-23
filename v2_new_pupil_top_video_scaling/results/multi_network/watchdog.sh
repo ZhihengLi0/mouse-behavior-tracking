@@ -12,7 +12,11 @@
 T=$HOME/zhiheng_mouse/tools; LOG=$T/watchdog.log; TRACE=$T/watchdog_trace.csv
 STEP=5
 GPU_PAUSE=88;  GPU_RESUME=75      # one reading is enough; the card slows itself down at 94 C and shuts down at 99 C
-CPU_PAUSE=95;  CPU_RESUME=78      # mean of the hottest core over the last minute; the processor's limit is 100 C
+CPU_PAUSE=98;  CPU_RESUME=78      # mean of the hottest core over the last minute; the processor's limit is 100 C.
+                                  # 95 was tried first (2026-12-22): it froze the training every 70-90 s for 5 s, the mean
+                                  # temperature stayed at 92 C and the training got about 5 % slower, so it only cost time.
+                                  # User's rule: keep it running, stop only when the machine is really in danger. 98 means
+                                  # the core sits at its limit for a whole minute although the processor slows itself down.
 SSD_PAUSE=75                      # the disk's critical temperature is 81.85 C
 MEM_KILL_MB=600                   # memory still available (3 readings in a row)
 DISK_STOP_GB=15; DISK_KILL_GB=5   # free disk: no new job below 15 GB, emergency below 5 GB
@@ -35,7 +39,7 @@ emergency(){
 }
 say "watchdog started: pause at GPU >= $GPU_PAUSE C, or CPU one-minute mean >= $CPU_PAUSE C, or disk >= $SSD_PAUSE C (go on at GPU <= $GPU_RESUME and CPU <= $CPU_RESUME); emergency only at memory below $MEM_KILL_MB MB or disk free below $DISK_KILL_GB GB"
 [ -f $TRACE ] || echo "time,gpu_c,cpu_hottest_core_c,cpu_one_minute_mean_c,disk_c,memory_available_mb,paused" > $TRACE
-PAUSED=0; PAUSE_T0=0; LOWMEM=0; NOGPU=0; GONE=0; LAST=0; GMAX=0; MMAX=0; DSTOP=0; NP=0; PSEC=0; T0=$(date +%s); STILL=0; HIST=""
+PAUSED=0; PAUSE_T0=0; ACW=0; LOWMEM=0; NOGPU=0; GONE=0; LAST=0; GMAX=0; MMAX=0; DSTOP=0; NP=0; PSEC=0; T0=$(date +%s); STILL=0; HIST=""
 while true; do
   G=$(gpu); C=$(cpu); S=$(ssd); M=$(mem); D=$(disk); NOW=$(date +%s)
   G=${G:-0}; C=${C:-0}; S=${S:-0}
@@ -49,6 +53,9 @@ while true; do
   NH=$(echo "$HIST" | wc -w)
   echo "$(date +%H:%M:%S),$G,$C,$CM,$S,$M,$PAUSED" >> $TRACE
   [ "$G" -gt "$GMAX" ] && GMAX=$G; [ $PAUSED -eq 0 ] && [ $NH -ge 12 ] && [ "$CM" -gt "$MMAX" ] && MMAX=$CM
+  AC=$(cat /sys/class/power_supply/AC*/online 2>/dev/null | head -1)
+  if [ "$AC" = 0 ] && [ $ACW -eq 0 ]; then ACW=1; alert "POWER CABLE not connected: the laptop runs on battery (battery $(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1) %). Nothing is stopped; the training is lost if the battery runs out."; fi
+  if [ "$AC" = 1 ] && [ $ACW -eq 1 ]; then ACW=0; alert "power cable connected again"; fi
   if [ "$G" = 0 ]; then NOGPU=$((NOGPU+1)); [ $NOGPU -eq 12 ] && alert "the graphics card does not answer (nvidia-smi fails) for 1 min; the training will probably fail"; else NOGPU=0; fi
   if [ "$M" -lt $MEM_KILL_MB ]; then LOWMEM=$((LOWMEM+1)); [ $LOWMEM -ge 3 ] && emergency "only $M MB of memory available"; else LOWMEM=0; fi
   [ "$D" -lt $DISK_KILL_GB ] && emergency "only $D GB of disk free"

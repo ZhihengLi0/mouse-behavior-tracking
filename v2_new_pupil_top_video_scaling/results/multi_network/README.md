@@ -34,7 +34,7 @@ produced? In real use the first way doubles the labeling.
 jobs in order), `status.sh`, `check_trainset.py`. Results are added here when the jobs finish.
 
 `watchdog.sh` runs beside the queue on the lab machine and protects it: it reads the temperatures, free memory and free
-disk every 5 s; when the machine is too hot (GPU 88 C, or the hottest CPU core at a one-minute mean of 95 C) it freezes
+disk every 5 s; when the machine is too hot (GPU 88 C, or the hottest CPU core at a one-minute mean of 98 C) it freezes
 the training until the machine has cooled down and then lets it go on, so nothing is lost; only memory or disk running
 out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finished jobs.
 
@@ -45,6 +45,10 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   (the processor slows itself down there). 17:22 started again from scratch with the watchdog above.
 - Readings while training HRNet-W32: GPU 72 C; hottest CPU core 92 C on average with moments at 100 C. A pause of 6 s
   brings the core to 69 C.
+- 17:45 CPU rule raised from a one-minute mean of 95 C to 98 C. With 95 C the training was frozen 7 times in 18 minutes
+  (5 to 6 s each, every 70 to 90 s at the end); the mean of the hottest core stayed at 92 C and an epoch took about
+  5 % longer, so the rule cost time without cooling the machine. The watchdog now also reports when the power cable is
+  not connected (report only).
 
 ## Not decided yet
 
