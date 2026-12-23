@@ -107,7 +107,25 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   at 22:07. The Mac queue now waits for the permission and writes predictions outside the Desktop first.
 - 23 Dec: videos 6 and 8 moved from the lab machine's list to the Mac (`mac_shared_q2.sh`), after video 5. Their
   training sets (400 and 420 frames) are the same frames as the ResNet-50 plateau models'.
-- The lab machine has not been reachable since 22 Dec, about 18:14; its state is unknown.
+- From 22 Dec, about 18:14, until the morning of 23 Dec the Mac could not reach the lab machine. The machine itself had
+  not stopped: its Wi-Fi address had changed, and the queue went on. The Mac now looks up the address before every
+  connection (`lab_ip.sh`).
+- 23 Dec, state at 14:00. Median frame error on the 50 test frames (final snapshot, one training run each):
+
+  | video | labels of this video | approach 1 (own picked frames) | approach 2 (shared labels) | ResNet-50 (plateau) |
+  |---|---|---|---|---|
+  | 17 | 20 | 5.50 px | | |
+  | 17 | 40 | 5.35 px | 5.60 px | 4.47 px |
+  | 15 | 20 | 10.48 px | | |
+  | 15 | 40 | 10.28 px | 11.04 px | 9.73 px |
+  | 5 | 20 | | 15.87 px | 15.85 px |
+  | 6 | 20 | | 9.83 px | 6.75 px |
+
+  Approach 1: the 40-label step is 2.7 % (video 17) and 1.9 % (video 15) better than the 20-label step, so it does not
+  count as improving on either video and the 60-label step is needed. HRNet-W32 picked the 20 frames of batch 3 on each
+  video from its step-2 predictions; they are being labeled by hand (pre-labels from the same predictions,
+  `prelabel_from_h5.py`). The whole-video predictions of videos 15 (approach 2) and 6 were still running.
+- Overlap check of picked frames with the labeled scoring frames: `check_hrnet_batch.py`, to be run on every new batch.
 
 ## Not decided yet
 
