@@ -37,7 +37,7 @@ produced? In real use the first way doubles the labeling.
 ## Approach 2 on the other videos (added 2026-12-22 evening)
 
 - The labeling of approach 1 does not hold up the machine: after the four jobs above the queue goes on with approach 2
-  on videos 18, 16, 14, 13, 11, 10, 9, 8, 6, and the Mac runs approach 2 on videos 0, 1, 2, 3, 4, 5 at the same time
+  on videos 18, 16, 14, 13, 11, 10, 9, and the Mac runs approach 2 on videos 0, 1, 2, 3, 4, 5, 6, 8 at the same time
   (`mac_shared_queue.sh`, `--device mps`, started 18:09; the ResNet-50 models were trained on the Mac too), each trained on the labels of its ResNet-50 plateau. No new
   labels are needed. Shuffle = 40000 + the shuffle of the ResNet-50 plateau model; tag `hrnet_w32_shared`.
 - Checked before adding (`check_new_jobs.py`): the training frames of each job are exactly those in the record of the
@@ -89,6 +89,25 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   (5 to 6 s each, every 70 to 90 s at the end); the mean of the hottest core stayed at 92 C and an epoch took about
   5 % longer, so the rule cost time without cooling the machine. The watchdog now also reports when the power cable is
   not connected (report only).
+- 22 to 23 Dec, Mac, approach 2, videos 0 to 4 finished. Median frame error on the 50 test frames of each video, both
+  networks trained on the same labels:
+
+  | video | labels of this video | HRNet-W32 | ResNet-50 |
+  |---|---|---|---|
+  | 0 | 60 | 12.33 px | 12.04 px |
+  | 1 | 20 | 14.46 px | 10.37 px |
+  | 2 | 20 | 9.27 px | 7.73 px |
+  | 3 | 20 | 3.63 px | 3.40 px |
+  | 4 | 40 | 15.30 px | 15.01 px |
+
+  Every whole-video prediction has as many rows as the video has frames and no missing value.
+- 22 Dec, about 21:13 to 21:54: macOS withdrew the Desktop permission. Video 1 failed while its prediction table was
+  being saved and videos 2 to 5 did not start. The table of video 1 was rebuilt from the predictions already saved
+  (`rebuild_h5_from_full.py`; on video 0 it gives exactly the table DeepLabCut wrote), videos 2 to 5 were started again
+  at 22:07. The Mac queue now waits for the permission and writes predictions outside the Desktop first.
+- 23 Dec: videos 6 and 8 moved from the lab machine's list to the Mac (`mac_shared_q2.sh`), after video 5. Their
+  training sets (400 and 420 frames) are the same frames as the ResNet-50 plateau models'.
+- The lab machine has not been reachable since 22 Dec, about 18:14; its state is unknown.
 
 ## Not decided yet
 
