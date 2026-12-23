@@ -26,8 +26,10 @@ produced? In real use the first way doubles the labeling.
   stops by the same plateau rule: a step counts as improving when the median test error is more than 3 % better than
   the best so far; two steps in a row that do not improve close the video, and the plateau is the last improving step.
   For ResNet-50 this took 80 labels on both videos (20 / 40 / 60 / 80 = 4.75 / 4.47 / 4.89 / 4.50 px on video 17 and
-  11.42 / 9.73 / 9.61 / 10.24 px on video 15; plateau 40 on both). Approach 1 therefore needs at least the 60-label and
-  the 80-label step, 20 new hand labels per video for each.
+  11.42 / 9.73 / 9.61 / 10.24 px on video 15; plateau 40 on both). Approach 1 needs at least the 60-label step, because
+  the rule needs two steps without improvement: if the 40-label and the 60-label step both do not improve, it stops
+  there with the plateau at 20; if the 40-label step improves, the 80-label step is needed as well. Each further step
+  takes 20 new hand labels per video.
 - Approach 2 uses the labels of the ResNet-50 plateau (40) and needs no new labels.
 - Order of the jobs on the lab machine (changed 2026-12-22 17:50, before any job had finished): both approach-1 jobs
   first, so that the frames to label for both videos are ready as early as possible, then the two approach-2 jobs.
@@ -49,8 +51,9 @@ produced? In real use the first way doubles the labeling.
 - The training settings written on the lab machine for shuffle 31812 equal the Mac's for shuffle 31811 apart from
   paths and the shuffle number.
 - Overlap of the frames HRNet-W32 picked with the labeled frames used for scoring: video 17, one frame is the same
-  (frame 3640) and 3 are within 5 frames of a scoring frame; video 15, none the same, 1 within 5 frames. These scoring
-  frames have to be left out when approach 1 is scored.
+  (frame 3640) and 3 are within 5 frames of a scoring frame; video 15, none the same, 1 within 5 frames. Of the
+  frames ResNet-50 picked (approach 2), one frame of video 17 is within 5 frames of a scoring frame. All these scoring
+  frames have to be left out for every model, so that both approaches are scored on the same frames.
 
 ## Files
 
