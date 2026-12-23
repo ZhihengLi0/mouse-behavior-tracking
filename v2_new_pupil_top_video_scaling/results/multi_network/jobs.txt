@@ -1,4 +1,4 @@
 17_20251009_Terra_spont_1 2 31812 labels_hrnet_w32 hrnet_w32 prior17.txt
-17_20251009_Terra_spont_1 2 41812 labels hrnet_w32_shared prior17.txt
 15_20251013_Terra_spont_1 2 31612 labels_hrnet_w32 hrnet_w32 prior15.txt
+17_20251009_Terra_spont_1 2 41812 labels hrnet_w32_shared prior17.txt
 15_20251013_Terra_spont_1 2 41612 labels hrnet_w32_shared prior15.txt

@@ -18,6 +18,30 @@ produced? In real use the first way doubles the labeling.
 | machine | the lab's Linux machine (GTX 1070, 8 GB), DeepLabCut 3.0.1 as on the Mac, `--device cuda`. Step 1 of approach 1 (shuffles 31811 / 31611) was trained on the Mac in November; it only supplied the picked frames, every model compared here is trained on the lab machine |
 | metric | median over the 50 test frames of the per-frame RMSE (px), `scale_step.py::evaluate`; wrong frames by the fixed definition (frame RMSE / eye width > 0.14) once the whole-video predictions exist |
 
+## How far each approach goes (the same rule as for ResNet-50)
+
+- Approach 1 follows the active learning exactly as it was done for ResNet-50: after each step the model predicts the
+  whole video, `select_frames.py --stage batch` picks the next 20 frames from that prediction, a person labels them
+  (pre-labeled with the same model, then checked by hand), and the next step trains from scratch on all of them. It
+  stops by the same plateau rule: a step counts as improving when the median test error is more than 3 % better than
+  the best so far; two steps in a row that do not improve close the video, and the plateau is the last improving step.
+  For ResNet-50 this took 80 labels on both videos (20 / 40 / 60 / 80 = 4.75 / 4.47 / 4.89 / 4.50 px on video 17 and
+  11.42 / 9.73 / 9.61 / 10.24 px on video 15; plateau 40 on both). Approach 1 therefore needs at least the 60-label and
+  the 80-label step, 20 new hand labels per video for each.
+- Approach 2 uses the labels of the ResNet-50 plateau (40) and needs no new labels.
+- Order of the jobs on the lab machine (changed 2026-12-22 17:50, before any job had finished): both approach-1 jobs
+  first, so that the frames to label for both videos are ready as early as possible, then the two approach-2 jobs.
+
+## Where this differs from the ResNet-50 runs
+
+- Machine: the ResNet-50 curves and step 1 of approach 1 were trained on the Mac (Apple GPU, torch 2.13); steps 2 and
+  later of approach 1 and all of approach 2 are trained on the lab machine (NVIDIA GPU, torch 2.6). The step-1 to
+  step-2 comparison inside approach 1 therefore mixes the two machines. Training step 1 again on the lab machine
+  removes this; not run yet.
+- The labels carried in from earlier videos are the frames the ResNet-50 active learning picked, in both approaches.
+  Only the frames of the video itself differ. A second network used from the first video on would have picked its own
+  frames on every video.
+
 ## Checks before training (2026-12-22)
 
 - The training set assembled on the lab machine for step 1 has exactly the frames of the Mac's records for shuffles
