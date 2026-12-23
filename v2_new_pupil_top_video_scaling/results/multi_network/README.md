@@ -34,6 +34,18 @@ produced? In real use the first way doubles the labeling.
 - Order of the jobs on the lab machine (changed 2026-12-22 17:50, before any job had finished): both approach-1 jobs
   first, so that the frames to label for both videos are ready as early as possible, then the two approach-2 jobs.
 
+## Approach 2 on the other videos (added 2026-12-22 evening)
+
+- The labeling of approach 1 does not hold up the machine: after the four jobs above the queue goes on with approach 2
+  on videos 18, 16, 14, 13, 11, 10, 9, 8, 6, 5, 4, 3, 2, 1, each trained on the labels of its ResNet-50 plateau. No new
+  labels are needed. Shuffle = 40000 + the shuffle of the ResNet-50 plateau model; tag `hrnet_w32_shared`.
+- Checked before adding (`check_new_jobs.py`): the training frames of each job are exactly those in the record of the
+  video's ResNet-50 plateau model (videos 1 to 5: after mapping old folder names to the present ones), and none of the
+  video's own training frames is in its val20 or test50. Carried-in labels: `carried_in/`.
+- Not in the queue: videos 7 and 12 (plateau at 0 labels, so there is no training on the video itself) and video 0 (no
+  carried-in labels, which `lab_queue.sh` does not accept yet).
+- A job is added to the list on the lab machine once its video file has arrived there (`send_and_add.sh`).
+
 ## Where this differs from the ResNet-50 runs
 
 - Machine: the ResNet-50 curves and step 1 of approach 1 were trained on the Mac (Apple GPU, torch 2.13); steps 2 and
