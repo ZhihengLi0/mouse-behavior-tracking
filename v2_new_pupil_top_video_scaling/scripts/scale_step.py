@@ -175,6 +175,8 @@ def main():
     # default for that backbone (not patched here, as for resnet_50); use with --tag, an own shuffle range and --label-root
     ap.add_argument("--net-type", default="resnet_50", help="DeepLabCut net type (default resnet_50)")
     ap.add_argument("--label-root", default="labels", help="folder under training-data/ holding this line's batches >= 2 (default labels)")
+    # the machine the model is trained on (2026-12-22): "mps" on the Mac (default, as before), "cuda" on the lab's Linux machine
+    ap.add_argument("--device", default="mps", help="training device (default mps)")
     a = ap.parse_args()
     if a.net_type != "resnet_50":
         assert a.tag, "--net-type other than resnet_50 needs --tag (its evaluation folders and curve rows must not replace the ResNet-50 ones)"
@@ -234,9 +236,9 @@ def main():
         c["runner"]["snapshots"].update(save_epochs=SAVE_EVERY, max_snapshots=14)
         pc.write_text(yaml.safe_dump(c, sort_keys=False))
         assert yaml.safe_load(pc.read_text())["runner"]["scheduler"]["params"]["milestones"] == MILESTONES
-        log(f"recipe patched: batch {BATCH}, {EPOCHS} epochs, milestones {MILESTONES}, snapshot every {SAVE_EVERY}; training from scratch on mps")
+        log(f"recipe patched: batch {BATCH}, {EPOCHS} epochs, milestones {MILESTONES}, snapshot every {SAVE_EVERY}; training from scratch on {a.device}")
         deeplabcut.train_network(str(CONFIG), shuffle=a.shuffle, trainingsetindex=tsi, epochs=EPOCHS, save_epochs=SAVE_EVERY,
-                                 max_snapshots_to_keep=14, batch_size=BATCH, device="mps", snapshot_path=None)
+                                 max_snapshots_to_keep=14, batch_size=BATCH, device=a.device, snapshot_path=None)
         log("TRAINING DONE")
 
     snaps = sorted(p.name for p in mdir.glob("snapshot-*.pt"))
