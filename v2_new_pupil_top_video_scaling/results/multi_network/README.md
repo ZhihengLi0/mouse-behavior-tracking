@@ -33,6 +33,19 @@ produced? In real use the first way doubles the labeling.
 `lab_queue.sh` (the queue on the lab machine: train, score on test50, predict the whole video), `jobs.txt` (the four
 jobs in order), `status.sh`, `check_trainset.py`. Results are added here when the jobs finish.
 
+`watchdog.sh` runs beside the queue on the lab machine and protects it: it reads the temperatures, free memory and free
+disk every 5 s; when the machine is too hot (GPU 88 C, or the hottest CPU core at a one-minute mean of 95 C) it freezes
+the training until the machine has cooled down and then lets it go on, so nothing is lost; only memory or disk running
+out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finished jobs.
+
+## Run log
+
+- 2026-12-22 17:08 queue started. 17:20 stopped after 5 epochs by the first version of the watchdog, which treated one
+  CPU reading of 100 C as an emergency; on this laptop the hottest core touches 100 C for moments under any load
+  (the processor slows itself down there). 17:22 started again from scratch with the watchdog above.
+- Readings while training HRNet-W32: GPU 72 C; hottest CPU core 92 C on average with moments at 100 C. A pause of 6 s
+  brings the core to 69 C.
+
 ## Not decided yet
 
 How the two networks are combined (mean of the two, the shape check choosing between them, or a third network and the
