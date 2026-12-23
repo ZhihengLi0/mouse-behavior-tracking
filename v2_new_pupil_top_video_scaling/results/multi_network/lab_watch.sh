@@ -17,7 +17,7 @@ while true; do
   MISS=0; eval "$O"
   if [ "$A" -gt "$A0" ] || [ "$E" -gt "$E0" ]; then
     sleep 5
-    ssh -o BatchMode=yes -o ConnectTimeout=10 $R "cd ~/zhiheng_mouse/tools; grep ALERT watchdog.log | grep -v -E 'PAUSE number|RESUME' | tail -n +$((A0+1)); echo "short pauses so far: \$(grep -c 'PAUSE number' watchdog.log)"; grep -E '$PAT' queue.log | tail -n +$((E0+1)); echo '--- now'; tail -1 watchdog_trace.csv; grep -E '^\[.*(: x0|whole video predicted)' queue.log | tail -3"
+    ssh -o BatchMode=yes -o ConnectTimeout=10 $R "cd ~/zhiheng_mouse/tools; grep ALERT watchdog.log | grep -v -E 'PAUSE number|RESUME' | tail -n +$((A0+1)); echo short pauses so far: \$(grep -c 'PAUSE number' watchdog.log); grep -E '$PAT' queue.log | tail -n +$((E0+1)); echo '--- now'; tail -1 watchdog_trace.csv; grep -E '^\[.*(: x0|whole video predicted)' queue.log | tail -3"
     echo "$A $E" > $ST; exit 0
   fi
   if [ "$P" = 1 ]; then LONG=$((LONG+1)); [ $LONG -ge 5 ] && { echo "TRAINING FROZEN for more than 5 minutes because the machine is hot"; ssh -o BatchMode=yes -o ConnectTimeout=10 $R "grep ALERT ~/zhiheng_mouse/tools/watchdog.log | tail -2; tail -1 ~/zhiheng_mouse/tools/watchdog_trace.csv"; exit 0; }; else LONG=0; fi
