@@ -131,6 +131,10 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   of the whole-video sample (3455 and 3457); these two are left out for every model, like the earlier ones. The 60-label
   step (shuffle 31813) is in the lab machine's list, right after video 18.
 - 23 Dec 14:28, video 15, approach 2: whole video predicted, 71,748 rows for 71,748 frames, no missing value.
+- 23 Dec 14:58, video 15, approach 1: batch 3 labeled by hand (20 frames, 156 of 160 points; one frame without the four
+  pupil points; no point outside the image, none in the wrong order; no picked frame within 5 frames of a labeled
+  scoring frame). The 60-label step (shuffle 31613) is in the lab machine's list after video 17's.
+- 23 Dec 14:59, video 6, approach 2 (Mac): whole video predicted; video 8 training started.
 
 ## Not decided yet
 
