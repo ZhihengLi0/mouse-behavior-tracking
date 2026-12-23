@@ -11,8 +11,3 @@
 9_20251023_Pluto1 4 41014 labels hrnet_w32_shared priorS9.txt
 8_20251024_Pluto_spont1 1 40911 labels hrnet_w32_shared priorS8.txt
 6_20251028_Pluto_spont_1 1 40711 labels hrnet_w32_shared priorS6.txt
-5_20251029_Pluto_spont_1 1 40631 labels hrnet_w32_shared priorS5.txt
-4_20251030_Pluto_spont_1 2 40532 labels hrnet_w32_shared priorS4.txt
-3_20251031_Pluto_spont_2 1 40411 labels hrnet_w32_shared priorS3.txt
-2_20251031_Pluto_spont_3 1 40321 labels hrnet_w32_shared priorS2.txt
-1_20251031_Pluto_spont_1 1 40211 labels hrnet_w32_shared priorS1.txt

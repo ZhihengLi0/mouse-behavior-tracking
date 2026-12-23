@@ -37,13 +37,14 @@ produced? In real use the first way doubles the labeling.
 ## Approach 2 on the other videos (added 2026-12-22 evening)
 
 - The labeling of approach 1 does not hold up the machine: after the four jobs above the queue goes on with approach 2
-  on videos 18, 16, 14, 13, 11, 10, 9, 8, 6, 5, 4, 3, 2, 1, each trained on the labels of its ResNet-50 plateau. No new
+  on videos 18, 16, 14, 13, 11, 10, 9, 8, 6, and the Mac runs approach 2 on videos 0, 1, 2, 3, 4, 5 at the same time
+  (`mac_shared_queue.sh`, `--device mps`, started 18:09; the ResNet-50 models were trained on the Mac too), each trained on the labels of its ResNet-50 plateau. No new
   labels are needed. Shuffle = 40000 + the shuffle of the ResNet-50 plateau model; tag `hrnet_w32_shared`.
 - Checked before adding (`check_new_jobs.py`): the training frames of each job are exactly those in the record of the
   video's ResNet-50 plateau model (videos 1 to 5: after mapping old folder names to the present ones), and none of the
   video's own training frames is in its val20 or test50. Carried-in labels: `carried_in/`.
-- Not in the queue: videos 7 and 12 (plateau at 0 labels, so there is no training on the video itself) and video 0 (no
-  carried-in labels, which `lab_queue.sh` does not accept yet).
+- Not run: videos 7 and 12 (plateau at 0 labels, so there is no training on the video itself). Video 0 has no carried-in
+  labels.
 - A job is added to the list on the lab machine once its video file has arrived there (`send_and_add.sh`).
 
 ## Where this differs from the ResNet-50 runs
