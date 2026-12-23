@@ -9,7 +9,7 @@ read A0 E0 < $ST
 PAT='job finished|JOB FAILED|QUEUE EMPTY|stop file found|STEP FAILED|PREDICTION FAILED'
 MISS=0; DOWN=0; LONG=0
 while true; do
-  O=$(ssh -o BatchMode=yes -o ConnectTimeout=10 $R "cd ~/zhiheng_mouse/tools; echo A=\$(grep ALERT watchdog.log | grep -c -v -E 'PAUSE number|RESUME'); echo P=\$(tail -1 watchdog_trace.csv | awk -F, '{print \$NF}'); echo E=\$(grep -c -E '$PAT' queue.log); echo Q=\$(pgrep -f 'bash lab_queue.sh' | wc -l); echo W=\$(pgrep -f 'bash watchdog.sh' | wc -l)" 2>/dev/null)
+  O=$(ssh -o BatchMode=yes -o ConnectTimeout=10 $R "cd ~/zhiheng_mouse/tools; echo A=\$(grep ALERT watchdog.log | grep -c -v -E 'PAUSE number|RESUME'); echo P=\$(tail -1 watchdog_trace.csv | awk -F, '{print \$NF}'); echo E=\$(grep -c -E '$PAT' queue.log); echo Q=\$(pgrep -f '[b]ash lab_queue.sh' | wc -l); echo W=\$(pgrep -f '[b]ash watchdog.sh' | wc -l)" 2>/dev/null)
   if [ -z "$O" ]; then
     MISS=$((MISS+1)); [ $MISS -ge 15 ] && { echo "LAB MACHINE NOT REACHABLE for 15 minutes (the jobs go on there; the Mac may have left the Stanford network or the address changed)"; exit 0; }
     sleep 60; continue
