@@ -126,6 +126,11 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   video from its step-2 predictions; they are being labeled by hand (pre-labels from the same predictions,
   `prelabel_from_h5.py`). The whole-video predictions of videos 15 (approach 2) and 6 were still running.
 - Overlap check of picked frames with the labeled scoring frames: `check_hrnet_batch.py`, to be run on every new batch.
+- 23 Dec 14:50, video 17, approach 1: batch 3 labeled by hand (20 frames, all 160 points; no point outside the image,
+  none in the wrong order). Overlap with the labeled scoring frames: picked frame 3459 is within 5 frames of two frames
+  of the whole-video sample (3455 and 3457); these two are left out for every model, like the earlier ones. The 60-label
+  step (shuffle 31813) is in the lab machine's list, right after video 18.
+- 23 Dec 14:28, video 15, approach 2: whole video predicted, 71,748 rows for 71,748 frames, no missing value.
 
 ## Not decided yet
 
