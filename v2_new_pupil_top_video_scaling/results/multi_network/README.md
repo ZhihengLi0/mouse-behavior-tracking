@@ -136,6 +136,54 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   scoring frame). The 60-label step (shuffle 31613) is in the lab machine's list after video 17's.
 - 23 Dec 14:59, video 6, approach 2 (Mac): whole video predicted; video 8 training started.
 
+- 23 Dec 18:45, video 8, approach 2 (Mac): 22.00 px (ResNet-50 plateau 25.34 px); whole video predicted, 71,748 rows, no
+  missing value. The Mac's first list (videos 0 to 6 and 8) is finished.
+- 23 Dec 20:12, video 18, approach 2 (lab machine): 13.46 px (ResNet-50 plateau 12.38 px); whole video predicted, 71,748
+  rows, no missing value.
+- 23 Dec 22:35, change of machines: the jobs of videos 9, 10, 11 and 13 had not started on the lab machine and were moved
+  to the Mac (taken out of the lab machine's list; that list is now videos 16 and 14). On the Mac they run from a copy of
+  the project kept outside the repository, with the same `scale_step.py` (byte-identical), the same arguments and the
+  same carried-in lists (`carried_in/priorS*.txt`); 500 and 540 training frames for videos 9 and 10, as in the reference
+  lists.
+- 24 Dec 01:50, video 17, approach 1, 60-label step: 6.37 px. 24 Dec 07:03, video 15, approach 1, 60-label step:
+  11.43 px. Whole videos predicted (71,748 rows each, no missing value).
+
+  Approach 1 is closed on both videos by the plateau rule: neither the 40-label nor the 60-label step is more than 3 %
+  better than the best so far, two steps in a row, so the plateau is the 20-label step.
+
+  | Video | HRNet-W32, own picked frames: 20 / 40 / 60 labels | Plateau | HRNet-W32, shared labels (40) | ResNet-50 plateau (40) |
+  |---|---|---|---|---|
+  | 17 | 5.50 / 5.35 / 6.37 px | 20 labels, 5.50 px | 5.60 px | 4.47 px |
+  | 15 | 10.48 / 10.28 / 11.43 px | 20 labels, 10.48 px | 11.04 px | 9.73 px |
+
+  The 20-label step is the batch both approaches share, so on these two videos neither the frames HRNet-W32 picked
+  itself nor the frames ResNet-50 picked brought an improvement by the rule. The 20-label step was trained on the Mac,
+  the later steps on the lab machine (see "Where this differs").
+- 24 Dec 02:54 and 07:17, videos 9 and 10, approach 2 (Mac): 9.19 px and 10.83 px (ResNet-50 plateau 8.20 and 10.32 px);
+  whole videos predicted, 71,748 rows each, no missing value. Video 11 is training on the Mac, video 16 on the lab
+  machine; videos 13 (Mac) and 14 (lab machine) wait.
+- 24 Dec 09:30, approach 2 so far (median frame RMSE on test50, px; final snapshot):
+
+  | Video | Labels of the video | HRNet-W32 on the shared labels | ResNet-50 plateau | Difference |
+  |---|---|---|---|---|
+  | 0 | 60 | 12.33 | 12.04 | +0.29 |
+  | 1 | 20 | 14.46 | 10.37 | +4.09 |
+  | 2 | 20 | 9.27 | 7.73 | +1.54 |
+  | 3 | 20 | 3.63 | 3.40 | +0.23 |
+  | 4 | 40 | 15.30 | 15.01 | +0.29 |
+  | 5 | 20 | 15.87 | 15.85 | +0.02 |
+  | 6 | 20 | 9.83 | 6.75 | +3.08 |
+  | 8 | 20 | 22.00 | 25.34 | −3.34 |
+  | 9 | 80 | 9.19 | 8.20 | +0.99 |
+  | 10 | 40 | 10.83 | 10.32 | +0.51 |
+  | 15 | 40 | 11.04 | 9.73 | +1.31 |
+  | 17 | 40 | 5.60 | 4.47 | +1.13 |
+  | 18 | 40 | 13.46 | 12.38 | +1.08 |
+
+  13 of the 17 videos with training on the video itself. ResNet-50 has the lower error on 12, HRNet-W32 on 1 (video 8);
+  median difference +0.99 px. One training run per network and video (seed 42), so single differences of this size are
+  within what a change of seed can do. Still to come: videos 11, 13, 14, 16.
+
 ## Not decided yet
 
 How the two networks are combined (mean of the two, the shape check choosing between them, or a third network and the
