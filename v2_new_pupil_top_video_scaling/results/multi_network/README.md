@@ -183,6 +183,10 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   13 of the 17 videos with training on the video itself. ResNet-50 has the lower error on 12, HRNet-W32 on 1 (video 8);
   median difference +0.99 px. One training run per network and video (seed 42), so single differences of this size are
   within what a change of seed can do. Still to come: videos 11, 13, 14, 16.
+- 24 Dec 11:48, video 11, approach 2 (Mac): 9.12 px (ResNet-50 plateau 8.86 px, difference +0.26); 580 training frames,
+  the same number as the reference list; whole video predicted, 71,748 rows, no missing value. With it: 14 of the 17
+  videos, ResNet-50 lower on 13, HRNet-W32 on 1, median difference +0.75 px. Video 13 starts on the Mac; video 16 is
+  predicting its whole video on the lab machine, video 14 waits there.
 
 ## Not decided yet
 
