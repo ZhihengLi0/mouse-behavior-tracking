@@ -193,6 +193,10 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   the lab machine, video 13 on the Mac.
 - 24 Dec, about 12:24 to 13:10: macOS withdrew the Desktop permission again. No job was touched (the Mac job runs from
   the copy outside the Desktop, the lab machine is separate); only this record was written later.
+- 24 Dec 16:57, video 13, approach 2 (Mac): 8.88 px (ResNet-50 plateau 9.43 px, difference −0.55); 600 training
+  frames, the same set as the reference list; whole video predicted, 71,748 rows, no missing value. With it: 16 of
+  the 17 videos, ResNet-50 lower on 14, HRNet-W32 on 2 (videos 8 and 13), median difference +0.61 px. Video 14 is
+  predicting its whole video on the lab machine; the Mac goes on with the whole-video predictions of videos 7 and 12.
 
 ## Not decided yet
 
