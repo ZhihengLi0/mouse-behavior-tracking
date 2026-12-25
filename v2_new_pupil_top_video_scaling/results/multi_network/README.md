@@ -197,6 +197,34 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   frames, the same set as the reference list; whole video predicted, 71,748 rows, no missing value. With it: 16 of
   the 17 videos, ResNet-50 lower on 14, HRNet-W32 on 2 (videos 8 and 13), median difference +0.61 px. Video 14 is
   predicting its whole video on the lab machine; the Mac goes on with the whole-video predictions of videos 7 and 12.
+- 24 Dec 17:16, video 14, approach 2 (lab machine): 9.18 px (ResNet-50 plateau 10.30 px, difference −1.12); 660
+  training frames, the same set as the reference list; whole video predicted, 71,748 rows, no missing value. The lab
+  machine's list is finished. All 17 videos with training on the video itself are now done (median frame RMSE on
+  test50, px; final snapshot):
+
+  | Video | Labels of the video | HRNet-W32 on the shared labels | ResNet-50 plateau | Difference |
+  |---|---|---|---|---|
+  | 0 | 60 | 12.33 | 12.04 | +0.29 |
+  | 1 | 20 | 14.46 | 10.37 | +4.09 |
+  | 2 | 20 | 9.27 | 7.73 | +1.54 |
+  | 3 | 20 | 3.63 | 3.40 | +0.23 |
+  | 4 | 40 | 15.30 | 15.01 | +0.29 |
+  | 5 | 20 | 15.87 | 15.85 | +0.02 |
+  | 6 | 20 | 9.83 | 6.75 | +3.08 |
+  | 8 | 20 | 22.00 | 25.34 | −3.34 |
+  | 9 | 80 | 9.19 | 8.20 | +0.99 |
+  | 10 | 40 | 10.83 | 10.32 | +0.51 |
+  | 11 | 40 | 9.12 | 8.86 | +0.26 |
+  | 13 | 20 | 8.88 | 9.43 | −0.55 |
+  | 14 | 60 | 9.18 | 10.30 | −1.12 |
+  | 15 | 40 | 11.04 | 9.73 | +1.31 |
+  | 16 | 40 | 7.86 | 7.15 | +0.71 |
+  | 17 | 40 | 5.60 | 4.47 | +1.13 |
+  | 18 | 40 | 13.46 | 12.38 | +1.08 |
+
+  ResNet-50 has the lower error on 14 videos, HRNet-W32 on 3 (videos 8, 13 and 14); median difference +0.51 px.
+  One training run per network and video (seed 42). Still running on the Mac: the whole-video predictions of videos 7
+  and 12, which have no training of their own and use the model of the video before.
 
 ## Not decided yet
 
