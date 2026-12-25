@@ -74,9 +74,10 @@ produced? In real use the first way doubles the labeling.
 jobs in order), `status.sh`, `check_trainset.py`. Results are added here when the jobs finish.
 
 `watchdog.sh` runs beside the queue on the lab machine and protects it: it reads the temperatures, free memory and free
-disk every 5 s; when the machine is too hot (GPU 88 C, or the hottest CPU core at a one-minute mean of 98 C) it freezes
-the training until the machine has cooled down and then lets it go on, so nothing is lost; only memory or disk running
-out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finished jobs.
+disk every 5 s; when the machine is too hot (GPU 88 C, or the hottest CPU core at a five-minute mean of 99 C; until
+24 Dec a one-minute mean of 98 C, see the run log) it freezes the training until the machine has cooled down and then
+lets it go on, so nothing is lost; only memory or disk running out stops the queue. `lab_watch.sh` runs on the Mac and
+reports alerts and finished jobs.
 
 ## Run log
 
@@ -225,6 +226,15 @@ out stops the queue. `lab_watch.sh` runs on the Mac and reports alerts and finis
   ResNet-50 has the lower error on 14 videos, HRNet-W32 on 3 (videos 8, 13 and 14); median difference +0.51 px.
   One training run per network and video (seed 42). Still running on the Mac: the whole-video predictions of videos 7
   and 12, which have no training of their own and use the model of the video before.
+- 24 Dec 17:36, after the lab machine's list was finished: watchdog rule relaxed, its notifications switched off. In
+  the 47 hours under the 98 C rule it froze the training 311 times for about 5 s each (1,675 s in all, 1 % of the
+  time), every time because the CPU one-minute mean reached 98 C; the GPU never went above 80 C (it slows itself down
+  at 94 C). Every freeze and every restart also put a notification on the machine's screen. New rule: freeze only
+  when the five-minute mean of the hottest core is 99 C or more, that is, the core stays at its limit although the
+  processor slows itself down. Notifications only for an emergency stop, a pulled power cable, or a machine still hot
+  after 15 minutes frozen; everything is still written to the log. Checked with simulated readings: constant 97 C and
+  98 C give no freeze; constant 100 C gives a freeze after five minutes and no notification; a pulled power cable
+  gives one notification. The earlier version is kept on the lab machine as `watchdog_v3_cpu98_popups.sh`.
 
 ## Not decided yet
 
