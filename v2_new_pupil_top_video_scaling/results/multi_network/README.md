@@ -43,8 +43,8 @@ produced? In real use the first way doubles the labeling.
 - Checked before adding (`check_new_jobs.py`): the training frames of each job are exactly those in the record of the
   video's ResNet-50 plateau model (videos 1 to 5: after mapping old folder names to the present ones), and none of the
   video's own training frames is in its val20 or test50. Carried-in labels: `carried_in/`.
-- Not run: videos 7 and 12 (plateau at 0 labels, so there is no training on the video itself). Video 0 has no carried-in
-  labels.
+- Videos 7 and 12 (plateau at 0 labels) have no training on the video itself: the model of the video before is scored
+  on their 50 test frames and predicts the whole video. Video 0 has no carried-in labels.
 - A job is added to the list on the lab machine once its video file has arrived there (`send_and_add.sh`).
 
 ## Where this differs from the ResNet-50 runs
@@ -235,6 +235,12 @@ reports alerts and finished jobs.
   after 15 minutes frozen; everything is still written to the log. Checked with simulated readings: constant 97 C and
   98 C give no freeze; constant 100 C gives a freeze after five minutes and no notification; a pulled power cable
   gives one notification. The earlier version is kept on the lab machine as `watchdog_v3_cpu98_popups.sh`.
+- 24 Dec 18:46, video 7 (Mac), no training of its own: the video-6 model of approach 2 (shuffle 40711, 400 training
+  frames, 20 of them from video 6) on video 7's 50 test frames gives 7.59 px (ResNet-50 with the same labels, also
+  without labels of video 7: 5.36 px, difference +2.23); 90 % of the frames within 10.13 px, no frame above 50 px,
+  97.3 % of the points with confidence of 0.6 or more, 400 test points. Whole video predicted: 71,748 frames x 24
+  columns, no missing value; `scale_step.py` identical to the repository. Table:
+  `7_20251027_Pluto_spont1/results/scale_curve_hrnet_w32.csv`. The Mac goes on with video 12 (model of video 11).
 
 ## Not decided yet
 
