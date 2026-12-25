@@ -241,6 +241,15 @@ reports alerts and finished jobs.
   97.3 % of the points with confidence of 0.6 or more, 400 test points. Whole video predicted: 71,748 frames x 24
   columns, no missing value; `scale_step.py` identical to the repository. Table:
   `7_20251027_Pluto_spont1/results/scale_curve_hrnet_w32.csv`. The Mac goes on with video 12 (model of video 11).
+- 24 Dec 21:23, video 12 (Mac), no training of its own: the video-11 model of approach 2 (shuffle 41212, 580 training
+  frames, 40 of them from video 11) on video 12's 50 test frames gives 14.20 px (ResNet-50 with the same labels, also
+  without labels of video 12: 5.13 px, difference +9.07); 90 % of the frames within 17.20 px, no frame above 50 px,
+  89.0 % of the points with confidence of 0.6 or more, 400 test points. The largest point errors are at the top of the
+  pupil (29.7 px), the upper eyelid (17.7 px) and the nasal corner (14.7 px). Whole video predicted: 71,748 frames x 24
+  columns, no missing value; `scale_step.py` identical to the repository. Table:
+  `12_20251016_Terra_spont_2/results/scale_curve_hrnet_w32.csv`. The Mac's list is finished. With videos 7 and 12 every
+  one of the 19 videos has an HRNet-W32 score on its test frames: ResNet-50 has the lower error on 16, HRNet-W32 on
+  3, median difference +0.71 px (the 17 videos with training of their own: +0.51 px).
 
 ## Not decided yet
 
